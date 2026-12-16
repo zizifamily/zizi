@@ -1,0 +1,42 @@
+# What Zizi needs in Hermes' ~/.hermes/config.yaml (merged into the file Hermes writes on
+# install; everything else stays Hermes' default). Each key, and why:
+
+model:
+  default: "zizi-qwen4-35b-a3b"    # answers (ollama/zizi-qwen4-35b-a3b.Modelfile; eval 2026-12-15)
+  provider: custom
+  base_url: "http://127.0.0.1:11434/v1"   # the local Ollama, nothing leaves the house
+  context_length: 64000
+  supports_vision: true            # photos go to the model itself
+
+memory:
+  provider: zizi                   # the family memory plugin (hermes_plugin, linked into ~/.hermes/plugins/zizi)
+  memory_enabled: false            # Hermes' own MEMORY.md / USER.md replaced by the plugin
+  user_profile_enabled: false
+  prefetch_spill_enabled: false
+
+agent:
+  reasoning_effort: none           # thinking made answers slower, not better (eval 2026-10-26)
+  tool_use_enforcement: false      # shorter prompt, same answers (eval 2026-11-23)
+  execution_guidance: false
+  disabled_toolsets: [a2a, bot_room, browser, catalog, clarify, code_execution, computer_use, connections,
+                      context_engine, cronjob, delegation, desktop_ui, discord, discord_admin, feishu_doc,
+                      feishu_drive, image_gen, kanban, onboarding, project, search, session_search, stt, todo,
+                      tts, video, video_gen, x_search, yuanbao]
+
+platform_toolsets:
+  cli: [memory, web]
+  api_server: [memory, web]        # the app: family memory and web search, no terminal or files
+
+gateway:
+  api_server:
+    enabled: true
+    host: 127.0.0.1                # only the Zizi app on this Mac talks to it
+    port: 8642
+    extra:
+      model_routes:
+        zizi-voice:                # voice conversations: the fast model, short answers
+          model: "zizi-qwen4-35b-a3b"
+
+auxiliary:
+  title_generation:
+    enabled: false                 # the app names chats; a title call evicted the cached prompt (12 s first answers)

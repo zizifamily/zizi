@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "defaultMode": "acceptEdits",
+    "deny": [
+      "Bash(sudo *)",
+      "Bash(su *)",
+      "Bash(rm -rf *)",
+      "Bash(git push *)",
+      "Bash(git reset --hard *)",
+      "Bash(git clean *)",
+      "Bash(launchctl *)",
+      "Bash(sqlite3 * DELETE *)",
+      "Bash(sqlite3 * DROP *)",
+      "Read(./data/credentials.json)",
+      "Read(./data/tls/**)",
+      "Read(./data/relay/**)",
+      "Read(./data/relay-client/**)",
+      "Read(./data/tuya/**)",
+      "Read(./data/homeassistant/ssh_key)",
+      "Read(./data/app/hermes-api-key)",
+      "Edit(./data/**)",
+      "Write(./data/**)"
+    ],
+    "ask": [
+      "Bash(git merge *)",
+      "Bash(git checkout master*)",
+      "Bash(git checkout main*)"
+    ]
+  }
+}

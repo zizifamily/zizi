@@ -1,0 +1,3 @@
+# The small side model: calendar events from a chat, search words for the offline collections.
+FROM qwen3.5:4b
+PARAMETER num_ctx 65536

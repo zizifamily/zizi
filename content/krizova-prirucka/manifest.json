@@ -1,0 +1,207 @@
+[
+  {
+    "file": "krizova-prirucka-01-varovne-signaly.md",
+    "title": "Krízová príručka pre domácnosť – Varovné signály sirén",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf",
+      "https://72h.gov.cz/cs/ukryt",
+      "https://static.slov-lex.sk/static/SK/ZZ/2006/388/20130201.html"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-02-zasoby-na-72-hodin.md",
+    "title": "Krízová príručka pre domácnosť – Zásoby na 72 hodín pre rodinu",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://72h.gov.cz/cs/nouzove-zasoby",
+      "https://72h.gov.cz/cs/voda",
+      "https://72h.gov.cz/cs/jidlo",
+      "https://72h.gov.cz/cs/deti"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-03-vypadok-elektriny.md",
+    "title": "Krízová príručka pre domácnosť – Výpadok elektriny",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://72h.gov.cz/cs/bez-elektriny",
+      "https://72h.gov.cz/cs/informace-komunikace",
+      "https://72h.gov.cz/cs/voda"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-04-vypadok-vody-a-kurenia.md",
+    "title": "Krízová príručka pre domácnosť – Výpadok vody a kúrenia v zime",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://72h.gov.cz/cs/voda",
+      "https://72h.gov.cz/cs/bez-elektriny",
+      "https://72h.gov.cz/cs/nouzove-zasoby",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-05-evakuacia-a-batozina.md",
+    "title": "Krízová príručka pre domácnosť – Evakuácia a evakuačná batožina",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf",
+      "https://72h.gov.cz/cs/evakuace",
+      "https://72h.gov.cz/cs/deti"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-06-ukrytie.md",
+    "title": "Krízová príručka pre domácnosť – Ukrytie",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf",
+      "https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_sabinov/odbor_krizoveho_riadenia/informacie_pre_obyvatelstvo/Odporucane%20postupy%20pri%20vzniku%20mimoriadnej%20udalosti.pdf",
+      "https://72h.gov.cz/cs/ukryt"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-07-povoden.md",
+    "title": "Krízová príručka pre domácnosť – Povodeň",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf",
+      "https://www.shmu.sk"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-08-poziar-a-dym.md",
+    "title": "Krízová príručka pre domácnosť – Požiar a dym",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://hzscr.gov.cz/soubor/letak-aby-doma-nehorelo-final-pdf.aspx",
+      "https://hzscr.gov.cz/soubor/doma-bezpecne-pdf.aspx",
+      "https://72h.gov.cz/cs/nouzove-zasoby"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-09-horucavy-a-mrazy.md",
+    "title": "Krízová príručka pre domácnosť – Extrémne horúčavy a mrazy",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav",
+      "https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-",
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://72h.gov.cz/cs/bez-elektriny"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-10-kontakty-a-rodinny-plan.md",
+    "title": "Krízová príručka pre domácnosť – Kontakty a rodinný plán",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://www.minv.sk/swift_data/source/miestna_statna_sprava/ou_prievidza/co/SMS%20POMOC%20112_uprava_final.pdf",
+      "https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_kosice/o04_okr/den112ocamideti/2015/PomockaSkolamVytv_Sutaz_DEN112.pdf",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf",
+      "https://72h.gov.cz/cs/nouzove-zasoby",
+      "https://72h.gov.cz/cs/informace-komunikace",
+      "https://72h.gov.cz/cs/sousedi"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-11-prva-pomoc.md",
+    "title": "Krízová príručka pre domácnosť – Prvá pomoc v kríze",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://redcross.sk/16-oktober-svetovy-den-zachrany-zivota-kazdy-clovek-moze-zachranit-zivot/",
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://72h.gov.cz/cs/prvni-pomoc"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-12-teroristicky-utok.md",
+    "title": "Krízová príručka pre domácnosť – Teroristický útok, strelec a podozrivá zásielka",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-13-vzdusny-poplach-drony-municia.md",
+    "title": "Krízová príručka pre domácnosť – Vzdušný poplach, drony a munícia",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://static.slov-lex.sk/static/SK/ZZ/2006/388/20130201.html",
+      "https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf",
+      "https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf",
+      "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2003/190/",
+      "https://www.gov.pl/web/gov/poradnik-bezpieczenstwa"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-14-povinnosti-obcanov.md",
+    "title": "Krízová príručka pre domácnosť – Povinnosti občanov v kríze a vo vojne",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/1994/42/",
+      "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2011/179/",
+      "https://static.slov-lex.sk/static/SK/ZZ/2002/227/20201229.html",
+      "https://static.slov-lex.sk/static/SK/ZZ/2005/570/20220601.html",
+      "https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2002/319/",
+      "https://www.mosr.sk/najcastejsie-otazky-odpovede/"
+    ]
+  },
+  {
+    "file": "krizova-prirucka-15-psychicka-prva-pomoc.md",
+    "title": "Krízová príručka pre domácnosť – Psychická prvá pomoc a linky pomoci",
+    "publisher": "Zizi",
+    "source": "Krízová príručka Zizi, 2026",
+    "format": "md",
+    "source_urls": [
+      "https://www.who.int/publications/i/item/9789241548205",
+      "https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf",
+      "https://nlpdz.sk/sk/sluzby-a-pomoc/",
+      "https://ukrajina.npi.cz/files/stresove-situace-u-deti.pdf",
+      "https://www.72h.gov.cz/cs/podpora",
+      "https://www.linkanezabudka.sk",
+      "https://ipcko.sk",
+      "https://www.ldi.sk",
+      "https://www.linkadetskejdovery.sk",
+      "https://viacakonick.gov.sk"
+    ]
+  }
+]

@@ -1,0 +1,12 @@
+# What Zizi's own Python environment (.venv) needs; Hermes brings its own.
+aiohttp==3.14.5
+PyYAML==6.0.5
+numpy==2.5.5
+cryptography==51.0.1
+pywebpush==2.5.0
+pypdf==7.4.0
+libzim==4.1.0
+edupage-api==0.15.0
+tinytuya==1.22.0
+mlx-whisper==0.4.3
+piper-tts==1.9.1

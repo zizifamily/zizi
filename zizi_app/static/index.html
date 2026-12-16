@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#f6efe6" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#1d1a17" media="(prefers-color-scheme: dark)">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Zizi">
+  <title>Zizi</title>
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icon-192.png">
+  <link rel="stylesheet" href="/static/app.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <!-- One-colour line icons: they take the text colour, so they follow light and dark mode. -->
+  <svg class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M3 8h4l2-3h6l2 3h4v12H3z"/><circle cx="12" cy="13.5" r="3.5"/></symbol>
+      <symbol id="i-send" viewBox="0 0 24 24"><path d="M4 12 20 4l-6 16-2.5-6.5z"/><path d="M11.5 13.5 20 4"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M16.5 9a4 4 0 0 1 0 6M19 6.5a8 8 0 0 1 0 11"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><path d="M10.3 3.2h3.4l.5 2.4 1.6.9 2.3-.8 1.7 2.9-1.8 1.6v1.8l1.8 1.6-1.7 2.9-2.3-.8-1.6.9-.5 2.4h-3.4l-.5-2.4-1.6-.9-2.3.8-1.7-2.9 1.8-1.6v-1.8L4.2 8.6l1.7-2.9 2.3.8 1.6-.9z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-sidebar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="M9 4v16"/></symbol>
+      <symbol id="i-new" viewBox="0 0 24 24"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L13 14l-4 1 1-4z"/></symbol>
+      <symbol id="i-speaker-off" viewBox="0 0 24 24"><path d="M4 9h4l5-4v14l-5-4H4z"/><path d="M17 9l5 6M22 9l-5 6"/></symbol>
+      <symbol id="i-logout" viewBox="0 0 24 24"><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4"/><path d="M10 16l-4-4 4-4M6 12h10"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/></symbol>
+      <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+      <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="7" y="7" width="10" height="10" rx="2" fill="currentColor"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M4 10v4M8 6v12M12 3v18M16 7v10M20 10v4"/></symbol>
+      <symbol id="i-mic-off" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8M3 3l18 18"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
+      <symbol id="i-trainer" viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.2 9 2.2 12 0v-5M22 9v6"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+      <symbol id="i-bell-off" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 9.5-4.9M18 11v5l2 2H8M10 20a2 2 0 0 0 4 0M3 3l18 18"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l5 5"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M21 16l-5-5-8 8"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+      <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    </defs>
+  </svg>
+
+  <main id="pair" class="pair" hidden>
+    <img src="/static/icon.svg" alt="" class="pair-logo">
+    <h1 data-i18n="pair.title">Ahoj, som Zizi</h1>
+    <p data-i18n="pair.intro">Na spárovanie zariadenia potrebuješ kód od rodiča.</p>
+    <form id="pair-form">
+      <label data-i18n="pair.code">Kód
+        <input id="pair-code" inputmode="numeric" autocomplete="one-time-code" maxlength="6" pattern="[0-9]{6}" required>
+      </label>
+      <label data-i18n="pair.deviceName">Názov zariadenia
+        <input id="pair-name" maxlength="60" required>
+      </label>
+      <button type="submit" data-i18n="pair.submit">Spárovať</button>
+      <p id="pair-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <main id="setup" class="pair" hidden>
+    <img src="/static/icon.svg" alt="" class="pair-logo">
+    <h1 data-i18n="setup.title">Vitaj! Nastavme Zizi</h1>
+    <p data-i18n="setup.intro">Si prvý rodič v rodine. Ostatných pridáš potom v Nastaveniach.</p>
+    <form id="setup-form">
+      <label data-i18n="setup.lang">Jazyk rodiny
+        <select id="setup-lang"></select>
+      </label>
+      <label data-i18n="setup.name">Tvoje meno
+        <input id="setup-name" maxlength="40" autocomplete="given-name" required>
+      </label>
+      <label data-i18n="setup.born">Dátum narodenia (nepovinné)
+        <input id="setup-born" type="date">
+      </label>
+      <label data-i18n="setup.country">Krajina (sviatky a prázdniny)
+        <select id="setup-country"></select>
+      </label>
+      <label id="setup-code-label" data-i18n="setup.code">Kód z inštalácie
+        <input id="setup-code" autocomplete="off" spellcheck="false">
+      </label>
+      <button type="submit" data-i18n="setup.submit">Začať</button>
+      <p id="setup-error" class="error" role="alert"></p>
+    </form>
+  </main>
+
+  <div id="app" class="app" hidden>
+    <aside id="sidebar" class="sidebar" aria-label="Rozhovory" data-i18n-aria-label="nav.chats">
+      <div class="side-head">
+        <button id="side-close" class="icon-btn" title="Zavrieť panel" aria-label="Zavrieť panel" data-i18n-title="side.close" data-i18n-aria-label="side.close">
+          <svg class="icon"><use href="#i-sidebar"/></svg></button>
+        <button id="side-new" class="icon-btn" title="Nový rozhovor" aria-label="Nový rozhovor" data-i18n-title="chats.new" data-i18n-aria-label="chats.new">
+          <svg class="icon"><use href="#i-new"/></svg></button>
+      </div>
+      <div class="side-nav">
+        <button id="nav-calendar" class="nav-item" data-i18n="nav.calendar"><svg class="icon"><use href="#i-calendar"/></svg> Kalendár</button>
+        <button id="nav-home" class="nav-item" data-i18n="nav.trainer"><svg class="icon"><use href="#i-trainer"/></svg> Tréner</button>
+        <button id="nav-notices" class="nav-item" data-i18n="nav.notices"><svg class="icon"><use href="#i-bell"/></svg> Upozornenia</button>
+      </div>
+      <nav id="chat-list" class="chat-list"></nav>
+      <div class="side-foot">
+        <div class="account"><span id="avatar" class="avatar"></span><span id="who" class="who"></span></div>
+        <button id="push-toggle" class="icon-btn" title="Upozornenia na tomto zariadení" aria-label="Upozornenia na tomto zariadení" data-i18n-title="push.thisDevice" data-i18n-aria-label="push.thisDevice" aria-pressed="false">
+          <svg class="icon"><use href="#i-bell-off"/></svg></button>
+        <button id="open-settings" class="icon-btn" title="Nastavenia" aria-label="Nastavenia" data-i18n-title="settings.title" data-i18n-aria-label="settings.title" hidden>
+          <svg class="icon"><use href="#i-settings"/></svg></button>
+        <button id="menu-logout" class="icon-btn" title="Odhlásiť toto zariadenie" aria-label="Odhlásiť toto zariadenie" data-i18n-title="logout.label" data-i18n-aria-label="logout.label">
+          <svg class="icon"><use href="#i-logout"/></svg></button>
+      </div>
+    </aside>
+    <div id="scrim" class="scrim"></div>
+
+    <div class="main">
+    <header class="bar">
+      <button id="side-open" class="icon-btn" title="Rozhovory" aria-label="Zobraziť rozhovory" data-i18n-title="nav.chats" data-i18n-aria-label="side.showChats">
+        <svg class="icon"><use href="#i-sidebar"/></svg></button>
+      <h1 id="chat-title">Zizi</h1>
+      <div class="bar-actions">
+        <button id="read-aloud" class="icon-btn" aria-pressed="false" title="Čítať odpovede nahlas" aria-label="Čítať odpovede nahlas" data-i18n-title="readAloud.off" data-i18n-aria-label="readAloud.off">
+          <svg class="icon"><use href="#i-speaker-off"/></svg></button>
+        <button id="new-chat" class="icon-btn" title="Nový rozhovor" aria-label="Nový rozhovor" data-i18n-title="chats.new" data-i18n-aria-label="chats.new">
+          <svg class="icon"><use href="#i-new"/></svg></button>
+      </div>
+    </header>
+
+    <section id="messages" class="messages" aria-live="polite"></section>
+
+    <p id="status" class="status" role="status"></p>
+    <div id="attachments" class="attachments" hidden></div>
+    <input id="photo-files" type="file" accept="image/*" multiple hidden>
+    <!-- No <form> and no <textarea>: iPhone Safari puts its bar with arrows and ✓ over the keyboard for those -->
+    <div id="composer" class="composer">
+      <button id="camera" type="button" class="round" title="Pridať fotky" aria-label="Pridať fotky" data-i18n-title="photos.add" data-i18n-aria-label="photos.add">
+        <svg class="icon"><use href="#i-plus"/></svg></button>
+      <div id="text" class="text-box" contenteditable="plaintext-only" role="textbox" aria-multiline="true"
+           aria-label="Správa pre Zizi" data-placeholder="Napíš Zizi…"
+           data-i18n-aria-label="composer.label" data-i18n-data-placeholder="composer.placeholder"></div>
+      <button id="voice-start" type="button" class="round" title="Hlasový rozhovor" aria-label="Hlasový rozhovor" data-i18n-title="voice.conversation" data-i18n-aria-label="voice.conversation">
+        <svg class="icon"><use href="#i-wave"/></svg></button>
+      <button id="send" type="button" class="round send" title="Poslať" aria-label="Poslať" data-i18n-title="composer.send" data-i18n-aria-label="composer.send">
+        <svg class="icon"><use href="#i-up"/></svg></button>
+    </div>
+    <p id="model-note" class="model-note"></p>
+    </div>
+
+    <section id="calendar-view" class="calendar-view" hidden aria-label="Rodinný kalendár" data-i18n-aria-label="cal.label">
+      <header class="bar">
+        <button id="cal-side-open" class="icon-btn side-toggle" title="Rozhovory" aria-label="Zobraziť panel" data-i18n-title="nav.chats" data-i18n-aria-label="side.show">
+          <svg class="icon"><use href="#i-sidebar"/></svg></button>
+        <h1 id="cal-title" data-i18n="nav.calendar">Kalendár</h1>
+        <div class="bar-actions">
+          <button id="cal-prev" class="icon-btn" title="Predchádzajúci mesiac" aria-label="Predchádzajúci mesiac" data-i18n-title="cal.prev" data-i18n-aria-label="cal.prev">
+            <svg class="icon"><use href="#i-left"/></svg></button>
+          <button id="cal-today" class="chip" data-i18n="date.today">Dnes</button>
+          <button id="cal-next" class="icon-btn" title="Ďalší mesiac" aria-label="Ďalší mesiac" data-i18n-title="cal.next" data-i18n-aria-label="cal.next">
+            <svg class="icon"><use href="#i-right"/></svg></button>
+          <button id="cal-add" class="icon-btn" title="Pridať udalosť" aria-label="Pridať udalosť" data-i18n-title="cal.add" data-i18n-aria-label="cal.add" hidden>
+            <svg class="icon"><use href="#i-plus"/></svg></button>
+          <button id="cal-close" class="icon-btn" title="Späť na rozhovor" aria-label="Späť na rozhovor" data-i18n-title="nav.backToChat" data-i18n-aria-label="nav.backToChat">
+            <svg class="icon"><use href="#i-chat"/></svg></button>
+        </div>
+      </header>
+      <div id="cal-body" class="cal-body">
+        <div class="cal-tools">
+          <div id="cal-views" class="seg" role="group" aria-label="Zobrazenie" data-i18n-aria-label="cal.views">
+            <button type="button" data-view="week" data-i18n="cal.view.week">Týždeň</button>
+            <button type="button" data-view="month" data-i18n="cal.view.month">Mesiac</button>
+            <button type="button" data-view="year" data-i18n="cal.view.year">Rok</button>
+          </div>
+        </div>
+        <div id="cal-grid" class="cal-grid"></div>
+        <div id="cal-agenda" class="cal-agenda"></div>
+      </div>
+    </section>
+
+    <div id="voice" class="voice" hidden role="dialog" aria-modal="true" aria-label="Hlasový rozhovor" data-i18n-aria-label="voice.conversation">
+      <div class="voice-stage">
+        <div id="voice-orb" class="voice-orb"></div>
+        <p id="voice-status" class="voice-status" data-i18n="voice.preparing">Pripravujem hlasový rozhovor…</p>
+        <p id="voice-text" class="voice-text"></p>
+      </div>
+      <div class="voice-actions">
+        <button id="voice-mute" type="button" class="round voice-btn" title="Stlmiť mikrofón" aria-label="Stlmiť mikrofón" data-i18n-title="voice.mute" data-i18n-aria-label="voice.mute" aria-pressed="false">
+          <svg class="icon"><use href="#i-mic"/></svg></button>
+        <button id="voice-end" type="button" class="round voice-btn end" title="Ukončiť hlasový rozhovor" aria-label="Ukončiť hlasový rozhovor" data-i18n-title="voice.end" data-i18n-aria-label="voice.end">
+          <svg class="icon"><use href="#i-close"/></svg></button>
+      </div>
+    </div>
+
+    <section id="home-view" class="calendar-view" hidden aria-label="Tréner" data-i18n-aria-label="nav.trainer">
+      <header class="bar">
+        <button class="icon-btn side-toggle home-side-open" title="Rozhovory" aria-label="Zobraziť panel" data-i18n-title="nav.chats" data-i18n-aria-label="side.show">
+          <svg class="icon"><use href="#i-sidebar"/></svg></button>
+        <h1 data-i18n="nav.trainer">Tréner</h1>
+        <div class="bar-actions">
+          <button id="home-add" class="icon-btn" title="Naučiť Zizi niečo nové" aria-label="Naučiť Zizi niečo nové" data-i18n-title="trainer.add" data-i18n-aria-label="trainer.add" hidden>
+            <svg class="icon"><use href="#i-plus"/></svg></button>
+          <button id="home-close" class="icon-btn" title="Späť na rozhovor" aria-label="Späť na rozhovor" data-i18n-title="nav.backToChat" data-i18n-aria-label="nav.backToChat">
+            <svg class="icon"><use href="#i-chat"/></svg></button>
+        </div>
+      </header>
+      <div class="cal-body">
+        <p id="home-intro" class="hint trainer-intro" data-i18n="trainer.intro">Nauč Zizi čokoľvek: kde sú veci, ako sa čo robí, rodinné zvyky, recepty,
+          kontakty. Pridaj aj fotky – Zizi ich ukáže v odpovedi. Ide to aj v chate: pošli fotku a napíš „toto je…“.</p>
+        <button id="home-guide-card" class="guide-card" type="button">
+          <span class="guide-text"><strong data-i18n="trainer.guide.title">Prejdime dom</strong><small id="home-guide-progress"></small></span>
+          <span class="guide-bar"><span id="home-guide-fill"></span></span>
+        </button>
+        <div id="home-guide" class="guide-list" hidden></div>
+        <label class="search"><svg class="icon"><use href="#i-search"/></svg>
+          <input id="home-search" type="search" placeholder="Hľadať v tom, čo Zizi vie" data-i18n-placeholder="trainer.search"></label>
+        <div id="home-list"></div>
+      </div>
+    </section>
+
+    <section id="notices-view" class="calendar-view" hidden aria-label="Upozornenia" data-i18n-aria-label="nav.notices">
+      <header class="bar">
+        <button class="icon-btn side-toggle notices-side-open" title="Rozhovory" aria-label="Zobraziť panel" data-i18n-title="nav.chats" data-i18n-aria-label="side.show">
+          <svg class="icon"><use href="#i-sidebar"/></svg></button>
+        <h1 data-i18n="nav.notices">Upozornenia</h1>
+        <div class="bar-actions">
+          <button id="notices-close" class="icon-btn" title="Späť na rozhovor" aria-label="Späť na rozhovor" data-i18n-title="nav.backToChat" data-i18n-aria-label="nav.backToChat">
+            <svg class="icon"><use href="#i-chat"/></svg></button>
+        </div>
+      </header>
+      <div class="cal-body"><div id="notices-list"></div></div>
+    </section>
+
+    <dialog id="home-detail" class="sheet">
+      <form method="dialog" class="sheet-body">
+        <div class="sheet-head">
+          <h2 id="hd-title"></h2>
+          <button value="close" formnovalidate class="round small" aria-label="Zavrieť" data-i18n-aria-label="common.close"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <div id="hd-photos" class="hd-photos"></div>
+        <div id="hd-fields" class="hd-fields"></div>
+        <div class="sheet-actions">
+          <button id="hd-edit" type="button" class="primary" hidden data-i18n="common.edit">Upraviť</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="home-edit" class="sheet">
+      <form id="home-form" method="dialog" class="sheet-body">
+        <div class="sheet-head">
+          <h2 id="he-heading" data-i18n="trainer.edit.new">Nová lekcia</h2>
+          <button value="close" formnovalidate class="round small" aria-label="Zavrieť" data-i18n-aria-label="common.close"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <p id="he-hint" class="hint" hidden></p>
+        <label data-i18n="common.title">Názov<input id="he-title" maxlength="120" required placeholder="napr. Hlavný uzáver vody, Reštart kotla, Babkine buchty"
+          data-i18n-placeholder="trainer.edit.titlePlaceholder"></label>
+        <div class="field-row">
+          <label data-i18n="trainer.detail.topic">Téma<input id="he-category" list="he-topics" maxlength="40" placeholder="napr. Dom" data-i18n-placeholder="trainer.edit.topicPlaceholder"></label>
+          <label data-i18n="trainer.detail.visibility">Kto vidí<select id="he-visibility"></select></label>
+        </div>
+        <datalist id="he-topics"></datalist>
+        <label data-i18n="trainer.edit.notes">Čo má Zizi vedieť<textarea id="he-notes" rows="4" maxlength="2000" placeholder="Napíš to tak, ako by si to vysvetlil človeku."
+          data-i18n-placeholder="trainer.edit.notesPlaceholder"></textarea></label>
+        <label data-i18n="trainer.edit.location">Kde (nepovinné)<textarea id="he-location" rows="2" maxlength="500" placeholder="napr. pivnica, za práčkou vľavo pri zemi"
+          data-i18n-placeholder="trainer.edit.locationPlaceholder"></textarea></label>
+        <label data-i18n="trainer.edit.steps">Postup (nepovinné)<textarea id="he-steps" rows="3" maxlength="2000" placeholder="napr. páku otočiť o štvrť otáčky doprava"
+          data-i18n-placeholder="trainer.edit.stepsPlaceholder"></textarea></label>
+        <label data-i18n="trainer.edit.check">Platí do / skontrolovať (nepovinné)<input id="he-check" type="date"></label>
+        <div class="he-photos-head"><span data-i18n="trainer.edit.photos">Fotky</span>
+          <button id="he-add-photo" type="button" class="chip" data-i18n="photos.add"><svg class="icon"><use href="#i-image"/></svg> Pridať fotky</button></div>
+        <input id="he-files" type="file" accept="image/*" multiple hidden>
+        <div id="he-photos" class="he-photos"></div>
+        <p id="he-error" class="error" role="alert"></p>
+        <div class="sheet-actions">
+          <button id="he-delete" type="button" class="chip quiet" hidden data-i18n="common.remove">Odstrániť</button>
+          <span class="grow"></span>
+          <button value="cancel" formnovalidate class="chip" data-i18n="common.cancel">Zrušiť</button>
+          <button type="submit" value="save" class="primary" data-i18n="common.save">Uložiť</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="notice-dialog" class="sheet">
+      <form method="dialog" class="sheet-body">
+        <div class="sheet-head">
+          <h2 id="notice-title"></h2>
+          <button value="close" class="round small" aria-label="Zavrieť" data-i18n-aria-label="common.close"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <div id="notice-body" class="notice-body"></div>
+      </form>
+    </dialog>
+
+    <dialog id="event-dialog" class="sheet">
+      <form id="event-form" method="dialog" class="sheet-body">
+        <div class="sheet-head">
+          <h2 id="event-heading" data-i18n="cal.event.new">Nová udalosť</h2>
+          <button value="close" formnovalidate class="round small" aria-label="Zavrieť" data-i18n-aria-label="common.close"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <label data-i18n="common.title">Názov<input id="ev-title" maxlength="120" required placeholder="napr. Vianočný koncert"
+          data-i18n-placeholder="cal.event.titlePlaceholder"></label>
+        <div class="field-row">
+          <label data-i18n="cal.event.kind">Druh<select id="ev-kind"></select></label>
+          <label data-i18n="cal.event.recurrence">Opakovanie<select id="ev-recurrence">
+            <option value="" data-i18n="cal.recurrence.none">neopakuje sa</option><option value="weekly" data-i18n="cal.recurrence.weekly">každý týždeň</option>
+            <option value="yearly" data-i18n="cal.recurrence.yearly">každý rok</option></select></label>
+        </div>
+        <div class="field-row">
+          <label data-i18n="cal.event.from">Od<input id="ev-start" type="date" required></label>
+          <label data-i18n="cal.event.to">Do (viac dní)<input id="ev-end" type="date"></label>
+        </div>
+        <div class="field-row">
+          <label data-i18n="cal.event.timeFrom">Čas od<input id="ev-start-time" type="time"></label>
+          <label data-i18n="cal.event.timeTo">Čas do<input id="ev-end-time" type="time"></label>
+        </div>
+        <label id="ev-until-label" hidden data-i18n="cal.event.until">Opakovať do (nepovinné)<input id="ev-until" type="date"></label>
+        <fieldset class="members"><legend data-i18n="cal.event.members">Koho sa týka (nič = celá rodina)</legend><div id="ev-members"></div></fieldset>
+        <label data-i18n="cal.event.place">Miesto<input id="ev-place" maxlength="120"></label>
+        <label data-i18n="cal.event.notes">Poznámka<textarea id="ev-notes" rows="2" maxlength="1000"></textarea></label>
+        <p id="ev-series" class="hint" hidden data-i18n="cal.event.series">Zmena platí pre všetky opakovania.</p>
+        <p id="ev-error" class="error" role="alert"></p>
+        <div class="sheet-actions">
+          <button id="ev-delete" type="button" class="chip quiet" hidden data-i18n="common.remove">Odstrániť</button>
+          <span class="grow"></span>
+          <button value="cancel" formnovalidate class="chip" data-i18n="common.cancel">Zrušiť</button>
+          <button id="ev-save" type="submit" value="save" class="primary" data-i18n="common.save">Uložiť</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="pairing" class="sheet">
+      <form method="dialog" class="sheet-body">
+        <h2 data-i18n="pairing.title">Pridať zariadenie</h2>
+        <label data-i18n="common.forWhom">Pre koho
+          <select id="pairing-who"></select>
+        </label>
+        <label class="check" data-i18n="pairing.room"><input id="pairing-room" type="checkbox">
+          Spoločné zariadenie (napr. reproduktor v izbe): vidí len zdieľané veci</label>
+        <p id="pairing-code" class="code" aria-live="polite"></p>
+        <p id="pairing-note" class="hint"></p>
+        <div class="sheet-actions">
+          <button value="cancel" class="chip" data-i18n="common.close">Zavrieť</button>
+          <button id="pairing-make" type="button" class="primary" data-i18n="pairing.make">Vytvoriť kód</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="settings" class="sheet wide">
+      <form method="dialog" class="sheet-body">
+        <div class="sheet-head">
+          <h2 data-i18n="settings.title">Nastavenia</h2>
+          <button value="close" class="round small" aria-label="Zavrieť" data-i18n-aria-label="common.close"><svg class="icon"><use href="#i-close"/></svg></button>
+        </div>
+        <p id="settings-status" class="status" role="status"></p>
+
+        <details open><summary data-i18n="settings.family">Rodina</summary><div id="s-family" class="rows"></div></details>
+
+        <details><summary data-i18n="settings.devices">Zariadenia</summary>
+          <div id="s-devices" class="rows"></div>
+          <button id="add-device" type="button" class="chip" data-i18n="pairing.title"><svg class="icon"><use href="#i-plus"/></svg> Pridať zariadenie</button>
+        </details>
+
+        <details><summary>EduPage</summary>
+          <p id="s-edupage-disclaimer" class="hint warn"></p>
+          <p id="s-edupage-state" class="hint"></p>
+          <div id="s-edupage-links" class="rows"></div>
+          <label data-i18n="edupage.user">Prihlasovacie meno (e-mail)<input id="s-edupage-user" autocomplete="off"></label>
+          <label data-i18n="edupage.password">Heslo<input id="s-edupage-pass" type="password" autocomplete="new-password" placeholder="nezmenené"
+            data-i18n-placeholder="edupage.passwordUnchanged"></label>
+          <div class="sheet-actions left">
+            <button id="s-edupage-save" type="button" class="primary" data-i18n="edupage.save">Uložiť a overiť</button>
+            <button id="s-edupage-sync" type="button" class="chip" data-i18n="edupage.sync">Synchronizovať teraz</button>
+            <button id="s-edupage-forget" type="button" class="chip quiet" data-i18n="edupage.forget">Odpojiť</button>
+          </div>
+        </details>
+
+        <details><summary data-i18n="settings.access">Prístup zvonku</summary>
+          <p id="s-access" class="hint"></p>
+          <div id="s-access-rows" class="rows"></div>
+        </details>
+
+        <details><summary data-i18n="settings.holidays">Prázdniny a sviatky</summary>
+          <p class="hint" data-i18n="holidays.hint">Zizi zapíše do kalendára školské prázdniny a štátne sviatky vašej krajiny a začiatkom
+            každého mesiaca ich aktualizuje. Pozná ich v rozhovore a týždeň pred prázdninami dá vedieť.</p>
+          <label data-i18n="holidays.country">Krajina<select id="s-hol-country"><option value="" data-i18n="holidays.none">Nezapisovať</option></select></label>
+          <label id="s-hol-region-label" hidden data-i18n="holidays.region">Kraj (prázdniny sa môžu líšiť)<select id="s-hol-region"></select></label>
+          <p id="s-hol-state" class="hint"></p>
+          <div class="sheet-actions left"><button id="s-hol-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        </details>
+
+        <details><summary data-i18n="settings.home">Domov</summary>
+          <label data-i18n="home.place">Obec alebo mesto pre počasie<input id="s-home"></label>
+          <div class="sheet-actions left"><button id="s-home-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        </details>
+
+        <details><summary data-i18n="settings.notify">Oznámenia</summary>
+          <p class="hint" data-i18n="notify.hint">Zizi pošle upozornenie na mobil každému, kto si ich zapol (zvonček dole v bočnom paneli).
+            Prázdny čas pravidlo vypne.</p>
+          <div id="s-notify" class="rows"></div>
+          <p id="s-notify-devices" class="hint"></p>
+          <div class="sheet-actions left"><button id="s-notify-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        </details>
+
+        <details><summary data-i18n="settings.voice">Hlasové ovládanie</summary>
+          <label data-i18n="voiceSettings.how">Ako sa so Zizi rozprávaš
+            <select id="s-voice">
+              <option value="piper" data-i18n="voiceSettings.piper">Lili – rýchla (odporúčaná)</option>
+              <option value="chatterbox" data-i18n="voiceSettings.chatterbox">Chatterbox – prirodzenejší, skúšobný, asi 5 s na vetu</option>
+            </select></label>
+          <p class="hint" data-i18n="voiceSettings.hint">Keď Chatterbox nestihne alebo nebeží, vetu prečíta Lili. Hlasový rozhovor spustia
+            vlnky v spodnom paneli.</p>
+          <div class="sheet-actions left"><button id="s-voice-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        </details>
+
+        <details><summary data-i18n="settings.web">Deti a internet</summary>
+          <p class="hint" data-i18n="web.hint">Mladšie deti nevyhľadávajú na internete vôbec, staršie len cez výsledky vyhľadávania
+            (bez otvárania celých stránok). Rodičia majú celý web.</p>
+          <label data-i18n="web.searchFrom">Vyhľadávanie od veku<input id="s-web-from" type="number" min="0" max="18"></label>
+          <label data-i18n="web.pagesFrom">Celé stránky od veku<input id="s-web-pages" type="number" min="0" max="18"></label>
+          <div class="sheet-actions left"><button id="s-web-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        </details>
+
+        <details><summary data-i18n="settings.knowledge">Znalosti</summary><div id="s-knowledge" class="rows"></div></details>
+        <details id="s-claude-box"><summary data-i18n="settings.claude">Vlastný Claude</summary><div id="s-claude" class="rows"></div></details>
+        <details><summary data-i18n="settings.system">Systém</summary><div id="s-system" class="rows"></div></details>
+      </form>
+    </dialog>
+
+    <dialog id="timetable" class="sheet">
+      <form method="dialog" class="sheet-body">
+        <h2 data-i18n="timetable.title">Rozvrh hodín</h2>
+        <label data-i18n="common.forWhom">Pre koho
+          <select id="timetable-who"></select>
+        </label>
+        <p class="hint" data-i18n="timetable.hint">Skontroluj, či Zizi prečítala rozvrh správne. Políčka sa dajú opraviť.</p>
+        <div class="table-wrap"><table id="timetable-table" class="preview"></table></div>
+        <p id="timetable-status" class="status" role="status"></p>
+        <div class="sheet-actions">
+          <button value="cancel" class="chip" data-i18n="common.close">Zavrieť</button>
+          <button id="timetable-save" type="button" class="primary" data-i18n="timetable.save">Uložiť rozvrh</button>
+        </div>
+      </form>
+    </dialog>
+  </div>
+</body>
+</html>
