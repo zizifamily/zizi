@@ -118,5 +118,5 @@ class SchoolNewsTest(unittest.TestCase):
     def test_school_words(self):
         self.assertTrue(is_school_news_question("ake znamky dostala bertka"))
         self.assertFalse(is_school_news_question("bude prsat"))
-        for question in ("kolko jednotiek dostala kamilka", "co ma agatka zajtra z dejepisu", "aky ma priemer"):
+        for question in ("kolko jednotiek dostala kamilka", "co ma jurko zajtra z dejepisu", "aky ma priemer"):
             self.assertTrue(is_school_news_question(question), question)

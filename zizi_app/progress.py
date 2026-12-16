@@ -19,8 +19,35 @@ THINKING = "Premýšľam…"
 PREPARING = "Pripravujem sa…"
 
 
-def steps(conn: sqlite3.Connection, text: str, photos: int = 0) -> list[str]:
-    """The sources this question draws on, as short lines; THINKING comes last."""
+# The same lines in Czech and English (the question itself is read in Slovak, see understand).
+_LABELS = {
+    "cs": {"Premýšľam…": "Přemýšlím…", "Pripravujem sa…": "Připravuji se…", "Prezerám fotku…": "Prohlížím fotku…",
+           "Prezerám fotky…": "Prohlížím fotky…", "Pozerám do EduPage…": "Dívám se do EduPage…",
+           "Pozerám rozvrh…": "Dívám se na rozvrh…", "Pozerám do kalendára…": "Dívám se do kalendáře…",
+           "Hľadám v zdravotných príručkách…": "Hledám ve zdravotních příručkách…",
+           "Hľadám v offline knižnici…": "Hledám v offline knihovně…",
+           "Zisťujem teploty v izbách…": "Zjišťuji teploty v pokojích…", "Zisťujem počasie…": "Zjišťuji počasí…",
+           "Čítam Wikipédiu…": "Čtu Wikipedii…"},
+    "en": {"Premýšľam…": "Thinking…", "Pripravujem sa…": "Getting ready…", "Prezerám fotku…": "Looking at the photo…",
+           "Prezerám fotky…": "Looking at the photos…", "Pozerám do EduPage…": "Checking EduPage…",
+           "Pozerám rozvrh…": "Checking the timetable…", "Pozerám do kalendára…": "Checking the calendar…",
+           "Hľadám v zdravotných príručkách…": "Searching the health guides…",
+           "Hľadám v offline knižnici…": "Searching the offline library…",
+           "Zisťujem teploty v izbách…": "Checking room temperatures…", "Zisťujem počasie…": "Checking the weather…",
+           "Čítam Wikipédiu…": "Reading Wikipedia…"},
+}
+
+
+def label(line: str, lang: str) -> str:
+    return _LABELS.get(lang, {}).get(line, line)
+
+
+def steps(conn: sqlite3.Connection, text: str, photos: int = 0, lang: str = "sk") -> list[str]:
+    """The sources this question draws on, as short lines in *lang*; THINKING comes last."""
+    return [label(line, lang) for line in _steps(conn, text, photos)]
+
+
+def _steps(conn: sqlite3.Connection, text: str, photos: int) -> list[str]:
     plain = (text or "").lower().translate(_DEACCENT)
     topics = knowledge.topics(plain)
     health = "health" in topics or documents.names_a_title(conn, plain, "health")

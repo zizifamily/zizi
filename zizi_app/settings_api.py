@@ -14,13 +14,13 @@ import re
 import shutil
 import signal
 import subprocess
-from datetime import date
+from datetime import date, datetime
 from pathlib import Path
 
 import aiohttp
 from aiohttp import web
 
-from zizi_core import ZiziError, contacts, credentials, holidays, llm, locale, notify, policy, settings, weather
+from zizi_core import ZiziError, backup, contacts, credentials, holidays, llm, locale, notify, policy, settings, weather
 from zizi_core.devices import revoke_device
 from zizi_core.paths import DATA
 
@@ -115,6 +115,7 @@ async def overview(request: web.Request) -> web.Response:
                          "synced": settings.get(conn, holidays.SYNCED),
                          "count": conn.execute("SELECT count(*) FROM calendar_events WHERE source LIKE ? "
                                                "AND deleted_at IS NULL", (holidays.SOURCE + "%",)).fetchone()[0]}
+        backup_state = await asyncio.to_thread(_backup_state, backup.config(conn))
         rules = [{"rule": r, "label": label, "time": notify.rule_time(conn, r)}
                  for r, (_, _, label) in notify.RULES.items()]
         subscribed = {r["member_id"]: r["n"] for r in conn.execute(
@@ -130,6 +131,7 @@ async def overview(request: web.Request) -> web.Response:
         "voice": voice_engine, "notify": rules, "push_devices": subscribed,
         "language": {"family": family_lang, "options": {k: v["name"] for k, v in locale.LANGS.items()}},
         "holidays": holiday_state,
+        "backup": backup_state,
         "access": {"address": tls.domain(), "zizifamily": family_address.family() is not None,
                    **family_address.STATE},
         "knowledge": await asyncio.to_thread(_knowledge),
@@ -399,6 +401,54 @@ async def save_holidays(request: web.Request) -> web.Response:
 VOICE_ENGINES = ("piper", "chatterbox")
 
 
+def _backup_state(c: dict) -> dict:
+    """The backup settings, how many backups the disk has, and the external disks to suggest."""
+    try:
+        disks = sorted(f"/Volumes/{v.name}/Zizi" for v in Path("/Volumes").iterdir()
+                       if v.is_dir() and not v.is_symlink() and v.name != "Recovery")
+    except OSError:
+        disks = []
+    return {**c, "count": len(backup.backups(c["target"])) if c["target"] else 0, "disks": disks}
+
+
+async def save_backup(request: web.Request) -> web.Response:
+    """{"target": folder or "" (off), "keep": copies, "hour": 0–23}."""
+    _parent(request)
+    data = await body(request)
+    conn = db(request)
+    try:
+        backup.set_config(conn, str(data.get("target") or ""), int(data.get("keep") or backup.DEFAULT_KEEP),
+                          int(data.get("hour") if data.get("hour") not in (None, "") else backup.DEFAULT_HOUR))
+    except (TypeError, ValueError):
+        return error(400, "Počet záloh a hodina sú čísla.")
+    except backup.BackupError as exc:
+        return error(400, str(exc))
+    finally:
+        conn.close()
+    return web.json_response({"ok": True})
+
+
+async def backup_now(request: web.Request) -> web.Response:
+    _parent(request)
+    conn = db(request)
+    try:
+        c = backup.config(conn)
+    finally:
+        conn.close()
+    if not c["target"]:
+        return error(400, "Najprv vyberte priečinok na zálohy.")
+    try:
+        folder = await asyncio.to_thread(backup.run, c["target"], c["keep"])
+    except backup.BackupError as exc:
+        return error(400, str(exc))
+    conn = db(request)
+    try:
+        settings.put(conn, {backup.LAST: f"ok {datetime.now():%Y-%m-%d %H:%M} {folder.name}"})
+    finally:
+        conn.close()
+    return web.json_response({"ok": True})
+
+
 async def save_notify(request: web.Request) -> web.Response:
     """{"rule": "HH:MM" or ""} per rule; an empty time switches the rule off."""
     _parent(request)
@@ -478,6 +528,8 @@ def register(app: web.Application) -> None:
     app.router.add_post("/api/settings/web", save_web)
     app.router.add_post("/api/settings/voice", save_voice)
     app.router.add_post("/api/settings/notify", save_notify)
+    app.router.add_post("/api/settings/backup", save_backup)
+    app.router.add_post("/api/settings/backup/now", backup_now)
     app.router.add_get("/api/settings/holidays/countries", holiday_countries)
     app.router.add_get("/api/settings/holidays/regions", holiday_regions)
     app.router.add_post("/api/settings/holidays", save_holidays)

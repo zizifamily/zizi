@@ -387,6 +387,18 @@
           <div class="sheet-actions left"><button id="s-hol-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
         </details>
 
+        <details><summary data-i18n="settings.backup">Záloha</summary>
+          <p class="hint" data-i18n="backup.hint">Každú noc Zizi skopíruje rodinnú databázu, heslá, certifikáty, školské súbory,
+            dokumenty a rozhovory do priečinka na externom disku. Najlepší je šifrovaný disk: záloha obsahuje heslá.</p>
+          <label data-i18n="backup.target">Priečinok na zálohy<input id="s-backup-target" list="s-backup-disks" placeholder="/Volumes/Disk/Zizi"></label>
+          <datalist id="s-backup-disks"></datalist>
+          <label data-i18n="backup.keep">Koľko záloh nechať<input id="s-backup-keep" type="number" min="1" max="365"></label>
+          <label data-i18n="backup.hour">O koľkej (hodina)<input id="s-backup-hour" type="number" min="0" max="23"></label>
+          <p id="s-backup-state" class="hint"></p>
+          <div class="sheet-actions left"><button id="s-backup-save" type="button" class="primary" data-i18n="common.save">Uložiť</button>
+            <button id="s-backup-now" type="button" data-i18n="backup.now">Zálohovať teraz</button></div>
+        </details>
+
         <details><summary data-i18n="settings.home">Domov</summary>
           <label data-i18n="home.place">Obec alebo mesto pre počasie<input id="s-home"></label>
           <div class="sheet-actions left"><button id="s-home-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>

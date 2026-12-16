@@ -1479,6 +1479,22 @@ $("s-hol-save").addEventListener("click", () => {
     t(country ? "holidays.saved" : "holidays.off"));
 });
 
+function renderBackup(b) {
+  $("s-backup-target").value = b.target;
+  $("s-backup-keep").value = b.keep;
+  $("s-backup-hour").value = b.hour;
+  $("s-backup-disks").replaceChildren(...b.disks.map((d) => el("option", { value: d })));
+  const [state, day, time] = (b.last || "").split(" ");
+  $("s-backup-state").textContent = !b.target ? t("backup.off")
+    : state === "ok" ? t("backup.ok", { date: day.split("-").reverse().join("/"), time, count: b.count })
+    : state === "error" ? t("backup.error", { message: b.last.split(" ").slice(3).join(" ") })
+    : t("backup.waiting", { hour: b.hour });
+}
+
+$("s-backup-save").addEventListener("click", () => settingsCall("/api/settings/backup",
+  { target: $("s-backup-target").value, keep: Number($("s-backup-keep").value), hour: Number($("s-backup-hour").value) }));
+$("s-backup-now").addEventListener("click", () => settingsCall("/api/settings/backup/now", {}, t("backup.done")));
+
 async function loadSettings() {
   const res = await api("/api/settings");
   if (!res.ok) { $("settings-status").textContent = await errorText(res); return; }
@@ -1489,6 +1505,7 @@ async function loadSettings() {
   $("s-home").value = data.home;
   renderAccess(data.access);
   renderHolidays(data.holidays);
+  renderBackup(data.backup);
   $("s-voice").value = data.voice;
   renderNotify(data.notify, data.push_devices, data.members);
   $("s-web-from").value = data.web.from_age;

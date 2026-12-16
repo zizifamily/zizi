@@ -387,5 +387,17 @@
   "settings.family.newRole": "Rodič alebo dieťa",
   "settings.family.newBorn": "Dátum narodenia",
   "settings.family.add": "Pridať",
-  "settings.family.added": "{name} je v rodine. Telefón mu spárujete cez + Zariadenie."
+  "settings.family.added": "{name} je v rodine. Telefón mu spárujete cez + Zariadenie.",
+
+  "settings.backup": "Záloha",
+  "backup.hint": "Každú noc Zizi skopíruje rodinnú databázu, heslá, certifikáty, školské súbory, dokumenty a rozhovory do priečinka na externom disku. Najlepší je šifrovaný disk: záloha obsahuje heslá.",
+  "backup.target": "Priečinok na zálohy",
+  "backup.keep": "Koľko záloh nechať",
+  "backup.hour": "O koľkej (hodina)",
+  "backup.now": "Zálohovať teraz",
+  "backup.off": "Zálohovanie je vypnuté: vyberte priečinok na externom disku.",
+  "backup.ok": "Posledná záloha {date} o {time}. Na disku je {count} záloh.",
+  "backup.error": "Posledná záloha sa nepodarila: {message}",
+  "backup.waiting": "Prvá záloha bude dnes po {hour}:00.",
+  "backup.done": "Záloha je hotová."
 }

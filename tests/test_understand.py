@@ -1,0 +1,102 @@
+"""Czech and English members: Zizi's Slovak checks read a translation; replies come back translated."""
+
+import unittest
+from datetime import date
+
+from zizi_core import db, emergency, family_calendar, holidays, locale, settings, understand, weather
+from zizi_core.identity import Identity
+from zizi_app import progress
+
+
+class Recorder:
+    def __init__(self, answer="preklad"):
+        self.answer, self.calls = answer, []
+
+    def __call__(self, system, user):
+        self.calls.append((system, user))
+        if isinstance(self.answer, Exception):
+            raise self.answer
+        return self.answer
+
+
+class RoutingTest(unittest.TestCase):
+    def setUp(self):
+        understand._CACHE.clear()
+
+    def test_slovak_needs_no_model(self):
+        ask = Recorder()
+        self.assertEqual(understand.routing_text("Zapamätaj si, že…", "sk", ask), "Zapamätaj si, že…")
+        self.assertEqual(understand.in_lang("Hotovo.", "sk", ask), "Hotovo.")
+        self.assertEqual(ask.calls, [])
+
+    def test_english_is_read_in_slovak_once(self):
+        ask = Recorder("Zapamätaj si, že Tom má klavír v utorok.")
+        for _ in range(2):
+            self.assertEqual(understand.routing_text("Remember that Tom has piano on Tuesday.", "en", ask),
+                             "Zapamätaj si, že Tom má klavír v utorok.")
+        self.assertEqual(len(ask.calls), 1)
+        self.assertIn("slovenčiny", ask.calls[0][0])
+
+    def test_replies_go_into_the_members_language(self):
+        ask = Recorder("Hotovo.")
+        self.assertEqual(understand.in_lang("Hotovo.", "cs", ask), "Hotovo.")
+        self.assertIn("Czech", ask.calls[0][0])
+
+    def test_failure_keeps_the_text_and_tries_again(self):
+        ask = Recorder(OSError("ollama down"))
+        self.assertEqual(understand.routing_text("Hello", "en", ask), "Hello")
+        ask.answer = "Ahoj"
+        self.assertEqual(understand.routing_text("Hello", "en", ask), "Ahoj")
+
+    def test_facts_keep_the_speakers_own_words(self):
+        ask = Recorder("Tom has piano every Tuesday")
+        original = "Remember that Tom has piano every Tuesday."
+        self.assertEqual(understand.excerpt(original, "Tom má klavír každý utorok", "en", ask),
+                         "Tom has piano every Tuesday")
+        ask.answer = "Tom plays the piano"   # not the speaker's words: translated instead
+        self.assertEqual(understand.excerpt("Remember: Tom has piano.", "Tom má klavír", "en", ask),
+                         "Tom plays the piano")
+        self.assertEqual(understand.excerpt("Zapamätaj si…", "Tom má klavír", "sk", ask), "Tom má klavír")
+
+    def test_an_answer_instead_of_a_translation_is_ignored(self):
+        ask = Recorder("Dobrý deň! " * 50)
+        self.assertEqual(understand.routing_text("Hi", "en", ask), "Hi")
+
+
+def _conn():
+    return db.connect(":memory:")
+
+
+class CalendarTitleTest(unittest.TestCase):
+    def test_title_is_kept_in_the_speakers_language(self):
+        conn = _conn()
+        conn.execute("INSERT INTO members (name, role, created_at) VALUES ('Tom', 'parent', '2026-01-01')")
+        who = Identity(member_id=1, name="Tom", role="parent", assurance="high")
+        saved, text = family_calendar.add_command(
+            conn, who, "Zapíš do kalendára 20.12. o 17:00 vianočný koncert", date(2026, 12, 16),
+            retitle=lambda title: {"Vianočný koncert": "Christmas concert"}[title])
+        self.assertTrue(saved)
+        self.assertIn("Christmas concert", text)
+        self.assertEqual(conn.execute("SELECT title FROM calendar_events").fetchone()[0], "Christmas concert")
+
+
+class CountryTest(unittest.TestCase):
+    def test_numbers_follow_the_country_then_the_language(self):
+        conn = _conn()
+        self.assertIn("155", emergency.line(conn))           # a Slovak family without a country
+        locale.set_family(conn, "en")
+        self.assertEqual(emergency.ambulance(conn), "112")    # an English one: the number valid all over Europe
+        settings.put(conn, {holidays.COUNTRY: "GB"})
+        self.assertEqual(emergency.ambulance(conn), "999 alebo 112")
+        self.assertEqual(weather.home(conn)[0], "London")
+        settings.put(conn, {holidays.COUNTRY: "US"})
+        self.assertIn("911", emergency.line(conn))
+
+    def test_progress_lines_in_the_members_language(self):
+        self.assertEqual(progress.label(progress.THINKING, "en"), "Thinking…")
+        self.assertEqual(progress.label(progress.THINKING, "cs"), "Přemýšlím…")
+        self.assertEqual(progress.label(progress.THINKING, "sk"), progress.THINKING)
+
+
+if __name__ == "__main__":
+    unittest.main()
