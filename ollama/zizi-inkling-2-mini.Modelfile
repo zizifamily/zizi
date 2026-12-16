@@ -1,0 +1,6 @@
+FROM inkling-2-mini:26b-a5b-nvfp4
+PARAMETER num_ctx 65536
+# Same sampling as zizi-qwen3.5-35b-a3b so the two compare fairly: facts and Slovak grammar over variety.
+PARAMETER temperature 0.6
+PARAMETER top_p 0.85
+PARAMETER presence_penalty 0.5

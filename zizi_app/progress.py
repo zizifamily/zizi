@@ -1,0 +1,47 @@
+"""What Zizi is doing while she prepares an answer, for the app to show ("Pozerám do EduPage…").
+
+Before the model writes a word, the Zizi plugin gathers what the question needs: school news,
+the calendar, Wikipedia, the weather… That can take a while, and "Premýšľam…" alone feels
+endless. These are the same checks the plugin makes (hermes_plugin prefetch), so the lines
+name what really happens.
+"""
+
+from __future__ import annotations
+
+import sqlite3
+
+from zizi_core import documents, family_calendar, heating, knowledge, school, timetable, weather, wiki
+from zizi_core.memory import _DEACCENT
+
+THINKING = "Premýšľam…"
+# Voice mode and writing share one model but not their instructions: the model reads its
+# instructions anew after a switch, a few seconds before the first word.
+PREPARING = "Pripravujem sa…"
+
+
+def steps(conn: sqlite3.Connection, text: str, photos: int = 0) -> list[str]:
+    """The sources this question draws on, as short lines; THINKING comes last."""
+    plain = (text or "").lower().translate(_DEACCENT)
+    topics = knowledge.topics(plain)
+    health = "health" in topics or documents.names_a_title(conn, plain, "health")
+    out = []
+    if photos:
+        out.append("Prezerám fotku…" if photos == 1 else "Prezerám fotky…")
+    if school.is_school_news_question(plain):
+        out.append("Pozerám do EduPage…")
+    if timetable.is_school_question(plain):
+        out.append("Pozerám rozvrh…")
+    if family_calendar.is_calendar_question(plain):
+        out.append("Pozerám do kalendára…")
+    if health:
+        out.append("Hľadám v zdravotných príručkách…")
+    elif topics:
+        out.append("Hľadám v offline knižnici…")
+    if not health and heating.is_heating_question(plain, heating.names()):
+        out.append("Zisťujem teploty v izbách…")
+    if weather.is_weather_question(plain) and not health:
+        out.append("Zisťujem počasie…")
+    elif wiki.is_world_question(text, [n for row in conn.execute("SELECT name, display_name FROM members")
+                                         for n in row if n]):
+        out.append("Čítam Wikipédiu…")
+    return out + [THINKING]

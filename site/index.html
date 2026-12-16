@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zizi – free, offline family knowledge assistant</title>
+<meta name="description" content="Zizi je bezplatná rodinná asistentka pre váš Mac. Pozná školu detí, kalendár, domácnosť, vie poradiť v kríze aj pri zdraví a nič z vašej rodiny neposiela do cudzieho cloudu.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sk" href="https://zizifamily.com/">
+<link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs">
+<meta property="og:title" content="Zizi – free, offline family knowledge assistant">
+<meta property="og:description" content="Zadarmo. Offline. Súkromne, na vašom vlastnom Macu.">
+<style>
+  :root {
+    --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb;
+    --accent: #d9774b; --accent-2: #f0a272; --deep: #3a2a22; --ok: #4f8a5b;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; }
+  h2 { font-size: clamp(30px, 4vw, 44px); }
+  h3 { font-size: 20px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+
+  /* top bar */
+  header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  header.top .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--muted); }
+  nav.links a:hover { color: var(--ink); }
+  .langs { font-size: 14px; color: var(--muted); display: flex; gap: 8px; }
+  .langs b { color: var(--ink); }
+  .langs a { text-decoration: none; }
+  .langs a:hover { color: var(--ink); }
+  @media (max-width: 900px) { .langs { margin-left: auto; } }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 10px 30px -10px var(--accent); }
+  .btn.ghost { background: var(--paper); border: 1px solid var(--line); }
+  .btn.small { padding: 9px 16px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 90px 0 70px; }
+  .hero::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 65%); z-index: -1; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 6vw, 72px); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 34em; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; }
+
+  /* phone mock */
+  .phone { justify-self: center; width: 330px; border-radius: 44px; padding: 14px; background: var(--deep);
+    box-shadow: 0 40px 80px -30px rgba(58, 42, 34, .55); transform: rotate(2deg); }
+  .screen { border-radius: 32px; background: var(--paper); padding: 22px 16px 18px; min-height: 560px; display: flex; flex-direction: column; gap: 10px; }
+  .screen .bar { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 6px; }
+  .screen .bar img { width: 26px; }
+  .msg { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; }
+  .msg.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; }
+  .msg.zizi { align-self: flex-start; background: #f1e6d9; border-bottom-left-radius: 6px; }
+  .msg small { display: block; opacity: .7; margin-top: 4px; font-size: 12px; }
+
+  section { padding: 84px 0; }
+  .center { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+
+  /* story */
+  .story { background: var(--deep); color: #f3ebe3; border-radius: 36px; margin: 0 16px; }
+  .story .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .story .muted { color: #cbbcae; }
+  .story blockquote { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+  .story blockquote::before { content: "„"; color: var(--accent-2); }
+  .story blockquote::after { content: "“"; color: var(--accent-2); }
+  .who { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+  .facts { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; font-size: 15px; color: #cbbcae; }
+  .facts strong { color: #f3ebe3; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 22px; color: #fff; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(58, 42, 34, .35); }
+  .card .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px;
+    background: color-mix(in srgb, var(--accent) 14%, var(--paper)); margin-bottom: 14px; }
+  .card p { color: var(--muted); font-size: 16px; margin: 0; }
+
+  /* privacy band */
+  .band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .band div { padding: 22px; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .band strong { display: block; font-size: 30px; color: var(--accent); letter-spacing: -.02em; }
+
+  /* steps */
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .steps li { list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 50%; background: var(--ink); color: var(--bg); font-weight: 800; margin-bottom: 12px; }
+  .steps { padding: 0; margin: 0; }
+
+  /* claude */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .note { border-left: 5px solid var(--accent); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: 22px 24px; }
+  .note h3 { display: flex; gap: 8px; align-items: center; }
+  .chatline { font-family: ui-monospace, Menlo, monospace; font-size: 14.5px; background: var(--deep); color: #f3ebe3;
+    border-radius: var(--radius); padding: 22px; line-height: 1.7; }
+  .chatline .you { color: var(--accent-2); }
+
+  /* free + donate */
+  .free { background: linear-gradient(135deg, var(--accent), #c2573a); color: #fff; border-radius: 36px; margin: 0 16px; text-align: center; }
+  .free h2 { font-size: clamp(34px, 5vw, 56px); }
+  .free p { max-width: 640px; margin: 0 auto 16px; font-size: 19px; opacity: .95; }
+  .free .btn { background: #fff; color: #b14a2e; }
+  .free .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
+
+  /* faq */
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 12px 0 0; color: var(--muted); }
+
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 200px 1fr 230px; gap: 18px; align-items: stretch; }
+  .arch .col { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .arch .lbl { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 2px; }
+  .node { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14.5px; line-height: 1.35; }
+  .node b { display: block; font-size: 15px; }
+  .node small { color: var(--muted); }
+  .home { position: relative; border: 2px solid var(--accent); border-radius: 28px; padding: 22px; background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+  .home > .lbl { color: var(--accent); }
+  .layers { display: grid; gap: 10px; }
+  .layer { display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); gap: 10px; }
+  .layer .node { text-align: center; }
+  .node.core { background: var(--deep); color: #f3ebe3; border-color: var(--deep); }
+  .node.core small { color: #cbbcae; }
+  .down { text-align: center; color: var(--accent); font-size: 18px; line-height: 1; }
+  .cloud .node { border-style: dashed; background: transparent; }
+  .cloud .node.claude { border-color: var(--accent); }
+  .wire { position: relative; }
+  .wire::after { content: "⇄"; position: absolute; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 22px; }
+  .wire.left::after { right: -16px; } .wire.right::after { left: -17px; }
+  .why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
+  .why div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .why h3 { font-size: 17px; margin-bottom: 6px; }
+  .why p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .times { width: 100%; border-collapse: collapse; margin-top: 18px; background: var(--paper); border-radius: var(--radius); overflow: hidden; font-size: 15.5px; }
+  .times th, .times td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+  .times th { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .times td:nth-child(2) { font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .times tr:last-child td { border-bottom: 0; }
+  @media (max-width: 900px) {
+    .arch { grid-template-columns: 1fr; }
+    .arch > *, .layer > * { min-width: 0; }
+    .layer { grid-template-columns: 1fr 1fr; }
+    .times td:nth-child(3), .times th:nth-child(3) { display: none; }
+    .wire::after { display: none; }
+    .why { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .story .wrap, .split { grid-template-columns: 1fr; }
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+    .band { grid-template-columns: 1fr 1fr; }
+    nav.links { display: none; }
+    .phone { transform: none; }
+  }
+  @media (max-width: 600px) {
+    .grid, .steps, .band { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+    .hero { padding-top: 50px; }
+  }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="/icon.svg" alt="">Zizi</a>
+    <nav class="links">
+      <a href="#preco">Prečo Zizi</a>
+      <a href="#co-vie">Čo vie</a>
+      <a href="#architektura">Ako funguje</a>
+      <a href="#ako">Ako začať</a>
+      <a href="#claude">Vlastné úpravy</a>
+      <a href="#komunita" data-draft>Komunita</a>
+      <a href="#otazky">Otázky</a>
+    </nav>
+    <span class="langs"><b>SK</b> <a href="/cs" lang="cs" hreflang="cs">CZ</a></span>
+    <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Podporiť ♥</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Zadarmo · offline · pre celú rodinu</div>
+      <h1>Pokoj v hlave, aj keď <em>nie ste doma</em>.</h1>
+      <p class="lead">Zizi býva na vašom Macu a stará sa o to, čo rodina potrebuje vedieť: školu detí, kalendár,
+        kúrenie, zdravie aj to, čo robiť, keď sa niečo pokazí. Hovorí s celou rodinou a nič z vášho súkromia
+        neposiela do cudzieho cloudu.</p>
+      <div class="cta">
+        <a class="btn primary" href="#ako">Chcem Zizi domov</a>
+        <a class="btn ghost" href="#co-vie">Čo všetko vie</a>
+      </div>
+      <div class="pills">
+        <span class="pill">🔒 Všetko u vás doma</span>
+        <span class="pill">🎁 Úplne zadarmo</span>
+        <span class="pill">🗣️ 6 jazykov</span>
+        <span class="pill">🌡️ Home Assistant</span>
+        <span class="pill">👨‍👩‍👧‍👦 Pre rodičov aj deti</span>
+      </div>
+    </div>
+    <div class="phone" aria-hidden="true">
+      <div class="screen">
+        <div class="bar"><img src="/icon.svg" alt="">Zizi</div>
+        <div class="msg me">Čo má zajtra Ema v škole?</div>
+        <div class="msg zizi">Zajtra má 6 hodín, končí o 13:35. Na matiku si má priniesť kružidlo a vo štvrtok ju čaká písomka z angličtiny.<small>z EduPage</small></div>
+        <div class="msg me">Vypadol prúd v celej ulici. Čo teraz?</div>
+        <div class="msg zizi">Najprv pokoj 🙂 Vypni citlivé spotrebiče, chladničku zbytočne neotváraj a nabi si telefón z powerbanky. Baterka je v predsieni v šuplíku. Chceš, aby som ti zistila, dokedy má výpadok trvať?<small>z krízovej príručky</small></div>
+        <div class="msg me">Je mi zima v detskej izbe</div>
+        <div class="msg zizi">Zvýšila som v detskej na 22&nbsp;°C. O pol hodinky by tam malo byť teplo.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="preco" class="story">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Prečo vznikla</div>
+      <h2>Od otca štyroch detí, ktorý je často na cestách</h2>
+      <div class="who">
+        <div class="avatar">M</div>
+        <div><strong>Martin Basila</strong><br><span class="muted">otec štyroch detí, spoluzakladateľ a CEO Sensoneo</span></div>
+      </div>
+      <ul class="facts">
+        <li>🏆 <strong>EY Technologický podnikateľ roka 2024</strong>, spolu s manželkou Andreou</li>
+        <li>🕊️ <strong>Krištáľové krídlo</strong> v kategórii Inovácie a startupy</li>
+        <li>🌍 Sensoneo: inteligentné odpadové hospodárstvo vo vyše 80 krajinách, od Madridu po Singapur, a zálohové systémy v ôsmich krajinách</li>
+        <li>💻 Od roku 1997 v IT a veľkých projektoch, okrem iného v Infineon, Ness a Infosys; inžinier automatizácie a robotiky z STU</li>
+      </ul>
+    </div>
+    <div>
+      <blockquote>Keď som na cestách, chcem mať istotu, že moja rodina je v bezpečí a má po ruke všetko, čo potrebuje vedieť.</blockquote>
+      <p class="muted" style="margin-top:22px">Doma máme štyri deti, školu s EduPage, desiatky krúžkov, termostaty v každej izbe a hromadu vecí,
+        ktoré „vie len ocko“. Zizi vznikla, aby to vedela aj celá rodina: kedy je čo v škole, ako sa zapína kúrenie,
+        čo robiť pri výpadku prúdu, povodni či keď niekomu prídu zle, a kde hľadať spoľahlivé informácie,
+        aj keď nefunguje internet.</p>
+      <p class="muted">Celý život staviam technológie, ktoré fungujú vo veľkých mestách po celom svete. Zizi je tá najosobnejšia z nich:
+        robím ju pre vlastnú rodinu. Pomáha nám každý deň. Preto ju dávame zadarmo každému, kto takéto riešenie potrebuje.
+        A úprimne sa tešíme z každej rodiny, ktorej pomôže.</p>
+    </div>
+  </div>
+</section>
+
+<section id="co-vie">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Čo Zizi vie</div>
+      <h2>Jedna asistentka pre celú domácnosť</h2>
+      <p class="muted">Píšte jej alebo sa s ňou rozprávajte z telefónu, tabletu aj počítača, doma aj na cestách.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">🎒</div><h3>Škola bez stresu</h3><p>Prepojenie s EduPage: rozvrh, domáce úlohy, písomky, známky aj správy zo školy pre každé dieťa. Rozvrh z papiera stačí odfotiť.</p></div>
+      <div class="card"><div class="ico">📅</div><h3>Rodinný kalendár</h3><p>Krúžky, lekári, oslavy, prázdniny a sviatky vašej krajiny. Každý vidí svoje, rodičia všetko.</p></div>
+      <div class="card"><div class="ico">🌡️</div><h3>Home Assistant</h3><p>Zizi sa napojí na Home Assistant a stará sa o kúrenie v každej izbe: povie, kde je koľko stupňov, prikúri, stlmí alebo zapne program. Home Assistant môže bežať priamo na tom istom Macu.</p></div>
+      <div class="card"><div class="ico">🏠</div><h3>Domáca príručka</h3><p>Kde je hlavný uzáver vody, ako sa resetuje kotol, kde sú poistky a čo robiť, keď niečo nefunguje. Zizi to vysvetlí krok za krokom.</p></div>
+      <div class="card"><div class="ico">🆘</div><h3>Keď ide o veľa</h3><p>Krízová príručka: výpadok prúdu a vody, povodeň, požiar, ukrytie, evakuácia, zásoby na 72 hodín, rodinný plán a prvá pomoc.</p></div>
+      <div class="card"><div class="ico">🩺</div><h3>Zdravie</h3><p>Odpovede z overených zdravotníckych zdrojov, s odkazom, odkiaľ sú. A vždy jasne povie, kedy treba volať lekára alebo 112.</p></div>
+      <div class="card"><div class="ico">📚</div><h3>Wikipédia aj offline</h3><p>Celá Wikipédia vo vašom jazyku uložená doma. Deti sa môžu pýtať na čokoľvek, aj keď vypadne internet.</p></div>
+      <div class="card"><div class="ico">🗣️</div><h3>Hovorí a počúva</h3><p>Diktovanie aj hlasový rozhovor po slovensky, česky, poľsky, maďarsky, nemecky a anglicky. Každý člen rodiny môže mať svoj jazyk.</p></div>
+      <div class="card"><div class="ico">🧒</div><h3>Bezpečná pre deti</h3><p>Rodičia určia, od koľkých rokov smie dieťa hľadať na internete. Súkromné veci dieťaťa vidia rodičia, súrodenci nie.</p></div>
+      <div class="card"><div class="ico">🔔</div><h3>Upozorní včas</h3><p>Pripomienky na telefón: zajtrajšia písomka, nová známka, krúžok, ktorý sa začína o hodinu.</p></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Súkromie na prvom mieste</div>
+      <h2>Vaša rodina nepatrí do cudzieho cloudu</h2>
+      <p class="muted">Jazykový model, pamäť, rozpoznávanie reči aj Wikipédia bežia priamo na vašom Macu.
+        Rozhovory detí, známky, zdravie ani adresy nikam neodchádzajú.</p>
+    </div>
+    <div class="band">
+      <div><strong>100 %</strong>vašich údajov ostáva doma</div>
+      <div><strong>0 €</strong>žiadne predplatné ani reklamy</div>
+      <div><strong>6</strong>jazykov reči aj písania</div>
+      <div><strong>24/7</strong>aj bez internetu</div>
+    </div>
+  </div>
+</section>
+
+<section id="architektura">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Ako funguje</div>
+      <h2>Čo je vo vnútri Zizi</h2>
+      <p class="muted">Celý „mozog“ Zizi beží na jednom Macu u vás doma. Internet využíva len na to, čo bez neho nejde,
+        a všetko z toho si môžete vypnúť.</p>
+    </div>
+
+    <div class="arch">
+      <div class="col wire left">
+        <div class="lbl">Rodina</div>
+        <div class="node"><b>📱 Telefóny a tablety</b><small>iPhone, Android, appka na ploche</small></div>
+        <div class="node"><b>💻 Počítače</b><small>v prehliadači</small></div>
+        <div class="node"><b>🎙️ Hlas</b><small>diktovanie aj rozhovor</small></div>
+      </div>
+
+      <div class="home">
+        <div class="lbl">🏠 Mac mini u vás doma</div>
+        <div class="layers">
+          <div class="node"><b>Appka Zizi</b><small>prihlásenie členov rodiny, chat, hlas, kalendár, nastavenia</small></div>
+          <div class="down">↓</div>
+          <div class="node core"><b>Agent Hermes + rodinná pamäť Zizi</b><small>kto sa pýta, čo smie vidieť, čo treba pripomenúť; dátumy a počty počíta kód, nie model</small></div>
+          <div class="down">↓</div>
+          <div class="layer" style="--n:4">
+            <div class="node"><b>Qwen 4</b><small>veľký model: odpovedá</small></div>
+            <div class="node"><b>Qwen 3.5 4B</b><small>malý model: pomocné úlohy</small></div>
+            <div class="node"><b>Whisper</b><small>počúva (slovenský model)</small></div>
+            <div class="node"><b>Piper</b><small>hovorí</small></div>
+          </div>
+          <div class="layer" style="--n:3">
+            <div class="node"><b>Wikipédia offline</b><small>so zbierkami o zdraví a prežití</small></div>
+            <div class="node"><b>Príručky</b><small>kríza, prvá pomoc, domácnosť</small></div>
+            <div class="node"><b>Home Assistant</b><small>termostaty v izbách</small></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="col cloud wire right">
+        <div class="lbl">Internet · voliteľne</div>
+        <div class="node"><b>🎒 EduPage</b><small>škola detí, každých 30 minút</small></div>
+        <div class="node"><b>🌐 zizifamily.com</b><small>adresa rodiny na prístup mimo domu, šifrované až po váš Mac</small></div>
+        <div class="node"><b>🔔 Upozornenia</b><small>cez Apple a Google na telefón</small></div>
+        <div class="node"><b>⛅ Počasie, web</b><small>hľadanie na webe len pre tých, komu ho povolíte</small></div>
+        <div class="node claude"><b>✨ Claude</b><small>iba ak ho pripojíte: úpravy Zizi s vaším predplatným</small></div>
+      </div>
+    </div>
+
+    <div class="why">
+      <div><h3>Prečo Mac mini</h3><p>Zjednotená pamäť čipov Apple pojme veľký jazykový model, ktorý by inak potreboval drahú grafickú kartu. Je tichý, berie pár desiatok wattov a beží roky.</p></div>
+      <div><h3>Prečo Qwen 4 (35B-A3B)</h3><p>Má 35 miliárd parametrov, ale pri každom slove pracujú len 3 miliardy, preto je rýchly. Spomedzi modelov, ktoré sme skúšali, najlepšie hovorí po slovensky a robí najmenej chýb. Licencia Apache 2.0.</p></div>
+      <div><h3>Prečo aj malý model (Qwen 3.5 4B)</h3><p>Drobné úlohy v pozadí robí malý model, aby veľký mohol hneď odpovedať: z rozhovoru vytiahne udalosť do kalendára a otázku prevedie na hľadacie slová pre odborné zbierky. Zaberá len 4 GB a je veľmi rýchly. Oba modely bežia cez Ollama a sú stále pripravené v pamäti.</p></div>
+      <div><h3>Prečo Hermes</h3><p>Otvorený agent (licencia MIT), ktorý vie pracovať s nástrojmi a pamäťou. Zizi doňho pridáva rodinnú pamäť s pravidlami: súkromné veci dieťaťa vidia rodičia, súrodenci nie.</p></div>
+      <div><h3>Prečo Whisper a Piper</h3><p>Najpresnejšie rozpoznávanie reči, ktoré beží doma. Pre slovenčinu používame model doladený na slovenskej reči; na hlasoch našej rodiny sa nepomýlil tam, kde bežný model áno. Piper hovorí zrozumiteľne a okamžite.</p></div>
+      <div><h3>Prečo Wikipédia offline</h3><p>Overené informácie, ktoré fungujú aj pri výpadku internetu. Zizi sa o ne opiera pri odpovediach a má k nim aj odborné zbierky o zdraví a prvej pomoci.</p></div>
+      <div><h3>Prečo Home Assistant</h3><p>Ovláda termostaty priamo v domácej sieti, bez cloudu výrobcu. Keď vypadne internet, kúrenie sa dá ovládať ďalej.</p></div>
+    </div>
+
+    <table class="times">
+      <tr><th>Namerané na Mac mini M5 Pro, 64 GB</th><th>Čas</th><th></th></tr>
+      <tr><td>Bežná odpoveď na otázku</td><td>2,8 s</td><td class="muted">medián z 30 rodinných otázok, najdlhšia 7,7 s</td></tr>
+      <tr><td>Správnosť pri overiteľných otázkach</td><td>21 z 22</td><td class="muted">škola, kalendár, rodina, krízové situácie, počty</td></tr>
+      <tr><td>Prepis reči na text</td><td>0,3 – 0,6 s</td><td class="muted">bežná veta</td></tr>
+      <tr><td>Hlasová odpoveď</td><td>0,5 – 1,7 s</td><td class="muted">kým Zizi začne hovoriť</td></tr>
+      <tr><td>Vyslovenie vety</td><td>0,07 s</td><td class="muted">Piper</td></tr>
+    </table>
+    <p class="muted" style="margin-top:14px;font-size:14.5px">Modely pravidelne preverujeme. Naposledy sme skúšali Nemotron 3.5 Lightning (rýchlejší, ale robil viac chýb) a Inkling 2 mini (presný, ale štyrikrát pomalší), preto zostáva Qwen.</p>
+  </div>
+</section>
+
+<section id="ako">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Ako začať</div>
+      <h2>Tri kroky k Zizi</h2>
+    </div>
+    <ol class="steps">
+      <li><h3>Mac, ktorý ostane doma</h3><p class="muted">Mac mini s čipom Apple a 64 GB pamäte, aby sa doňho zmestil šikovný jazykový model. Beží potichu a míňa málo elektriny.</p></li>
+      <li><h3>Stiahnete a nastavíte</h3><p class="muted">Pri prvom spustení vyberiete jazyk, krajinu, členov rodiny, školu v EduPage a Wikipédiu vo svojom jazyku.</p></li>
+      <li><h3>Spárujete telefóny</h3><p class="muted">Každý člen rodiny dostane krátky kód od rodiča. Zizi si potom pridá na plochu ako appku.</p></li>
+    </ol>
+    <p class="center muted" style="margin-top:30px">Stiahnutie pripravujeme. Nechcete si to robiť sami? Radi pomôžeme s inštaláciou.</p>
+  </div>
+</section>
+
+<section id="claude">
+  <div class="wrap split">
+    <div>
+      <div class="eyebrow">Rastie s vami</div>
+      <h2>Upravte si Zizi presne podľa seba</h2>
+      <p class="muted">Ak máte predplatné <strong>Claude</strong> od Anthropic, môžete ho pripojiť k svojej Zizi.
+        Potom už len napíšete obyčajnou rečou, čo chcete zmeniť: nová funkcia, iný vzhľad, prepojenie
+        s ďalším zariadením. Claude to naprogramuje bokom a vy zmenu jedným klikom použijete alebo odložíte.
+        Zizi pred tým vždy spustí testy.</p>
+      <div class="chatline">
+        <span class="you">Vy:</span> Nech mi Zizi každý piatok o 17:00 pripomenie, že treba nachystať veci na tréning.<br>
+        <span class="you">Claude:</span> Hotovo, pridal som piatkovú pripomienku a test k nej. Zmena čaká v Nastaveniach → Vlastný Claude.
+      </div>
+    </div>
+    <div class="note">
+      <h3>⚠️ Na čo myslieť</h3>
+      <p>Vlastnými úpravami sa vaša Zizi začne líšiť od tej našej. Keď vydáme novú verziu, <strong>nebude ju vždy možné
+        nainštalovať automaticky</strong>. Vaše zmeny sa môžu biť s našimi a novú verziu bude treba zladiť, napríklad
+        tak, že o to požiadate svojho Claude.</p>
+      <p>Nič sa pritom nestratí: každá vaša zmena ostáva uložená a dá sa vrátiť. Ak chcete mať aktualizácie bez starostí,
+        upravujte radšej nastavenia než kód. A dobré nápady nám pošlite na <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>, radi ich pridáme pre všetkých.</p>
+      <p class="muted" style="margin:0">Predplatné Claude si platíte sami priamo u Anthropic. Zizi bez neho funguje úplne rovnako, len bez vlastných úprav.</p>
+    </div>
+  </div>
+</section>
+
+<section id="komunita" data-draft>
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Komunita</div>
+      <h2>Rodiny, ktoré si pomáhajú</h2>
+      <p class="muted">Na fóre sa môžete pýtať, radiť ostatným, ukázať, čo ste si v Zizi upravili, a navrhnúť, čo by mala vedieť ďalej.
+        Najlepšie nápady pridáme do Zizi pre všetkých.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">💬</div><h3>Otázky a pomoc</h3><p>Inštalácia, EduPage, Home Assistant, telefóny. Spýtajte sa, niekto už to riešil.</p></div>
+      <div class="card"><div class="ico">💡</div><h3>Nápady</h3><p>Čo by vašej rodine pomohlo? Hlasujte za nápady ostatných a sledujte, čo pripravujeme.</p></div>
+      <div class="card"><div class="ico">🛠️</div><h3>Vlastné úpravy</h3><p>Podeľte sa o zmeny, ktoré vám urobil Claude. Z dobrých sa môžu stať funkcie pre všetkých.</p></div>
+    </div>
+    <p class="center" style="margin-top:30px"><a class="btn primary" href="FORUM_URL">Vstúpiť do fóra</a></p>
+  </div>
+</section>
+
+<section id="podporte" class="free">
+  <div class="wrap">
+    <div class="eyebrow" style="color:#ffe3d3">Zadarmo, s láskou</div>
+    <h2>Zizi je zadarmo. Pre každého.</h2>
+    <p>Nepredávame vaše údaje, neukazujeme reklamy a nič nepredplácate. Tešíme sa, keď Zizi pomôže aj vašej rodine.</p>
+    <p>Ak vám uľahčí život a chcete podporiť jej ďalší vývoj, budeme vďační za akýkoľvek príspevok.</p>
+    <div class="cta" style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px">
+      <a class="btn" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">☕ Podporiť Zizi</a>
+      <a class="btn ghost" href="mailto:hello@zizifamily.com">Napíšte nám, ako vám pomáha</a>
+    </div>
+  </div>
+</section>
+
+<section id="otazky">
+  <div class="wrap" style="max-width:820px">
+    <div class="center">
+      <div class="eyebrow">Otázky</div>
+      <h2>Čo sa ľudia pýtajú</h2>
+    </div>
+    <details><summary>Je Zizi naozaj zadarmo?</summary><p>Áno. Zizi aj jej aktualizácie sú zadarmo. Platíte len za vlastný Mac a elektrinu. Ak chcete, môžete nás podporiť dobrovoľným príspevkom.</p></details>
+    <details><summary>Potrebujem internet?</summary><p>Na bežné fungovanie nie: model, Wikipédia, príručky aj kalendár sú doma. Internet treba na EduPage, počasie, upozornenia na telefón a prístup mimo domu.</p></details>
+    <details><summary>Funguje Zizi aj na Windows alebo Linuxe?</summary><p>Zatiaľ je Zizi pripravená pre Mac s čipom Apple. Na ostatné systémy sa pozeráme.</p></details>
+    <details><summary>Nemáme EduPage. Oplatí sa Zizi aj tak?</summary><p>Určite. Kalendár, domácnosť, krízová príručka, zdravie, Wikipédia aj hlas fungujú bez EduPage.</p></details>
+    <details><summary>Je to bezpečné pre deti?</summary><p>Deti majú vlastné účty s obmedzeniami, ktoré nastavia rodičia: hľadanie na internete podľa veku, žiadne rodičovské nastavenia. Zizi deťom pri vážnych veciach vždy odporučí obrátiť sa na rodiča alebo na 112.</p></details>
+    <details><summary>Kto vidí naše rozhovory?</summary><p>Nikto mimo vašej rodiny. Všetko beží na vašom Macu. Ani my k vašim údajom nemáme prístup.</p></details>
+    <details><summary>Môžem si Zizi upraviť bez programovania?</summary><p>Áno, s vlastným predplatným Claude. Napíšete, čo chcete, a Claude to naprogramuje. Pozor však na aktualizácie: upravená Zizi sa nedá vždy aktualizovať automaticky.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zizi · Rodinná asistentka, ktorá býva u vás doma</span>
+    <span><a href="#komunita" data-draft>Fórum</a><b data-draft> · </b><a href="#podporte">Podporiť</a> · <a href="mailto:hello@zizifamily.com">Kontakt</a></span>
+  </div>
+</footer>
+</body>
+</html>

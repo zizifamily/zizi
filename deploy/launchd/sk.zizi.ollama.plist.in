@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>HOME</key>
+		<string>{{HOME}}</string>
+		<key>OLLAMA_HOST</key>
+		<string>127.0.0.1:11434</string>
+		<key>OLLAMA_KEEP_ALIVE</key>
+		<string>-1</string>
+		<key>OLLAMA_NO_CLOUD</key>
+		<string>1</string>
+		<!-- The model stays loaded (KEEP_ALIVE -1): paging conversations to disk (Ollama 0.40.22+)
+		     only wrote 14 GB an hour and slowed answers by about a third. -->
+		<key>OLLAMA_KV_CACHE_DISK_SIZE</key>
+		<string>0</string>
+	</dict>
+	<key>GroupName</key>
+	<string>staff</string>
+	<key>KeepAlive</key>
+	<true/>
+	<key>Label</key>
+	<string>sk.zizi.ollama</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>{{ZIZI_TOOLS}}/ollama/current/ollama</string>
+		<string>serve</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>{{HOME}}/Library/Logs/ollama.log</string>
+	<key>StandardOutPath</key>
+	<string>{{HOME}}/Library/Logs/ollama.log</string>
+	<key>UserName</key>
+	<string>{{USER}}</string>
+</dict>
+</plist>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<!-- Home Assistant OS in its UTM virtual machine: started at login and checked every five
+     minutes. A login agent, not a daemon,
+     because UTM is an app in the user's session; the Mac should log in by itself. -->
+<dict>
+	<key>Label</key>
+	<string>sk.zizi.homeassistant</string>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/bin/sh</string>
+		<string>-c</string>
+		<string>U=/Applications/UTM.app/Contents/MacOS/utmctl; $U status "Home Assistant" | grep -q started || $U start "Home Assistant"</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StartInterval</key>
+	<integer>300</integer>
+	<key>StandardErrorPath</key>
+	<string>{{HOME}}/Library/Logs/sk.zizi.homeassistant.log</string>
+	<key>StandardOutPath</key>
+	<string>{{HOME}}/Library/Logs/sk.zizi.homeassistant.log</string>
+</dict>
+</plist>

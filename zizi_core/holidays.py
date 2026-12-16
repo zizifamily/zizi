@@ -1,0 +1,144 @@
+"""School holidays and public holidays of the family's country (and region) in the calendar.
+
+The parents pick the country and region in the settings; Zizi takes the dates from the
+OpenHolidays API (openholidaysapi.org, free, no key), writes them into the family calendar
+and updates them at the start of each month, 18 months ahead. Her own entries carry
+source "holidays:<id>", so an update changes or removes only those. In the conversation
+they come as a "Prázdniny a sviatky" line, and the timetable knows there is no school.
+"""
+
+from __future__ import annotations
+
+import json
+import logging
+import sqlite3
+import urllib.parse
+import urllib.request
+from datetime import date, timedelta
+
+from . import settings
+from .db import now
+from .family import _DAYS, _MONTHS
+
+log = logging.getLogger("zizi_core.holidays")
+
+API = "https://openholidaysapi.org"
+LANGUAGE = "SK"                 # names in Slovak where the source has them
+AHEAD_DAYS = 548                # about 18 months
+TELL_DAYS = 45                  # holidays this close come into every conversation
+SOURCE = "holidays:"
+COUNTRY, REGION, SYNCED = "holidays.country", "holidays.region", "holidays.synced"
+
+
+def _get(path: str, **params) -> list[dict]:
+    url = f"{API}/{path}?" + urllib.parse.urlencode({k: v for k, v in params.items() if v})
+    request = urllib.request.Request(url, headers={"Accept": "application/json", "User-Agent": "zizi"})
+    with urllib.request.urlopen(request, timeout=30) as response:
+        return json.loads(response.read())
+
+
+def _name(names: list[dict]) -> str:
+    """The Slovak name, else the first one given."""
+    return next((n["text"] for n in names if n.get("language") == LANGUAGE), names[0]["text"] if names else "")
+
+
+def countries(get=_get) -> list[dict]:
+    return sorted(({"code": c["isoCode"], "name": _name(c["name"])} for c in get("Countries", languageIsoCode=LANGUAGE)),
+                  key=lambda c: c["name"])
+
+
+def regions(country: str, get=_get) -> list[dict]:
+    """The country's regions (kraje, Länder…), where holidays can differ; [] when they do not."""
+    found = get("Subdivisions", countryIsoCode=country, languageIsoCode=LANGUAGE)
+    return sorted(({"code": s["code"], "name": _name(s["name"])} for s in found), key=lambda r: r["name"])
+
+
+def fetch(country: str, region: str, first: date, last: date, get=_get) -> list[dict]:
+    """{"key", "title", "kind", "start_date", "end_date"} of the school and public holidays that
+    apply in the region (or the whole country), between *first* and *last*."""
+    out = []
+    for path, kind in (("SchoolHolidays", "vacation"), ("PublicHolidays", "other")):
+        for h in get(path, countryIsoCode=country, languageIsoCode=LANGUAGE, subdivisionCode=region,
+                     validFrom=first.isoformat(), validTo=last.isoformat()):
+            codes = {s["code"] for s in h.get("subdivisions") or []}
+            if not (h.get("nationwide") or not region or region in codes):
+                continue
+            if path == "PublicHolidays" and h.get("type") not in (None, "Public"):
+                continue    # observances, bank holidays: not days off for the family
+            out.append({"key": SOURCE + h["id"], "title": _name(h["name"]) or "Sviatok", "kind": kind,
+                        "start_date": h["startDate"], "end_date": h["endDate"] if h["endDate"] != h["startDate"] else None})
+    return out
+
+
+def sync(conn: sqlite3.Connection, today: date, get=_get) -> int:
+    """Bring the calendar's holidays up to date with the chosen country; returns how many there are.
+
+    Raises OSError/ValueError when the source cannot be reached; the calendar then stays as it was."""
+    country, region = settings.get(conn, COUNTRY) or "", settings.get(conn, REGION) or ""
+    wanted = {h["key"]: h for h in fetch(country, region, today.replace(day=1), today + timedelta(days=AHEAD_DAYS), get)} \
+        if country else {}
+    stamp = now()
+    for row in conn.execute("SELECT id, source, title, kind, start_date, end_date FROM calendar_events "
+                            "WHERE source LIKE ? AND deleted_at IS NULL", (SOURCE + "%",)).fetchall():
+        new = wanted.pop(row["source"], None)
+        if new is None:
+            # Gone from the source, or the family changed country; past ones stay as they were.
+            if not country or row["start_date"] >= today.replace(day=1).isoformat():
+                conn.execute("UPDATE calendar_events SET deleted_at = ? WHERE id = ?", (stamp, row["id"]))
+        elif (row["title"], row["kind"], row["start_date"], row["end_date"]) != \
+                (new["title"], new["kind"], new["start_date"], new["end_date"]):
+            conn.execute("UPDATE calendar_events SET title = ?, kind = ?, start_date = ?, end_date = ?, updated_at = ? "
+                         "WHERE id = ?", (new["title"], new["kind"], new["start_date"], new["end_date"], stamp, row["id"]))
+    for h in wanted.values():
+        conn.execute("INSERT INTO calendar_events (title, kind, start_date, end_date, source, created_at, updated_at) "
+                     "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                     (h["title"], h["kind"], h["start_date"], h["end_date"], h["key"], stamp, stamp))
+    settings.put(conn, {SYNCED: today.strftime("%Y-%m")})
+    return conn.execute("SELECT count(*) FROM calendar_events WHERE source LIKE ? AND deleted_at IS NULL",
+                        (SOURCE + "%",)).fetchone()[0]
+
+
+def due(conn: sqlite3.Connection, today: date) -> bool:
+    """A country is chosen and this month's update has not run yet."""
+    return bool(settings.get(conn, COUNTRY)) and settings.get(conn, SYNCED) != today.strftime("%Y-%m")
+
+
+def _say(d: date) -> str:
+    return f"{_DAYS[d.weekday()]} {d.day}. {_MONTHS[d.month - 1]}"
+
+
+def _span(row) -> tuple[date, date]:
+    start = date.fromisoformat(row["start_date"])
+    return start, date.fromisoformat(row["end_date"]) if row["end_date"] else start
+
+
+def _rows(conn: sqlite3.Connection, first: date, last: date) -> list:
+    return conn.execute("SELECT title, kind, start_date, end_date FROM calendar_events WHERE source LIKE ? "
+                        "AND deleted_at IS NULL AND start_date <= ? AND COALESCE(end_date, start_date) >= ? "
+                        "ORDER BY start_date", (SOURCE + "%", last.isoformat(), first.isoformat())).fetchall()
+
+
+def off_on(conn: sqlite3.Connection, day: date) -> str | None:
+    """The holiday on *day* ("Vianočné prázdniny"), or None."""
+    found = _rows(conn, day, day)
+    return found[0]["title"] if found else None
+
+
+def lines(conn: sqlite3.Connection, today: date) -> list[str]:
+    """Holidays going on now or coming within TELL_DAYS, for the conversation."""
+    parts = []
+    for row in _rows(conn, today, today + timedelta(days=TELL_DAYS)):
+        start, end = _span(row)
+        when = _say(start) if start == end else f"{_say(start)} – {_say(end)}"
+        parts.append(f"{row['title']}: {when}" + (" (práve teraz)" if start <= today <= end else ""))
+    if not parts:
+        return []
+    return ["Prázdniny a sviatky (školy sú zatvorené, rodičia často majú voľno): " + "; ".join(parts) + "."]
+
+
+def starting_in(conn: sqlite3.Connection, today: date, days: int) -> list[tuple[str, date, date]]:
+    """(title, start, end) of school holidays that start exactly *days* from today."""
+    day = (today + timedelta(days=days)).isoformat()
+    return [(r["title"], *_span(r)) for r in conn.execute(
+        "SELECT title, start_date, end_date FROM calendar_events WHERE source LIKE ? AND kind = 'vacation' "
+        "AND deleted_at IS NULL AND start_date = ?", (SOURCE + "%", day))]
