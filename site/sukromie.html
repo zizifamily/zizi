@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Súkromie – Zizi</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sk" href="https://zizifamily.com/sukromie">
+<link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs/soukromi">
+<link rel="alternate" hreflang="en" href="https://zizifamily.com/en/privacy">
+<style>
+  :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 8px; }
+  header a.home { display: flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+  header img { width: 32px; height: 32px; }
+  nav a { margin-left: 12px; color: var(--muted); font-size: 15px; }
+  main { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 34px 36px; margin-top: 16px; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h2 { font-size: 21px; margin: 28px 0 8px; }
+  .lead { font-size: 19px; color: var(--muted); }
+  ul { padding-left: 22px; } li { margin: 4px 0; }
+  .updated { color: var(--muted); font-size: 14px; margin-top: 28px; }
+  footer { color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
+  @media (max-width: 600px) { main { padding: 24px 20px; border-radius: 0; border-left: 0; border-right: 0; } }
+</style>
+</head>
+<body>
+<header><a class="home" href="/"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/sukromie" hreflang="sk">SK</a> <a href="/cs/soukromi" hreflang="cs">CZ</a> <a href="/en/privacy" hreflang="en">EN</a></nav></header>
+<main>
+<h1>Súkromie</h1>
+<p class="lead">Zizi beží na Macu vašej rodiny. Rodinné údaje zostávajú doma: neposielame ich nám ani do cudzieho cloudu.</p>
+
+<h2>Čo zostáva doma</h2>
+<p>Všetko, čo Zizi o rodine vie, je v databáze na vašom Macu: členovia rodiny, fakty, kalendár, rozvrhy, školské správy,
+dokumenty, fotky, rozhovory, heslá a certifikáty. Jazykový model, rozpoznávanie reči aj hlas bežia na tom istom Macu.
+Projekt Zizi k týmto údajom nemá prístup, Zizi nemá účty u nás a neodosiela žiadnu analytiku ani telemetriu.</p>
+
+<h2>Kedy Zizi ide na internet</h2>
+<p>Iba keď to otázka alebo zapnutá funkcia potrebuje, a posiela len to, čo daná služba nevyhnutne potrebuje:</p>
+<ul>
+  <li><b>Počasie</b> (Open-Meteo): súradnice obce, ktorú ste nastavili, alebo názov miesta z otázky.</li>
+  <li><b>Wikipédia</b>: slová otázky o svete, keď odpoveď nie je v offline Wikipédii na Macu.</li>
+  <li><b>Vyhľadávanie na webe</b>: hľadané slová, iba pre členov, ktorým to rodičia povolili (vekové pravidlá).</li>
+  <li><b>EduPage</b>: Zizi sa prihlási menom a heslom rodiča do školského systému, ako keby ste ho otvorili sami.</li>
+  <li><b>Sviatky a prázdniny</b> (OpenHolidays): iba krajina a kraj.</li>
+  <li><b>Upozornenia na mobil</b>: idú cez službu Apple alebo Google zašifrované; tá vidí len to, že správa prišla.</li>
+  <li><b>Sťahovanie</b>: inštalácia a aktualizácie sťahujú programy, modely, hlasy a Wikipédiu z ich zdrojov (GitHub, Ollama, Hugging Face, Kiwix).</li>
+</ul>
+
+<h2>Adresa zizifamily.com a prístup zvonku</h2>
+<p>Ak použijete adresu rodiny na zizifamily.com, naša služba pozná jej názov a domácu IP adresu Macu, aby na ňu adresa
+ukazovala, a pomôže Macu získať https certifikát. Pri prístupe zvonku idú spojenia cez náš server (relé), ale sú
+šifrované až po váš Mac: relé ich nevie prečítať. Nič z toho nie je povinné; s vlastnou doménou alebo len doma
+sa naša služba nepoužije vôbec.</p>
+
+<h2>Vlastný Claude (voliteľné)</h2>
+<p>Ak rodič v Nastaveniach zapne Vlastného Clauda na úpravy Zizi, pracuje cez účet rodiny u Anthropicu a podľa ich
+podmienok. Zapína a vypína ho len rodič.</p>
+
+<h2>Táto webová stránka</h2>
+<p>Stránka zizifamily.com nepoužíva cookies ani analytiku. Beží na Cloudflare, ktorý kvôli prevádzke a ochrane pred útokmi
+spracúva technické údaje (napríklad IP adresu). Discord a GitHub, kde je komunita, majú vlastné pravidlá súkromia.</p>
+
+<h2>Deti</h2>
+<p>Deti dostanú od Zizi len to, čo im rodičia dovolia: web podľa veku, rodičovské funkcie iba pre rodičov.
+Rodičia môžu všetko v Nastaveniach zmeniť, zmazať alebo zálohovať na vlastný disk.</p>
+
+<h2>Kontakt</h2>
+<p>Otázky k súkromiu: <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.
+Licencie použitých programov a dát sú v súbore <a href="https://github.com/zizifamily/zizi/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a>.</p>
+<p class="updated">Aktualizované 16. 12. 2026</p>
+</main>
+<footer>© 2026 Zizi · <a href="/">zizifamily.com</a></footer>
+</body>
+</html>

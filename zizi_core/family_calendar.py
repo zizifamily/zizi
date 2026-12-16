@@ -34,7 +34,7 @@ _KIND_WORDS = (("vacation", ("dovolenk", "dovolen", "prazdnin", "vylet", "chata"
                ("school", ("skol", "test", "pisomk", "rodicovsk", "triedn", "zus", "skolsk")),
                ("activity", ("kruzok", "kruzk", "trening", "zapas", "koncert", "divadl", "kino", "plavan", "tanec",
                              "futbal", "hokej", "lekar", "zubar", "navstev")))
-_ADD_RE = re.compile(r"\b(zapis|zapis\w*|pridaj|pridat|daj|uloz|poznac|zaznac)\w*\b.{0,40}?\bkalendar\w*")
+_ADD_RE = re.compile(r"\b(zapis|zapis\w*|pridaj|pridat|daj|vloz|uloz|poznac|zaznac)\w*\b.{0,40}?\bkalendar\w*")
 _TIME_RE = re.compile(r"\b(?:o|od|na)\s+(\d{1,2})(?:[:.](\d{2}))?\s*(?:hod\w*|h\b)?|\b(\d{1,2})[:.](\d{2})\b")
 _UNTIL_TIME_RE = re.compile(r"\bdo\s+(\d{1,2})[:.](\d{2})\b")
 _WEEKLY_RE = re.compile(r"\bkazd[yuae]\w*\s+(pondel|utor|stred|stvrt|piat|sobot|nedel)")
@@ -45,7 +45,7 @@ def _plain(text: str) -> str:
 
 
 def _members(conn: sqlite3.Connection) -> list[sqlite3.Row]:
-    return conn.execute("SELECT id, name, COALESCE(display_name, name) AS who, role, birth_date FROM members "
+    return conn.execute("SELECT id, name, COALESCE(display_name, name) AS who, role, relation, birth_date FROM members "
                         "ORDER BY id").fetchall()
 
 
@@ -296,7 +296,7 @@ def _named_members(conn: sqlite3.Connection, plain: str) -> list[int]:
         if any(re.search(rf"\b{s}", plain) for s in stems):
             ids.append(m["id"])
     if re.search(r"\b(mam|mamin|mamk)", plain):
-        ids += [m["id"] for m in _members(conn) if m["role"] == "parent" and _plain(m["name"]).startswith("mama")]
+        ids += [m["id"] for m in _members(conn) if m["role"] == "parent" and _plain(m["relation"] or "").startswith(("mam", "matk"))]
     return sorted(set(ids))
 
 
@@ -338,7 +338,7 @@ def _strip_dates(plain: str) -> str:
 def _title(message: str) -> str:
     """What is left of the message once the command, dates and times are taken out."""
     text = re.sub(r"(?i)\b(prosím|prosim|zizi)\b[,!]?", " ", message)
-    text = re.sub(r"(?i)\b(zapíš|zapis|zapísať|pridaj|pridať|daj|ulož|poznač|zaznač)\w*\b(\s+(mi|nám|nam|to|si))?"
+    text = re.sub(r"(?i)\b(zapíš|zapis|zapísať|pridaj|pridať|daj|vlož|vloz|ulož|poznač|zaznač)\w*\b(\s+(mi|nám|nam|to|si))?"
                   r"(\s+(do|v|na))?\s+(rodinn\w+\s+)?kalend[aá]r\w*[:,]?", " ", text)
     text = re.sub(r"(?i)\b(od|do)\s+(?=\d{1,2}\.)", " ", text)   # "od 27.12. do 2.1."
     text = dates._DATE_RE.sub(" ", text)
@@ -391,10 +391,12 @@ def add_from_chat(conn: sqlite3.Connection, who: Identity | None, title: str, wh
     return _write_once(conn, who, fields, today)
 
 
-def add_command(conn: sqlite3.Connection, who: Identity | None, message: str, today: date) -> tuple[bool, str] | None:
+def add_command(conn: sqlite3.Connection, who: Identity | None, message: str, today: date,
+                retitle=None) -> tuple[bool, str] | None:
     """"Zapíš do kalendára 13.12. o 17:00 koncert": written by the app itself, whichever model
     answers; None when the message is not such a command or names no date (the model then
-    takes the date from the conversation)."""
+    takes the date from the conversation). *retitle* turns the title, read from a Slovak
+    version of the message, back into the speaker's language."""
     if not wants_add(_plain(message)):
         return None
     fields = parse_add(conn, message, today)
@@ -402,6 +404,8 @@ def add_command(conn: sqlite3.Connection, who: Identity | None, message: str, to
         return None
     if not can_edit(who, None):
         raise PermissionError("Na tomto zariadení sa do kalendára zapisovať nedá.")
+    if retitle:
+        fields["title"] = retitle(fields["title"]) or fields["title"]
     return _write_once(conn, who, fields, today)
 
 

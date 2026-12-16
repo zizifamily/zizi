@@ -14,6 +14,7 @@ import re
 import sqlite3
 from datetime import date
 
+from . import emergency
 from .db import now
 from .identity import Identity
 from .memory import _DEACCENT
@@ -50,8 +51,7 @@ _HOUSE = ("vypin", "vypnut", "zatvor", "uzaver", "istic", "poistk", "rozvadzac",
           "naradie", "zatieka", "tecie voda", "vytopil", "unik", "smrdi", "v dome", "doma", "v pivnic", "v garaz")
 MAX_ITEMS = 4
 # The model once called 150 (the fire brigade) "the power line": numbers only from here.
-EMERGENCY = ("Telefónne čísla uvádzaj IBA tieto (Slovensko): 112 tiesňová linka, 150 hasiči, 155 záchranná služba, "
-             "158 polícia. Poruchovú linku elektriny, plynu či vody nevymýšľaj – je na faktúre alebo webe dodávateľa.")
+
 
 
 def _plain(text: str) -> str:
@@ -220,8 +220,8 @@ def lines(conn: sqlite3.Connection, who: Identity, text: str) -> list[str]:
                     "nemáš zapísané, a potom POMÔŽ zo všeobecných znalostí: kde to v rodinných domoch zvyčajne býva, "
                     "ako to spoznať a čo bezpečne urobiť – jasne povedz, že je to všeobecná rada, nie ich dom, a o ich "
                     "dome si nič nevymýšľaj. Na záver ponúkni, že ťa to môžu naučiť v časti Tréner alebo fotkou "
-                    "v chate („toto je…“).", EMERGENCY]
+                    "v chate („toto je…“).", emergency.line(conn)]
         return []
     return (["Tréner (čo ťa naučili rodičia – ber ako fakt, odpovedz presne podľa toho a na koniec odpovede pridaj "
              "odkazy na fotky presne v tvare /dom/foto/číslo, appka ich ukáže):"]
-            + [_line(i) for i in found] + [EMERGENCY])
+            + [_line(i) for i in found] + [emergency.line(conn)])

@@ -27,6 +27,7 @@ if str(_REPO) not in sys.path:
 import zizi_core  # noqa: E402
 import zizi_core.contacts  # noqa: E402
 import zizi_core.dates  # noqa: E402
+import zizi_core.emergency  # noqa: E402
 import zizi_core.documents  # noqa: E402
 import zizi_core.family  # noqa: E402
 import zizi_core.family_calendar  # noqa: E402
@@ -37,8 +38,10 @@ import zizi_core.knowledge  # noqa: E402
 import zizi_core.llm  # noqa: E402
 import zizi_core.memory  # noqa: E402
 import zizi_core.policy  # noqa: E402
+import zizi_core.locale  # noqa: E402
 import zizi_core.school  # noqa: E402
 import zizi_core.timetable  # noqa: E402
+import zizi_core.understand  # noqa: E402
 import zizi_core.weather  # noqa: E402
 import zizi_core.wiki  # noqa: E402
 from agent.memory_provider import MemoryProvider  # noqa: E402
@@ -107,9 +110,9 @@ is saved: say so and suggest photographing it in the app (📷).
 Crisis and preparedness (power cut, flood, supplies, sirens, evacuation): answer from the
 "Rodinné príručky" block when it is there and name the handbook and page.
 Health, repairs, survival, garden, cooking: the "Offline knižnica" block has articles from
-offline collections, mostly in English; answer in Slovak from them and name the collection.
-For health, give practical first steps from the sources and always say when to call a doctor,
-155 or 112; never diagnose or dose medicine for a child beyond what the source says.
+offline collections, mostly in English; answer in the user's language from them and name the collection.
+For health, give practical first steps from the sources and always say when to call a doctor
+or the emergency number named in the context; never diagnose or dose medicine for a child beyond what the source says.
 Questions about the world (people, history, science, places): answer primarily from the
 "Wikipédia" block in the context and say it is from Wikipedia; if the block does not cover
 the question, use web_search when you may.
@@ -324,7 +327,7 @@ def _answered_at_home(session_id: str) -> bool:
 
 
 _HEALTH_AT_HOME = ("Na zdravotné otázky odpovedaj zo slovenských zdrojov v kontexte (príbalové letáky, prvá pomoc); "
-                   "na internete nehľadaj. Ak tam odpoveď nie je, povedz to a odporuč lekára, 155 alebo 112.")
+                   "na internete nehľadaj. Ak tam odpoveď nie je, povedz to a odporuč lekára alebo {ambulance}.")
 
 
 def _health_question(session_id: str) -> bool:
@@ -348,7 +351,11 @@ def _guard_tools(tool_name: str = "", session_id: str = "", **_) -> dict | None:
         if _answered_at_home(session_id):
             return {"action": "block", "message": _ANSWERED_AT_HOME}
         if _health_question(session_id):
-            return {"action": "block", "message": _HEALTH_AT_HOME}
+            conn = zizi_core.connect()
+            try:
+                return {"action": "block", "message": _health_rules(conn, _HEALTH_AT_HOME)}
+            finally:
+                conn.close()
         speaker = _SPEAKERS.get(session_id)
         conn = zizi_core.connect()
         try:
@@ -372,6 +379,8 @@ class ZiziMemoryProvider(MemoryProvider):
         self._turn_note = ""
         self._turn_message = ""
         self._session_id = ""
+        self._lang = zizi_core.locale.DEFAULT
+        self._original = ""
 
     @property
     def name(self) -> str:
@@ -407,6 +416,15 @@ class ZiziMemoryProvider(MemoryProvider):
             self._external_id = str(kwargs["author_id"])
             _SPEAKERS[self._session_id] = (self._source, self._external_id)
         self._turn_note = ""
+        conn = zizi_core.connect()
+        try:
+            who = self._identity(conn)
+            self._lang = zizi_core.locale.member_lang(conn, who.member_id) if who else zizi_core.locale.DEFAULT
+        finally:
+            conn.close()
+        # Zizi's checks read Slovak; a Czech or English message is read through its translation.
+        self._original = message
+        message = zizi_core.understand.routing_text(message, self._lang)
         self._turn_message = message
         _TURN_TEXT[self._session_id] = message
         _WROTE.discard(self._session_id)
@@ -418,7 +436,8 @@ class ZiziMemoryProvider(MemoryProvider):
             return
         command = zizi_core.parse_remember_command(message)
         if command:
-            self._turn_note = self._run_remember_command(*command)
+            fact, scope = command
+            self._turn_note = self._run_remember_command(self._own_words(fact), scope)
             return
         calendar = self._run_calendar_command(message)
         if calendar:
@@ -426,18 +445,22 @@ class ZiziMemoryProvider(MemoryProvider):
             return
         target = zizi_core.parse_forget_command(message)
         if target:
-            self._turn_note = self._run_forget_command(target)
+            self._turn_note = self._run_forget_command(self._own_words(target))
             return
         if self._source == APP_SOURCE:
             return      # the app answers heating commands itself, before Hermes
-        conn = zizi_core.connect()
-        try:
-            who = self._identity(conn)
-        finally:
-            conn.close()
         reply = zizi_core.heating.handle(who, (self._source, self._external_id), message)
         if reply:
+            reply = self._own_lang(reply)
             self._turn_note = f"Aplikácia už vybavila kúrenie. Odpovedz používateľovi presne týmto textom a ničím iným: {reply}"
+
+    def _own_lang(self, text_sk: str) -> str:
+        """A Slovak text (a fact, a title, a reply) in the speaker's language."""
+        return zizi_core.understand.in_lang(text_sk, self._lang)
+
+    def _own_words(self, part_sk: str) -> str:
+        """A part cut from the Slovak version of the message, in the speaker's own words."""
+        return zizi_core.understand.excerpt(self._original, part_sk, self._lang)
 
     def _run_calendar_command(self, message: str) -> str | None:
         """Calendar writes the app does itself, since the voice model does not call tools reliably:
@@ -454,14 +477,15 @@ class ZiziMemoryProvider(MemoryProvider):
             who = self._identity(conn)
             if who is None:
                 return None
-            done = zizi_core.family_calendar.add_command(conn, who, message, date.today())
+            done = zizi_core.family_calendar.add_command(conn, who, message, date.today(), retitle=self._own_lang)
             if done is None:
                 event = event_from_talk(talk or _recent_talk(self._session_id, limit=6), who.name)
                 if event is None:
                     return ("Aplikácia NEZAPÍSALA nič do kalendára: nevie, akú udalosť a kedy. Opýtaj sa na názov "
                             "a dátum; zizi_calendar_add nevolaj, kým ich nepovie.")
                 done = zizi_core.family_calendar.add_from_chat(
-                    conn, who, event["title"], str(event["when"]), date.today(), event.get("people") or [],
+                    conn, who, self._own_lang(str(event["title"])), str(event["when"]), date.today(),
+                    event.get("people") or [],
                     event.get("place") or "")
         except (PermissionError, ValueError) as exc:
             return f"Aplikácia NEZAPÍSALA nič do kalendára: {exc} Povedz to používateľovi."
@@ -520,13 +544,15 @@ class ZiziMemoryProvider(MemoryProvider):
             return "Aplikácia NEULOŽILA nič: hovoriaci nie je rozpoznaný. Povedz to používateľovi."
         fact = formulate_fact(_recent_talk(self._session_id), who.name, message)
         if fact is None:
+            ask_again = self._own_lang("Čo presne si mám zapamätať? Napíš to celou vetou, napríklad: Zapamätaj si, že …")
             return ("Aplikácia NEULOŽILA nič: z rozhovoru nie je jasné, čo si zapamätať. Odpovedz presne: "
-                    "„Čo presne si mám zapamätať? Napíš to celou vetou, napríklad: Zapamätaj si, že …“")
+                    f"„{ask_again}“")
+        fact = self._own_lang(fact)
         note = self._run_remember_command(fact, "shared")
         if not note.startswith("Aplikácia práve uložila"):
             return note
-        return (note + f" Odpovedz presne: „Uložila som do rodinnej pamäte: {fact} Ak to nie je presne, oprav ma "
-                "vetou Zapamätaj si, že …“")
+        if_wrong = self._own_lang("Ak to nie je presne, oprav ma vetou Zapamätaj si, že …")
+        return note + f" Odpovedz presne: „{self._own_lang('Uložila som do rodinnej pamäte:')} {fact} {if_wrong}“"
 
     def _run_remember_command(self, text: str, scope: str) -> str:
         conn = zizi_core.connect()
@@ -585,6 +611,8 @@ class ZiziMemoryProvider(MemoryProvider):
                 facts = zizi_core.find(conn, who, "", limit=_INJECT_ALL_UP_TO)
             else:
                 facts = zizi_core.find(conn, who, query, limit=_SEARCH_HITS)
+            # The facts are in the family's own words; Zizi's checks below read Slovak.
+            query = zizi_core.understand.routing_text(query, zizi_core.locale.member_lang(conn, who.member_id))
             self._last_count = len(facts)
             lines = [zizi_core.family.now_line(datetime.now()), *zizi_core.dates.lines(query, date.today()),
                      f"Hovorí: {who.label}.", zizi_core.family.roster(conn, date.today()),
@@ -703,13 +731,18 @@ def _collection_lines(question: str, topics: list[str]) -> list[str]:
             + [f"- {r['collection']}: {r['title']}: {r['text']}" for r in results])
 
 
+def _health_rules(conn, text: str = "") -> str:
+    """The health rules (or *text*) with the family's ambulance number in them."""
+    return (text or _HEALTH_RULES).replace("{ambulance}", zizi_core.emergency.ambulance(conn))
+
+
 _HEALTH_RULES = (
     "Dávkovanie uvádzaj PRESNE tak, ako je v letáku, nič neprepočítavaj ani neprispôsobuj. Pri deťoch platí dávka "
     "podľa veku alebo hmotnosti z letáku; keď hmotnosť dieťaťa nevieš, spýtaj sa na ňu. Liek býva vo viacerých "
     "formách (sirup, čapíky, tablety s inou silou): uveď dávku pre formu, ktorú majú, alebo sa na ňu spýtaj – "
     "nikdy nemiešaj čísla z dvoch letákov. Keď liek alebo dávka "
     "v zdrojoch nie je, povedz to a odporuč lekára alebo lekárnika. Pri vážnych príznakoch (bezvedomie, ťažké "
-    "dýchanie, silné krvácanie, bolesť na hrudi, kŕče) najprv povedz: volaj 155 alebo 112. Nie si lekár: pri "
+    "dýchanie, silné krvácanie, bolesť na hrudi, kŕče) najprv povedz: volaj {ambulance}. Nie si lekár: pri "
     "pretrvávajúcich ťažkostiach odporuč lekára.")
 
 
@@ -720,11 +753,11 @@ def _health_lines(conn, question: str) -> list[str]:
     found = zizi_core.documents.search(conn, question, limit=4, category="health", ignore=ignore)
     if not found:
         return ["Zdravie: v slovenských zdravotníckych zdrojoch sa k tomu nič nenašlo – odpovedz opatrne zo "
-                "všeobecných znalostí a povedz, že to nie je z overeného zdroja. " + _HEALTH_RULES,
-                zizi_core.home_guide.EMERGENCY]
+                "všeobecných znalostí a povedz, že to nie je z overeného zdroja. " + _health_rules(conn),
+                zizi_core.emergency.line(conn)]
     return (["Slovenské zdravotnícke zdroje (prvá pomoc, príbalové letáky ŠÚKL, články o chorobách) – odpovedaj "
              "podľa nich a povedz, z ktorého zdroja to je (napr. „podľa príbalového letáku …“):"]
-            + [chunk.line() for chunk in found] + [_HEALTH_RULES, zizi_core.home_guide.EMERGENCY])
+            + [chunk.line() for chunk in found] + [_health_rules(conn), zizi_core.emergency.line(conn)])
 
 
 def _family_names(conn) -> list[str]:

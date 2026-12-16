@@ -26,7 +26,7 @@ class GuardTest(unittest.TestCase):
         self.assertIn("155", hermes_plugin._guard_tools("web_search", "s3")["message"])
 
     def test_other_questions_go_on_to_the_age_rules(self):
-        hermes_plugin._TURN_TEXT["s2"] = "Aké sú otváracie hodiny Lidla v Lipovej?"
+        hermes_plugin._TURN_TEXT["s2"] = "Aké sú otváracie hodiny Lidla v Malinove?"
         self.assertFalse(hermes_plugin._answered_at_home("s2"))
 
 

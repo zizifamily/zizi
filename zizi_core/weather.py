@@ -21,6 +21,10 @@ from .memory import _DEACCENT
 FORECAST_URL = "https://api.open-meteo.com/v1/forecast"
 GEOCODING_URL = "https://geocoding-api.open-meteo.com/v1/search"
 DEFAULT_HOME = ("Bratislava", 48.1486, 17.1077)
+_CAPITALS = {"SK": DEFAULT_HOME, "CZ": ("Praha", 50.0755, 14.4378), "GB": ("London", 51.5072, -0.1276),
+             "IE": ("Dublin", 53.3498, -6.2603), "US": ("Washington", 38.9072, -77.0369),
+             "AT": ("Wien", 48.2082, 16.3738), "DE": ("Berlin", 52.52, 13.405), "PL": ("Warszawa", 52.2297, 21.0122),
+             "HU": ("Budapest", 47.4979, 19.0402)}
 CACHE_SECONDS = 15 * 60
 TIMEOUT = 5
 
@@ -74,7 +78,8 @@ def home(conn: sqlite3.Connection) -> tuple[str, float, float]:
     rows = dict(conn.execute("SELECT key, value FROM settings WHERE key LIKE 'home.%'").fetchall())
     if {"home.place", "home.lat", "home.lon"} <= rows.keys():
         return rows["home.place"], float(rows["home.lat"]), float(rows["home.lon"])
-    return DEFAULT_HOME
+    from .emergency import country   # until the family names its town: the country's capital
+    return _CAPITALS.get(country(conn), DEFAULT_HOME)
 
 
 def geocode(name: str, get: Callable[[str], dict] = _get_json) -> tuple[str, float, float]:
@@ -138,7 +143,7 @@ def fetch(lat: float, lon: float, get: Callable[[str], dict] = _get_json) -> dic
     if cached and time.monotonic() - cached[0] < CACHE_SECONDS:
         return cached[1]
     query = urllib.parse.urlencode({
-        "latitude": lat, "longitude": lon, "timezone": "Europe/Bratislava", "forecast_days": 7,
+        "latitude": lat, "longitude": lon, "timezone": "auto", "forecast_days": 7,
         "current": "temperature_2m,apparent_temperature,weather_code,wind_speed_10m,precipitation",
         "hourly": "temperature_2m,precipitation_probability,precipitation,weather_code",
         "daily": "weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,"

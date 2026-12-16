@@ -392,5 +392,17 @@
   "settings.family.newRole": "Rodzic czy dziecko",
   "settings.family.newBorn": "Data urodzenia",
   "settings.family.add": "Dodaj",
-  "settings.family.added": "{name} jest w rodzinie. Telefon sparujesz przez + Urządzenie."
+  "settings.family.added": "{name} jest w rodzinie. Telefon sparujesz przez + Urządzenie.",
+
+  "settings.backup": "Backup",
+  "backup.hint": "Every night Zizi copies the family database, passwords, certificates, school files, documents and chats to a folder on an external disk. An encrypted disk is best: the backup holds passwords.",
+  "backup.target": "Backup folder",
+  "backup.keep": "Backups to keep",
+  "backup.hour": "At (hour)",
+  "backup.now": "Back up now",
+  "backup.off": "Backup is off: choose a folder on an external disk.",
+  "backup.ok": "Last backup {date} at {time}. {count} backups on the disk.",
+  "backup.error": "The last backup failed: {message}",
+  "backup.waiting": "The first backup runs today after {hour}:00.",
+  "backup.done": "Backup done."
 }

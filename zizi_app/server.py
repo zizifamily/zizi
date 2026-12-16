@@ -24,7 +24,7 @@ from aiohttp import web
 from zizi_core import DEFAULT_DB_PATH, ZiziError
 from zizi_core import (connect as _db_connect, credentials, family_calendar, heating, heating_schedule, holidays, llm,
                        school, settings, timetable)
-from zizi_core import locale
+from zizi_core import backup, locale, understand
 from zizi_core.devices import APP_SOURCE, CODE_TTL, create_pairing_code, pair_device, revoke_device
 from zizi_core.paths import DATA
 import zizi_hass
@@ -217,12 +217,15 @@ async def _answer(request, who, public_id, session_id, text, images, send, remem
         lang = locale.member_lang(conn, who.member_id)
     finally:
         conn.close()
+    # Zizi's own checks read Slovak: a Czech or English message is read through its translation.
+    routed = await asyncio.to_thread(understand.routing_text, text, lang)
     if not images:
         # House-guide drafts and heating commands are answered by the app, not the model.
-        reply = home_teach.confirm(request, who, public_id, text)
+        reply = home_teach.confirm(request, who, public_id, routed)
         reply = reply or await asyncio.get_running_loop().run_in_executor(
-            None, heating.handle, who, (APP_SOURCE, public_id), text)
+            None, heating.handle, who, (APP_SOURCE, public_id), routed)
         if reply:
+            reply = await asyncio.to_thread(understand.in_lang, reply, lang)
             remember(reply)
             await send("text", reply)
             await send("done", True)
@@ -245,7 +248,7 @@ async def _answer(request, who, public_id, session_id, text, images, send, remem
     answer = []
     switched = request.app.get("last_voice") not in (None, voice) and llm.voice_model() == llm.main_model()
     request.app["last_voice"] = voice
-    shown = asyncio.create_task(_show_steps(request, text, len(images), send, switched))
+    shown = asyncio.create_task(_show_steps(request, routed, len(images), send, switched, lang))
     try:
         async for kind, value in hermes.chat(request.app["http"], request.app["hermes_url"],
                                              request.app["api_key"], public_id, session_id, asked, images,
@@ -256,32 +259,41 @@ async def _answer(request, who, public_id, session_id, text, images, send, remem
             await send(kind, value)
         await send("done", True)
     except hermes.HermesError as exc:
-        await send("error", str(exc))
+        await send("error", _not_answering(str(exc), lang))
     finally:
         shown.cancel()
         remember("".join(answer))   # also what arrived before a failure or a closed tab
     return response
 
 
+_NOT_ANSWERING = {"cs": "Zizi teď neodpovídá", "en": "Zizi is not answering right now"}
+
+
+def _not_answering(message: str, lang: str) -> str:
+    """Hermes' failure in the member's language (no model to translate it: something is down)."""
+    own = _NOT_ANSWERING.get(lang)
+    return message.replace("Zizi teraz neodpovedá", own, 1) if own else message
+
+
 STEP_SECONDS = 0.9
 
 
-async def _show_steps(request, text: str, photos: int, send, switched: bool = False) -> None:
+async def _show_steps(request, text: str, photos: int, send, switched: bool = False, lang: str = "sk") -> None:
     """What Zizi looks into for this question, one line after another, then "Premýšľam…";
     first "Pripravujem sa…" when this answer is the first after a switch between voice and writing."""
     def find() -> list[str]:
         conn = _db(request)
         try:
-            return progress.steps(conn, text, photos)
+            return progress.steps(conn, text, photos, lang)
         finally:
             conn.close()
     try:
         lines = await asyncio.to_thread(find)
     except Exception as exc:   # only a nicety: the answer comes either way
         log.warning("progress steps failed: %s", type(exc).__name__)
-        lines = [progress.THINKING]
+        lines = [progress.label(progress.THINKING, lang)]
     if switched:
-        lines = [progress.PREPARING, *lines]
+        lines = [progress.label(progress.PREPARING, lang), *lines]
     for i, line in enumerate(lines):
         await send("step", line)
         if i < len(lines) - 1:
@@ -662,6 +674,24 @@ async def _holidays_monthly(app: web.Application) -> None:
         await asyncio.sleep(6 * 3600)
 
 
+async def _backup_nightly(app: web.Application) -> None:
+    """The family's backup to the chosen disk, once a night (zizi_core.backup)."""
+    def run() -> str | None:
+        conn = _db_connect(app["db_path"])
+        try:
+            return backup.run_if_due(conn)
+        finally:
+            conn.close()
+    while True:
+        try:
+            result = await asyncio.to_thread(run)
+            if result:
+                log.info("backup: %s", result)
+        except Exception as exc:   # keep the loop alive; the next round tries again
+            log.warning("backup failed: %s", type(exc).__name__)
+        await asyncio.sleep(600)
+
+
 async def _on_startup(app: web.Application) -> None:
     app["http"] = aiohttp.ClientSession()
     if app["sync_edupage"]:
@@ -674,6 +704,7 @@ async def _on_startup(app: web.Application) -> None:
         app["own_claude_loop"] = asyncio.create_task(
             own_claude.keep_running(lambda: _db_connect(app["db_path"]), "", app["own_claude"]))
         app["holidays"] = asyncio.create_task(_holidays_monthly(app))
+        app["backup"] = asyncio.create_task(_backup_nightly(app))
     # Load Whisper and Piper in the background: the server answers meanwhile.
     app["warm_up"] = asyncio.create_task(asyncio.to_thread(app["voice"].warm_up))
     if app["sync_edupage"]:   # the real app only: the voice-mode model ready in memory
