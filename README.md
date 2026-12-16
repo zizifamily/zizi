@@ -1,4 +1,27 @@
-# Zizi Core
+# Zizi
+
+**Make family life easier, safer and more connected, while keeping it private.**
+
+Zizi is a free, offline family assistant that lives on a Mac at home: school (EduPage), family
+calendar, contacts, a home guide with photos, heating via Home Assistant, an emergency handbook,
+offline Wikipedia, voice in Slovak, Czech and English. The language model runs on the Mac; nothing
+about the family goes to a cloud. Beta.
+
+Install on a Mac with Apple silicon (64 GB recommended, macOS 15+):
+
+```
+curl -fsSL https://zizifamily.com/install.sh | bash
+```
+
+🌐 [zizifamily.com](https://zizifamily.com) · 💬 [Discord](https://zizifamily.com/discord) ·
+🗨️ [Discussions](https://github.com/zizifamily/zizi/discussions) · ☕ [Ko-fi](https://ko-fi.com/zizifamily) ·
+✉️ hello@zizifamily.com · License: GPL-3.0
+
+---
+
+## Pre vývojárov (po slovensky)
+
+### Zizi Core
 
 Rodinná pamäť pre Zizi: lokálna SQLite databáza s členmi rodiny, identitami a oprávneniami.
 Nezávisí od Hermes. `hermes_plugin/` je len tenký adaptér.

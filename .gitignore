@@ -3,3 +3,7 @@ __pycache__/
 *.pyc
 .venv/
 .claude/settings.local.json
+
+# web page help assistant build
+service/help/node_modules/
+service/help/.build/

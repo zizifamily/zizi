@@ -10,7 +10,7 @@
 <link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs">
 <link rel="alternate" hreflang="en" href="https://zizifamily.com/en">
 <meta property="og:title" content="Zizi – free, offline family knowledge assistant">
-<meta property="og:description" content="Zdarma. Offline. V soukromí, na vašem vlastním Macu.">
+<meta property="og:description" content="Rodinný život jednodušší, bezpečnější a víc propojený. A přitom soukromý.">
 <style>
   :root {
     --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb;
@@ -122,6 +122,26 @@
   .install ol { padding-left: 22px; margin: 0; } .install li { margin: 0 0 10px; color: var(--muted); } .install li b { color: var(--ink); }
   @media (max-width: 900px) { .need { grid-template-columns: 1fr 1fr; } .install { grid-template-columns: 1fr; } }
 
+  /* help assistant */
+  .helpbtn { position: fixed; right: 20px; bottom: 20px; z-index: 50; border: 0; border-radius: 999px; padding: 13px 18px;
+    background: var(--ink); color: var(--bg); font: 700 15px system-ui, sans-serif; cursor: pointer; box-shadow: 0 12px 30px -10px rgba(0,0,0,.45); }
+  .helpbox { position: fixed; right: 20px; bottom: 80px; z-index: 51; width: min(400px, calc(100vw - 24px)); height: min(560px, calc(100vh - 110px));
+    display: none; flex-direction: column; background: var(--paper); border: 1px solid var(--line); border-radius: 20px; overflow: hidden;
+    box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); }
+  .helpbox.open { display: flex; }
+  .helpbox header { position: static; display: flex; justify-content: space-between; align-items: center; padding: 14px 16px; background: var(--ink); color: var(--bg); font-weight: 700; }
+  .helpbox header button { background: none; border: 0; color: inherit; font-size: 22px; cursor: pointer; line-height: 1; }
+  .helplog { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+  .helplog .m { padding: 10px 13px; border-radius: 14px; max-width: 88%; line-height: 1.45; overflow-wrap: anywhere; }
+  .helplog .m p { margin: 0 0 6px; } .helplog .m p:last-child { margin: 0; } .helplog .m ol, .helplog .m ul { margin: 4px 0; padding-left: 20px; }
+  .helplog .m code { background: rgba(0,0,0,.07); padding: 1px 5px; border-radius: 6px; font-size: 13px; }
+  .helplog .you { align-self: flex-end; background: var(--accent); color: #fff; }
+  .helplog .bot { align-self: flex-start; background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .helplog .helpnote { font-size: 12.5px; color: var(--muted); text-align: center; }
+  .helpform { display: flex; gap: 8px; padding: 10px; border-top: 1px solid var(--line); }
+  .helpform textarea { flex: 1; resize: none; border: 1px solid var(--line); border-radius: 12px; padding: 9px 11px; font: 15px system-ui, sans-serif; height: 42px; }
+  .helpform button { border: 0; border-radius: 12px; padding: 0 14px; background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; }
+
   /* claude */
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
   .note { border-left: 5px solid var(--accent); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: 22px 24px; }
@@ -208,7 +228,7 @@
       <a href="#architektura">Jak funguje</a>
       <a href="#ako">Stáhnout</a>
       <a href="#claude">Vlastní úpravy</a>
-      <a href="#komunita" data-draft>Komunita</a>
+      <a href="#komunita">Komunita</a>
       <a href="#otazky">Otázky</a>
     </nav>
     <span class="langs"><a href="/" lang="sk" hreflang="sk">SK</a> <b>CZ</b> <a href="/en" lang="en" hreflang="en">EN</a></span>
@@ -232,7 +252,7 @@
       <div class="pills">
         <span class="pill">🔒 Všechno u vás doma</span>
         <span class="pill">🎁 Úplně zdarma</span>
-        <span class="pill">🗣️ 6 jazyků</span>
+        <span class="pill">🗣️ CZ · SK · EN</span>
         <span class="pill">🌡️ Home Assistant</span>
         <span class="pill">👨‍👩‍👧‍👦 Pro rodiče i děti</span>
       </div>
@@ -280,6 +300,17 @@
   </div>
 </section>
 
+<section id="hodnota">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Co získáte</div>
+      <h2>Rodinný život jednodušší, bezpečnější a víc propojený. A přitom soukromý.</h2>
+      <p class="muted">Informace, na kterých rodině záleží, jsou dnes rozházené v hlavách, mailech a aplikacích. Zizi je drží na jednom místě, u vás doma.</p>
+    </div>
+    <div class="grid"><div class="card"><div class="ico">🔐</div><h3>Vaše data zůstanou doma</h3><p>Školu dětí, kontakty, zdraví, kalendář ani to, co si rodina řekne, neposíláme nikam. Na internet jde Zizi jen s tím, co jí povolíte, například s hledáním na webu. Nikdo na vašich datech netrénuje ani je neprodává.</p></div><div class="card"><div class="ico">👨‍👩‍👧‍👦</div><h3>Co ví jeden, ví všichni</h3><p>„Kde je uzávěr vody?“, „Kdy má Ema zubaře?“, „Jaké číslo má trenér?“ Co naučíte Zizi, to ví celá rodina, i s fotkami a postupem krok za krokem.</p></div><div class="card"><div class="ico">🕐</div><h3>Nonstop, i bez internetu</h3><p>Běží 24 hodin denně na Macu doma a po restartu se sama zapne. Když vypadne internet, odpovídá dál: jazykový model, Wikipedie i krizová příručka jsou uložené doma.</p></div><div class="card"><div class="ico">📱</div><h3>Po ruce i na cestách</h3><p>Z telefonu se k ní dostanete odkudkoli. Spojení je šifrované až k vašemu Macu, nikdo po cestě ho nepřečte.</p></div><div class="card"><div class="ico">🧒</div><h3>Každý vidí, co má</h3><p>Rodiče vidí všechno, děti své. Soukromé věci dítěte sourozenci nevidí a to, co je jen pro rodiče, dětem Zizi neřekne.</p></div><div class="card"><div class="ico">🎁</div><h3>Bez předplatného</h3><p>Žádné měsíční poplatky, žádné účty v cloudu, žádné reklamy. Zizi je zdarma a patří vám.</p></div></div>
+  </div>
+</section>
+
 <section id="co-vie">
   <div class="wrap">
     <div class="center">
@@ -295,7 +326,7 @@
       <div class="card"><div class="ico">🆘</div><h3>Když jde o hodně</h3><p>Krizová příručka: výpadek proudu a vody, povodeň, požár, ukrytí, evakuace, zásoby na 72 hodin, rodinný plán a první pomoc.</p></div>
       <div class="card"><div class="ico">🩺</div><h3>Zdraví</h3><p>Odpovědi z ověřených zdravotnických zdrojů, s odkazem, odkud pocházejí. A vždy jasně řekne, kdy je potřeba volat lékaře nebo 112.</p></div>
       <div class="card"><div class="ico">📚</div><h3>Wikipedie i offline</h3><p>Celá Wikipedie ve vašem jazyce uložená doma. Děti se mohou ptát na cokoli, i když vypadne internet.</p></div>
-      <div class="card"><div class="ico">🗣️</div><h3>Mluví a poslouchá</h3><p>Diktování i hlasový rozhovor česky, slovensky, polsky, maďarsky, německy a anglicky. Každý člen rodiny může mít svůj jazyk.</p></div>
+      <div class="card"><div class="ico">🗣️</div><h3>Mluví a poslouchá</h3><p>Diktování i hlasový rozhovor česky, slovensky a anglicky. Každý člen rodiny může mít svůj jazyk.</p></div>
       <div class="card"><div class="ico">🧒</div><h3>Bezpečná pro děti</h3><p>Rodiče určí, od kolika let smí dítě hledat na internetu. Soukromé věci dítěte vidí rodiče, sourozenci ne.</p></div>
       <div class="card"><div class="ico">🔔</div><h3>Upozorní včas</h3><p>Připomínky do telefonu: zítřejší písemka, nová známka, kroužek, který začíná za hodinu.</p></div>
     </div>
@@ -433,12 +464,12 @@
   </div>
 </section>
 
-<section id="komunita" data-draft>
+<section id="komunita">
   <div class="wrap">
     <div class="center">
       <div class="eyebrow">Komunita</div>
       <h2>Rodiny, které si pomáhají</h2>
-      <p class="muted">Na fóru se můžete ptát, radit ostatním, ukázat, co jste si v Zizi upravili, a navrhnout, co by měla umět dál.
+      <p class="muted">Na našem Discordu se můžete ptát, radit ostatním, ukázat, co jste si v Zizi upravili, a navrhnout, co by měla umět dál.
         Nejlepší nápady přidáme do Zizi pro všechny.</p>
     </div>
     <div class="grid">
@@ -446,7 +477,7 @@
       <div class="card"><div class="ico">💡</div><h3>Nápady</h3><p>Co by vaší rodině pomohlo? Hlasujte pro nápady ostatních a sledujte, co chystáme.</p></div>
       <div class="card"><div class="ico">🛠️</div><h3>Vlastní úpravy</h3><p>Podělte se o změny, které vám udělal Claude. Z těch dobrých se mohou stát funkce pro všechny.</p></div>
     </div>
-    <p class="center" style="margin-top:30px"><a class="btn primary" href="FORUM_URL">Vstoupit do fóra</a></p>
+    <p class="center" style="margin-top:30px"><a class="btn primary" href="/discord">Přidat se na Discord</a> <a class="btn ghost" href="https://github.com/zizifamily/zizi/discussions">Diskuze na GitHubu</a></p>
   </div>
 </section>
 
@@ -482,14 +513,74 @@
 
 <footer>
   <div class="wrap">
-    <span>© 2026 Zizi · Rodinná asistentka, která bydlí u vás doma</span>
-    <span><a href="#komunita" data-draft>Fórum</a><b data-draft> · </b><a href="#podporte">Podpořit</a> · <a href="mailto:hello@zizifamily.com">Kontakt</a></span>
+    <span>© 2026 Zizi · Rodinný život jednodušší, bezpečnější a víc propojený. A přitom soukromý.</span>
+    <span><a href="/discord">Discord</a><b> · </b><a href="#podporte">Podpořit</a> · <a href="mailto:hello@zizifamily.com">Kontakt</a></span>
   </div>
 </footer>
 <script>
 document.querySelectorAll(".cmdbox button").forEach((b) => b.addEventListener("click", () => {
   navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => { const t = b.textContent; b.textContent = b.dataset.done; setTimeout(() => b.textContent = t, 1500); });
 }));
+</script>
+<script>
+(() => {
+  const T = {"btn": "💬 Pomoc se Zizi", "title": "Pomocník Zizi", "hello": "Ahoj! Pomůžu s instalací, nastavením, používáním i úpravami Zizi. Na co se chcete zeptat?", "note": "Otázky posíláme ke zpracování Claude od Anthropic a neukládáme je. Nepište sem hesla ani osobní údaje. Odpovědi se mohou mýlit; při potížích jsme na Discordu.", "ph": "Napište otázku…", "send": "Poslat", "wait": "Přemýšlím…", "busy": "Moc otázek najednou, zkuste to za chvíli.", "fail": "Pomocník je teď nedostupný. Zkuste Discord nebo hello@zizifamily.com.", "off": "Pomocník se ještě připravuje. Zatím se ptejte na Discordu.", "refusal": "Na tohle neodpovím. Zeptejte se mě na něco o Zizi.", "full": "Rozhovor je už dlouhý. Obnovte stránku a začněte nový."};
+  const box = document.createElement("div");
+  box.className = "helpbox"; box.setAttribute("role", "dialog"); box.setAttribute("aria-label", T.title);
+  box.innerHTML = `<header><span>${T.title}</span><button type="button" aria-label="×">×</button></header>
+    <div class="helplog" aria-live="polite"><div class="m bot"></div><div class="helpnote"></div></div>
+    <form class="helpform"><textarea rows="1" maxlength="2000"></textarea><button type="submit"></button></form>`;
+  const btn = document.createElement("button");
+  btn.className = "helpbtn"; btn.type = "button"; btn.textContent = T.btn;
+  document.body.append(box, btn);
+  const log = box.querySelector(".helplog"), form = box.querySelector("form"), input = form.querySelector("textarea");
+  log.querySelector(".bot").textContent = T.hello; log.querySelector(".helpnote").textContent = T.note;
+  input.placeholder = T.ph; form.querySelector("button").textContent = T.send;
+  const history = [];
+  const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const inline = (s) => {
+    const codes = [];
+    return esc(s).replace(/`([^`]+)`/g, (_, c) => `\u0000${codes.push(c) - 1}\u0000`)
+    .replace(/\*\*([^*]+)\*\*/g, "<b>$1</b>")
+    .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>')
+    .replace(/(^|[\s(])(https?:\/\/[^\s<)]+)/g, '$1<a href="$2" target="_blank" rel="noopener">$2</a>')
+    .replace(/\u0000(\d+)\u0000/g, (_, i) => `<code>${codes[i]}</code>`);
+  };
+  const md = (text) => {
+    let html = "", list = null;
+    for (const line of text.split("\n")) {
+      const item = line.match(/^\s*(\d+\.|[-*•])\s+(.*)$/);
+      const kind = item ? (/\d/.test(item[1]) ? "ol" : "ul") : null;
+      if (list && kind !== list) { html += `</${list}>`; list = null; }
+      if (item) { if (!list) { html += `<${kind}>`; list = kind; } html += `<li>${inline(item[2])}</li>`; }
+      else if (line.trim()) html += `<p>${inline(line.replace(/^#+\s*/, ""))}</p>`;
+    }
+    return list ? html + `</${list}>` : html;
+  };
+  const add = (cls, text, rich) => {
+    const m = document.createElement("div"); m.className = "m " + cls;
+    if (rich) m.innerHTML = md(text); else m.textContent = text;
+    log.insertBefore(m, log.querySelector(".helpnote")); log.scrollTop = log.scrollHeight; return m;
+  };
+  btn.onclick = () => { box.classList.toggle("open"); if (box.classList.contains("open")) input.focus(); };
+  box.querySelector("header button").onclick = () => box.classList.remove("open");
+  input.addEventListener("keydown", (e) => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); form.requestSubmit(); } });
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const q = input.value.trim(); if (!q || form.dataset.busy) return;
+    if (history.length >= 19) { add("bot", T.full); return; }
+    input.value = ""; add("you", q); history.push({ role: "user", content: q });
+    const waiting = add("bot", T.wait); form.dataset.busy = "1";
+    try {
+      const r = await fetch("/api/help", { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ messages: history }) });
+      const data = await r.json().catch(() => ({}));
+      if (data.answer) { waiting.innerHTML = md(data.answer); history.push({ role: "assistant", content: data.answer }); return; }
+      waiting.textContent = T[{ busy: "busy", off: "off", refusal: "refusal" }[data.error] || "fail"];
+    } catch { waiting.textContent = T.fail; }
+    finally { delete form.dataset.busy; if (history.length % 2) history.pop(); log.scrollTop = log.scrollHeight; }
+  };
+})();
 </script>
 </body>
 </html>
