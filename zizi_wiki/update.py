@@ -26,8 +26,23 @@ from .library import CURRENT, WIKI_DIR
 
 ZIM = "https://download.kiwix.org/zim/"
 BASE = ZIM + "wikipedia/"
-LANGS = ("sk", "en")
-FLAVOUR = "maxi"           # with pictures
+CHOICE = "choice.json"     # what the family picked at installation (zizi_wiki.update --choose)
+DEFAULT_CHOICE = {"wikipedia": {"sk": "maxi", "en": "maxi"}, "packs": []}
+FLAVOURS = ("maxi", "nopic", "mini")   # with pictures, text only, first paragraphs only
+# Expert collections the installer offers, by pack: (Kiwix directory, file name without the date).
+PACKS = {
+    "health": [("other", "mdwiki_en_all"), ("other", "wikem_en_all_maxi"), ("zimit", "medlineplus.gov_en_all"),
+               ("other", "zimgit-medicine_en"), ("zimit", "wwwnc.cdc.gov_en_all"),
+               ("other", "zimgit-post-disaster_en"), ("other", "appropedia_en_all_maxi"),
+               ("other", "energypedia_en_all_maxi"), ("other", "zimgit-food-preparation_en"),
+               ("other", "zimgit-knots_en"), ("stack_exchange", "outdoors.stackexchange.com_en_all")],
+    "home": [("ifixit", "ifixit_en_all"), ("stack_exchange", "diy.stackexchange.com_en_all"),
+             ("stack_exchange", "electronics.stackexchange.com_en_all"),
+             ("stack_exchange", "mechanics.stackexchange.com_en_all"),
+             ("stack_exchange", "gardening.stackexchange.com_en_all"), ("other", "gardenology.org_en_all"),
+             ("stack_exchange", "cooking.stackexchange.com_en_all"),
+             ("stack_exchange", "homebrew.stackexchange.com_en_all")],
+}
 SPARE_BYTES = 20 * 1024**3  # keep this much free on top of the new file
 
 log = logging.getLogger("zizi_wiki.update")
@@ -38,10 +53,28 @@ def _get(url: str, timeout: int = 60) -> bytes:
         return resp.read()
 
 
-def latest(listing: str, lang: str) -> str | None:
+def latest(listing: str, lang: str, flavour: str = "maxi") -> str | None:
     """Newest file name for *lang* in the Kiwix directory listing (names end in YYYY-MM)."""
-    names = set(re.findall(rf"wikipedia_{lang}_all_{FLAVOUR}_\d{{4}}-\d{{2}}\.zim(?=[\"<])", listing))
+    names = set(re.findall(rf"wikipedia_{lang}_all_{flavour}_\d{{4}}-\d{{2}}\.zim(?=[\"<])", listing))
     return max(names, default=None)
+
+
+def chosen(wiki_dir: Path) -> dict:
+    """{"wikipedia": {lang: flavour}, "packs": [...]}: the family's choice, or Slovak and English with pictures."""
+    path = wiki_dir / CHOICE
+    return json.loads(path.read_text()) if path.exists() else DEFAULT_CHOICE
+
+
+def choose(wiki_dir: Path, wikipedia: dict[str, str], packs: list[str]) -> dict:
+    """Save the family's choice; unknown sizes and packs are refused."""
+    bad = [f for f in wikipedia.values() if f not in FLAVOURS] + [p for p in packs if p not in PACKS]
+    bad += [lang for lang in wikipedia if not re.fullmatch(r"[a-z]{2,3}", lang)]
+    if bad:
+        raise ValueError(f"unknown choice: {bad}")
+    choice = {"wikipedia": wikipedia, "packs": packs}
+    wiki_dir.mkdir(parents=True, exist_ok=True)
+    (wiki_dir / CHOICE).write_text(json.dumps(choice, indent=1) + "\n")
+    return choice
 
 
 def current(wiki_dir: Path) -> dict[str, str]:
@@ -88,8 +121,8 @@ def download(name: str, wiki_dir: Path, base: str = BASE) -> Path:
 def adopt_local(wiki_dir: Path) -> dict[str, str]:
     """Register finished downloads nobody pointed current.json at yet (first install)."""
     files = current(wiki_dir)
-    for lang in LANGS:
-        local = sorted(p.name for p in wiki_dir.glob(f"wikipedia_{lang}_all_{FLAVOUR}_*.zim"))
+    for lang, flavour in chosen(wiki_dir)["wikipedia"].items():
+        local = sorted(p.name for p in wiki_dir.glob(f"wikipedia_{lang}_all_{flavour}_*.zim"))
         if local and lang not in files:
             files[lang] = local[-1]
     _set_current(wiki_dir, files)
@@ -140,8 +173,33 @@ def update_collections(directory: Path = COLLECTIONS_DIR, check_only: bool = Fal
             log.warning("%s: aktualizácia zlyhala: %s", stem, exc)
 
 
+def fetch_packs(packs: list[str], directory: Path = COLLECTIONS_DIR, check_only: bool = False, get=None) -> None:
+    """Download the newest release of each chosen pack's collections that is not here yet."""
+    get = get or (lambda url: _get(url).decode())
+    listings: dict[str, str] = {}
+    have = {found.group(1) for path in directory.glob("*.zim") if (found := _DATED.match(path.name))} \
+        if directory.exists() else set()
+    for folder, stem in [item for pack in packs for item in PACKS.get(pack, [])]:
+        if stem in have:
+            continue
+        try:
+            if folder not in listings:
+                listings[folder] = get(f"{ZIM}{folder}/")
+            newest = max(re.findall(rf"{re.escape(stem)}_\d{{4}}-\d{{2}}\.zim(?=[\"<])", listings[folder]), default=None)
+            if not newest:
+                log.warning("%s: na Kiwixe sa nenašla", stem)
+                continue
+            log.info("%s: sťahujem %s", stem, newest)
+            if not check_only:
+                directory.mkdir(parents=True, exist_ok=True)
+                download(newest, directory, f"{ZIM}{folder}/")
+        except Exception as exc:  # noqa: BLE001 - the other collections still come
+            log.warning("%s: stiahnutie zlyhalo: %s", stem, exc)
+
+
 def update(wiki_dir: Path = WIKI_DIR, check_only: bool = False) -> None:
     # A 120 GB download can outlast the night: never let two runs append to the same file.
+    wiki_dir.mkdir(parents=True, exist_ok=True)
     with (wiki_dir / ".update.lock").open("w") as lock:
         try:
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
@@ -149,15 +207,18 @@ def update(wiki_dir: Path = WIKI_DIR, check_only: bool = False) -> None:
             log.info("iná aktualizácia ešte beží")
             return
         _update(wiki_dir, check_only)
+        fetch_packs(chosen(wiki_dir).get("packs", []), check_only=check_only)
         update_collections(check_only=check_only)
 
 
 def _update(wiki_dir: Path, check_only: bool) -> None:
     files = adopt_local(wiki_dir)
     listing = _get(BASE).decode()
-    for lang in LANGS:
-        newest, have = latest(listing, lang), files.get(lang)
-        if not newest or (have and newest <= have):
+    for lang, flavour in chosen(wiki_dir)["wikipedia"].items():
+        newest, have = latest(listing, lang, flavour), files.get(lang)
+        # Another size than before (the family chose again) is replaced even when it is older.
+        same = bool(have) and have.rsplit("_", 1)[0] == newest.rsplit("_", 1)[0] if newest else True
+        if not newest or (same and newest <= have):
             log.info("%s: aktuálne (%s)", lang, have)
             continue
         log.info("%s: novšia verzia %s (máme %s)", lang, newest, have)
@@ -173,8 +234,14 @@ def _update(wiki_dir: Path, check_only: bool) -> None:
 def main(argv: list[str] | None = None) -> None:
     parser = argparse.ArgumentParser(prog="zizi_wiki.update")
     parser.add_argument("--check", action="store_true")
+    parser.add_argument("--choose", metavar="LANG:SIZE", nargs="*",
+                        help="save the family's choice, e.g. --choose sk:maxi en:nopic --packs health")
+    parser.add_argument("--packs", nargs="*", default=[], choices=sorted(PACKS))
     args = parser.parse_args(argv)
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(message)s")
+    if args.choose is not None:
+        print(json.dumps(choose(WIKI_DIR, dict(item.split(":", 1) for item in args.choose), args.packs)))
+        return
     update(check_only=args.check)
 
 

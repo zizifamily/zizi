@@ -8,6 +8,7 @@
 <link rel="icon" href="/icon.svg" type="image/svg+xml">
 <link rel="alternate" hreflang="sk" href="https://zizifamily.com/">
 <link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs">
+<link rel="alternate" hreflang="en" href="https://zizifamily.com/en">
 <meta property="og:title" content="Zizi – free, offline family knowledge assistant">
 <meta property="og:description" content="Zadarmo. Offline. Súkromne, na vašom vlastnom Macu.">
 <style>
@@ -108,6 +109,19 @@
     border-radius: 50%; background: var(--ink); color: var(--bg); font-weight: 800; margin-bottom: 12px; }
   .steps { padding: 0; margin: 0; }
 
+  /* download */
+  .need { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0; }
+  .need div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 15px; color: var(--muted); }
+  .need b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
+  .cmdbox { display: flex; gap: 10px; align-items: center; background: #221a16; color: #f6eee6; border-radius: var(--radius);
+    padding: 16px 18px; margin: 14px 0 8px; font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cmdbox code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .cmdbox button { border: 0; border-radius: 10px; padding: 8px 14px; font: 600 14px system-ui, sans-serif; cursor: pointer;
+    background: var(--accent); color: #fff; }
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-top: 34px; }
+  .install ol { padding-left: 22px; margin: 0; } .install li { margin: 0 0 10px; color: var(--muted); } .install li b { color: var(--ink); }
+  @media (max-width: 900px) { .need { grid-template-columns: 1fr 1fr; } .install { grid-template-columns: 1fr; } }
+
   /* claude */
   .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
   .note { border-left: 5px solid var(--accent); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: 22px 24px; }
@@ -192,12 +206,12 @@
       <a href="#preco">Prečo Zizi</a>
       <a href="#co-vie">Čo vie</a>
       <a href="#architektura">Ako funguje</a>
-      <a href="#ako">Ako začať</a>
+      <a href="#ako">Stiahnuť</a>
       <a href="#claude">Vlastné úpravy</a>
       <a href="#komunita" data-draft>Komunita</a>
       <a href="#otazky">Otázky</a>
     </nav>
-    <span class="langs"><b>SK</b> <a href="/cs" lang="cs" hreflang="cs">CZ</a></span>
+    <span class="langs"><b>SK</b> <a href="/cs" lang="cs" hreflang="cs">CZ</a> <a href="/en" lang="en" hreflang="en">EN</a></span>
     <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Podporiť ♥</a>
   </div>
 </header>
@@ -378,15 +392,18 @@
 <section id="ako">
   <div class="wrap">
     <div class="center">
-      <div class="eyebrow">Ako začať</div>
-      <h2>Tri kroky k Zizi</h2>
+      <div class="eyebrow">Stiahnuť a nainštalovať</div>
+      <h2>Zizi doma za jedno popoludnie</h2>
+      <p class="muted">Inštalácia je jeden príkaz. Zvyšok spraví Zizi sama, vy len odpoviete na pár otázok. Je to <strong>beta</strong>: ak sa niečo zasekne, napíšte nám, radi pomôžeme.</p>
     </div>
-    <ol class="steps">
-      <li><h3>Mac, ktorý ostane doma</h3><p class="muted">Mac mini s čipom Apple a 64 GB pamäte, aby sa doňho zmestil šikovný jazykový model. Beží potichu a míňa málo elektriny.</p></li>
-      <li><h3>Stiahnete a nastavíte</h3><p class="muted">Pri prvom spustení vyberiete jazyk, krajinu, členov rodiny, školu v EduPage a Wikipédiu vo svojom jazyku.</p></li>
-      <li><h3>Spárujete telefóny</h3><p class="muted">Každý člen rodiny dostane krátky kód od rodiča. Zizi si potom pridá na plochu ako appku.</p></li>
-    </ol>
-    <p class="center muted" style="margin-top:30px">Stiahnutie pripravujeme. Nechcete si to robiť sami? Radi pomôžeme s inštaláciou.</p>
+    <div class="need"><div><b>Mac s čipom Apple</b>M1 alebo novší, ideálne Mac mini, ktorý ostane doma</div><div><b>64 GB pamäte</b>aby sa zmestil šikovný jazykový model</div><div><b>60 GB na disku</b>a viac, ak chcete Wikipédiu s obrázkami</div><div><b>macOS 15+</b>a pri inštalácii internet a heslo správcu Macu</div></div>
+    <p>Otvorte aplikáciu <b>Terminál</b> (Spotlight ⌘ medzerník → „Terminál“), vložte tento riadok a stlačte Enter:</p>
+    <div class="cmdbox"><code>curl -fsSL https://zizifamily.com/install.sh | bash</code><button type="button" data-done="Skopírované ✓">Kopírovať</button></div>
+    <div class="install">
+      <div><h3>Čo sa bude diať</h3><ol><li><b>Kontrola Macu.</b> Ak niečo chýba, Zizi povie čo, ešte kým čokoľvek stiahne.</li><li><b>Otázky na začiatku.</b> V akých jazykoch chcete <b>Wikipédiu</b> (slovenská, česká, anglická; s obrázkami alebo bez) a odborné zbierky o zdraví a krízových situáciách. Potom jazyky <b>hlasu</b>: rozpoznávanie reči a hlas, ktorým Zizi odpovedá.</li><li><b>Stiahnutie a nastavenie.</b> Zizi, agent Hermes, Ollama, hlas. Raz sa Mac spýta na heslo správcu, aby Zizi bežala stále, aj po reštarte.</li><li><b>Jazykové modely.</b> Asi 39 GB, preto to trvá zhruba hodinu. Wikipédia sa sťahuje potom na pozadí; Zizi môžete medzitým používať.</li><li><b>Prerušené? Nevadí.</b> Stačí príkaz spustiť znova, pokračuje tam, kde skončil.</li></ol></div>
+      <div><h3>Potom v prehliadači</h3><ol><li><b>Založte rodinu.</b> Na konci sa sama otvorí Zizi s jednorazovým kódom. Vyberiete jazyk, zadáte svoje meno a krajinu.</li><li><b>Pridajte členov rodiny.</b> V Nastaveniach: deti, partner, dátumy narodenia. Deti dostanú len to, čo im dovolíte.</li><li><b>Spárujte telefóny.</b> Každý dostane krátky kód. Na telefóne si Zizi pridáte na plochu ako appku.</li><li><b>Pridajte, čo chcete.</b> EduPage, termostaty cez Home Assistant, prístup mimo domu, vlastný Claude na úpravy. Všetko v Nastaveniach.</li></ol></div>
+    </div>
+    <p class="center muted" style="margin-top:30px">Kód je otvorený na <a href="https://github.com/zizifamily/zizi">GitHube</a> (licencia GPL-3), presne to, čo inštalátor robí, si môžete prečítať v <a href="https://github.com/zizifamily/zizi/blob/main/install.sh">install.sh</a>. Nechcete si to robiť sami? Napíšte na <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</p>
   </div>
 </section>
 
@@ -469,5 +486,10 @@
     <span><a href="#komunita" data-draft>Fórum</a><b data-draft> · </b><a href="#podporte">Podporiť</a> · <a href="mailto:hello@zizifamily.com">Kontakt</a></span>
   </div>
 </footer>
+<script>
+document.querySelectorAll(".cmdbox button").forEach((b) => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => { const t = b.textContent; b.textContent = b.dataset.done; setTimeout(() => b.textContent = t, 1500); });
+}));
+</script>
 </body>
 </html>
