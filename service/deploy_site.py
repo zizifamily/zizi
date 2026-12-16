@@ -66,7 +66,9 @@ export default {
       url.hostname = "zizifamily.com";
       return Response.redirect(url.toString(), 301);
     }
-    const path = { "/": "/index.html", "/cs": "/cs.html", "/cs/": "/cs.html" }[url.pathname] || url.pathname;
+    if (url.pathname === "/install.sh")
+      return Response.redirect("https://raw.githubusercontent.com/zizifamily/zizi/main/install.sh", 302);
+    const path = { "/": "/index.html", "/cs": "/cs.html", "/cs/": "/cs.html", "/en": "/en.html", "/en/": "/en.html" }[url.pathname] || url.pathname;
     const file = FILES[path];
     if (!file) return Response.redirect("https://zizifamily.com/", 302);
     return new Response(bytes(file.body), { headers: {
