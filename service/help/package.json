@@ -1,8 +1,0 @@
-{
-  "name": "zizi-web-help",
-  "private": true,
-  "type": "module",
-  "description": "The help assistant built into the zizifamily.com Worker (bundled by service/deploy_site.py)",
-  "dependencies": { "@anthropic-ai/sdk": "1.21.0" },
-  "devDependencies": { "esbuild": "0.28.2" }
-}
