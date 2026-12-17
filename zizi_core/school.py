@@ -50,7 +50,13 @@ def _plain(text: str) -> str:
     return (text or "").lower().translate(_DEACCENT)
 
 
+# "rodičovská kontrola" on a phone is not "rodičovské združenie" at school.
+_NOT_SCHOOL_RE = re.compile(r"rodicovsk\w*\s+(kontrol|zamk|zamok|ochran|dohlad|filtr|obmedzen|nastaven|pravomoc|ucet|uct)\w*"
+                            r"|family\s*link|screen\s*time|cas\w* pred obrazovkou")
+
+
 def is_school_news_question(plain_text: str) -> bool:
+    plain_text = _NOT_SCHOOL_RE.sub(" ", plain_text)
     return any(trigger in plain_text for trigger in _TRIGGERS)
 
 
