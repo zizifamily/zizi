@@ -22,9 +22,9 @@ SECTIONS: list[tuple[tuple[str, ...], str]] = [
     (("telefon", "mobil", "zariaden", "sparov", "parov", "nainstal", "instal", "stiahn", "pridat", "iphone", "android",
       "tablet", "pocitac", "notebook", "plochu", "odkaz", "link", "adres", "prihlas", "appk", "aplikac", "webov"),
      "Nové zariadenie (telefón, tablet, počítač): Zizi je webová aplikácia, nie je v App Store ani Google Play a "
-     "nepotrebuje Apple ID ani účet. Postup pre rodiča: 1) V Zizi otvor Nastavenia → Zariadenia → „+ Zariadenie“, "
+     "nepotrebuje Apple ID ani účet. Postup pre rodiča: 1) V Zizi otvor Nastavenia → Zariadenia → „Pridať zariadenie“, "
      "vyber, pre koho je, a dostaneš krátky kód (platí pár minút a iba raz). 2) Na novom telefóne otvor v prehliadači "
-     "(Safari na iPhone, Chrome na Androide) adresu Zizi{address} a zadaj kód. 3) Telefón ostane spárovaný natrvalo; "
+     "(Safari na iPhone, Chrome na Androide) adresu Zizi{address} a zadaj kód. Adresa je aj navrchu Nastavení, dá sa skopírovať alebo poslať. 3) Telefón ostane spárovaný natrvalo; "
      "na iPhone cez Zdieľať → Pridať na plochu, na Androide cez menu ⋮ → Pridať na plochu bude Zizi ako appka. "
      "Spoločné zariadenie (reproduktor v izbe) označ pri párovaní ako spoločné, uvidí len zdieľané veci. "
      "Kód vytvára iba rodič."),

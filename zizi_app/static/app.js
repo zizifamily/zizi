@@ -1473,6 +1473,27 @@ function updateRows(u) {
   return rows;
 }
 
+// The address the family opens Zizi at, on top of Settings so a parent can read it out or send it.
+function renderAddress(a) {
+  const url = a.address ? `https://${a.address}` : location.origin;
+  const copy = el("button", { type: "button", className: "chip", textContent: t("settings.address.copy") });
+  copy.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); $("settings-status").textContent = t("settings.address.copied"); }
+    catch { getSelection().selectAllChildren(link); }
+  });
+  const actions = [copy];
+  if (navigator.share) {
+    const share = el("button", { type: "button", className: "chip quiet", textContent: t("settings.address.share") });
+    share.addEventListener("click", () => navigator.share({ title: "Zizi", url }).catch(() => {}));
+    actions.push(share);
+  }
+  const link = el("a", { href: url, className: "address-url", textContent: url.replace(/^https:\/\//, ""), target: "_blank", rel: "noopener" });
+  $("s-address").replaceChildren(
+    el("small", { textContent: t("settings.address.title") }), link,
+    el("div", { className: "address-actions" }, ...actions),
+    el("p", { className: "hint", textContent: t("settings.address.hint") }));
+}
+
 function renderAccess(a) {
   const text = !a.zizifamily ? "access.ownDomain" : !a.outside ? "access.off" : a.connected ? "access.on" : "access.relayDown";
   $("s-access").textContent = t(text);
@@ -1590,6 +1611,7 @@ async function loadSettings() {
   renderEdupage(data.edupage);
   $("s-home").value = data.home;
   renderAccess(data.access);
+  renderAddress(data.access);
   renderHolidays(data.holidays);
   renderBackup(data.backup);
   loadHass();
