@@ -66,7 +66,7 @@ class ShareTest(unittest.TestCase):
         self.assertTrue(self.check("NAME = 'Filipko'"))
         self.assertTrue(self.check("call('0903 111 222')"))
         self.assertTrue(self.check("TOWN = 'Malinovo'"))
-        self.assertTrue(self.check("TOKEN = 'tajne-heslo-123'"))
+        self.assertTrue(self.check("zapis('tajne-heslo-123')"))
         self.assertTrue(self.check("HOST = '192.168.1.20'"))
         self.assertTrue(self.check("MAIL = 'mama@gmail.com'"))
         self.assertEqual(self.check("DAY = '2026-12-17'  # hello@zizifamily.com"), [])
