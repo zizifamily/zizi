@@ -5,6 +5,7 @@ Zizi names only these numbers; a model left to itself mixes countries up.
 
 from __future__ import annotations
 
+import re
 import sqlite3
 
 from . import holidays, locale, settings
@@ -43,3 +44,46 @@ def line(conn: sqlite3.Connection) -> str:
 def ambulance(conn: sqlite3.Connection) -> str:
     """"155 alebo 112": what to call when it is serious."""
     return _entry(conn)[2]
+
+
+# ---------- something is happening right now ----------
+# Whole words only: "chorí" (ill) and "horizont" must not set off a fire alarm.
+_FIRE_RE = re.compile(r"\b(hori|horia|horim|horis|horiac\w*|poziar\w*|dymi|dymia|fire|burning)\b")
+# A weaker word: "ako zapáliť oheň v krbe?" is not a fire.
+_FLAME_RE = re.compile(r"\b(ohen|ohna|ohnom|plamen\w*)\b")
+_CALM_RE = re.compile(r"\b(kde|ako|krb\w*|taborak\w*|gril\w*|sviec\w*|zapal\w*)\b")
+# "celá horí" is a fever, not a fire.
+_FEVER_RE = re.compile(r"\b(teplot\w*|horuck\w*|celo|cela je|chor\w*|liek\w*|zimnic\w*)\b")
+_GAS_RE = re.compile(r"\b(smrdi|citit|cit|unika|unik\w*|vonia)\b.*\bplyn\w*|\bplyn\w*\b.*\b(smrdi|unika|unik\w*|citit)\b"
+                     r"|\bgas (leak|smell)")
+
+
+def _fire_numbers(conn: sqlite3.Connection) -> str:
+    return "150 alebo 112" if country(conn) in ("SK", "CZ") else ambulance(conn)
+
+
+def is_fire(plain: str) -> bool:
+    """Someone reports a fire (lower-cased text without diacritics)."""
+    if _FEVER_RE.search(plain):
+        return False
+    return bool(_FIRE_RE.search(plain) or (_FLAME_RE.search(plain) and not _CALM_RE.search(plain)))
+
+
+def urgent(conn: sqlite3.Connection, plain: str) -> list[str]:
+    """Context put FIRST when someone reports a fire or a gas leak right now."""
+    fire, gas = is_fire(plain), bool(_GAS_RE.search(plain))
+    if not (fire or gas):
+        return []
+    rule = ("TIESEŇ – človek hlási, že sa to deje TERAZ. Odpovedz okamžite, bez pozdravu, bez otázky „ako sa máš“, "
+            "bez starých poznámok a bez otázky, či to myslí vážne. Krátke očíslované kroky, najdôležitejšie prvé:")
+    if fire:
+        steps = (f"1) Všetci von z domu, nikto sa nevracia po veci. 2) Volaj hasičov: {_fire_numbers(conn)}. "
+                 "3) IBA ak je oheň malý (kôš, hrniec) a máš za sebou voľný únik: hasiaci prístroj – povedz PRESNE, "
+                 "kde ho rodina má podľa Trénera nižšie. Horiaci olej nikdy nehas vodou, prikry ho pokrievkou. "
+                 "4) Ak to ide bezpečne, vypni hlavný istič (miesto podľa Trénera). 5) Zatvor za sebou dvere, "
+                 "pri dyme choď pri zemi.")
+    else:
+        steps = ("1) Nezapínaj ani nevypínaj svetlá a spotrebiče, nepoužívaj oheň ani zvonček. 2) Otvor okná a dvere. "
+                 "3) Ak to ide bezpečne, zatvor hlavný uzáver plynu (miesto podľa Trénera nižšie). 4) Všetci von. "
+                 f"5) Volaj zvonku {_fire_numbers(conn)}.")
+    return [rule, steps, "Na konci jednou vetou: „Si v bezpečí? Napíš mi, čo sa deje.“"]

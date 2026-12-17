@@ -615,7 +615,8 @@ class ZiziMemoryProvider(MemoryProvider):
             # The facts are in the family's own words; Zizi's checks below read Slovak.
             query = zizi_core.understand.routing_text(query, zizi_core.locale.member_lang(conn, who.member_id))
             self._last_count = len(facts)
-            lines = [zizi_core.family.now_line(datetime.now()), *zizi_core.dates.lines(query, date.today()),
+            urgent = zizi_core.emergency.urgent(conn, query.lower().translate(_DEACCENT))
+            lines = [*urgent, zizi_core.family.now_line(datetime.now()), *zizi_core.dates.lines(query, date.today()),
                      f"Hovorí: {who.label}.", zizi_core.family.roster(conn, date.today()),
                      *zizi_core.family.named_lines(conn, query)]
             lines += zizi_core.contacts.lines(conn, query)
