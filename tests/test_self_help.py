@@ -24,6 +24,19 @@ class SelfHelpTest(unittest.TestCase):
         child = Identity(member_id=3, name="Filip", role="child", assurance="high")
         self.assertIn("rodič", self_help.lines("Ako si dám Zizi na tablet?", child)[-1])
 
+    def test_a_short_follow_up_keeps_the_guide(self):
+        earlier = ["Ako mám Filipovi dať Zizi na telefón?"]
+        for again in ("Skús ešte raz?", "A aký odkaz?"):
+            text = " ".join(self_help.lines(again, earlier=earlier))
+            self.assertIn("+ Zariadenie", text, again)
+            self.assertIn("hermes", text, again)   # the header forbids terminal and hermes advice
+
+    def test_a_new_topic_after_a_zizi_question_gets_nothing(self):
+        earlier = ["Ako mám Filipovi dať Zizi na telefón?"]
+        self.assertEqual(self_help.lines("Aké bude zajtra počasie v meste, kam ideme na výlet s celou rodinou a babkou?",
+                                         earlier=earlier), [])
+        self.assertEqual(self_help.lines("Skús ešte raz?"), [])
+
 
 if __name__ == "__main__":
     unittest.main()

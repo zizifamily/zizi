@@ -80,15 +80,24 @@ def address() -> str | None:
     return f"https://{name}" if name else None
 
 
-def lines(text: str, who: Identity | None = None) -> list[str]:
+_FOLLOW_UP_WORDS = 12
+
+
+def lines(text: str, who: Identity | None = None, earlier: list[str] | None = None) -> list[str]:
+    """`earlier`: the speaker's previous messages in this chat, newest last. A short follow-up
+    ("Skús ešte raz?", "A aký odkaz?") right after a question about Zizi keeps the guide."""
     plain = _plain(text)
     if not is_question(plain):
-        return []
+        before = next((_plain(m) for m in (earlier or [])[-2:][::-1] if is_question(_plain(m))), None)
+        if before is None or len(plain.split()) > _FOLLOW_UP_WORDS:
+            return []
+        plain = f"{before} {plain}"
     found = address()
     picked = [section.replace("{address}", f" ({found})" if found else "")
               for words, section in SECTIONS if any(w in plain for w in words)]
     head = ("Návod na Zizi (otázka je o tejto aplikácii; odpovedaj IBA podľa týchto riadkov, nič si nedomýšľaj "
-            f"– žiadne obchody s aplikáciami, účty ani porty; podrobnosti sú na {GUIDE}):")
+            f"– žiadne obchody s aplikáciami, účty, porty, príkazy v termináli, hermes ani profily; "
+            f"všetko sa robí v appke Zizi; podrobnosti sú na {GUIDE}):")
     if who is not None and who.role != "parent":
         picked.append("Hovorí dieťa: nastavenia a nové zariadenia robí rodič, nech ho poprosí.")
     return [head, *picked[:4]]

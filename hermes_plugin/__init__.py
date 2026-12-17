@@ -622,7 +622,10 @@ class ZiziMemoryProvider(MemoryProvider):
             lines += zizi_core.family_calendar.lines(conn, query, date.today())
             lines += zizi_core.holidays.lines(conn, date.today())
             lines += zizi_core.home_guide.lines(conn, who, query)
-            lines += zizi_core.self_help.lines(query, who)
+            # The current message may or may not be stored yet: leave it out either way.
+            earlier = [text for role, text in _recent_talk(self._session_id, limit=6)
+                       if role == "user" and text.strip() not in (query.strip(), self._original.strip())]
+            lines += zizi_core.self_help.lines(query, who, earlier)
             lines += zizi_core.policy.child_guidance(conn, who, date.today())
             if self._turn_note:
                 lines.append(self._turn_note)
