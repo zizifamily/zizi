@@ -29,7 +29,7 @@ from zizi_core.devices import APP_SOURCE, CODE_TTL, create_pairing_code, pair_de
 from zizi_core.paths import DATA
 import zizi_hass
 
-from . import chats, family_address, hermes, own_claude, home_api, home_teach, local, progress, push, settings_api, setup_api, tls, vision
+from . import chats, family_address, hermes, own_claude, home_api, home_teach, local, progress, push, settings_api, setup_api, tls, updates, vision
 from .common import COOKIE, body as _json, db as _db, device as _device, error as _error
 from .voice import Voice, VoiceError, speakable
 
@@ -692,6 +692,18 @@ async def _backup_nightly(app: web.Application) -> None:
         await asyncio.sleep(600)
 
 
+async def _updates_every_six_hours() -> None:
+    """Whether a newer Zizi is out, for Settings → System; updating is the parents' choice."""
+    while True:
+        try:
+            state = await asyncio.to_thread(updates.check)
+            if state["behind"]:
+                log.info("update available: %d changes", state["behind"])
+        except Exception as exc:   # offline: the next round tries again
+            log.warning("update check failed: %s", type(exc).__name__)
+        await asyncio.sleep(6 * 3600)
+
+
 async def _on_startup(app: web.Application) -> None:
     app["http"] = aiohttp.ClientSession()
     if app["sync_edupage"]:
@@ -705,6 +717,7 @@ async def _on_startup(app: web.Application) -> None:
             own_claude.keep_running(lambda: _db_connect(app["db_path"]), "", app["own_claude"]))
         app["holidays"] = asyncio.create_task(_holidays_monthly(app))
         app["backup"] = asyncio.create_task(_backup_nightly(app))
+        app["updates"] = asyncio.create_task(_updates_every_six_hours())
     # Load Whisper and Piper in the background: the server answers meanwhile.
     app["warm_up"] = asyncio.create_task(asyncio.to_thread(app["voice"].warm_up))
     if app["sync_edupage"]:   # the real app only: the voice-mode model ready in memory

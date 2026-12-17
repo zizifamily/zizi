@@ -1431,7 +1431,32 @@ function renderSystem(s) {
     el("div", { className: "row" }, el("span", { className: "grow", textContent: t("system.version") }), el("small", { textContent: s.version })),
     ...Object.entries(s.services).map(([key, up]) => el("div", { className: "row" },
       el("span", { className: `dot${up ? " on" : ""}` }), el("span", { className: "grow", textContent: names[key] || key }),
-      el("small", { textContent: t(up ? "system.up" : "system.down") }))));
+      el("small", { textContent: t(up ? "system.up" : "system.down") }))),
+    ...updateRows(s.update));
+}
+
+// Updates from GitHub: shown when a newer Zizi is out; a parent decides when to update.
+function updateRows(u) {
+  if (!u || u.error === "no-source") return [];
+  const state = u.behind ? t("update.available", { count: u.behind }) : u.error ? t("update.offline") : t("update.current");
+  const check = make("button", "chip quiet", t("update.check"));
+  check.addEventListener("click", () => settingsCall("/api/settings/update/check", {}, t("update.checked")));
+  const rows = [el("div", { className: "row" }, el("span", { className: "grow", textContent: state }), check)];
+  if (u.behind) {
+    rows.push(el("ul", { className: "hint" }, ...u.changes.map((c) => el("li", { textContent: c }))));
+    const go = make("button", "primary", t("update.apply"));
+    go.addEventListener("click", async () => {
+      if (!confirm(t("update.confirm"))) return;
+      go.disabled = true;
+      $("settings-status").textContent = t("update.running");
+      const res = await api("/api/settings/update/apply", { json: {} });
+      if (!res.ok) { $("settings-status").textContent = await errorText(res); go.disabled = false; return; }
+      $("settings-status").textContent = (await res.json()).message;
+      setTimeout(() => location.reload(), 20000);
+    });
+    rows.push(el("div", { className: "sheet-actions left" }, go));
+  }
+  return rows;
 }
 
 function renderAccess(a) {

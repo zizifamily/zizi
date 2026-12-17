@@ -24,7 +24,7 @@ from zizi_core import ZiziError, backup, contacts, credentials, holidays, llm, l
 from zizi_core.devices import revoke_device
 from zizi_core.paths import DATA
 
-from . import family_address, tls
+from . import family_address, tls, updates
 from .common import body, db, device, error
 
 log = logging.getLogger("zizi_app.settings")
@@ -135,7 +135,7 @@ async def overview(request: web.Request) -> web.Response:
         "access": {"address": tls.domain(), "zizifamily": family_address.family() is not None,
                    **family_address.STATE},
         "knowledge": await asyncio.to_thread(_knowledge),
-        "system": {"version": await asyncio.to_thread(_version),
+        "system": {"version": await asyncio.to_thread(_version), "update": dict(updates.STATE),
                    "services": await _services(request.app["http"])},
     })
 
@@ -229,6 +229,22 @@ async def own_claude_change(request: web.Request) -> web.Response:
         return error(400, str(exc))
     if action is own_claude.apply:
         request.app.loop.call_later(2, _restart_zizi)
+    return web.json_response({"ok": True, "message": done})
+
+
+async def update_check(request: web.Request) -> web.Response:
+    _parent(request)
+    return web.json_response({"ok": True, **await asyncio.to_thread(updates.check)})
+
+
+async def update_apply(request: web.Request) -> web.Response:
+    """Update Zizi from GitHub (tested first); Zizi restarts when it worked."""
+    _parent(request)
+    try:
+        done = await asyncio.to_thread(updates.apply)
+    except updates.UpdateError as exc:
+        return error(400, str(exc))
+    request.app.loop.call_later(2, _restart_zizi)
     return web.json_response({"ok": True, "message": done})
 
 
@@ -529,6 +545,8 @@ def register(app: web.Application) -> None:
     app.router.add_post("/api/settings/voice", save_voice)
     app.router.add_post("/api/settings/notify", save_notify)
     app.router.add_post("/api/settings/backup", save_backup)
+    app.router.add_post("/api/settings/update/check", update_check)
+    app.router.add_post("/api/settings/update/apply", update_apply)
     app.router.add_post("/api/settings/backup/now", backup_now)
     app.router.add_get("/api/settings/holidays/countries", holiday_countries)
     app.router.add_get("/api/settings/holidays/regions", holiday_regions)

@@ -394,5 +394,14 @@
   "backup.ok": "Last backup {date} at {time}. {count} backups on the disk.",
   "backup.error": "The last backup failed: {message}",
   "backup.waiting": "The first backup runs today after {hour}:00.",
-  "backup.done": "Backup done."
+  "backup.done": "Backup done.",
+
+  "update.available": "A new version of Zizi is available ({count} changes).",
+  "update.current": "Zizi is up to date.",
+  "update.offline": "Could not check for a new version (offline?).",
+  "update.check": "Check",
+  "update.checked": "Checked.",
+  "update.apply": "Update",
+  "update.confirm": "Update Zizi? It is tested first; if anything fails, Zizi stays as it is. Then it restarts for a moment.",
+  "update.running": "Updating and testing… this can take a few minutes."
 }
