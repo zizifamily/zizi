@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import sqlite3
 
-from zizi_core import documents, family_calendar, heating, knowledge, school, timetable, weather, wiki
+from zizi_core import documents, family_calendar, heating, knowledge, school, self_help, timetable, weather, wiki
 from zizi_core.memory import _DEACCENT
 
 THINKING = "Premýšľam…"
@@ -27,14 +27,14 @@ _LABELS = {
            "Hľadám v zdravotných príručkách…": "Hledám ve zdravotních příručkách…",
            "Hľadám v offline knižnici…": "Hledám v offline knihovně…",
            "Zisťujem teploty v izbách…": "Zjišťuji teploty v pokojích…", "Zisťujem počasie…": "Zjišťuji počasí…",
-           "Čítam Wikipédiu…": "Čtu Wikipedii…"},
+           "Čítam Wikipédiu…": "Čtu Wikipedii…", "Pozerám do návodu…": "Dívám se do návodu…"},
     "en": {"Premýšľam…": "Thinking…", "Pripravujem sa…": "Getting ready…", "Prezerám fotku…": "Looking at the photo…",
            "Prezerám fotky…": "Looking at the photos…", "Pozerám do EduPage…": "Checking EduPage…",
            "Pozerám rozvrh…": "Checking the timetable…", "Pozerám do kalendára…": "Checking the calendar…",
            "Hľadám v zdravotných príručkách…": "Searching the health guides…",
            "Hľadám v offline knižnici…": "Searching the offline library…",
            "Zisťujem teploty v izbách…": "Checking room temperatures…", "Zisťujem počasie…": "Checking the weather…",
-           "Čítam Wikipédiu…": "Reading Wikipedia…"},
+           "Čítam Wikipédiu…": "Reading Wikipedia…", "Pozerám do návodu…": "Checking the guide…"},
 }
 
 
@@ -54,6 +54,8 @@ def _steps(conn: sqlite3.Connection, text: str, photos: int) -> list[str]:
     out = []
     if photos:
         out.append("Prezerám fotku…" if photos == 1 else "Prezerám fotky…")
+    if self_help.is_question(plain):
+        out.append("Pozerám do návodu…")
     if school.is_school_news_question(plain):
         out.append("Pozerám do EduPage…")
     if timetable.is_school_question(plain):
