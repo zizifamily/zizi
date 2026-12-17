@@ -404,5 +404,14 @@
   "backup.ok": "Poslední záloha {date} v {time}. Na disku je {count} záloh.",
   "backup.error": "Poslední záloha se nepovedla: {message}",
   "backup.waiting": "První záloha bude dnes po {hour}:00.",
-  "backup.done": "Záloha je hotová."
+  "backup.done": "Záloha je hotová.",
+
+  "update.available": "Je k dispozici nová verze Zizi ({count} změn).",
+  "update.current": "Zizi je aktuální.",
+  "update.offline": "Novou verzi se nepodařilo ověřit (bez internetu?).",
+  "update.check": "Ověřit",
+  "update.checked": "Ověřeno.",
+  "update.apply": "Aktualizovat",
+  "update.confirm": "Aktualizovat Zizi? Nejdřív se otestuje; pokud něco nebude fungovat, Zizi zůstane, jak je. Pak se na chvíli restartuje.",
+  "update.running": "Aktualizuji a testuji… může to trvat několik minut."
 }
