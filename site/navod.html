@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="sk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návod – Zizi</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sk" href="https://zizifamily.com/navod">
+<link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs/navod">
+<link rel="alternate" hreflang="en" href="https://zizifamily.com/en/guide">
+<style>
+  :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  header, .page, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 8px; }
+  header a.home { display: flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+  header img { width: 32px; height: 32px; }
+  header nav a { margin-left: 12px; color: var(--muted); font-size: 15px; }
+  .page { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: start; margin-top: 16px; }
+  .toc { position: sticky; top: 16px; font-size: 15px; }
+  .toc b { display: block; margin-bottom: 6px; }
+  .toc a { display: block; padding: 4px 10px; border-radius: 10px; text-decoration: none; color: var(--muted); }
+  .toc a:hover { background: var(--paper); color: var(--ink); }
+  main { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 34px 38px; min-width: 0; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h2 { font-size: 25px; margin: 38px 0 10px; padding-top: 10px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  .lead { font-size: 19px; color: var(--muted); }
+  ul, ol { padding-left: 22px; } li { margin: 4px 0; }
+  code, .say { background: #f3e6d8; border-radius: 8px; padding: 1px 7px; font-size: 15px; }
+  .say { font-style: italic; }
+  pre { background: var(--deep); color: #fbe9dc; border-radius: 14px; padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+  .tip { background: #fdf0e4; border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+  .updated { color: var(--muted); font-size: 14px; margin-top: 28px; }
+  footer { color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
+  @media (max-width: 820px) { .page { grid-template-columns: 1fr; } .toc { position: static; }
+    .toc a { display: inline-block; } main { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<header><a class="home" href="/"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a></nav></header>
+<div class="page">
+<nav class="toc"><b>Obsah</b><a href="#instalacia">Inštalácia</a><a href="#zaciatok">Prvé kroky</a><a href="#pouzivanie">Každodenné používanie</a><a href="#pamat">Zapamätaj si</a><a href="#trener">Tréner</a><a href="#nastavenia">Nastavenia</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Vlastný Claude</a><a href="#upravy">Úpravy Zizi</a><a href="#komunita">Komunita</a><a href="#pomoc">Pomoc</a></nav>
+<main>
+<h1>Návod na používanie</h1>
+<p class="lead">Všetko podstatné o Zizi na jednom mieste: od inštalácie cez každodenné používanie až po vlastné úpravy a zdieľanie s komunitou.</p>
+
+<h2 id="instalacia">Inštalácia</h2>
+<p>Potrebujete Mac s čipom Apple (M1 alebo novší), ideálne Mac mini, ktorý ostane doma zapnutý, s 64 GB pamäte,
+aspoň 60 GB voľného miesta (viac pre Wikipédiu s obrázkami), macOS 15 alebo novší, internet a heslo správcu Macu.</p>
+<ol>
+  <li>Otvorte <b>Terminál</b> (⌘ medzerník → „Terminál“), vložte tento riadok a stlačte Enter:
+    <pre>curl -fsSL https://zizifamily.com/install.sh | bash</pre></li>
+  <li>Inštalátor skontroluje Mac a opýta sa na jazyky Wikipédie, odborné zbierky (zdravie, domácnosť) a jazyky hlasu.</li>
+  <li>Raz zadáte heslo správcu, aby Zizi bežala stále, aj po reštarte. Jazykové modely (asi 39 GB) sa sťahujú zhruba hodinu.</li>
+  <li>Na konci sa v prehliadači otvorí Zizi s jednorazovým kódom: zvolíte jazyk, zadáte svoje meno a krajinu.</li>
+</ol>
+<div class="tip">Prerušilo sa to? Spustite ten istý príkaz znova, pokračuje tam, kde skončil. Wikipédia sa sťahuje na pozadí a Zizi môžete medzitým používať.</div>
+
+<h2 id="zaciatok">Prvé kroky: rodina a telefóny</h2>
+<ol>
+  <li><b>Členovia rodiny:</b> Nastavenia → Rodina. Pridajte partnera a deti s dátumom narodenia. Podľa veku Zizi stráži, čo deti smú (napríklad internet).</li>
+  <li><b>Telefóny a počítače:</b> Nastavenia → Zariadenia → <b>+ Zariadenie</b> vytvorí krátky kód. Na novom zariadení otvorte adresu Zizi a zadajte kód. Platí len pár minút a iba raz; zariadenie potom ostane spárované natrvalo.</li>
+  <li><b>Ako appka:</b> na telefóne v prehliadači zvoľte „Pridať na plochu“. Zizi sa potom otvára ako bežná aplikácia.</li>
+  <li><b>Spoločné zariadenie</b> (napríklad reproduktor v izbe) pri párovaní označte ako spoločné: uvidí len zdieľané veci.</li>
+</ol>
+
+<h2 id="pouzivanie">Každodenné používanie</h2>
+<p>So Zizi sa rozprávate ako s človekom, písaním alebo hlasom. Rozumie po slovensky, česky aj anglicky a odpovedá v jazyku, ktorý má člen rodiny nastavený.</p>
+<ul>
+  <li><span class="say">Čo má Ema zajtra na úlohu?</span> – školské správy a rozvrh z EduPage</li>
+  <li><span class="say">Aké bude zajtra počasie?</span> – počasie pre vašu obec</li>
+  <li><span class="say">Dieťa má teplotu 39, čo mám robiť?</span> – overené zdravotné zdroje, vždy s radou, kedy volať lekára</li>
+  <li><span class="say">Koľko dní je do Vianoc?</span> – dátumy a výpočty robí presne, nie odhadom</li>
+  <li><b>Fotky:</b> ikonou 📷 pošlete až 6 fotiek. Rozvrh hodín z fotky Zizi sama uloží dieťaťu, ktoré je na nej.</li>
+</ul>
+
+<h2 id="pamat">Zapamätaj si: rodinná pamäť</h2>
+<p>Zizi si pamätá len to, o čo ju požiadate, a len tu doma.</p>
+<ul>
+  <li><span class="say">Zapamätaj si, že Ema nesmie jesť orechy.</span> – uloží fakt pre celú rodinu</li>
+  <li><span class="say">Zapamätaj si len pre mňa, že…</span> (alebo <span class="say">súkromne…</span>) – uvidíte ho len vy</li>
+  <li><span class="say">Zapamätaj si to.</span> – po rozhovore: Zizi sama sformuluje, čo sa dohodlo, a povie presne, čo uložila</li>
+  <li><span class="say">Zabudni fakt o psovi.</span> alebo <span class="say">Vymaž z pamäti…</span> – zmaže; ak je viac možností, opýta sa ktorú</li>
+</ul>
+<div class="tip">Zizi nikdy netvrdí, že niečo uložila, ak sa to naozaj neuložilo. Keď si nie ste istí, opýtajte sa: <span class="say">Čo vieš o Eme?</span></div>
+<h3>Kalendár</h3>
+<ul>
+  <li><span class="say">Zapíš do kalendára 14.1. o 18:00 rodičovské združenie.</span></li>
+  <li><span class="say">Zapíš to do kalendára.</span> – o udalosti, o ktorej ste práve hovorili</li>
+  <li>Prázdniny a štátne sviatky vašej krajiny doplní sama (Nastavenia → Prázdniny a sviatky).</li>
+</ul>
+
+<h2 id="trener">Tréner: naučte Zizi váš dom</h2>
+<p>V Tréneri učíte Zizi veci, ktoré nikde inde nie sú: kde je hlavný uzáver vody, ako reštartovať kotol, babkin recept, rodinné zvyky.</p>
+<ol>
+  <li>Otvorte <b>Tréner</b> a začnite lekciou <b>Prejdime dom</b>: Zizi sa postupne opýta na dôležité veci (voda, elektrina, plyn, kotol…).</li>
+  <li>Tlačidlom <b>+</b> pridáte čokoľvek ďalšie: názov, čo má Zizi vedieť, kde to je, postup a fotky.</li>
+  <li>Rýchlejšie to ide v chate: pošlite fotku a napíšte <span class="say">toto je hlavný uzáver vody, v pivnici za práčkou</span>. Zizi pripraví lekciu a po vašom „áno“ ju uloží.</li>
+</ol>
+<p>Keď sa potom niekto opýta <span class="say">kde zavriem vodu?</span>, Zizi odpovie podľa lekcie a ukáže fotku. Lekcie môžu pridávať a upravovať rodičia; pri každej zvolíte, kto ju vidí.</p>
+
+<h2 id="nastavenia">Nastavenia</h2>
+<p>Nastavenia vidia len rodičia. Čo kde nájdete:</p>
+<ul>
+  <li><b>Rodina</b> – členovia, prezývky, dátumy narodenia, jazyk každého člena, kontakty, hlasový rozhovor.</li>
+  <li><b>Zariadenia</b> – spárované telefóny a počítače; nepotrebné zariadenie tu odpojíte.</li>
+  <li><b>EduPage</b> – prihlásenie rodiča do školského systému; Zizi potom každú pol hodinu načíta správy, úlohy a známky.</li>
+  <li><b>Prístup zvonku</b> – Zizi aj mimo domu, bez ďalšej aplikácie. Spojenie je šifrované až po váš Mac.</li>
+  <li><b>Prázdniny a sviatky</b> – krajina a kraj.</li>
+  <li><b>Záloha</b> – priečinok na externom disku; každú noc sa tam uloží celá rodinná pamäť. Najlepšie na šifrovaný disk.</li>
+  <li><b>Kúrenie cez Home Assistant</b> – pozri nižšie.</li>
+  <li><b>Domov</b> – obec pre počasie.</li>
+  <li><b>Oznámenia</b> – kedy pošle Zizi upozornenie na mobil (každý si ho zapne zvončekom v bočnom paneli).</li>
+  <li><b>Hlasové ovládanie</b> – hlas, ktorým Zizi odpovedá.</li>
+  <li><b>Deti a internet</b> – od akého veku smú deti vyhľadávať a od akého otvárať celé stránky.</li>
+  <li><b>Znalosti</b> – stav offline Wikipédie a zbierok.</li>
+  <li><b>Vlastný Claude</b> – úpravy Zizi, pozri nižšie.</li>
+  <li><b>Systém</b> – verzia, stav služieb a <b>aktualizácie</b>: keď vyjde nová verzia, uvidíte, čo sa zmenilo, a jedným tlačidlom aktualizujete. Zizi ju najprv otestuje; ak niečo nefunguje, ostane, ako bola.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant a kúrenie</h2>
+<p>Ak máte <a href="https://www.home-assistant.io">Home Assistant</a> (môže bežať aj na tom istom Macu), Zizi cez neho zistí teplotu v izbách a nastaví kúrenie.</p>
+<ol>
+  <li>V Home Assistante otvorte svoj profil → <b>Zabezpečenie</b> → <b>Dlhodobé prístupové tokeny</b> → Vytvoriť token. Skopírujte ho.</li>
+  <li>V Zizi: Nastavenia → <b>Kúrenie cez Home Assistant</b>. Zadajte adresu (napríklad <code>http://homeassistant.local:8123</code>) a token.</li>
+  <li>Kliknite <b>Nájsť termostaty</b>. Zaškrtnite tie, ktoré má Zizi používať, a pomenujte izby tak, ako o nich doma hovoríte („obývačka“, „Emina izba“). Uložte.</li>
+</ol>
+<p>Potom stačí povedať:</p>
+<ul>
+  <li><span class="say">Koľko stupňov je v obývačke?</span></li>
+  <li><span class="say">Nastav obývačku na 21 stupňov.</span> alebo <span class="say">Vypni kúrenie v hosťovskej.</span> – Zizi sa vždy opýta na potvrdenie</li>
+  <li><span class="say">V obývačke o 23:00 na 18 a o 6:00 na 19.</span> – denný program, ktorý vedie Zizi; <span class="say">Aké mám programy?</span>, <span class="say">Zruš program v obývačke.</span></li>
+</ul>
+<div class="tip">Kúrenie môžu meniť len rodičia. Deti sa môžu opýtať, koľko je stupňov.</div>
+
+<h2 id="claude">Pripojenie na Anthropic: vlastný Claude</h2>
+<p>S vlastným predplatným <a href="https://claude.ai">Claude</a> od Anthropic si môžete Zizi upravovať obyčajnou rečou. Predplatné je vaše, Zizi k nemu nemá prístup a bez neho funguje ďalej celá.</p>
+<ol>
+  <li>Na Macu so Zizi nainštalujte <b>Claude Code</b> (odkaz je v Nastaveniach → Vlastný Claude).</li>
+  <li>V Termináli sa raz prihláste: spustite príkaz, ktorý vám ukážu Nastavenia, potvrďte, že priečinku Zizi dôverujete, a napíšte <code>/login</code>.</li>
+  <li>V Nastaveniach zapnite <b>Pripojiť vlastného Claude</b>. Do minúty sa pripojí a v aplikácii Claude alebo na claude.ai/code ho nájdete ako „Zizi“.</li>
+</ol>
+
+<h2 id="upravy">Modifikácia: vlastné úpravy Zizi</h2>
+<ol>
+  <li>V aplikácii Claude otvorte „Zizi“ a napíšte, čo chcete. Napríklad: <span class="say">Nech mi Zizi každý piatok o 17:00 pripomenie, že treba vyniesť smeti.</span></li>
+  <li>Claude to naprogramuje bokom, Zizi medzitým beží ďalej bez zmeny.</li>
+  <li>Hotová zmena sa objaví v Nastaveniach → Vlastný Claude → <b>Zmeny od Claude</b>. Kliknite <b>Použiť</b>: Zizi najprv spustí testy a až potom zmenu zapne a reštartuje sa. Alebo zvoľte <b>Odložiť</b>; nič sa nezmaže, zmena ostane v archíve.</li>
+</ol>
+<div class="tip">Pravidlá platia aj pre Claude: nikdy nemení rodinné údaje ručne, nezvýši deťom povolenia a bez rodiča nič nepoužije. Ak sa vaša úprava stretne s aktualizáciou, aktualizácia vám povie, nech Claude zmeny zlúči.</div>
+
+<h2 id="komunita">Zdieľanie s komunitou</h2>
+<p>Zizi je otvorená a rastie vďaka rodinám, ktoré ju používajú.</p>
+<ul>
+  <li><b><a href="/discord">Discord</a></b> – otázky, rady, nápady a skúsenosti iných rodín.</li>
+  <li><b><a href="https://github.com/zizifamily/zizi/discussions">GitHub Discussions</a></b> – návrhy funkcií a hlásenie chýb.</li>
+  <li><b>Vaša úprava pre všetkých:</b> povedzte vlastnému Claude <span class="say">priprav túto zmenu na zdieľanie</span>. Spíše, čo zmena robí, a pripraví súbor so zmenou. Ten pošlite do GitHub Discussions alebo na Discord. Ak sa ujme, dostane sa do ďalšej verzie a s aktualizáciou k ostatným rodinám.</li>
+</ul>
+<div class="tip">Pred zdieľaním skontrolujte, že v zmene nie sú mená, adresy ani iné údaje vašej rodiny. Rodinná pamäť sa nikdy nezdieľa, je len u vás doma.</div>
+
+<h2 id="pomoc">Keď niečo nefunguje</h2>
+<ul>
+  <li>Nastavenia → Systém ukáže, či bežia všetky časti (Hermes, Ollama, Wikipédia).</li>
+  <li>Zizi neodpovedá? Skontrolujte, či je Mac zapnutý a na sieti. Po výpadku prúdu treba Mac so zapnutým FileVault najprv odomknúť.</li>
+  <li>Spýtajte sa na <a href="/discord">Discorde</a> alebo napíšte na <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+<p class="updated">Aktualizované 17. 12. 2026 · <a href="/sukromie">Súkromie</a></p>
+</main>
+</div>
+<footer>© 2026 Zizi · <a href="/">zizifamily.com</a></footer>
+</body>
+</html>
