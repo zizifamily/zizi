@@ -442,5 +442,8 @@
   "share.consent": "Souhlasím, že tuto změnu dávám komunitě Zizi pod licencí Zizi (GPL-3).",
   "share.send": "Odeslat",
   "share.sending": "Odesílám…",
-  "share.thanks": "Děkujeme! Změna je sdílená, tým Zizi ji posoudí."
+  "share.thanks": "Děkujeme! Změna je sdílená, tým Zizi ji posoudí.",
+
+  "settings.family.nickLabel": "Oslovení",
+  "settings.family.bornLabel": "Narození"
 }

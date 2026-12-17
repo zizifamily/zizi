@@ -1322,9 +1322,13 @@ function renderFamily(members, language) {
   newSave.addEventListener("click", () => settingsCall("/api/settings/member/add",
     { name: newName.value, role: newRole.value, birth_date: newBorn.value || null },
     t("settings.family.added", { name: newName.value.trim() })));
-  const addRow = el("div", { className: "member" },
-    el("div", { className: "row" }, el("strong", { className: "grow", textContent: t("settings.family.addTitle") })),
-    el("div", { className: "row" }, newName, newRole, newBorn, newSave));
+  const addRow = el("details", { className: "member-card add" },
+    el("summary", {}, el("span", { className: "who", textContent: `+ ${t("settings.family.addTitle")}` })),
+    el("div", { className: "fields" },
+      el("label", {}, el("span", { textContent: t("settings.family.newName") }), newName),
+      el("label", {}, el("span", { textContent: t("settings.family.newRole") }), newRole),
+      el("label", {}, el("span", { textContent: t("settings.family.newBorn") }), newBorn)),
+    el("div", { className: "card-actions" }, newSave));
   $("s-family").replaceChildren(familyRow, ...members.map((m) => {
     const nick = el("input", { value: m.display_name || "", placeholder: m.name, ariaLabel: t("settings.family.nick", { name: m.name }) });
     const born = el("input", { type: "date", value: m.birth_date || "", ariaLabel: t("settings.family.born", { name: m.name }) });
@@ -1336,27 +1340,37 @@ function renderFamily(members, language) {
       { id: m.id, conversation: talk.checked },
       t(talk.checked ? "settings.family.voiceOn" : "settings.family.dictationOnly", { name: m.name }))
       .then(() => api("/api/me")).then((r) => r.ok && r.json()).then((me) => me && showVoiceButton(me.conversation)));
-    const talkRow = el("label", { className: "row switch" }, talk,
+    const talkRow = el("label", { className: "switch" }, talk,
       el("span", { className: "grow", textContent: t("settings.family.voiceSwitch") }));
     const ownLang = languageSelect(language.options, m.lang || "",
       t("settings.language.likeFamily", { lang: language.options[language.family] }));
     ownLang.ariaLabel = t("settings.language.member", { name: m.name });
     ownLang.addEventListener("change", () => languageChanged({ member_id: m.id, lang: ownLang.value }));
-    const langRow = el("div", { className: "row lang" },
-      el("span", { className: "grow", textContent: t("settings.language.own") }), ownLang);
     const add = el("button", { type: "button", className: "chip quiet", textContent: t("settings.family.addContact") });
     const list = el("div", { className: "contacts" }, ...(m.contacts || []).map((c) => contactRow(m, c)));
     add.addEventListener("click", () => {
       list.append(contactRow(m, { kind: m.role === "parent" ? "mobile" : "school", label: "", value: "" }));
       list.lastChild.querySelector("input").focus();
     });
-    return el("div", { className: "member" },
-      el("div", { className: "row" },
-        el("span", { className: "grow" }, `${m.name} `, el("small", { textContent: m.relation || t(m.role === "parent" ? "family.parent" : "family.child") })),
-        nick, born, save),
-      talkRow, langRow, list, add);
+    const field = (text, input) => el("label", {}, el("span", { textContent: text }), input);
+    const meta = [m.display_name, m.lang && language.options[m.lang]].filter(Boolean).join(" · ");
+    // Folded by default so a big family stays one short list; one that was open stays open after a save.
+    const card = el("details", { className: "member-card", open: openMembers.has(m.id) },
+      el("summary", {},
+        el("span", { className: "who" }, `${m.name} `, el("small", { textContent: m.relation || t(m.role === "parent" ? "family.parent" : "family.child") })),
+        el("small", { className: "meta", textContent: meta })),
+      el("div", { className: "fields" },
+        field(t("settings.family.nickLabel"), nick),
+        field(t("settings.family.bornLabel"), born),
+        field(t("settings.language.own"), ownLang)),
+      talkRow,
+      el("div", { className: "card-actions" }, save),
+      list, add);
+    card.addEventListener("toggle", () => card.open ? openMembers.add(m.id) : openMembers.delete(m.id));
+    return card;
   }), addRow);
 }
+const openMembers = new Set();
 
 const CONTACT_KINDS = ["mobile", "email", "school", "work", "other"];
 const contactKind = (kind) => t(`contact.${kind}.kind`);   // keys checked by tests/test_i18n.py
