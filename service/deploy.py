@@ -58,6 +58,11 @@ def main() -> None:
         {"type": "plain_text", "name": "ZONE_ID", "text": zone},
         {"type": "secret_text", "name": "CF_DNS_TOKEN", "text": dns_token},
         {"type": "secret_text", "name": "ADMIN_TOKEN_HASH", "text": hashlib.sha256(admin.encode()).hexdigest()}]}
+    # Sharing changes (POST /v1/share): a GitHub token allowed only to write issues on
+    # zizifamily/zizi, and a Discord channel webhook; without them sharing answers "not set up".
+    for key, name in (("github.share_token", "GITHUB_SHARE_TOKEN"), ("discord.share_webhook", "DISCORD_SHARE_WEBHOOK")):
+        if credentials.get(key):
+            metadata["bindings"].append({"type": "secret_text", "name": name, "text": credentials.get(key)})
     boundary = uuid.uuid4().hex
     code = (Path(__file__).resolve().parent / "worker.js").read_bytes()
     body = b"".join([

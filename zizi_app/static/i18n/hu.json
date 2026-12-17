@@ -415,5 +415,22 @@
   "hass.found": "Found {count} thermostats. Tick the ones Zizi should use and name the rooms the way you talk about them.",
   "hass.none": "Home Assistant has no thermostats.",
   "hass.off": "Not connected.",
-  "hass.connected": "Connected: {count} rooms ({rooms})."
+  "hass.connected": "Connected: {count} rooms ({rooms}).",
+
+  "share.applied": "Applied changes",
+  "share.button": "Share with the community",
+  "share.done": "Shared ↗",
+  "share.checking": "Checking the change…",
+  "share.what": "Only the title, the description and the code change below are sent. The family memory, names and nothing else from your Zizi leave home. The Zizi team reviews the change; other families get it only with an update.",
+  "share.title": "Title",
+  "share.description": "What the change does and why",
+  "share.problems": "The change contains your family's details:",
+  "share.problemsHint": "It can't be shared like this. Ask your own Claude to remove them from the change, apply it and try again.",
+  "share.clean": "Check: no names, contacts, addresses or passwords of your family found in the change.",
+  "share.tooBig": "The change is too big to share through Zizi. Send it via GitHub or Discord.",
+  "share.diff": "Exactly what is sent (the code change)",
+  "share.consent": "I agree to give this change to the Zizi community under Zizi's licence (GPL-3).",
+  "share.send": "Send",
+  "share.sending": "Sending…",
+  "share.thanks": "Thank you! The change is shared; the Zizi team will review it."
 }

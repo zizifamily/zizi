@@ -202,7 +202,49 @@ async def own_claude_state(request: web.Request) -> web.Response:
     return web.json_response({
         "installed": own_claude.installed(), "signed_in": await asyncio.to_thread(own_claude.signed_in),
         "enabled": enabled, "running": bool(runner and runner.running), "folder": str(own_claude.REPO),
-        "changes": await asyncio.to_thread(own_claude.changes)})
+        "changes": await asyncio.to_thread(own_claude.changes), "applied": await asyncio.to_thread(_applied, request)})
+
+
+def _applied(request: web.Request) -> list[dict]:
+    """Applied changes from own Claude, each with its GitHub link once shared."""
+    from . import share
+    conn = db(request)
+    try:
+        return [{**c, "shared": settings.get(conn, share.SHARED + c["commit"]) or ""} for c in share.applied()]
+    finally:
+        conn.close()
+
+
+async def share_preview(request: web.Request) -> web.Response:
+    """{"commit"} → what sharing it would send, and what of the family's is in it."""
+    _parent(request)
+    from . import share
+    commit = str((await body(request)).get("commit") or "")
+    conn = db(request)
+    try:
+        return web.json_response(await asyncio.to_thread(share.prepare, commit, conn))
+    except share.ShareError as exc:
+        return error(400, str(exc))
+    finally:
+        conn.close()
+
+
+async def share_send(request: web.Request) -> web.Response:
+    """{"commit", "title", "description", "consent": true} → shared; {"url"} of it on GitHub."""
+    who = _parent(request)
+    from . import share
+    data = await body(request)
+    if data.get("consent") is not True:
+        return error(400, "Najprv potvrďte súhlas so zdieľaním.")
+    conn = db(request)
+    try:
+        url = await asyncio.to_thread(share.send, str(data.get("commit") or ""), str(data.get("title") or ""),
+                                      str(data.get("description") or ""), conn, locale.member_lang(conn, who.member_id))
+    except share.ShareError as exc:
+        return error(400, str(exc))
+    finally:
+        conn.close()
+    return web.json_response({"ok": True, "url": url})
 
 
 async def own_claude_switch(request: web.Request) -> web.Response:
@@ -570,6 +612,8 @@ def register(app: web.Application) -> None:
     app.router.add_get("/api/settings/claude", own_claude_state)
     app.router.add_post("/api/settings/claude", own_claude_switch)
     app.router.add_post("/api/settings/claude/change", own_claude_change)
+    app.router.add_post("/api/settings/claude/share/preview", share_preview)
+    app.router.add_post("/api/settings/claude/share", share_send)
     app.router.add_post("/api/settings/contact", save_contact)
     app.router.add_post("/api/settings/contact/archive", archive_contact)
     app.router.add_post("/api/settings/device/revoke", revoke)

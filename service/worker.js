@@ -20,6 +20,11 @@
 // for, so the relay never sees what is said. The relay asks here (POST /frp/<secret>) before
 // a Mac may log in and before it may take a name: only its own, only when outside is on.
 // No family data is kept here: a name, a hash of its token and when it was made.
+//
+// POST /v1/share {"title", "description", "diff", "base", "lang", "consent"}: a change a family
+// made with its own Claude and chose to share (zizi_app/share.py checked it for the family's
+// data first). It becomes a GitHub issue on zizifamily/zizi for the Zizi team to review, and a
+// note on Discord. No account is needed; a few shares a day per address, nothing else kept.
 
 const ZONE = "zizifamily.com";
 const NAME_RE = /^[a-z0-9]{6,12}$/;
@@ -42,6 +47,7 @@ async function route(request, env) {
     return admin(request, env, url);
   }
   if (url.pathname.startsWith("/frp/") && request.method === "POST") return relayAsks(request, env, url);
+  if (url.pathname === "/v1/share" && request.method === "POST") return share(request, env);
   const family = await authenticate(request, env);
   if (!family) return json({ error: "unauthorized" }, 401);
   if (url.pathname === "/v1/family" && request.method === "GET") return familyStatus(env, family);
@@ -51,6 +57,46 @@ async function route(request, env) {
   if (url.pathname === "/acme/present") return challenge(env, family, body, true);
   if (url.pathname === "/acme/cleanup") return challenge(env, family, body, false);
   return json({ error: "not found" }, 404);
+}
+
+const SHARE_REPO = "zizifamily/zizi";
+const SHARES_PER_DAY = 3, SHARES_PER_DAY_ALL = 50;
+
+async function share(request, env) {
+  if (!env.GITHUB_SHARE_TOKEN) return json({ error: "not set up" }, 503);
+  const b = await request.json().catch(() => null);
+  const ok = b && typeof b.title === "string" && b.title.trim().length >= 3 && b.title.length <= 120
+    && typeof b.description === "string" && b.description.length <= 4000
+    && typeof b.diff === "string" && b.diff.startsWith("diff --git") && b.diff.length <= 60000
+    && /^[0-9a-f]{40}$/.test(b.base || "") && b.consent === "GPL-3.0-or-later" && /^[a-z]{2}$/.test(b.lang || "");
+  if (!ok) return json({ error: "invalid" }, 400);
+  const day = new Date().toISOString().slice(0, 10);
+  const who = `share:${day}:${await sha256((request.headers.get("cf-connecting-ip") || "") + day)}`;
+  const all = `share:${day}:all`;
+  const mine = Number((await env.FAMILIES.get(who)) || 0), total = Number((await env.FAMILIES.get(all)) || 0);
+  if (mine >= SHARES_PER_DAY || total >= SHARES_PER_DAY_ALL) return json({ error: "too many" }, 429);
+  await env.FAMILIES.put(who, String(mine + 1), { expirationTtl: 172800 });
+  await env.FAMILIES.put(all, String(total + 1), { expirationTtl: 172800 });
+  const quiet = (text) => text.replace(/@/g, "@\u200b");   // no GitHub mentions from shared text
+  const fence = b.diff.includes("```") ? "`````" : "```";
+  const body = `**Návrh od komunity**, zdieľaný zo Zizi v Nastaveniach → Vlastný Claude ` +
+    `(licencia GPL-3.0-or-later, jazyk ${b.lang}).\n\nZáklad: \`${b.base}\`\n\n### Popis\n\n` +
+    `${quiet(b.description.trim()) || "(bez popisu)"}\n\n### Zmena\n\n${fence}diff\n${b.diff}\n${fence}\n`;
+  const issue = await fetch(`https://api.github.com/repos/${SHARE_REPO}/issues`, {
+    method: "POST",
+    headers: { authorization: `Bearer ${env.GITHUB_SHARE_TOKEN}`, accept: "application/vnd.github+json",
+      "user-agent": "zizi-share", "content-type": "application/json" },
+    body: JSON.stringify({ title: `[Komunita] ${quiet(b.title.trim())}`, body, labels: ["community-change"] }),
+  });
+  if (!issue.ok) return json({ error: "github" }, 502);
+  const link = (await issue.json()).html_url;
+  if (env.DISCORD_SHARE_WEBHOOK) {
+    await fetch(env.DISCORD_SHARE_WEBHOOK, {
+      method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ content: `Nový návrh od komunity: **${b.title.trim()}**\n${link}`, allowed_mentions: { parse: [] } }),
+    }).catch(() => null);
+  }
+  return json({ url: link });
 }
 
 function json(data, status = 200) {
