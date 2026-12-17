@@ -1520,6 +1520,53 @@ $("s-backup-save").addEventListener("click", () => settingsCall("/api/settings/b
   { target: $("s-backup-target").value, keep: Number($("s-backup-keep").value), hour: Number($("s-backup-hour").value) }));
 $("s-backup-now").addEventListener("click", () => settingsCall("/api/settings/backup/now", {}, t("backup.done")));
 
+// Home Assistant: address and token, then the thermostats it knows, each with a room name.
+let hassRooms = {};
+async function loadHass() {
+  const res = await api("/api/settings/hass").catch(() => null);
+  if (!res?.ok) return;
+  const h = await res.json();
+  hassRooms = h.rooms;
+  $("s-hass-url").value = h.url;
+  $("s-hass-token").placeholder = h.token_set ? t("hass.tokenSaved") : "";
+  $("s-hass-rooms").replaceChildren();
+  $("s-hass-save").hidden = true;
+  const count = Object.keys(h.rooms).length;
+  $("s-hass-state").textContent = count ? t("hass.connected", { count, rooms: Object.keys(h.rooms).join(", ") }) : t("hass.off");
+}
+
+$("s-hass-find").addEventListener("click", async () => {
+  $("s-hass-state").textContent = t("hass.finding");
+  const res = await api("/api/settings/hass/discover", { json: { url: $("s-hass-url").value, token: $("s-hass-token").value } });
+  if (!res.ok) { $("s-hass-state").textContent = await errorText(res); return; }
+  const found = (await res.json()).thermostats;
+  const chosen = Object.fromEntries(Object.entries(hassRooms).map(([room, entity]) => [entity, room]));
+  $("s-hass-rooms").replaceChildren(...found.map((th) => {
+    const use = el("input", { type: "checkbox", checked: !Object.keys(hassRooms).length || th.entity in chosen });
+    const room = el("input", { value: chosen[th.entity] || th.name, className: "grow" });
+    room.dataset.entity = th.entity;
+    use.dataset.entity = th.entity;
+    return el("label", { className: "row" }, use, room,
+      el("small", { textContent: th.current != null ? `${th.current} °C` : "" }));
+  }));
+  $("s-hass-state").textContent = found.length ? t("hass.found", { count: found.length }) : t("hass.none");
+  $("s-hass-save").hidden = !found.length;
+});
+
+$("s-hass-save").addEventListener("click", async () => {
+  const rooms = {};
+  for (const room of $("s-hass-rooms").querySelectorAll("input[data-entity]:not([type=checkbox])")) {
+    const use = $("s-hass-rooms").querySelector(`input[type=checkbox][data-entity="${room.dataset.entity}"]`);
+    if (use.checked && room.value.trim()) rooms[room.value.trim()] = room.dataset.entity;
+  }
+  $("settings-status").textContent = t("common.saving");
+  const res = await api("/api/settings/hass", { json: { url: $("s-hass-url").value, token: $("s-hass-token").value, rooms } });
+  if (!res.ok) { $("settings-status").textContent = await errorText(res); return; }
+  $("s-hass-token").value = "";
+  $("settings-status").textContent = t("common.saved");
+  await loadHass();
+});
+
 async function loadSettings() {
   const res = await api("/api/settings");
   if (!res.ok) { $("settings-status").textContent = await errorText(res); return; }
@@ -1531,6 +1578,7 @@ async function loadSettings() {
   renderAccess(data.access);
   renderHolidays(data.holidays);
   renderBackup(data.backup);
+  loadHass();
   $("s-voice").value = data.voice;
   renderNotify(data.notify, data.push_devices, data.members);
   $("s-web-from").value = data.web.from_age;
