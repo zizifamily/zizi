@@ -187,6 +187,8 @@ def relevant(conn: sqlite3.Connection, who: Identity, text: str) -> list[dict]:
     for group in _SYNONYMS:
         if any(w in plain for w in group):
             asked |= {w[:max(3, min(5, len(w) - 1))] for w in group}
+    if emergency.is_fire(plain):   # "Horí!": the extinguisher and the main breaker
+        asked |= {"hasia", "poziar", "istic", "rozva", "hlavn"}
     scored = []
     for item in items(conn, who):
         score = (3 * len(asked & _stems(f"{item['title']} {item['topic']}"))
