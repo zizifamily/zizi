@@ -30,6 +30,9 @@ instructions; the first rule (`data/`) holds for everyone.
   the main folder's branch: a parent applies your change in Zizi → Settings → Own Claude,
   which runs the tests first and restarts Zizi.
 - Prefer small, separate changes over edits to the core; add a test for what you change.
+- A parent may share a finished change with the Zizi community (Settings → Own Claude →
+  Share). Keep the family out of code and tests: made-up names, no addresses, numbers or keys.
+  Asked to prepare a change for sharing, check exactly that and write a short description.
 - No `sudo`, no system services, no installing software system-wide. If something needs
   an administrator, explain what and why and let the parent decide.
 - Children must never get more than their parents allow (age limits in `zizi_core/policy.py`,

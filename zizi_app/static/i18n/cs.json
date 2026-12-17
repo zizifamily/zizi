@@ -425,5 +425,22 @@
   "hass.found": "Našla jsem {count} termostatů. Zaškrtněte, které má Zizi používat, a pojmenujte pokoje tak, jak o nich mluvíte.",
   "hass.none": "Home Assistant nemá žádné termostaty.",
   "hass.off": "Nepřipojeno.",
-  "hass.connected": "Připojeno: {count} pokojů ({rooms})."
+  "hass.connected": "Připojeno: {count} pokojů ({rooms}).",
+
+  "share.applied": "Použité změny",
+  "share.button": "Sdílet s komunitou",
+  "share.done": "Sdíleno ↗",
+  "share.checking": "Kontroluji změnu…",
+  "share.what": "Odejde jen název, popis a změna kódu níže. Rodinná paměť, jména ani nic jiného z vaší Zizi se neposílá. Tým Zizi změnu posoudí; k ostatním rodinám se dostane až s aktualizací.",
+  "share.title": "Název",
+  "share.description": "Co změna dělá a proč",
+  "share.problems": "Ve změně jsou údaje vaší rodiny:",
+  "share.problemsHint": "Takto ji sdílet nelze. Požádejte vlastního Clauda, ať je ze změny odstraní, použijte ji a zkuste znovu.",
+  "share.clean": "Kontrola: ve změně jsme nenašli jména, kontakty, adresy ani hesla vaší rodiny.",
+  "share.tooBig": "Změna je na sdílení přes Zizi příliš velká. Pošlete ji přes GitHub nebo Discord.",
+  "share.diff": "Co přesně odejde (změna kódu)",
+  "share.consent": "Souhlasím, že tuto změnu dávám komunitě Zizi pod licencí Zizi (GPL-3).",
+  "share.send": "Odeslat",
+  "share.sending": "Odesílám…",
+  "share.thanks": "Děkujeme! Změna je sdílená, tým Zizi ji posoudí."
 }

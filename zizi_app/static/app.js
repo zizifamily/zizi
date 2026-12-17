@@ -1643,7 +1643,58 @@ async function loadClaude() {
   parts.push(el("h3", { textContent: t("claude.changes") }));
   if (!c.changes.length) parts.push(el("p", { className: "hint", textContent: t("claude.noChanges") }));
   for (const change of c.changes) parts.push(claudeChange(change));
+  if (c.applied.length) {
+    parts.push(el("h3", { textContent: t("share.applied") }));
+    for (const change of c.applied) parts.push(appliedChange(change));
+  }
   box.replaceChildren(...parts);
+}
+
+// An applied change, shared with the community after a check for anything of the family's.
+function appliedChange(change) {
+  const panel = el("div", { className: "share" });
+  const action = change.shared
+    ? el("a", { href: change.shared, target: "_blank", rel: "noopener", className: "chip quiet", textContent: t("share.done") })
+    : el("button", { type: "button", className: "chip", textContent: t("share.button") });
+  if (!change.shared) action.addEventListener("click", () => openShare(change, panel, action));
+  return el("div", { className: "member" },
+    el("div", { className: "row" }, el("strong", { className: "grow", textContent: change.title }),
+      el("small", { textContent: change.date }), action),
+    panel);
+}
+
+async function openShare(change, panel, button) {
+  button.disabled = true;
+  panel.replaceChildren(el("p", { className: "hint", textContent: t("share.checking") }));
+  const res = await api("/api/settings/claude/share/preview", { json: { commit: change.commit } });
+  if (!res.ok) { panel.replaceChildren(el("p", { className: "hint", textContent: await errorText(res) })); button.disabled = false; return; }
+  const p = await res.json();
+  const title = el("input", { value: p.title });
+  const description = el("textarea", { rows: 5, value: p.description });
+  const consent = el("input", { type: "checkbox" });
+  const send = el("button", { type: "button", className: "primary", textContent: t("share.send"), disabled: true });
+  const blocked = p.problems.length > 0 || p.too_big;
+  consent.addEventListener("change", () => { send.disabled = blocked || !consent.checked; });
+  send.addEventListener("click", async () => {
+    send.disabled = true;
+    $("settings-status").textContent = t("share.sending");
+    const r = await api("/api/settings/claude/share", { json: { commit: change.commit, title: title.value,
+      description: description.value, consent: consent.checked } });
+    if (!r.ok) { $("settings-status").textContent = await errorText(r); send.disabled = false; return; }
+    $("settings-status").textContent = t("share.thanks");
+    loadClaude();
+  });
+  panel.replaceChildren(
+    el("p", { className: "hint", textContent: t("share.what") }),
+    el("label", { textContent: t("share.title") }, title),
+    el("label", { textContent: t("share.description") }, description),
+    p.problems.length
+      ? el("div", { className: "share-problems" }, el("strong", { textContent: t("share.problems") }),
+        el("ul", {}, ...p.problems.map((x) => el("li", { textContent: x }))), el("p", { textContent: t("share.problemsHint") }))
+      : el("p", { className: "hint", textContent: p.too_big ? t("share.tooBig") : t("share.clean") }),
+    el("details", {}, el("summary", { textContent: t("share.diff") }), el("pre", { className: "cmd share-diff", textContent: p.diff })),
+    el("label", { className: "row switch" }, consent, el("span", { className: "grow", textContent: t("share.consent") })),
+    el("div", { className: "sheet-actions left" }, send));
 }
 
 function claudeChange(change) {
