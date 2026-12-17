@@ -399,6 +399,17 @@
             <button id="s-backup-now" type="button" data-i18n="backup.now">Zálohovať teraz</button></div>
         </details>
 
+        <details id="s-hass-box"><summary data-i18n="settings.hass">Kúrenie cez Home Assistant</summary>
+          <p class="hint" data-i18n="hass.hint">Ak máte Home Assistant, Zizi cez neho zistí a nastaví teplotu v izbách. Token vytvoríte
+            v Home Assistante: váš profil → Zabezpečenie → Dlhodobé prístupové tokeny.</p>
+          <label data-i18n="hass.url">Adresa Home Assistantu<input id="s-hass-url" placeholder="http://homeassistant.local:8123"></label>
+          <label data-i18n="hass.token">Prístupový token<input id="s-hass-token" type="password" autocomplete="off"></label>
+          <div class="sheet-actions left"><button id="s-hass-find" type="button" data-i18n="hass.find">Nájsť termostaty</button></div>
+          <div id="s-hass-rooms" class="rows"></div>
+          <p id="s-hass-state" class="hint"></p>
+          <div class="sheet-actions left"><button id="s-hass-save" type="button" class="primary" hidden data-i18n="common.save">Uložiť</button></div>
+        </details>
+
         <details><summary data-i18n="settings.home">Domov</summary>
           <label data-i18n="home.place">Obec alebo mesto pre počasie<input id="s-home"></label>
           <div class="sheet-actions left"><button id="s-home-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>

@@ -232,6 +232,42 @@ async def own_claude_change(request: web.Request) -> web.Response:
     return web.json_response({"ok": True, "message": done})
 
 
+async def hass_state(request: web.Request) -> web.Response:
+    """The Home Assistant connection: address, whether a token is saved, the chosen rooms."""
+    _parent(request)
+    import zizi_hass
+    return web.json_response({"url": zizi_hass.url(), "token_set": credentials.is_set(zizi_hass.TOKEN),
+                              "rooms": zizi_hass.thermostats()})
+
+
+async def hass_discover(request: web.Request) -> web.Response:
+    """{"url", "token" (empty: the saved one)} → the thermostats Home Assistant knows."""
+    _parent(request)
+    import zizi_hass
+    data = await body(request)
+    try:
+        found = await asyncio.to_thread(zizi_hass.discover, str(data.get("url") or ""), str(data.get("token") or "") or None)
+    except zizi_hass.HassError as exc:
+        return error(400, str(exc))
+    return web.json_response({"thermostats": found})
+
+
+async def hass_save(request: web.Request) -> web.Response:
+    """{"url", "token" (empty: keep the saved one), "rooms": {room name: entity}}."""
+    _parent(request)
+    import zizi_hass
+    from zizi_core import heating
+    data = await body(request)
+    rooms = data.get("rooms") if isinstance(data.get("rooms"), dict) else {}
+    try:
+        await asyncio.to_thread(zizi_hass.connect, str(data.get("url") or ""), str(data.get("token") or "") or None,
+                                {str(k): str(v) for k, v in rooms.items()})
+    except zizi_hass.HassError as exc:
+        return error(400, str(exc))
+    heating._STATUS = None   # the next question reads the newly chosen thermostats
+    return web.json_response({"ok": True})
+
+
 async def update_check(request: web.Request) -> web.Response:
     _parent(request)
     return web.json_response({"ok": True, **await asyncio.to_thread(updates.check)})
@@ -546,6 +582,9 @@ def register(app: web.Application) -> None:
     app.router.add_post("/api/settings/notify", save_notify)
     app.router.add_post("/api/settings/backup", save_backup)
     app.router.add_post("/api/settings/update/check", update_check)
+    app.router.add_get("/api/settings/hass", hass_state)
+    app.router.add_post("/api/settings/hass/discover", hass_discover)
+    app.router.add_post("/api/settings/hass", hass_save)
     app.router.add_post("/api/settings/update/apply", update_apply)
     app.router.add_post("/api/settings/backup/now", backup_now)
     app.router.add_get("/api/settings/holidays/countries", holiday_countries)

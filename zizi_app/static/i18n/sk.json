@@ -408,5 +408,17 @@
   "update.checked": "Overené.",
   "update.apply": "Aktualizovať",
   "update.confirm": "Aktualizovať Zizi? Najprv sa otestuje; ak niečo nebude fungovať, Zizi ostane, ako je. Potom sa na chvíľu reštartuje.",
-  "update.running": "Aktualizujem a testujem… môže to trvať niekoľko minút."
+  "update.running": "Aktualizujem a testujem… môže to trvať niekoľko minút.",
+
+  "settings.hass": "Kúrenie cez Home Assistant",
+  "hass.hint": "Ak máte Home Assistant, Zizi cez neho zistí a nastaví teplotu v izbách. Token vytvoríte v Home Assistante: váš profil → Zabezpečenie → Dlhodobé prístupové tokeny.",
+  "hass.url": "Adresa Home Assistantu",
+  "hass.token": "Prístupový token",
+  "hass.tokenSaved": "uložený (prázdne = nechať)",
+  "hass.find": "Nájsť termostaty",
+  "hass.finding": "Hľadám termostaty…",
+  "hass.found": "Našla som {count} termostatov. Zaškrtnite, ktoré má Zizi používať, a pomenujte izby tak, ako o nich hovoríte.",
+  "hass.none": "Home Assistant nemá žiadne termostaty.",
+  "hass.off": "Nepripojené.",
+  "hass.connected": "Pripojené: {count} izieb ({rooms})."
 }

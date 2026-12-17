@@ -413,5 +413,17 @@
   "update.checked": "Checked.",
   "update.apply": "Update",
   "update.confirm": "Update Zizi? It is tested first; if anything fails, Zizi stays as it is. Then it restarts for a moment.",
-  "update.running": "Updating and testing… this can take a few minutes."
+  "update.running": "Updating and testing… this can take a few minutes.",
+
+  "settings.hass": "Heating via Home Assistant",
+  "hass.hint": "If you have Home Assistant, Zizi can read and set room temperatures through it. Create a token in Home Assistant: your profile → Security → Long-lived access tokens.",
+  "hass.url": "Home Assistant address",
+  "hass.token": "Access token",
+  "hass.tokenSaved": "saved (leave empty to keep)",
+  "hass.find": "Find thermostats",
+  "hass.finding": "Looking for thermostats…",
+  "hass.found": "Found {count} thermostats. Tick the ones Zizi should use and name the rooms the way you talk about them.",
+  "hass.none": "Home Assistant has no thermostats.",
+  "hass.off": "Not connected.",
+  "hass.connected": "Connected: {count} rooms ({rooms})."
 }
