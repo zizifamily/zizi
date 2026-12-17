@@ -387,7 +387,7 @@
   "settings.family.newRole": "Rodič alebo dieťa",
   "settings.family.newBorn": "Dátum narodenia",
   "settings.family.add": "Pridať",
-  "settings.family.added": "{name} je v rodine. Telefón mu spárujete cez + Zariadenie.",
+  "settings.family.added": "{name} je v rodine. Telefón mu spárujete cez Pridať zariadenie.",
 
   "settings.backup": "Záloha",
   "backup.hint": "Každú noc Zizi skopíruje rodinnú databázu, heslá, certifikáty, školské súbory, dokumenty a rozhovory do priečinka na externom disku. Najlepší je šifrovaný disk: záloha obsahuje heslá.",
@@ -440,5 +440,11 @@
   "share.thanks": "Ďakujeme! Zmena je zdieľaná, tím Zizi ju posúdi.",
 
   "settings.family.nickLabel": "Oslovenie",
-  "settings.family.bornLabel": "Narodenie"
+  "settings.family.bornLabel": "Narodenie",
+
+  "settings.address.title": "Adresa Zizi pre rodinu",
+  "settings.address.copy": "Kopírovať",
+  "settings.address.copied": "Adresa je skopírovaná.",
+  "settings.address.share": "Poslať",
+  "settings.address.hint": "Túto adresu otvoria členovia rodiny v prehliadači (Safari, Chrome). Nový telefón najprv spárujte cez Zariadenia → Pridať zariadenie."
 }

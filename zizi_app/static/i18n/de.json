@@ -435,5 +435,11 @@
   "share.thanks": "Thank you! The change is shared; the Zizi team will review it.",
 
   "settings.family.nickLabel": "Called",
-  "settings.family.bornLabel": "Born"
+  "settings.family.bornLabel": "Born",
+
+  "settings.address.title": "Zizi's address for the family",
+  "settings.address.copy": "Copy",
+  "settings.address.copied": "Address copied.",
+  "settings.address.share": "Send",
+  "settings.address.hint": "Family members open this address in their browser (Safari, Chrome). Pair a new phone first under Devices → Add device."
 }

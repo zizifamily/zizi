@@ -12,7 +12,7 @@ class SelfHelpTest(unittest.TestCase):
         with mock.patch.object(self_help, "address", lambda: "https://abc123.zizifamily.com"):
             found = self_help.lines("Ako mám Filipovi dať Zizi na telefón?")
         text = " ".join(found)
-        self.assertIn("+ Zariadenie", text)
+        self.assertIn("Pridať zariadenie", text)
         self.assertIn("https://abc123.zizifamily.com", text)
         self.assertIn("nie je v App Store", text)
 
@@ -28,7 +28,7 @@ class SelfHelpTest(unittest.TestCase):
         earlier = ["Ako mám Filipovi dať Zizi na telefón?"]
         for again in ("Skús ešte raz?", "A aký odkaz?"):
             text = " ".join(self_help.lines(again, earlier=earlier))
-            self.assertIn("+ Zariadenie", text, again)
+            self.assertIn("Pridať zariadenie", text, again)
             self.assertIn("hermes", text, again)   # the header forbids terminal and hermes advice
 
     def test_a_new_topic_after_a_zizi_question_gets_nothing(self):
