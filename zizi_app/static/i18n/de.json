@@ -432,5 +432,8 @@
   "share.consent": "I agree to give this change to the Zizi community under Zizi's licence (GPL-3).",
   "share.send": "Send",
   "share.sending": "Sending…",
-  "share.thanks": "Thank you! The change is shared; the Zizi team will review it."
+  "share.thanks": "Thank you! The change is shared; the Zizi team will review it.",
+
+  "settings.family.nickLabel": "Called",
+  "settings.family.bornLabel": "Born"
 }
