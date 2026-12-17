@@ -40,6 +40,7 @@ import zizi_core.memory  # noqa: E402
 import zizi_core.policy  # noqa: E402
 import zizi_core.locale  # noqa: E402
 import zizi_core.school  # noqa: E402
+import zizi_core.self_help  # noqa: E402
 import zizi_core.timetable  # noqa: E402
 import zizi_core.understand  # noqa: E402
 import zizi_core.weather  # noqa: E402
@@ -621,6 +622,7 @@ class ZiziMemoryProvider(MemoryProvider):
             lines += zizi_core.family_calendar.lines(conn, query, date.today())
             lines += zizi_core.holidays.lines(conn, date.today())
             lines += zizi_core.home_guide.lines(conn, who, query)
+            lines += zizi_core.self_help.lines(query, who)
             lines += zizi_core.policy.child_guidance(conn, who, date.today())
             if self._turn_note:
                 lines.append(self._turn_note)
