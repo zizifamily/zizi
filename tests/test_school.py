@@ -120,3 +120,13 @@ class SchoolNewsTest(unittest.TestCase):
         self.assertFalse(is_school_news_question("bude prsat"))
         for question in ("kolko jednotiek dostala kamilka", "co ma jurko zajtra z dejepisu", "aky ma priemer"):
             self.assertTrue(is_school_news_question(question), question)
+
+
+class ParentalControlIsNotSchoolTest(unittest.TestCase):
+    def test_a_phones_parental_control_is_not_a_school_question(self):
+        from zizi_core.school import is_school_news_question
+        for q in ("vyskocila mi vyzva na rodicovsku kontrolu, co mam robit?", "ako vypnem rodicovsky zamok v chrome",
+                  "nastavim family link pre filipa?"):
+            self.assertFalse(is_school_news_question(q), q)
+        for q in ("kedy je rodicovske zdruzenie?", "kedy je rodicovska?", "co pisala ucitelka?"):
+            self.assertTrue(is_school_news_question(q), q)
