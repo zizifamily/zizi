@@ -468,5 +468,9 @@
   "bakalari.removed": "Účet je odpojený.",
 
   "librus.disclaimer": "Propojení s Librusem je neoficiální: Zizi čte stejné stránky, které vidíš na webu Librus Synergia, pomocí komunitní knihovny. Když Librus změní svůj web, může přestat fungovat, dokud se knihovna neopraví. Zizi z Librusu jen čte, nic neposílá.",
-  "librus.hint": "Přihlášení do Librus Synergia (konto rodiče) obvykle patří jednomu dítěti. Přidejte ho pro každé dítě zvlášť."
+  "librus.hint": "Přihlášení do Librus Synergia (konto rodiče) obvykle patří jednomu dítěti. Přidejte ho pro každé dítě zvlášť.",
+
+  "webuntis.disclaimer": "Propojení s WebUntis je neoficiální: Zizi používá stejná volání jako web WebUntis, popsaná komunitou. Když je Untis změní, může přestat fungovat. Zizi z WebUntis jen čte a nic neoznačuje jako přečtené.",
+  "webuntis.hint": "Nejlépe funguje přihlášení dítěte: rodičovský účet v mnoha školách nevidí úkoly ani písemky, jen zprávy. Účet s dvoufázovým ověřením zatím nepůjde.",
+  "webuntis.url": "Škola: adresa WebUntis z prohlížeče nebo název a město"
 }

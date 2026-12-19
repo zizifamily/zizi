@@ -463,5 +463,9 @@
   "bakalari.removed": "Contul este deconectat.",
 
   "librus.disclaimer": "Legătura cu Librus este neoficială: Zizi citește, cu o bibliotecă a comunității, aceleași pagini pe care le vezi pe webul Librus Synergia. Dacă Librus își schimbă webul, poate să nu mai meargă până se repară biblioteca. Zizi doar citește din Librus, nu trimite nimic.",
-  "librus.hint": "O autentificare Librus Synergia (cont de părinte) aparține de obicei unui singur copil. Adaugă câte una pentru fiecare copil."
+  "librus.hint": "O autentificare Librus Synergia (cont de părinte) aparține de obicei unui singur copil. Adaugă câte una pentru fiecare copil.",
+
+  "webuntis.disclaimer": "Legătura cu WebUntis este neoficială: Zizi folosește aceleași apeluri ca webul WebUntis, descrise de comunitate. Dacă Untis le schimbă, poate să nu mai meargă. Zizi doar citește din WebUntis și nu marchează nimic drept citit.",
+  "webuntis.hint": "Merge cel mai bine autentificarea copilului: la multe școli contul de părinte vede doar mesajele, fără teme sau teste. Conturile cu autentificare în doi pași nu merg încă.",
+  "webuntis.url": "Școala: adresa WebUntis din browser sau numele și orașul"
 }
