@@ -9,6 +9,12 @@
 <link rel="alternate" hreflang="sk" href="https://zizifamily.com/">
 <link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs">
 <link rel="alternate" hreflang="en" href="https://zizifamily.com/en">
+<link rel="alternate" hreflang="de" href="https://zizifamily.com/de">
+<link rel="alternate" hreflang="pl" href="https://zizifamily.com/pl">
+<link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu">
+<link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro">
+<link rel="alternate" hreflang="es" href="https://zizifamily.com/es">
+<link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en">
 <meta property="og:title" content="Zizi – free, offline family knowledge assistant">
 <meta property="og:description" content="Make family life easier, safer and more connected, while keeping it private.">
 <style>
@@ -39,11 +45,20 @@
   nav.links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
   nav.links a { text-decoration: none; color: var(--muted); }
   nav.links a:hover { color: var(--ink); }
-  .langs { font-size: 14px; color: var(--muted); display: flex; gap: 8px; }
+  .langs { position: relative; font-size: 14px; color: var(--muted); }
+  details.langs { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  .langs summary { list-style: none; cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+  .langs summary::-webkit-details-marker { display: none; }
+  .langs > div { position: absolute; right: 0; top: calc(100% + 6px); background: var(--paper); border: 1px solid var(--line);
+    border-radius: 12px; padding: 8px; display: grid; grid-template-columns: repeat(2, auto); gap: 4px 14px; z-index: 20;
+    box-shadow: 0 12px 30px -18px rgba(58, 42, 34, .4); }
+  .langs a, .langs b { text-decoration: none; padding: 2px 4px; white-space: nowrap; }
   .langs b { color: var(--ink); }
-  .langs a { text-decoration: none; }
   .langs a:hover { color: var(--ink); }
   @media (max-width: 900px) { .langs { margin-left: auto; } }
+  nav.links a { white-space: nowrap; }
+  @media (max-width: 1320px) { nav.links a[href="#claude"], nav.links a[href="#komunita"] { display: none; } }
+  @media (max-width: 1120px) { nav.links a[href="#architektura"], nav.links a[href="#otazky"] { display: none; } }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
     font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; transition: transform .15s, box-shadow .15s; }
   .btn:hover { transform: translateY(-1px); }
@@ -205,6 +220,7 @@
     <nav class="links">
       <a href="#preco">Why Zizi</a>
       <a href="#co-vie">What it does</a>
+      <a href="#krajiny">Your country</a>
       <a href="#architektura">How it works</a>
       <a href="#ako">Download</a>
       <a href="/en/guide">Guide</a>
@@ -212,7 +228,7 @@
       <a href="#komunita">Community</a>
       <a href="#otazky">FAQ</a>
     </nav>
-    <span class="langs"><a href="/" lang="sk" hreflang="sk">SK</a> <a href="/cs" lang="cs" hreflang="cs">CZ</a> <b>EN</b></span>
+    <details class="langs"><summary>🌐 EN</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <a href="/cs" lang="cs" hreflang="cs">Čeština</a> <b>English</b> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <a href="/hu" lang="hu" hreflang="hu">Magyar</a> <a href="/ro" lang="ro" hreflang="ro">Română</a> <a href="/es" lang="es" hreflang="es">Español</a></div></details>
     <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Support ♥</a>
   </div>
 </header>
@@ -233,7 +249,8 @@
       <div class="pills">
         <span class="pill">🔒 Everything stays at home</span>
         <span class="pill">🎁 Completely free</span>
-        <span class="pill">🗣️ EN · SK · CZ</span>
+        <span class="pill">🗣️ 8 languages</span>
+        <span class="pill">🌍 SK · CZ · DE · AT · PL · HU · RO · ES</span>
         <span class="pill">🌡️ Home Assistant</span>
         <span class="pill">👨‍👩‍👧‍👦 For parents and kids</span>
       </div>
@@ -300,17 +317,40 @@
       <p class="muted">Type to her or just talk, from a phone, tablet or computer, at home or on the go.</p>
     </div>
     <div class="grid">
-      <div class="card"><div class="ico">🎒</div><h3>School without the stress</h3><p>Connected to the EduPage school system: timetable, homework, tests, grades and school messages for each child. Got a paper timetable? Just snap a photo.</p></div>
+      <div class="card"><div class="ico">🎒</div><h3>School without the stress</h3><p>Connected to EduPage, Bakaláři (Czechia), Librus (Poland), WebUntis (Germany, Austria) and KRÉTA (Hungary): homework, tests, grades and school messages for each child. Got a paper timetable? Just snap a photo.</p></div>
       <div class="card"><div class="ico">📅</div><h3>Family calendar</h3><p>Activities, doctor's appointments, birthdays, school holidays and your country's public holidays. Everyone sees their own, parents see it all.</p></div>
       <div class="card"><div class="ico">🌡️</div><h3>Home Assistant</h3><p>Zizi connects to Home Assistant and looks after the heating in every room: she tells you how warm each room is, turns it up or down, or switches on a schedule. Home Assistant can run on the very same Mac.</p></div>
       <div class="card"><div class="ico">🏠</div><h3>Home handbook</h3><p>Where the main water valve is, how to reset the boiler, where the fuse box is and what to do when something stops working. Zizi walks you through it step by step.</p></div>
-      <div class="card"><div class="ico">🆘</div><h3>When it really matters</h3><p>An emergency guide: power and water outages, floods, fire, sheltering, evacuation, 72-hour supplies, a family plan and first aid.</p></div>
-      <div class="card"><div class="ico">🩺</div><h3>Health</h3><p>Answers from trusted medical sources, with a link to where they came from. And she always says clearly when it's time to call a doctor or 112.</p></div>
-      <div class="card"><div class="ico">📚</div><h3>Wikipedia, even offline</h3><p>All of Wikipedia in your language, stored at home. Kids can ask about anything, even when the internet goes down.</p></div>
-      <div class="card"><div class="ico">🗣️</div><h3>Listens and talks</h3><p>Dictation and voice conversation in English, Slovak and Czech. Each family member can have their own language.</p></div>
+      <div class="card"><div class="ico">🆘</div><h3>When it really matters</h3><p>An emergency guide: power and water outages, floods, fire, sheltering, evacuation, 72-hour supplies, a family plan and first aid. With your country's emergency numbers and what its sirens mean.</p></div>
+      <div class="card"><div class="ico">🩺</div><h3>Health</h3><p>Answers from trusted medical sources, with a link to where they came from. And she always says clearly when it's time to call a doctor or your country's emergency number; for poisoning she gives your country's poison centre.</p></div>
+      <div class="card"><div class="ico">📚</div><h3>Wikipedia, even offline</h3><p>Wikipedia in any of its 300+ languages, as many as your disk holds, stored at home. Zizi looks first in the language of whoever is asking, then in English. Kids can ask about anything, even when the internet goes down.</p></div>
+      <div class="card"><div class="ico">🗣️</div><h3>Listens and talks</h3><p>Dictation and voice conversation in Slovak, Czech, English, German, Polish, Hungarian, Romanian and Spanish, with a choice of voices (a woman's or a man's where there is one). Each family member can have their own language.</p></div>
       <div class="card"><div class="ico">🧒</div><h3>Safe for kids</h3><p>Parents decide from what age a child may search the internet. A child's private things are visible to parents, but not to siblings.</p></div>
       <div class="card"><div class="ico">🔔</div><h3>Reminds you in time</h3><p>Notifications on your phone: tomorrow's test, a new grade, an activity that starts in an hour.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="krajiny">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Your country</div>
+      <h2>At home in eight languages and eight countries</h2>
+      <p class="muted">Pick your language and country when you set Zizi up. She then uses your country's school system, emergency numbers, poison centre,
+        warnings and public holidays. Each family member can speak their own language, and Wikipedia can be in any language.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">🇸🇰</div><h3>Slovakia</h3><p>Slovak · school: EduPage · 112, ambulance 155, fire 150, police 158 · poison centre NTIC 02/5477 4166 · siren signals · Slovak emergency handbook and medicine leaflets (ŠÚKL)</p></div>
+      <div class="card"><div class="ico">🇨🇿</div><h3>Czechia</h3><p>Czech · school: Bakaláři, EduPage · 112, ambulance 155, fire 150, police 158 · poison centre TIS 224 919 293 · siren signals · medicine leaflets: SÚKL</p></div>
+      <div class="card"><div class="ico">🇩🇪</div><h3>Germany</h3><p>German · school: WebUntis · 112, police 110, on-call doctor 116 117 · the Giftnotruf of your federal state · sirens, NINA and phone alerts (Cell Broadcast)</p></div>
+      <div class="card"><div class="ico">🇦🇹</div><h3>Austria</h3><p>German · school: WebUntis · 112, ambulance 144, fire 122, police 133 · Vergiftungsinformationszentrale 01 406 43 43 · siren signals, AT-Alert</p></div>
+      <div class="card"><div class="ico">🇵🇱</div><h3>Poland</h3><p>Polish · school: Librus · 112, ambulance 999, fire 998, police 997 · regional poison centres · Alert RCB text messages</p></div>
+      <div class="card"><div class="ico">🇭🇺</div><h3>Hungary</h3><p>Hungarian · school: KRÉTA · 112, ambulance 104, fire 105, police 107 · poison information ETTSZ 06 80 20 11 99 · MOHU alerts</p></div>
+      <div class="card"><div class="ico">🇷🇴</div><h3>Romania</h3><p>Romanian · school: EduPage where the school uses it · 112 · poison centre TOXAPEL 021 210 6282 · RO-ALERT</p></div>
+      <div class="card"><div class="ico">🇪🇸</div><h3>Spain</h3><p>Spanish · school: EduPage where the school uses it · 112 · Servicio de Información Toxicológica 91 562 04 20 · ES-Alert</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Everywhere</h3><p>Public holidays (and school holidays where they are published) in the calendar, the weather for your town, Wikipedia in your language. The connections to Bakaláři, Librus, WebUntis and KRÉTA are new and unofficial; tell us how they work for you.</p></div>
+    </div>
+    <p class="muted center" style="margin-top:22px">Zizi's own emergency handbook and medicine leaflets are Slovak for now. Elsewhere she says so and points you to your country's official sources.</p>
   </div>
 </section>
 
@@ -325,7 +365,7 @@
     <div class="band">
       <div><strong>100 %</strong>of your data stays at home</div>
       <div><strong>€0</strong>no subscriptions, no ads</div>
-      <div><strong>6</strong>languages, spoken and written</div>
+      <div><strong>8</strong>languages, spoken and written</div>
       <div><strong>24/7</strong>even without internet</div>
     </div>
   </div>
@@ -371,7 +411,7 @@
 
       <div class="col cloud wire right">
         <div class="lbl">Internet · optional</div>
-        <div class="node"><b>🎒 EduPage</b><small>the kids' school, every 30 minutes</small></div>
+        <div class="node"><b>🎒 School systems</b><small>EduPage, Bakaláři, Librus, WebUntis, KRÉTA: every 30 minutes, read only</small></div>
         <div class="node"><b>🌐 zizifamily.com</b><small>your family's address for access away from home, encrypted all the way to your Mac</small></div>
         <div class="node"><b>🔔 Notifications</b><small>to your phone via Apple and Google</small></div>
         <div class="node"><b>⛅ Weather, web</b><small>web search only for those you allow</small></div>
@@ -412,8 +452,8 @@
     <p>Open the <b>Terminal</b> app (Spotlight ⌘ space → “Terminal”), paste this line and press Enter:</p>
     <div class="cmdbox"><code>curl -fsSL https://zizifamily.com/install.sh | bash</code><button type="button" data-done="Copied ✓">Copy</button></div>
     <div class="install">
-      <div><h3>What happens</h3><ol><li><b>The Mac is checked.</b> If something is missing, Zizi says what before downloading anything.</li><li><b>A few questions first.</b> Which <b>Wikipedia</b> languages you want (Slovak, Czech, English; with or without pictures) and the expert collections on health and emergencies. Then the <b>voice</b> languages: speech recognition and the voice Zizi answers with.</li><li><b>Download and set-up.</b> Zizi, the Hermes agent, Ollama, the voice. The Mac asks once for the admin password so Zizi keeps running, even after a restart.</li><li><b>Language models.</b> About 39 GB, so this takes roughly an hour. Wikipedia downloads afterwards in the background; you can use Zizi meanwhile.</li><li><b>Interrupted? No problem.</b> Run the command again and it continues where it stopped.</li></ol></div>
-      <div><h3>Then in the browser</h3><ol><li><b>Set up your family.</b> At the end Zizi opens by itself with a one-time code. Pick the language, enter your name and country.</li><li><b>Add family members.</b> In Settings: children, partner, birthdays. Children get only what you allow.</li><li><b>Pair the phones.</b> Everyone gets a short code. On the phone, add Zizi to the home screen like an app.</li><li><b>Add what you like.</b> EduPage, thermostats via Home Assistant, access away from home, your own Claude for changes. All in Settings.</li></ol></div>
+      <div><h3>What happens</h3><ol><li><b>The Mac is checked.</b> If something is missing, Zizi says what before downloading anything.</li><li><b>A few questions first.</b> Which <b>Wikipedia</b> languages you want (any of 300+; with or without pictures; more can be added later in Settings) and the expert collections on health and emergencies. Then the <b>voice</b> languages: speech recognition and the voice Zizi answers with.</li><li><b>Download and set-up.</b> Zizi, the Hermes agent, Ollama, the voice. The Mac asks once for the admin password so Zizi keeps running, even after a restart.</li><li><b>Language models.</b> About 39 GB, so this takes roughly an hour. Wikipedia downloads afterwards in the background; you can use Zizi meanwhile.</li><li><b>Interrupted? No problem.</b> Run the command again and it continues where it stopped.</li></ol></div>
+      <div><h3>Then in the browser</h3><ol><li><b>Set up your family.</b> At the end Zizi opens by itself with a one-time code. Pick the language, enter your name and country.</li><li><b>Add family members.</b> In Settings: children, partner, birthdays. Children get only what you allow.</li><li><b>Pair the phones.</b> Everyone gets a short code. On the phone, add Zizi to the home screen like an app.</li><li><b>Add what you like.</b> Your school system (EduPage, Bakaláři, Librus, WebUntis, KRÉTA), thermostats via Home Assistant, access away from home, your own Claude for changes. All in Settings.</li></ol></div>
     </div>
     <p class="center muted" style="margin-top:30px">The code is open on <a href="https://github.com/zizifamily/zizi">GitHub</a> (GPL-3 licence); you can read exactly what the installer does in <a href="https://github.com/zizifamily/zizi/blob/main/install.sh">install.sh</a>. Rather not do it yourself? Write to <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</p>
   </div>
@@ -454,7 +494,7 @@
         The best ideas go into Zizi for everyone.</p>
     </div>
     <div class="grid">
-      <div class="card"><div class="ico">💬</div><h3>Questions and help</h3><p>Installation, EduPage, Home Assistant, phones. Just ask; someone has probably been there already.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Questions and help</h3><p>Installation, school systems, Home Assistant, phones. Just ask; someone has probably been there already.</p></div>
       <div class="card"><div class="ico">💡</div><h3>Ideas</h3><p>What would help your family? Vote for other people's ideas and see what we're working on.</p></div>
       <div class="card"><div class="ico">🛠️</div><h3>Your own changes</h3><p>Share the changes Claude made for you. The good ones can become features for everyone.</p></div>
     </div>
@@ -482,10 +522,11 @@
       <h2>What people ask</h2>
     </div>
     <details><summary>Is Zizi really free?</summary><p>Yes. Zizi and all her updates are free. You only pay for your own Mac and the electricity. If you like, you can support us with a voluntary contribution.</p></details>
-    <details><summary>Do I need the internet?</summary><p>Not for everyday use: the model, Wikipedia, the guides and the calendar are all at home. The internet is needed for EduPage, the weather, phone notifications and access away from home.</p></details>
+    <details><summary>Do I need the internet?</summary><p>Not for everyday use: the model, Wikipedia, the guides and the calendar are all at home. The internet is needed for the school system, the weather, phone notifications and access away from home.</p></details>
     <details><summary>Does Zizi run on Windows or Linux?</summary><p>For now, Zizi is made for Macs with Apple chips. We're looking into other systems.</p></details>
-    <details><summary>We don't use EduPage. Is Zizi still worth it?</summary><p>Absolutely. The calendar, home handbook, emergency guide, health, Wikipedia and voice all work without EduPage.</p></details>
-    <details><summary>Is it safe for kids?</summary><p>Kids have their own accounts with limits set by their parents: internet search by age, and no access to parental settings. For anything serious, Zizi always tells kids to turn to a parent or call 112.</p></details>
+    <details><summary>Which countries and languages does Zizi know?</summary><p>She speaks and listens in Slovak, Czech, English, German, Polish, Hungarian, Romanian and Spanish, and each family member can choose their own. For Slovakia, Czechia, Germany, Austria, Poland, Hungary, Romania and Spain she knows the emergency numbers, poison centre, warnings and public holidays (see <a href="#krajiny">Your country</a>). Wikipedia can be in any language.</p></details>
+    <details><summary>Our school isn't connected. Is Zizi still worth it?</summary><p>Absolutely. The calendar, home handbook, emergency guide, health, Wikipedia and voice all work without a school system. A paper timetable can be photographed.</p></details>
+    <details><summary>Is it safe for kids?</summary><p>Kids have their own accounts with limits set by their parents: internet search by age, and no access to parental settings. For anything serious, Zizi always tells kids to turn to a parent or call the emergency number.</p></details>
     <details><summary>Who can see our conversations?</summary><p>No one outside your family. Everything runs on your Mac. Not even we have access to your data.</p></details>
     <details><summary>Can I change Zizi without programming?</summary><p>Yes, with your own Claude subscription. You describe what you want and Claude programs it. Just keep updates in mind: a customised Zizi can't always be updated automatically.</p></details>
   </div>

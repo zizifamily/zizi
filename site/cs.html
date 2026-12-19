@@ -9,6 +9,12 @@
 <link rel="alternate" hreflang="sk" href="https://zizifamily.com/">
 <link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs">
 <link rel="alternate" hreflang="en" href="https://zizifamily.com/en">
+<link rel="alternate" hreflang="de" href="https://zizifamily.com/de">
+<link rel="alternate" hreflang="pl" href="https://zizifamily.com/pl">
+<link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu">
+<link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro">
+<link rel="alternate" hreflang="es" href="https://zizifamily.com/es">
+<link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en">
 <meta property="og:title" content="Zizi – free, offline family knowledge assistant">
 <meta property="og:description" content="Rodinný život jednodušší, bezpečnější a víc propojený. A přitom soukromý.">
 <style>
@@ -39,11 +45,20 @@
   nav.links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
   nav.links a { text-decoration: none; color: var(--muted); }
   nav.links a:hover { color: var(--ink); }
-  .langs { font-size: 14px; color: var(--muted); display: flex; gap: 8px; }
+  .langs { position: relative; font-size: 14px; color: var(--muted); }
+  details.langs { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  .langs summary { list-style: none; cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+  .langs summary::-webkit-details-marker { display: none; }
+  .langs > div { position: absolute; right: 0; top: calc(100% + 6px); background: var(--paper); border: 1px solid var(--line);
+    border-radius: 12px; padding: 8px; display: grid; grid-template-columns: repeat(2, auto); gap: 4px 14px; z-index: 20;
+    box-shadow: 0 12px 30px -18px rgba(58, 42, 34, .4); }
+  .langs a, .langs b { text-decoration: none; padding: 2px 4px; white-space: nowrap; }
   .langs b { color: var(--ink); }
-  .langs a { text-decoration: none; }
   .langs a:hover { color: var(--ink); }
   @media (max-width: 900px) { .langs { margin-left: auto; } }
+  nav.links a { white-space: nowrap; }
+  @media (max-width: 1320px) { nav.links a[href="#claude"], nav.links a[href="#komunita"] { display: none; } }
+  @media (max-width: 1120px) { nav.links a[href="#architektura"], nav.links a[href="#otazky"] { display: none; } }
   .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
     font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; transition: transform .15s, box-shadow .15s; }
   .btn:hover { transform: translateY(-1px); }
@@ -205,6 +220,7 @@
     <nav class="links">
       <a href="#preco">Proč Zizi</a>
       <a href="#co-vie">Co umí</a>
+      <a href="#krajiny">Vaše země</a>
       <a href="#architektura">Jak funguje</a>
       <a href="#ako">Stáhnout</a>
       <a href="/cs/navod">Návod</a>
@@ -212,7 +228,7 @@
       <a href="#komunita">Komunita</a>
       <a href="#otazky">Otázky</a>
     </nav>
-    <span class="langs"><a href="/" lang="sk" hreflang="sk">SK</a> <b>CZ</b> <a href="/en" lang="en" hreflang="en">EN</a></span>
+    <details class="langs"><summary>🌐 CZ</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <b>Čeština</b> <a href="/en" lang="en" hreflang="en">English</a> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <a href="/hu" lang="hu" hreflang="hu">Magyar</a> <a href="/ro" lang="ro" hreflang="ro">Română</a> <a href="/es" lang="es" hreflang="es">Español</a></div></details>
     <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Podpořit ♥</a>
   </div>
 </header>
@@ -233,7 +249,8 @@
       <div class="pills">
         <span class="pill">🔒 Všechno u vás doma</span>
         <span class="pill">🎁 Úplně zdarma</span>
-        <span class="pill">🗣️ CZ · SK · EN</span>
+        <span class="pill">🗣️ 8 jazyků</span>
+        <span class="pill">🌍 CZ · SK · DE · AT · PL · HU · RO · ES</span>
         <span class="pill">🌡️ Home Assistant</span>
         <span class="pill">👨‍👩‍👧‍👦 Pro rodiče i děti</span>
       </div>
@@ -300,17 +317,40 @@
       <p class="muted">Pište jí nebo si s ní povídejte z telefonu, tabletu i počítače, doma i na cestách.</p>
     </div>
     <div class="grid">
-      <div class="card"><div class="ico">🎒</div><h3>Škola bez stresu</h3><p>Propojení s EduPage: rozvrh, domácí úkoly, písemky, známky i zprávy ze školy pro každé dítě. Papírový rozvrh stačí vyfotit.</p></div>
+      <div class="card"><div class="ico">🎒</div><h3>Škola bez stresu</h3><p>Propojení s Bakaláři, EduPage, Librus (Polsko), WebUntis (Německo, Rakousko) a KRÉTA (Maďarsko): domácí úkoly, písemky, známky i zprávy ze školy pro každé dítě. Papírový rozvrh stačí vyfotit.</p></div>
       <div class="card"><div class="ico">📅</div><h3>Rodinný kalendář</h3><p>Kroužky, lékaři, oslavy, prázdniny a svátky vaší země. Každý vidí své, rodiče všechno.</p></div>
       <div class="card"><div class="ico">🌡️</div><h3>Home Assistant</h3><p>Zizi se připojí k Home Assistantu a postará se o topení v každém pokoji: řekne, kde je kolik stupňů, přitopí, ztlumí nebo zapne program. Home Assistant může běžet přímo na stejném Macu.</p></div>
       <div class="card"><div class="ico">🏠</div><h3>Domácí příručka</h3><p>Kde je hlavní uzávěr vody, jak se resetuje kotel, kde jsou pojistky a co dělat, když něco nefunguje. Zizi to vysvětlí krok za krokem.</p></div>
-      <div class="card"><div class="ico">🆘</div><h3>Když jde o hodně</h3><p>Krizová příručka: výpadek proudu a vody, povodeň, požár, ukrytí, evakuace, zásoby na 72 hodin, rodinný plán a první pomoc.</p></div>
-      <div class="card"><div class="ico">🩺</div><h3>Zdraví</h3><p>Odpovědi z ověřených zdravotnických zdrojů, s odkazem, odkud pocházejí. A vždy jasně řekne, kdy je potřeba volat lékaře nebo 112.</p></div>
-      <div class="card"><div class="ico">📚</div><h3>Wikipedie i offline</h3><p>Celá Wikipedie ve vašem jazyce uložená doma. Děti se mohou ptát na cokoli, i když vypadne internet.</p></div>
-      <div class="card"><div class="ico">🗣️</div><h3>Mluví a poslouchá</h3><p>Diktování i hlasový rozhovor česky, slovensky a anglicky. Každý člen rodiny může mít svůj jazyk.</p></div>
+      <div class="card"><div class="ico">🆘</div><h3>Když jde o hodně</h3><p>Krizová příručka: výpadek proudu a vody, povodeň, požár, ukrytí, evakuace, zásoby na 72 hodin, rodinný plán a první pomoc. S tísňovými čísly vaší země a s tím, co znamenají její sirény.</p></div>
+      <div class="card"><div class="ico">🩺</div><h3>Zdraví</h3><p>Odpovědi z ověřených zdravotnických zdrojů, s odkazem, odkud pocházejí. A vždy jasně řekne, kdy je potřeba volat lékaře nebo tísňové číslo vaší země; při otravě uvede toxikologické středisko vaší země.</p></div>
+      <div class="card"><div class="ico">📚</div><h3>Wikipedie i offline</h3><p>Wikipedie v kterémkoli z více než 300 jazyků, tolik, kolik se vejde na disk, uložená doma. Zizi hledá nejdřív v jazyce toho, kdo se ptá, potom v anglické. Děti se mohou ptát na cokoli, i když vypadne internet.</p></div>
+      <div class="card"><div class="ico">🗣️</div><h3>Mluví a poslouchá</h3><p>Diktování i hlasový rozhovor česky, slovensky, anglicky, německy, polsky, maďarsky, rumunsky a španělsky, s výběrem hlasu (ženský nebo mužský, kde existuje). Každý člen rodiny může mít svůj jazyk.</p></div>
       <div class="card"><div class="ico">🧒</div><h3>Bezpečná pro děti</h3><p>Rodiče určí, od kolika let smí dítě hledat na internetu. Soukromé věci dítěte vidí rodiče, sourozenci ne.</p></div>
       <div class="card"><div class="ico">🔔</div><h3>Upozorní včas</h3><p>Připomínky do telefonu: zítřejší písemka, nová známka, kroužek, který začíná za hodinu.</p></div>
     </div>
+  </div>
+</section>
+
+<section id="krajiny">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Vaše země</div>
+      <h2>Doma v osmi jazycích a osmi zemích</h2>
+      <p class="muted">Při založení Zizi vyberete jazyk a zemi. Zizi pak používá školní systém, tísňová čísla, toxikologické středisko,
+        varování a svátky vaší země. Každý člen rodiny může mluvit svým jazykem a Wikipedie může být v jakémkoli jazyce.</p>
+    </div>
+    <div class="grid">
+      <div class="card"><div class="ico">🇨🇿</div><h3>Česko</h3><p>čeština · škola: Bakaláři, EduPage · 112, záchranka 155, hasiči 150, policie 158 · Toxikologické informační středisko 224 919 293 · signály sirén · příbalové letáky: SÚKL</p></div>
+      <div class="card"><div class="ico">🇸🇰</div><h3>Slovensko</h3><p>slovenština · škola: EduPage · 112, záchranka 155, hasiči 150, policie 158 · toxikologické centrum NTIC 02/5477 4166 · signály sirén · slovenská krizová příručka a příbalové letáky (ŠÚKL)</p></div>
+      <div class="card"><div class="ico">🇩🇪</div><h3>Německo</h3><p>němčina · škola: WebUntis · 112, policie 110, lékařská pohotovost 116 117 · Giftnotruf vaší spolkové země · sirény, NINA a varování na mobil (Cell Broadcast)</p></div>
+      <div class="card"><div class="ico">🇦🇹</div><h3>Rakousko</h3><p>němčina · škola: WebUntis · 112, záchranka 144, hasiči 122, policie 133 · Vergiftungsinformationszentrale 01 406 43 43 · signály sirén, AT-Alert</p></div>
+      <div class="card"><div class="ico">🇵🇱</div><h3>Polsko</h3><p>polština · škola: Librus · 112, záchranka 999, hasiči 998, policie 997 · regionální toxikologická centra · SMS Alert RCB</p></div>
+      <div class="card"><div class="ico">🇭🇺</div><h3>Maďarsko</h3><p>maďarština · škola: KRÉTA · 112, záchranka 104, hasiči 105, policie 107 · toxikologická linka ETTSZ 06 80 20 11 99 · varování MOHU</p></div>
+      <div class="card"><div class="ico">🇷🇴</div><h3>Rumunsko</h3><p>rumunština · škola: EduPage, pokud ji škola používá · 112 · toxikologické centrum TOXAPEL 021 210 6282 · RO-ALERT</p></div>
+      <div class="card"><div class="ico">🇪🇸</div><h3>Španělsko</h3><p>španělština · škola: EduPage, pokud ji škola používá · 112 · Servicio de Información Toxicológica 91 562 04 20 · ES-Alert</p></div>
+      <div class="card"><div class="ico">🌍</div><h3>Všude</h3><p>Svátky (a školní prázdniny, kde jsou zveřejněné) v kalendáři, počasí pro vaše město, Wikipedie ve vašem jazyce. Napojení na Bakaláře, Librus, WebUntis a KRÉTU jsou nová a neoficiální; napište nám, jak vám fungují.</p></div>
+    </div>
+    <p class="muted center" style="margin-top:22px">Vlastní krizová příručka a letáky k lékům jsou zatím slovenské. Jinde to Zizi řekne a odkáže na oficiální zdroje vaší země.</p>
   </div>
 </section>
 
@@ -325,7 +365,7 @@
     <div class="band">
       <div><strong>100 %</strong>vašich dat zůstává doma</div>
       <div><strong>0 €</strong>žádné předplatné ani reklamy</div>
-      <div><strong>6</strong>jazyků pro mluvení i psaní</div>
+      <div><strong>8</strong>jazyků pro mluvení i psaní</div>
       <div><strong>24/7</strong>i bez internetu</div>
     </div>
   </div>
@@ -371,7 +411,7 @@
 
       <div class="col cloud wire right">
         <div class="lbl">Internet · volitelně</div>
-        <div class="node"><b>🎒 EduPage</b><small>škola dětí, každých 30 minut</small></div>
+        <div class="node"><b>🎒 Školní systémy</b><small>Bakaláři, EduPage, Librus, WebUntis, KRÉTA: každých 30 minut, jen čtení</small></div>
         <div class="node"><b>🌐 zizifamily.com</b><small>adresa rodiny pro přístup mimo domov, šifrovaně až do vašeho Macu</small></div>
         <div class="node"><b>🔔 Upozornění</b><small>přes Apple a Google do telefonu</small></div>
         <div class="node"><b>⛅ Počasí, web</b><small>hledání na webu jen pro ty, kterým ho povolíte</small></div>
@@ -412,8 +452,8 @@
     <p>Otevřete aplikaci <b>Terminál</b> (Spotlight ⌘ mezerník → „Terminál“), vložte tento řádek a stiskněte Enter:</p>
     <div class="cmdbox"><code>curl -fsSL https://zizifamily.com/install.sh | bash</code><button type="button" data-done="Zkopírováno ✓">Kopírovat</button></div>
     <div class="install">
-      <div><h3>Co se bude dít</h3><ol><li><b>Kontrola Macu.</b> Pokud něco chybí, Zizi řekne co, ještě než cokoli stáhne.</li><li><b>Otázky na začátku.</b> V jakých jazycích chcete <b>Wikipedii</b> (slovenská, česká, anglická; s obrázky nebo bez) a odborné sbírky o zdraví a krizových situacích. Potom jazyky <b>hlasu</b>: rozpoznávání řeči a hlas, kterým Zizi odpovídá.</li><li><b>Stažení a nastavení.</b> Zizi, agent Hermes, Ollama, hlas. Jednou se Mac zeptá na heslo správce, aby Zizi běžela stále, i po restartu.</li><li><b>Jazykové modely.</b> Asi 39 GB, proto to trvá zhruba hodinu. Wikipedie se stahuje potom na pozadí; Zizi můžete mezitím používat.</li><li><b>Přerušeno? Nevadí.</b> Stačí příkaz spustit znovu, pokračuje tam, kde skončil.</li></ol></div>
-      <div><h3>Potom v prohlížeči</h3><ol><li><b>Založte rodinu.</b> Na konci se sama otevře Zizi s jednorázovým kódem. Vyberete jazyk, zadáte své jméno a zemi.</li><li><b>Přidejte členy rodiny.</b> V Nastavení: děti, partner, data narození. Děti dostanou jen to, co jim dovolíte.</li><li><b>Spárujte telefony.</b> Každý dostane krátký kód. Na telefonu si Zizi přidáte na plochu jako appku.</li><li><b>Přidejte, co chcete.</b> EduPage, termostaty přes Home Assistant, přístup mimo domov, vlastní Claude na úpravy. Vše v Nastavení.</li></ol></div>
+      <div><h3>Co se bude dít</h3><ol><li><b>Kontrola Macu.</b> Pokud něco chybí, Zizi řekne co, ještě než cokoli stáhne.</li><li><b>Otázky na začátku.</b> V jakých jazycích chcete <b>Wikipedii</b> (kteroukoli z více než 300; s obrázky nebo bez; další přidáte později v Nastavení) a odborné sbírky o zdraví a krizových situacích. Potom jazyky <b>hlasu</b>: rozpoznávání řeči a hlas, kterým Zizi odpovídá.</li><li><b>Stažení a nastavení.</b> Zizi, agent Hermes, Ollama, hlas. Jednou se Mac zeptá na heslo správce, aby Zizi běžela stále, i po restartu.</li><li><b>Jazykové modely.</b> Asi 39 GB, proto to trvá zhruba hodinu. Wikipedie se stahuje potom na pozadí; Zizi můžete mezitím používat.</li><li><b>Přerušeno? Nevadí.</b> Stačí příkaz spustit znovu, pokračuje tam, kde skončil.</li></ol></div>
+      <div><h3>Potom v prohlížeči</h3><ol><li><b>Založte rodinu.</b> Na konci se sama otevře Zizi s jednorázovým kódem. Vyberete jazyk, zadáte své jméno a zemi.</li><li><b>Přidejte členy rodiny.</b> V Nastavení: děti, partner, data narození. Děti dostanou jen to, co jim dovolíte.</li><li><b>Spárujte telefony.</b> Každý dostane krátký kód. Na telefonu si Zizi přidáte na plochu jako appku.</li><li><b>Přidejte, co chcete.</b> Váš školní systém (Bakaláři, EduPage, Librus, WebUntis, KRÉTA), termostaty přes Home Assistant, přístup mimo domov, vlastní Claude na úpravy. Vše v Nastavení.</li></ol></div>
     </div>
     <p class="center muted" style="margin-top:30px">Kód je otevřený na <a href="https://github.com/zizifamily/zizi">GitHubu</a> (licence GPL-3), přesně to, co instalátor dělá, si můžete přečíst v <a href="https://github.com/zizifamily/zizi/blob/main/install.sh">install.sh</a>. Nechcete to dělat sami? Napište na <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</p>
   </div>
@@ -454,7 +494,7 @@
         Nejlepší nápady přidáme do Zizi pro všechny.</p>
     </div>
     <div class="grid">
-      <div class="card"><div class="ico">💬</div><h3>Otázky a pomoc</h3><p>Instalace, EduPage, Home Assistant, telefony. Zeptejte se, někdo už to určitě řešil.</p></div>
+      <div class="card"><div class="ico">💬</div><h3>Otázky a pomoc</h3><p>Instalace, školní systémy, Home Assistant, telefony. Zeptejte se, někdo už to určitě řešil.</p></div>
       <div class="card"><div class="ico">💡</div><h3>Nápady</h3><p>Co by vaší rodině pomohlo? Hlasujte pro nápady ostatních a sledujte, co chystáme.</p></div>
       <div class="card"><div class="ico">🛠️</div><h3>Vlastní úpravy</h3><p>Podělte se o změny, které vám udělal Claude. Z těch dobrých se mohou stát funkce pro všechny.</p></div>
     </div>
@@ -482,10 +522,11 @@
       <h2>Na co se lidé ptají</h2>
     </div>
     <details><summary>Je Zizi opravdu zdarma?</summary><p>Ano. Zizi i její aktualizace jsou zdarma. Platíte jen za vlastní Mac a elektřinu. Pokud chcete, můžete nás podpořit dobrovolným příspěvkem.</p></details>
-    <details><summary>Potřebuji internet?</summary><p>Pro běžný provoz ne: model, Wikipedie, příručky i kalendář jsou doma. Internet je potřeba pro EduPage, počasí, upozornění do telefonu a přístup mimo domov.</p></details>
+    <details><summary>Potřebuji internet?</summary><p>Pro běžný provoz ne: model, Wikipedie, příručky i kalendář jsou doma. Internet je potřeba pro školní systém, počasí, upozornění do telefonu a přístup mimo domov.</p></details>
     <details><summary>Funguje Zizi i na Windows nebo Linuxu?</summary><p>Zatím je Zizi připravená pro Mac s čipem Apple. Na ostatní systémy se díváme.</p></details>
-    <details><summary>Nemáme EduPage. Vyplatí se Zizi i tak?</summary><p>Určitě. Kalendář, domácnost, krizová příručka, zdraví, Wikipedie i hlas fungují bez EduPage.</p></details>
-    <details><summary>Je to bezpečné pro děti?</summary><p>Děti mají vlastní účty s omezeními, která nastaví rodiče: hledání na internetu podle věku, žádná rodičovská nastavení. Zizi dětem u vážných věcí vždy doporučí obrátit se na rodiče nebo na 112.</p></details>
+    <details><summary>Jaké země a jazyky Zizi zná?</summary><p>Mluví a rozumí česky, slovensky, anglicky, německy, polsky, maďarsky, rumunsky a španělsky; každý člen rodiny si může vybrat svůj jazyk. Pro Česko, Slovensko, Německo, Rakousko, Polsko, Maďarsko, Rumunsko a Španělsko zná tísňová čísla, toxikologické středisko, varování a svátky (viz <a href="#krajiny">Vaše země</a>). Wikipedie může být v jakémkoli jazyce.</p></details>
+    <details><summary>Naše škola není napojená. Vyplatí se Zizi i tak?</summary><p>Určitě. Kalendář, domácnost, krizová příručka, zdraví, Wikipedie i hlas fungují i bez školního systému. Papírový rozvrh stačí vyfotit.</p></details>
+    <details><summary>Je to bezpečné pro děti?</summary><p>Děti mají vlastní účty s omezeními, která nastaví rodiče: hledání na internetu podle věku, žádná rodičovská nastavení. Zizi dětem u vážných věcí vždy doporučí obrátit se na rodiče nebo zavolat tísňové číslo.</p></details>
     <details><summary>Kdo vidí naše rozhovory?</summary><p>Nikdo mimo vaši rodinu. Všechno běží na vašem Macu. Ani my k vašim datům nemáme přístup.</p></details>
     <details><summary>Můžu si Zizi upravit bez programování?</summary><p>Ano, s vlastním předplatným Claude. Napíšete, co chcete, a Claude to naprogramuje. Pozor ale na aktualizace: upravenou Zizi nejde vždy aktualizovat automaticky.</p></details>
   </div>

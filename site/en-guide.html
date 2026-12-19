@@ -8,6 +8,12 @@
 <link rel="alternate" hreflang="sk" href="https://zizifamily.com/navod">
 <link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs/navod">
 <link rel="alternate" hreflang="en" href="https://zizifamily.com/en/guide">
+<link rel="alternate" hreflang="de" href="https://zizifamily.com/de/anleitung">
+<link rel="alternate" hreflang="pl" href="https://zizifamily.com/pl/poradnik">
+<link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu/utmutato">
+<link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro/ghid">
+<link rel="alternate" hreflang="es" href="https://zizifamily.com/es/guia">
+<link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/guide">
 <style>
   :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
   * { box-sizing: border-box; }
@@ -42,7 +48,7 @@
 </style>
 </head>
 <body>
-<header><a class="home" href="/en"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a></nav></header>
+<header><a class="home" href="/en"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en" aria-current="page">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a></nav></header>
 <div class="page">
 <nav class="toc"><b>Contents</b><a href="#instalacia">Installing</a><a href="#zaciatok">First steps</a><a href="#homescreen">Home screen</a><a href="#pouzivanie">Everyday use</a><a href="#pamat">Remember</a><a href="#trener">Trainer</a><a href="#nastavenia">Settings</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Own Claude</a><a href="#upravy">Changing Zizi</a><a href="#komunita">Community</a><a href="#pomoc">Help</a></nav>
 <main>
@@ -89,9 +95,9 @@ at least 60 GB of free space (more for Wikipedia with pictures), macOS 15 or new
 
 
 <h2 id="pouzivanie">Everyday use</h2>
-<p>You talk to Zizi like to a person, in writing or by voice. She understands Slovak, Czech and English and answers in each family member's language.</p>
+<p>You talk to Zizi like to a person, in writing or by voice. She understands Slovak, Czech, English, German, Polish, Hungarian, Romanian and Spanish and answers in each family member's language.</p>
 <ul>
-  <li><span class="say">What homework does Emma have tomorrow?</span> – school news and the timetable from EduPage</li>
+  <li><span class="say">What homework does Emma have tomorrow?</span> – school news and the timetable from your school system</li>
   <li><span class="say">What's the weather tomorrow?</span> – the weather for your town</li>
   <li><span class="say">My child has a fever of 39, what should I do?</span> – vetted health sources, always saying when to call a doctor</li>
   <li><span class="say">How many days until Christmas?</span> – dates and sums worked out exactly, not guessed</li>
@@ -128,16 +134,16 @@ at least 60 GB of free space (more for Wikipedia with pictures), macOS 15 or new
 <ul>
   <li><b>Family</b> – members, nicknames, birth dates, each member's language, contacts, voice conversation.</li>
   <li><b>Devices</b> – paired phones and computers; unpair one you no longer use.</li>
-  <li><b>EduPage</b> – a parent's school-system login; Zizi then reads news, homework and marks every half hour.</li>
+  <li><b>School</b> – EduPage, Bakaláři (Czechia), Librus (Poland), WebUntis (Germany, Austria) or KRÉTA (Hungary): add the login, for Bakaláři, Librus, WebUntis and KRÉTA one per child. Zizi then reads news, homework and marks every half hour, read only.</li>
   <li><b>Access from outside</b> – Zizi away from home, with no extra app. The connection is encrypted all the way to your Mac.</li>
-  <li><b>Holidays</b> – country and region.</li>
+  <li><b>Holidays</b> – country and region. The country also decides the emergency numbers, poison centre and warnings Zizi gives.</li>
   <li><b>Backup</b> – a folder on an external disk; the whole family memory is saved there every night. An encrypted disk is best.</li>
   <li><b>Heating via Home Assistant</b> – see below.</li>
   <li><b>Home</b> – the town for the weather.</li>
   <li><b>Notifications</b> – when Zizi sends a phone notification (everyone switches them on with the bell in the side panel).</li>
-  <li><b>Voice</b> – the voice Zizi answers with.</li>
+  <li><b>Voice</b> – the voice Zizi answers with, one for each language the family speaks (a woman's or a man's where there is one); <i>Listen</i> plays it first.</li>
   <li><b>Children and the internet</b> – from what age children may search, and open whole pages.</li>
-  <li><b>Knowledge</b> – the offline Wikipedia and collections.</li>
+  <li><b>Knowledge</b> – the offline Wikipedia and collections. Add Wikipedia in any language (with pictures, without, or intros only) or remove one; it downloads in the background. Zizi looks first in the asker's language, then in English.</li>
   <li><b>Own Claude</b> – changing Zizi, see below.</li>
   <li><b>System</b> – version, services and <b>updates</b>: when a new version is out you see what changed and update with one button. Zizi tests it first; if anything fails, she stays as she was.</li>
 </ul>

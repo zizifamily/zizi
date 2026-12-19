@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Felhasználói útmutató – Zizi</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sk" href="https://zizifamily.com/navod">
+<link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs/navod">
+<link rel="alternate" hreflang="en" href="https://zizifamily.com/en/guide">
+<link rel="alternate" hreflang="de" href="https://zizifamily.com/de/anleitung">
+<link rel="alternate" hreflang="pl" href="https://zizifamily.com/pl/poradnik">
+<link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu/utmutato">
+<link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro/ghid">
+<link rel="alternate" hreflang="es" href="https://zizifamily.com/es/guia">
+<link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/guide">
+<style>
+  :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  header, .page, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 8px; }
+  header a.home { display: flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+  header img { width: 32px; height: 32px; }
+  header nav a { margin-left: 12px; color: var(--muted); font-size: 15px; }
+  .page { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: start; margin-top: 16px; }
+  .toc { position: sticky; top: 16px; font-size: 15px; }
+  .toc b { display: block; margin-bottom: 6px; }
+  .toc a { display: block; padding: 4px 10px; border-radius: 10px; text-decoration: none; color: var(--muted); }
+  .toc a:hover { background: var(--paper); color: var(--ink); }
+  main { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 34px 38px; min-width: 0; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h2 { font-size: 25px; margin: 38px 0 10px; padding-top: 10px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  .lead { font-size: 19px; color: var(--muted); }
+  ul, ol { padding-left: 22px; } li { margin: 4px 0; }
+  code, .say { background: #f3e6d8; border-radius: 8px; padding: 1px 7px; font-size: 15px; }
+  .say { font-style: italic; }
+  pre { background: var(--deep); color: #fbe9dc; border-radius: 14px; padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+  .tip { background: #fdf0e4; border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+  .updated { color: var(--muted); font-size: 14px; margin-top: 28px; }
+  footer { color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
+  @media (max-width: 820px) { .page { grid-template-columns: 1fr; } .toc { position: static; }
+    .toc a { display: inline-block; } main { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<header><a class="home" href="/hu"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu" aria-current="page">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a></nav></header>
+<div class="page">
+<nav class="toc"><b>Tartalom</b><a href="#instalacia">Telepítés</a><a href="#zaciatok">Első lépések</a><a href="#homescreen">Kezdőképernyő</a><a href="#pouzivanie">Mindennapi használat</a><a href="#pamat">Emlékezés</a><a href="#trener">Tréner</a><a href="#nastavenia">Beállítások</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Saját Claude</a><a href="#upravy">Zizi módosítása</a><a href="#komunita">Közösség</a><a href="#pomoc">Segítség</a></nav>
+<main>
+<h1>Felhasználói útmutató</h1>
+<p class="lead">Minden Ziziről egy helyen: telepítés, mindennapi használat, saját változtatások és megosztás a közösséggel.</p>
+
+<h2 id="instalacia">Telepítés</h2>
+<p>Apple chipes Mac kell hozzá (M1 vagy újabb), ideálisan egy otthon folyamatosan bekapcsolva hagyott Mac mini, 64 GB memóriával,
+legalább 60 GB szabad hellyel (a képes Wikipédiához többel), macOS 15 vagy újabb rendszerrel, internettel és a Mac rendszergazdai jelszavával.</p>
+<ol>
+  <li>Nyissa meg a <b>Terminált</b> (⌘ szóköz → „Terminál”), illessze be ezt a sort, és nyomja meg az Entert:
+    <pre>curl -fsSL https://zizifamily.com/install.sh | bash</pre></li>
+  <li>A telepítő ellenőrzi a Macet, és megkérdezi, milyen nyelvű Wikipédiát, milyen szakmai gyűjteményeket (egészség, otthon) és milyen nyelvű hangot szeretne.</li>
+  <li>Egyszer megadja a rendszergazdai jelszót, hogy Zizi folyamatosan fusson, újraindítás után is. A nyelvi modellek (körülbelül 39 GB) letöltése nagyjából egy órát vesz igénybe.</li>
+  <li>A végén Zizi megnyílik a böngészőben egy egyszer használható kóddal: válasszon nyelvet, adja meg a nevét és az országát.</li>
+</ol>
+<div class="tip">Megszakadt? Futtassa újra ugyanazt a parancsot; ott folytatja, ahol abbamaradt. A Wikipédia a háttérben töltődik le, közben már használhatja Zizit.</div>
+
+<h2 id="zaciatok">Első lépések: család és telefonok</h2>
+<ol>
+  <li><b>Családtagok:</b> Beállítások → Család. Adja hozzá a partnerét és a gyerekeket a születési dátumukkal. Zizi életkor szerint tartja be, mit tehetnek a gyerekek (például az interneten).</li>
+  <li><b>Telefonok és számítógépek:</b> Beállítások → Eszközök → <b>Eszköz hozzáadása</b> egy rövid kódot készít. Az új eszközön nyissa meg Zizi címét, és írja be a kódot. A kód néhány percig és csak egyszer érvényes; az eszköz ezután végleg párosítva marad.</li>
+  <li><b>Alkalmazásként:</b> tegye Zizit a telefon kezdőképernyőjére, lásd <a href="#homescreen">lent</a>.</li>
+  <li><b>A közös eszközt</b> (például egy hangszórót az egyik szobában) párosításkor jelölje közösnek: így csak a közös dolgokat látja.</li>
+</ol>
+
+<h2 id="homescreen">Zizi a telefon kezdőképernyőjén</h2>
+<p>Zizi nincs fent az App Store-ban vagy a Google Playen, és nem kell hozzá Apple ID vagy fiók. Webes alkalmazás: mentse a kezdőképernyőre, és az ikonjáról úgy nyílik meg, mint bármely alkalmazás, teljes képernyőn és értesítésekkel.</p>
+<p><b>Zizi címe</b> a Beállítások tetején található („Zizi címe a család számára”); a szülő kimásolhatja, vagy elküldheti üzenetben. Először párosítsa a telefont (Beállítások → Eszközök → <b>Eszköz hozzáadása</b>).</p>
+<h3>iPhone és iPad</h3>
+<ol>
+  <li>Nyissa meg Zizi címét a <b>Safariban</b>, és jelentkezzen be a szülőtől kapott kóddal.</li>
+  <li>Koppintson a <b>Megosztás</b> gombra (a négyzet nyíllal; újabb iOS-en előbb a cím melletti három pontra ⋯).</li>
+  <li>Görgessen lejjebb, és válassza a <b>Főképernyőhöz adás</b> lehetőséget. Ha látja a „Megnyitás webappként” kapcsolót, hagyja bekapcsolva.</li>
+  <li>Koppintson a <b>Hozzáadás</b> gombra. Zizi ikonja megjelenik a kezdőképernyőn.</li>
+</ol>
+<h3>Android</h3>
+<ol>
+  <li>Nyissa meg Zizi címét a <b>Chrome-ban</b>, és jelentkezzen be a szülőtől kapott kóddal.</li>
+  <li>Koppintson a jobb felső sarokban a <b>⋮</b> menüre.</li>
+  <li>Válassza a <b>Hozzáadás a kezdőképernyőhöz</b> (vagy az <b>Alkalmazás telepítése</b>) lehetőséget, és erősítse meg.</li>
+</ol>
+<div class="tip">Ezután Zizit a kezdőképernyő ikonjáról nyissa meg. iPhone-on az ikont a Safariból adja hozzá. Ha a kezdőképernyőről megnyitott Zizi újra kódot kér, a szülő készít egy újat, és azt ott kell beírni. iPhone-on az értesítések csak a kezdőképernyőről megnyitott Ziziben működnek.</div>
+
+
+<h2 id="pouzivanie">Mindennapi használat</h2>
+<p>Zizivel úgy beszélhet, mint egy emberrel, írásban vagy hangosan. Ért szlovákul, csehül, angolul, németül, lengyelül, magyarul, románul és spanyolul, és minden családtagnak a saját nyelvén válaszol.</p>
+<ul>
+  <li><span class="say">Mi a házi feladata holnapra Hannának?</span> – iskolai hírek és az órarend az iskolai rendszerből</li>
+  <li><span class="say">Milyen idő lesz holnap?</span> – az időjárás az Ön településén</li>
+  <li><span class="say">A gyerekem 39 fokos lázas, mit tegyek?</span> – ellenőrzött egészségügyi források, és mindig megmondja, mikor kell orvost hívni</li>
+  <li><span class="say">Hány nap van még karácsonyig?</span> – a dátumokat és az összegeket pontosan kiszámolja, nem találgat</li>
+  <li><b>Fotók:</b> a 📷 gombbal legfeljebb 6 fotót küldhet. Az órarendről készült fotót annak a gyereknek menti el, akié.</li>
+</ul>
+
+<h2 id="pamat">Emlékezés: a családi memória</h2>
+<p>Zizi csak arra emlékszik, amire megkéri, és csak itt, otthon.</p>
+<ul>
+  <li><span class="say">Jegyezd meg, hogy Hanna nem ehet diót.</span> – egy tényt ment el az egész családnak</li>
+  <li><span class="say">Csak nekem jegyezd meg, hogy…</span> – csak Ön fogja látni</li>
+  <li><span class="say">Ezt jegyezd meg.</span> – egy beszélgetés után: Zizi megfogalmazza, miben állapodtak meg, és pontosan megmondja, mit mentett el</li>
+  <li><span class="say">Felejtsd el a kutyáról szóló tényt.</span> – törli; ha több is illik rá, megkérdezi, melyiket</li>
+</ul>
+<div class="tip">Zizi soha nem mondja, hogy elmentett valamit, ha az nem került tényleg mentésre. Ha bizonytalan, kérdezze meg: <span class="say">Mit tudsz Hannáról?</span></div>
+<h3>Naptár</h3>
+<ul>
+  <li><span class="say">Írd be a naptárba a szülői értekezletet január 14-én 18 órára.</span></li>
+  <li><span class="say">Ezt írd be a naptárba.</span> – az esemény, amelyről épp beszéltek</li>
+  <li>Az Ön országának iskolai szünetei és ünnepnapjai maguktól bekerülnek (Beállítások → Szünetek és ünnepek).</li>
+</ul>
+
+<h2 id="trener">Tréner: tanítsa meg Zizinek az otthonát</h2>
+<p>A Trénerben azt tanítja meg Zizinek, ami sehol máshol nincs leírva: hol a fő vízelzáró, hogyan kell újraindítani a kazánt, a nagymama receptje, a család szokásai.</p>
+<ol>
+  <li>Nyissa meg a <b>Trénert</b>, és kezdje a <b>ház bejárásával</b>: Zizi egyenként rákérdez a fontos dolgokra (víz, áram, gáz, kazán…).</li>
+  <li>A <b>+</b> gombbal bármi mást is hozzáadhat: címet, amit Zizinek tudnia kell, hol található, a lépéseket és fotókat.</li>
+  <li>Gyorsabban a csevegésben: küldjön egy fotót, és írja hozzá: <span class="say">ez a fő vízelzáró, a pincében a mosógép mögött</span>. Zizi elkészíti a lecke vázlatát, és az Ön „igen”-je után elmenti.</li>
+</ol>
+<p>Amikor később valaki megkérdezi: <span class="say">hol kell elzárni a vizet?</span>, Zizi a leckéből válaszol, és megmutatja a fotót. A leckéket a szülők adják hozzá és szerkesztik, és ők döntik el, ki láthatja az egyes leckéket.</p>
+
+<h2 id="nastavenia">Beállítások</h2>
+<p>A Beállításokat csak a szülők látják. Mi hol található:</p>
+<ul>
+  <li><b>Család</b> – családtagok, becenevek, születési dátumok, az egyes tagok nyelve, elérhetőségek, hangos beszélgetés.</li>
+  <li><b>Eszközök</b> – a párosított telefonok és számítógépek; amelyiket már nem használja, azt leválaszthatja.</li>
+  <li><b>Iskola</b> – EduPage, Bakaláři (Csehország), Librus (Lengyelország), WebUntis (Németország, Ausztria) vagy KRÉTA (Magyarország): adja meg a belépési adatokat, a Bakalářinál, a Librusnál, a WebUntisnál és a KRÉTÁ-nál gyerekenként külön. Zizi ezután félóránként beolvassa a híreket, a házi feladatokat és a jegyeket, csak olvasási joggal.</li>
+  <li><b>Hozzáférés kívülről</b> – Zizi otthonon kívül, külön alkalmazás nélkül. A kapcsolat egészen az Ön Macjéig titkosított.</li>
+  <li><b>Szünetek és ünnepek</b> – ország és régió. Az ország határozza meg azt is, milyen segélyhívó számokat, toxikológiai szolgálatot és figyelmeztetéseket ad meg Zizi.</li>
+  <li><b>Biztonsági mentés</b> – egy mappa külső lemezen; a teljes családi memória minden éjjel oda mentődik. A legjobb egy titkosított lemez.</li>
+  <li><b>Fűtés a Home Assistanton keresztül</b> – lásd lent.</li>
+  <li><b>Otthon</b> – a település az időjáráshoz.</li>
+  <li><b>Értesítések</b> – mikor küld Zizi értesítést a telefonra (mindenki maga kapcsolja be őket az oldalsáv csengő ikonjával).</li>
+  <li><b>Hangvezérlés</b> – a hang, amellyel Zizi válaszol, a család minden nyelvéhez külön (női vagy férfi, ahol van ilyen); a <i>Meghallgatás</i> gombbal előbb belehallgathat.</li>
+  <li><b>Gyerekek és az internet</b> – hány éves kortól kereshetnek a gyerekek, és nyithatnak meg teljes weboldalakat.</li>
+  <li><b>Tudás</b> – az offline Wikipédia és a gyűjtemények. Bármilyen nyelvű Wikipédiát hozzáadhat (képekkel, képek nélkül vagy csak a bevezetőkkel), vagy eltávolíthat; a háttérben töltődik le. Zizi először a kérdező nyelvén keres, aztán angolul.</li>
+  <li><b>Saját Claude</b> – Zizi módosítása, lásd lent.</li>
+  <li><b>Rendszer</b> – verzió, szolgáltatások és <b>frissítések</b>: ha új verzió jelenik meg, látja, mi változott, és egy gombbal frissíthet. Zizi előbb leteszteli; ha bármi nem sikerül, minden marad a régiben.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant és fűtés</h2>
+<p>Ha van <a href="https://www.home-assistant.io">Home Assistantja</a> (akár ugyanazon a Macen is futhat), Zizi rajta keresztül olvassa le a szobák hőmérsékletét és állítja a fűtést.</p>
+<ol>
+  <li>A Home Assistantban nyissa meg a profilját → <b>Biztonság</b> → <b>Hosszú élettartamú hozzáférési tokenek</b> → Token létrehozása. Másolja ki.</li>
+  <li>Ziziben: Beállítások → <b>Fűtés a Home Assistanton keresztül</b>. Adja meg a címet (például <code>http://homeassistant.local:8123</code>) és a tokent.</li>
+  <li>Kattintson a <b>Termosztátok keresése</b> gombra. Jelölje be azokat, amelyeket Zizi használjon, és nevezze el a szobákat úgy, ahogy otthon mondják („nappali”, „Hanna szobája”). Mentse.</li>
+</ol>
+<p>Ezután elég ennyit mondani:</p>
+<ul>
+  <li><span class="say">Milyen meleg van a nappaliban?</span></li>
+  <li><span class="say">Állítsd a nappalit 21 fokra.</span> vagy <span class="say">Kapcsold ki a fűtést a vendégszobában.</span> – Zizi mindig megerősítést kér</li>
+  <li><span class="say">Nappali 23:00-tól 18 fok, 6:00-tól 19 fok.</span> – napi program, amelyet Zizi futtat; <span class="say">Milyen programjaim vannak?</span>, <span class="say">Töröld a nappali programját.</span></li>
+</ul>
+<div class="tip">A fűtést csak a szülők állíthatják. A gyerekek megkérdezhetik, milyen meleg van.</div>
+
+<h2 id="claude">Az Anthropic csatlakoztatása: Saját Claude</h2>
+<p>Saját <a href="https://claude.ai">Claude</a>-előfizetéssel az Anthropictól egyszerű szavakkal módosíthatja Zizit. Az előfizetés az Öné; Zizi nem fér hozzá, és nélküle is teljes értékűen működik.</p>
+<ol>
+  <li>Zizi Macjére telepítse a <b>Claude Code</b>-ot (a link a Beállítások → Saját Claude alatt található).</li>
+  <li>Egyszer jelentkezzen be a Terminálban: futtassa a Beállításokban megjelenő parancsot, erősítse meg, hogy megbízik a Zizi mappájában, és írja be: <code>/login</code>.</li>
+  <li>A Beállításokban kapcsolja be a <b>Saját Claude csatlakoztatása</b> kapcsolót. Egy percen belül csatlakozik; a Claude alkalmazásban vagy a claude.ai/code oldalon „Zizi” néven találja.</li>
+</ol>
+
+<h2 id="upravy">Zizi módosítása</h2>
+<ol>
+  <li>A Claude alkalmazásban nyissa meg a „Zizi” munkamenetet, és írja le, mit szeretne. Például: <span class="say">Zizi minden pénteken 17 órakor emlékeztessen, hogy vigyem ki a kukákat.</span></li>
+  <li>Claude ezt külön elkészíti; Zizi közben változatlanul fut tovább.</li>
+  <li>A kész változtatás megjelenik a Beállítások → Saját Claude → <b>Claude változtatásai</b> alatt. Kattintson az <b>Alkalmazás</b> gombra: Zizi előbb lefuttatja a teszteket, és csak utána kapcsolja be a változtatást és indul újra. Vagy válassza a <b>Félretétel</b> lehetőséget; semmi nem törlődik, a változtatás az archívumban marad.</li>
+</ol>
+<div class="tip">A szabályok Claude-ra is érvényesek: soha nem módosítja kézzel a család adatait, soha nem ad a gyerekeknek többet, mint amit a szülők engedélyeznek, és szülő nélkül semmit nem alkalmaz. Ha a változtatása ütközik egy frissítéssel, a frissítés jelzi, hogy kérje meg Claude-ot az összefésülésükre.</div>
+
+<h2 id="komunita">Megosztás a közösséggel</h2>
+<p>Zizi nyílt, és együtt fejlődik az őt használó családokkal.</p>
+<ul>
+  <li><b><a href="/discord">Discord</a></b> – kérdések, tippek, ötletek és más családok tapasztalatai.</li>
+  <li><b><a href="https://github.com/zizifamily/zizi/discussions">GitHub Discussions</a></b> – funkciótervek és hibajelentések.</li>
+  <li><b>Az Ön változtatása mindenkinek:</b> a Beállítások → Saját Claude → <b>Alkalmazott változtatások</b> alatt kattintson a változtatás mellett a <b>Megosztás a közösséggel</b> gombra. Zizi pontosan megmutatja, mi lesz elküldve (cím, leírás és a kódváltozás), ellenőrzi, hogy nincs-e benne semmi a családjáról, és az Ön jóváhagyása után elküldi a Zizi csapatának. Fiók nem kell hozzá. Ha beválik, bekerül a következő verzióba, és egy frissítéssel más családokhoz is eljut.</li>
+  <li><b>A fejlesztők</b> pull requestként is beküldhetnek változtatást a <a href="https://github.com/zizifamily/zizi">GitHubon</a>.</li>
+</ul>
+<div class="tip">Megosztás előtt ellenőrizze, hogy a változtatás nem tartalmaz-e neveket, címeket vagy más adatokat a családjáról. A családi memória soha nem kerül megosztásra; az Ön otthonában marad.</div>
+
+<h2 id="pomoc">Ha valami nem működik</h2>
+<ul>
+  <li>A Beállítások → Rendszer alatt látja, hogy minden rész fut-e (Hermes, Ollama, Wikipédia).</li>
+  <li>Zizi nem válaszol? Ellenőrizze, hogy a Mac be van-e kapcsolva, és van-e internet. Áramszünet után a bekapcsolt FileVaulttal rendelkező Macet előbb fel kell oldani.</li>
+  <li>Kérdezzen a <a href="/discord">Discordon</a>, vagy írjon a <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a> címre.</li>
+</ul>
+<p class="updated">Frissítve: 2026. december 17. · <a href="/hu/adatvedelem">Adatvédelem</a></p>
+</main>
+</div>
+<footer>© 2026 Zizi · <a href="/hu">zizifamily.com</a></footer>
+</body>
+</html>

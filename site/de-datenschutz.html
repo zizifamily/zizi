@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Datenschutz – Zizi</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sk" href="https://zizifamily.com/sukromie">
+<link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs/soukromi">
+<link rel="alternate" hreflang="en" href="https://zizifamily.com/en/privacy">
+<link rel="alternate" hreflang="de" href="https://zizifamily.com/de/datenschutz">
+<link rel="alternate" hreflang="pl" href="https://zizifamily.com/pl/prywatnosc">
+<link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu/adatvedelem">
+<link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro/confidentialitate">
+<link rel="alternate" hreflang="es" href="https://zizifamily.com/es/privacidad">
+<link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/privacy">
+<style>
+  :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  header, main, footer { max-width: 760px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 8px; }
+  header a.home { display: flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+  header img { width: 32px; height: 32px; }
+  nav a { margin-left: 12px; color: var(--muted); font-size: 15px; }
+  main { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 34px 36px; margin-top: 16px; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h2 { font-size: 21px; margin: 28px 0 8px; }
+  .lead { font-size: 19px; color: var(--muted); }
+  ul { padding-left: 22px; } li { margin: 4px 0; }
+  .updated { color: var(--muted); font-size: 14px; margin-top: 28px; }
+  footer { color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
+  @media (max-width: 600px) { main { padding: 24px 20px; border-radius: 0; border-left: 0; border-right: 0; } }
+</style>
+</head>
+<body>
+<header><a class="home" href="/de"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/sukromie" hreflang="sk">SK</a> <a href="/cs/soukromi" hreflang="cs">CZ</a> <a href="/en/privacy" hreflang="en">EN</a> <a href="/de/datenschutz" hreflang="de" aria-current="page">DE</a> <a href="/pl/prywatnosc" hreflang="pl">PL</a> <a href="/hu/adatvedelem" hreflang="hu">HU</a> <a href="/ro/confidentialitate" hreflang="ro">RO</a> <a href="/es/privacidad" hreflang="es">ES</a></nav></header>
+<main>
+<h1>Datenschutz</h1>
+<p class="lead">Zizi läuft auf dem Mac Ihrer Familie. Die Familiendaten bleiben zu Hause: Sie werden weder an uns noch in die Cloud anderer geschickt.</p>
+
+<h2>Was zu Hause bleibt</h2>
+<p>Alles, was Zizi über Ihre Familie weiß, liegt in einer Datenbank auf Ihrem Mac: Familienmitglieder, Fakten, der Kalender, Stundenpläne,
+Neuigkeiten aus der Schule, Dokumente, Fotos, Chats, Passwörter und Zertifikate. Sprachmodell, Spracherkennung und Stimme
+laufen auf demselben Mac. Das Zizi-Projekt hat keinen Zugriff auf diese Daten; Zizi hat bei uns keine Konten und sendet keine Analyse- oder
+Telemetriedaten.</p>
+
+<h2>Wann Zizi online geht</h2>
+<p>Nur wenn eine Frage oder eine Funktion, die Sie eingeschaltet haben, es braucht, und nur mit dem, was der jeweilige Dienst braucht:</p>
+<ul>
+  <li><b>Wetter</b> (Open-Meteo): die Koordinaten des eingestellten Ortes oder eines Ortes, der in der Frage genannt wird.</li>
+  <li><b>Wikipedia</b>: die Wörter einer Frage über die Welt, wenn die Offline-Wikipedia auf dem Mac keine Antwort hat.</li>
+  <li><b>Websuche</b>: die Suchbegriffe, nur für Mitglieder, denen die Eltern es erlauben (Altersregeln).</li>
+  <li><b>Schulsystem</b> (EduPage, Bakaláři, Librus, WebUntis, KRÉTA): Zizi meldet sich mit den eingegebenen Zugangsdaten an, als würden Sie es selbst öffnen, und liest nur.</li>
+  <li><b>Feiertage und Schulferien</b> (OpenHolidays): nur Land und Region.</li>
+  <li><b>Benachrichtigungen aufs Handy</b>: verschlüsselt über den Push-Dienst von Apple oder Google verschickt, der nur sieht, dass eine Nachricht angekommen ist.</li>
+  <li><b>Downloads</b>: Bei Installation und Updates werden Programme, Modelle, Stimmen und Wikipedia von ihren Quellen geladen (GitHub, Ollama, Hugging Face, Kiwix).</li>
+</ul>
+
+<h2>Die Adresse auf zizifamily.com und der Zugriff von außen</h2>
+<p>Wenn Sie eine Familienadresse auf zizifamily.com nutzen, kennt unser Dienst deren Namen und die IP-Adresse Ihres Zuhauses, damit die Adresse
+auf Ihren Mac zeigen kann, und hilft dem Mac, ein https-Zertifikat zu bekommen. Beim Zugriff von außen laufen die Verbindungen über unseren
+Server (ein Relay), bleiben aber bis zu Ihrem Mac verschlüsselt: Das Relay kann sie nicht lesen. Nichts davon ist Pflicht; mit
+einer eigenen Domain oder nur zu Hause wird unser Dienst gar nicht genutzt.</p>
+
+<h2>Eigenes Claude (optional)</h2>
+<p>Wenn ein Elternteil in den Einstellungen Eigenes Claude einschaltet, um Zizi zu ändern, läuft das über das eigene Anthropic-Konto der Familie und
+unter den Bedingungen von Anthropic. Nur ein Elternteil kann es ein- oder ausschalten.</p>
+
+<h2>Diese Website</h2>
+<p>zizifamily.com verwendet keine Cookies und keine Analysewerkzeuge. Sie läuft bei Cloudflare, das technische Daten (etwa IP-Adressen)
+verarbeitet, um die Website auszuliefern und vor Angriffen zu schützen. Discord und GitHub, wo die Community ist, haben ihre eigenen
+Datenschutzbestimmungen.</p>
+
+<h2>Kinder</h2>
+<p>Kinder bekommen nur, was ihre Eltern erlauben: Internetzugang je nach Alter, Elternfunktionen nur für Eltern. Eltern können in den Einstellungen alles ändern,
+löschen oder auf eine eigene Festplatte sichern.</p>
+
+<h2>Kontakt</h2>
+<p>Fragen zum Datenschutz: <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.
+Die Lizenzen der Programme und Daten, die Zizi nutzt, stehen in <a href="https://github.com/zizifamily/zizi/blob/main/THIRD_PARTY_NOTICES.md">THIRD_PARTY_NOTICES</a>.</p>
+<p class="updated">Aktualisiert am 16. Dezember 2026</p>
+</main>
+<footer>© 2026 Zizi · <a href="/de">zizifamily.com</a></footer>
+</body>
+</html>

@@ -36,6 +36,126 @@ export ZIZI_TOOLS HERMES_HOME
 LANG_FIRST="$(defaults read -g AppleLanguages 2>/dev/null | sed -n '2p' | tr -d ' ",' | cut -c1-2 || true)"
 t() {
   case "$LANG_FIRST:$1" in
+    de:start)  echo "Zizi wird installiert. Das dauert etwa eine Stunde, vor allem wegen des Herunterladens der Sprachmodelle." ;;
+    de:check)  echo "Mac wird geprüft" ;;
+    de:code)  echo "Zizis Programmcode" ;;
+    de:python)  echo "Python-Umgebung" ;;
+    de:hermes)  echo "Hermes-Agent" ;;
+    de:ollama)  echo "Ollama" ;;
+    de:services)  echo "Dienste (der Mac fragt nach dem Administratorpasswort)" ;;
+    de:models)  echo "Sprachmodelle (~40 GB)" ;;
+    de:done)  echo "Fertig! Zizi öffnet sich in Ihrem Browser. Falls nicht, öffnen Sie diese Adresse:" ;;
+    de:arm)  echo "Zizi braucht einen Mac mit Apple-Chip (M1 oder neuer)." ;;
+    de:macos)  echo "Zizi braucht macOS 15 oder neuer." ;;
+    de:ram)  echo "Dieser Mac hat weniger als ${NEED_GB_RAM} GB Arbeitsspeicher; Zizi wird langsam sein oder das Modell passt nicht hinein. Trotzdem fortfahren? [j/N]" ;;
+    de:disk)  echo "Zizi braucht mindestens ${NEED_GB_DISK} GB freien Speicherplatz." ;;
+    de:root)  echo "Bitte starten Sie die Installation nicht mit sudo; sie fragt selbst nach dem Passwort." ;;
+    de:git)  echo "Der Mac installiert gerade seine Entwicklerwerkzeuge (git). Führen Sie diesen Befehl erneut aus, sobald sie installiert sind." ;;
+    de:wiki)  echo "Offline-Wikipedia: in welchen Sprachen? Geben Sie die Kürzel durch Leerzeichen getrennt ein (z. B. en de pl hu ro es sk cs) oder 0 für keine. Weitere können Sie später in den Einstellungen hinzufügen." ;;
+    de:size)  echo "Größe – 1: mit Bildern, 2: ohne Bilder, 3: nur Artikelanfänge" ;;
+    de:health)  echo "Fachsammlungen zu Gesundheit, Erster Hilfe und Notfällen (~16 GB)? [J/n]" ;;
+    de:home)  echo "Sammlungen zu Reparaturen, Haushalt, Garten und Kochen (iFixit und mehr, ~12 GB)? [j/N]" ;;
+    de:voice)  echo "Sprachfunktion: In welchen Sprachen wird die Familie mit Zizi sprechen? (sk cs en de pl hu ro es)" ;;
+    de:space)  echo "Diese Auswahl braucht etwa ${need_gb} GB; frei sind ${free_gb} GB. Wählen Sie weniger aus oder schaffen Sie Platz." ;;
+    de:voicestep)  echo "Sprachfunktion (Spracherkennung und Zizis Stimme)" ;;
+    de:wikistep)  echo "Wikipedia wird im Hintergrund heruntergeladen; Zizi nutzt sie, sobald sie vollständig ist." ;;
+    de:setupdone)  echo "Zizi ist bereits eingerichtet; sie wird jetzt geöffnet." ;;
+    pl:start)  echo "Instaluję Zizi. Potrwa to około godziny, głównie pobieranie modeli językowych." ;;
+    pl:check)  echo "Sprawdzam Maca" ;;
+    pl:code)  echo "Kod Zizi" ;;
+    pl:python)  echo "Środowisko Pythona" ;;
+    pl:hermes)  echo "Agent Hermes" ;;
+    pl:ollama)  echo "Ollama" ;;
+    pl:services)  echo "Usługi (Mac poprosi o hasło administratora)" ;;
+    pl:models)  echo "Modele językowe (~40 GB)" ;;
+    pl:done)  echo "Gotowe! Zizi otwiera się w przeglądarce. Jeśli nie, otwórzcie ten adres:" ;;
+    pl:arm)  echo "Zizi potrzebuje Maca z procesorem Apple (M1 lub nowszym)." ;;
+    pl:macos)  echo "Zizi potrzebuje systemu macOS 15 lub nowszego." ;;
+    pl:ram)  echo "Ten Mac ma mniej niż ${NEED_GB_RAM} GB pamięci; Zizi będzie działać wolno albo model się nie zmieści. Kontynuować? [y/N]" ;;
+    pl:disk)  echo "Zizi potrzebuje co najmniej ${NEED_GB_DISK} GB wolnego miejsca na dysku." ;;
+    pl:root)  echo "Nie uruchamiajcie instalatora przez sudo; sam poprosi o hasło." ;;
+    pl:git)  echo "Mac instaluje narzędzia deweloperskie (git). Po ich zainstalowaniu uruchomcie to polecenie ponownie." ;;
+    pl:wiki)  echo "Wikipedia offline: w jakich językach? Wpiszcie kody oddzielone spacjami (np. en de pl hu ro es sk cs) albo 0, jeśli żadnej. Kolejne języki można dodać później w Ustawieniach." ;;
+    pl:size)  echo "Rozmiar – 1: z obrazkami, 2: bez obrazków, 3: tylko wstępy artykułów" ;;
+    pl:health)  echo "Fachowe zbiory o zdrowiu, pierwszej pomocy i sytuacjach kryzysowych (po angielsku, ~16 GB)? [Y/n]" ;;
+    pl:home)  echo "Zbiory o naprawach, domu, ogrodzie i gotowaniu (iFixit i inne, po angielsku, ~12 GB)? [y/N]" ;;
+    pl:voice)  echo "Głos: w jakich językach rodzina będzie rozmawiać z Zizi? (sk cs en de pl hu ro es)" ;;
+    pl:space)  echo "Ten wybór wymaga około ${need_gb} GB; wolne jest ${free_gb} GB. Wybierzcie mniej albo zwolnijcie miejsce." ;;
+    pl:voicestep)  echo "Głos (rozpoznawanie mowy i głos Zizi)" ;;
+    pl:wikistep)  echo "Wikipedia pobiera się w tle; Zizi zacznie z niej korzystać, gdy pobieranie się zakończy." ;;
+    pl:setupdone)  echo "Zizi jest już skonfigurowana; otwieram ją." ;;
+    hu:start)  echo "Telepítem Zizit. Körülbelül egy órát vesz igénybe, főleg a nyelvi modellek letöltése miatt." ;;
+    hu:check)  echo "A Mac ellenőrzése" ;;
+    hu:code)  echo "Zizi kódja" ;;
+    hu:python)  echo "Python-környezet" ;;
+    hu:hermes)  echo "Hermes ügynök" ;;
+    hu:ollama)  echo "Ollama" ;;
+    hu:services)  echo "Szolgáltatások (a Mac kéri a rendszergazdai jelszót)" ;;
+    hu:models)  echo "Nyelvi modellek (~40 GB)" ;;
+    hu:done)  echo "Kész! Zizi megnyílik a böngészőben. Ha mégsem, nyissa meg ezt a címet:" ;;
+    hu:arm)  echo "Zizihez Apple chipes Mac kell (M1 vagy újabb)." ;;
+    hu:macos)  echo "Zizihez macOS 15 vagy újabb kell." ;;
+    hu:ram)  echo "Ebben a Macben kevesebb mint ${NEED_GB_RAM} GB memória van; Zizi lassú lesz, vagy a modell nem fér el. Folytatja? [y/N]" ;;
+    hu:disk)  echo "Zizinek legalább ${NEED_GB_DISK} GB szabad lemezterület kell." ;;
+    hu:root)  echo "Ne a sudo paranccsal indítsa a telepítőt; a jelszót maga fogja kérni." ;;
+    hu:git)  echo "A Mac most telepíti a fejlesztői eszközeit (git). Ha elkészült, futtassa újra ezt a parancsot." ;;
+    hu:wiki)  echo "Offline Wikipédia: milyen nyelveken? Írja be a nyelvkódokat szóközzel elválasztva (pl. en de pl hu ro es sk cs), vagy 0-t, ha egyiket sem kéri. Később a Beállításokban továbbiakat is hozzáadhat." ;;
+    hu:size)  echo "Méret – 1: képekkel, 2: képek nélkül, 3: csak a cikkek bevezetői" ;;
+    hu:health)  echo "Szakmai gyűjtemények egészségről, elsősegélyről és vészhelyzetekről (~16 GB)? [Y/n]" ;;
+    hu:home)  echo "Gyűjtemények javításról, háztartásról, kertről és főzésről (iFixit és mások, ~12 GB)? [y/N]" ;;
+    hu:voice)  echo "Hang: milyen nyelveken beszél majd a család Zizivel? (sk cs en de pl hu ro es)" ;;
+    hu:space)  echo "Ehhez a választáshoz kb. ${need_gb} GB kell; ${free_gb} GB szabad. Válasszon kevesebbet, vagy szabadítson fel helyet." ;;
+    hu:voicestep)  echo "Hang (beszédfelismerés és Zizi hangja)" ;;
+    hu:wikistep)  echo "A Wikipédia a háttérben töltődik le; Zizi akkor kezdi használni, amikor elkészült." ;;
+    hu:setupdone)  echo "Zizi már be van állítva; megnyitom." ;;
+    ro:start)  echo "Se instalează Zizi. Durează cam o oră, mai ales din cauza descărcării modelelor de limbaj." ;;
+    ro:services)  echo "Servicii (Mac-ul vă cere parola de administrator)" ;;
+    ro:done)  echo "Gata! Zizi se deschide în browser. Dacă nu se deschide, deschideți această adresă:" ;;
+    ro:arm)  echo "Zizi are nevoie de un Mac cu cip Apple (M1 sau mai nou)." ;;
+    ro:macos)  echo "Zizi are nevoie de macOS 15 sau mai nou." ;;
+    ro:ram)  echo "Acest Mac are mai puțin de ${NEED_GB_RAM} GB de memorie; Zizi va fi lentă sau modelul nu va încăpea. Continuați? [y/N]" ;;
+    ro:disk)  echo "Zizi are nevoie de cel puțin ${NEED_GB_DISK} GB de spațiu liber pe disc." ;;
+    ro:root)  echo "Nu rulați programul de instalare cu sudo; vă cere singur parola." ;;
+    ro:git)  echo "Mac-ul își instalează instrumentele pentru dezvoltatori (git). Rulați din nou această comandă după ce s-au instalat." ;;
+    ro:wiki)  echo "Wikipedia offline: în ce limbi? Scrieți codurile separate prin spații (de ex. en de pl hu ro es sk cs) sau 0 pentru niciuna. Puteți adăuga altele mai târziu în Setări." ;;
+    ro:size)  echo "Mărime – 1: cu imagini, 2: fără imagini, 3: doar introducerile articolelor" ;;
+    ro:health)  echo "Colecții de specialitate despre sănătate, prim ajutor și situații de urgență (~16 GB)? [Y/n]" ;;
+    ro:home)  echo "Colecții despre reparații, casă, grădină și gătit (iFixit și altele, ~12 GB)? [y/N]" ;;
+    ro:voice)  echo "Voce: în ce limbi va vorbi familia cu Zizi? (sk cs en de pl hu ro es)" ;;
+    ro:space)  echo "Această alegere are nevoie de aproximativ ${need_gb} GB; sunt liberi ${free_gb} GB. Alegeți mai puțin sau eliberați spațiu." ;;
+    ro:voicestep)  echo "Voce (recunoașterea vorbirii și vocea lui Zizi)" ;;
+    ro:wikistep)  echo "Wikipedia se descarcă în fundal; Zizi o folosește după ce descărcarea se termină." ;;
+    ro:setupdone)  echo "Zizi este deja configurată; o deschid." ;;
+    ro:check)  echo "Verific Mac-ul" ;;
+    ro:code)  echo "Codul Zizi" ;;
+    ro:python)  echo "Mediul Python" ;;
+    ro:hermes)  echo "Agentul Hermes" ;;
+    ro:ollama)  echo "Ollama" ;;
+    ro:models)  echo "Modele de limbaj (~40 GB)" ;;
+    es:start)  echo "Instalando Zizi. Tarda más o menos una hora, sobre todo en descargar los modelos de lenguaje." ;;
+    es:check)  echo "Comprobando el Mac" ;;
+    es:code)  echo "El código de Zizi" ;;
+    es:python)  echo "Entorno de Python" ;;
+    es:hermes)  echo "Agente Hermes" ;;
+    es:ollama)  echo "Ollama" ;;
+    es:services)  echo "Servicios (el Mac pide la contraseña de administrador)" ;;
+    es:models)  echo "Modelos de lenguaje (~40 GB)" ;;
+    es:done)  echo "¡Listo! Zizi se está abriendo en el navegador. Si no se abre, abre esta dirección:" ;;
+    es:arm)  echo "Zizi necesita un Mac con chip de Apple (M1 o posterior)." ;;
+    es:macos)  echo "Zizi necesita macOS 15 o posterior." ;;
+    es:ram)  echo "Este Mac tiene menos de ${NEED_GB_RAM} GB de memoria; Zizi irá lenta o el modelo no cabrá. ¿Continuar? [y/N]" ;;
+    es:disk)  echo "Zizi necesita al menos ${NEED_GB_DISK} GB de espacio libre en el disco." ;;
+    es:root)  echo "No ejecutes el instalador con sudo; ya pedirá la contraseña él mismo." ;;
+    es:git)  echo "El Mac está instalando sus herramientas para desarrolladores (git). Cuando terminen de instalarse, vuelve a ejecutar este comando." ;;
+    es:wiki)  echo "Wikipedia sin conexión: ¿en qué idiomas? Escribe los códigos separados por espacios (p. ej. en de pl hu ro es sk cs), o 0 para ninguno. Puedes añadir más después en Ajustes." ;;
+    es:size)  echo "Tamaño – 1: con imágenes, 2: sin imágenes, 3: solo la introducción de los artículos" ;;
+    es:health)  echo "¿Colecciones especializadas de salud, primeros auxilios y emergencias (~16 GB)? [Y/n]" ;;
+    es:home)  echo "¿Colecciones de reparaciones, hogar, jardín y cocina (iFixit y más, ~12 GB)? [y/N]" ;;
+    es:voice)  echo "Voz: ¿en qué idiomas hablará la familia con Zizi? (sk cs en de pl hu ro es)" ;;
+    es:space)  echo "Esta selección necesita unos ${need_gb} GB; hay ${free_gb} GB libres. Elige menos o libera espacio." ;;
+    es:voicestep)  echo "Voz (reconocimiento de voz y la voz de Zizi)" ;;
+    es:wikistep)  echo "La Wikipedia se está descargando en segundo plano; Zizi la usará en cuanto termine." ;;
+    es:setupdone)  echo "Zizi ya está configurada; abriéndola." ;;
     sk:start)    echo "Inštalujem Zizi. Potrvá to asi hodinu, väčšinu času sa sťahujú jazykové modely." ;;
     cs:start)    echo "Instaluji Zizi. Potrvá to asi hodinu, většinu času se stahují jazykové modely." ;;
     *:start)     echo "Installing Zizi. It takes about an hour, mostly downloading the language models." ;;
@@ -69,9 +189,9 @@ t() {
     sk:git)      echo "Mac doinštaluje vývojárske nástroje (git). Po ich inštalácii spusti tento príkaz znova." ;;
     cs:git)      echo "Mac doinstaluje vývojářské nástroje (git). Po jejich instalaci spusť tento příkaz znovu." ;;
     *:git)       echo "The Mac is installing its developer tools (git). Run this command again once they're installed." ;;
-    sk:wiki)     echo "Wikipédia offline: v ktorých jazykoch? Napíš skratky oddelené medzerou (sk cs en), alebo 0 pre žiadnu." ;;
-    cs:wiki)     echo "Wikipedie offline: v jakých jazycích? Napiš zkratky oddělené mezerou (sk cs en), nebo 0 pro žádnou." ;;
-    *:wiki)      echo "Offline Wikipedia: which languages? Type codes separated by spaces (sk cs en), or 0 for none." ;;
+    sk:wiki)     echo "Wikipédia offline: v ktorých jazykoch? Napíš skratky oddelené medzerou (napr. sk en de pl hu ro es cs), alebo 0 pre žiadnu. Ďalšie jazyky pridáš neskôr v Nastaveniach." ;;
+    cs:wiki)     echo "Wikipedie offline: v jakých jazycích? Napiš zkratky oddělené mezerou (např. cs en sk de pl hu ro es), nebo 0 pro žádnou. Další jazyky přidáš později v Nastavení." ;;
+    *:wiki)      echo "Offline Wikipedia: which languages? Type codes separated by spaces (e.g. en de pl hu ro es sk cs), or 0 for none. You can add more later in Settings." ;;
     sk:size)     echo "Veľkosť – 1: s obrázkami, 2: bez obrázkov, 3: len úvody článkov" ;;
     cs:size)     echo "Velikost – 1: s obrázky, 2: bez obrázků, 3: jen úvody článků" ;;
     *:size)      echo "Size – 1: with pictures, 2: without pictures, 3: article intros only" ;;
@@ -81,9 +201,9 @@ t() {
     sk:home)     echo "Zbierky o opravách, domácnosti, záhrade a varení (iFixit a ďalšie, po anglicky, ~12 GB)? [a/N]" ;;
     cs:home)     echo "Sbírky o opravách, domácnosti, zahradě a vaření (iFixit a další, anglicky, ~12 GB)? [a/N]" ;;
     *:home)      echo "Collections on repairs, home, garden and cooking (iFixit and more, ~12 GB)? [y/N]" ;;
-    sk:voice)    echo "Hlas: v ktorých jazykoch sa bude so Zizi rozprávať? (sk cs en)" ;;
-    cs:voice)    echo "Hlas: v jakých jazycích se bude se Zizi mluvit? (sk cs en)" ;;
-    *:voice)     echo "Voice: which languages will the family speak with Zizi? (sk cs en)" ;;
+    sk:voice)    echo "Hlas: v ktorých jazykoch sa bude so Zizi rozprávať? (sk cs en de pl hu ro es)" ;;
+    cs:voice)    echo "Hlas: v jakých jazycích se bude se Zizi mluvit? (sk cs en de pl hu ro es)" ;;
+    *:voice)     echo "Voice: which languages will the family speak with Zizi? (sk cs en de pl hu ro es)" ;;
     sk:space)    echo "Na tento výber treba asi ${need_gb} GB, voľných je ${free_gb} GB. Vyber menej alebo uvoľni miesto." ;;
     cs:space)    echo "Na tento výběr je potřeba asi ${need_gb} GB, volných je ${free_gb} GB. Vyber méně nebo uvolni místo." ;;
     *:space)     echo "This choice needs about ${need_gb} GB; ${free_gb} GB are free. Choose less or free up space." ;;
@@ -115,6 +235,11 @@ wiki_gb() {
     sk:maxi) echo 4 ;; sk:nopic) echo 2 ;; sk:mini) echo 1 ;;
     cs:maxi) echo 10 ;; cs:nopic) echo 4 ;; cs:mini) echo 1 ;;
     en:maxi) echo 120 ;; en:nopic) echo 50 ;; en:mini) echo 13 ;;
+    de:maxi) echo 47 ;; de:nopic) echo 19 ;; de:mini) echo 6 ;;
+    pl:maxi) echo 18 ;; pl:nopic) echo 8 ;; pl:mini) echo 2 ;;
+    hu:maxi) echo 11 ;; hu:nopic) echo 4 ;; hu:mini) echo 1 ;;
+    ro:maxi) echo 10 ;; ro:nopic) echo 4 ;; ro:mini) echo 1 ;;
+    es:maxi) echo 34 ;; es:nopic) echo 12 ;; es:mini) echo 4 ;;
     *) echo 10 ;;
   esac
 }
@@ -135,7 +260,7 @@ free_gb=$(df -g "$ZIZI_TOOLS" | awk 'NR==2 {print $4}')
 (( free_gb >= NEED_GB_DISK )) || fail "$(t disk)"
 
 # What the family wants: Wikipedia languages and sizes, expert collections, voice languages.
-own="$LANG_FIRST"; [[ "$own" == sk || "$own" == cs ]] || own=en
+own="$LANG_FIRST"; [[ "$own" =~ ^(sk|cs|de|pl|hu|ro|es)$ ]] || own=en
 wiki_default="$own en"; [[ "$own" == en ]] && wiki_default="en"
 tty=0; { : >/dev/tty; } 2>/dev/null && tty=1
 while true; do
@@ -146,8 +271,8 @@ while true; do
     langs="$(ask "$(t wiki)" "$wiki_default" | tr 'A-Z,' 'a-z ')"
     if [[ "$langs" != 0 ]]; then
       for lang in $langs; do
-        [[ "$lang" =~ ^(sk|cs|en)$ ]] || continue
-        default=1; [[ "$lang" == en ]] && default=3
+        [[ "$lang" =~ ^[a-z]{2,3}(-[a-z]+)*$ ]] || continue
+        default=1; [[ "$lang" == en || "$lang" == de || "$lang" == es ]] && default=3
         case "$(ask "$lang – $(t size)" "$default")" in 2) size=nopic ;; 3) size=mini ;; *) size=maxi ;; esac
         wiki="$wiki $lang:$size"
       done
@@ -255,7 +380,7 @@ if [[ "${ZIZI_SKIP_VOICE:-0}" != 1 && -n "$voice" ]]; then
   step voicestep
   stock=0
   for lang in $voice; do
-    [[ "$lang" =~ ^(sk|cs|en|pl|hu|de)$ ]] || continue
+    [[ "$lang" =~ ^(sk|cs|en|de|pl|hu|ro|es)$ ]] || continue
     "$PY" -c "import sys; from zizi_app.voice import ensure_voice; ensure_voice(sys.argv[1])" "$lang"
     if [[ "$lang" == sk ]]; then "$PY" deploy/convert_whisper.py; else stock=1; fi
   done

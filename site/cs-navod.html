@@ -8,6 +8,12 @@
 <link rel="alternate" hreflang="sk" href="https://zizifamily.com/navod">
 <link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs/navod">
 <link rel="alternate" hreflang="en" href="https://zizifamily.com/en/guide">
+<link rel="alternate" hreflang="de" href="https://zizifamily.com/de/anleitung">
+<link rel="alternate" hreflang="pl" href="https://zizifamily.com/pl/poradnik">
+<link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu/utmutato">
+<link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro/ghid">
+<link rel="alternate" hreflang="es" href="https://zizifamily.com/es/guia">
+<link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/guide">
 <style>
   :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
   * { box-sizing: border-box; }
@@ -42,7 +48,7 @@
 </style>
 </head>
 <body>
-<header><a class="home" href="/cs"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a></nav></header>
+<header><a class="home" href="/cs"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs" aria-current="page">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a></nav></header>
 <div class="page">
 <nav class="toc"><b>Obsah</b><a href="#instalacia">Instalace</a><a href="#zaciatok">První kroky</a><a href="#plocha">Zizi na ploše</a><a href="#pouzivanie">Každodenní používání</a><a href="#pamat">Zapamatuj si</a><a href="#trener">Trenér</a><a href="#nastavenia">Nastavení</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Vlastní Claude</a><a href="#upravy">Úpravy Zizi</a><a href="#komunita">Komunita</a><a href="#pomoc">Pomoc</a></nav>
 <main>
@@ -89,9 +95,9 @@ alespoň 60 GB volného místa (víc pro Wikipedii s obrázky), macOS 15 nebo no
 
 
 <h2 id="pouzivanie">Každodenní používání</h2>
-<p>Se Zizi mluvíte jako s člověkem, psaním nebo hlasem. Rozumí slovensky, česky i anglicky a odpovídá v jazyce, který má člen rodiny nastavený.</p>
+<p>Se Zizi mluvíte jako s člověkem, psaním nebo hlasem. Rozumí česky, slovensky, anglicky, německy, polsky, maďarsky, rumunsky a španělsky a odpovídá v jazyce, který má člen rodiny nastavený.</p>
 <ul>
-  <li><span class="say">Co má Ema zítra za úkol?</span> – školní zprávy a rozvrh z EduPage</li>
+  <li><span class="say">Co má Ema zítra za úkol?</span> – školní zprávy a rozvrh ze školního systému</li>
   <li><span class="say">Jaké bude zítra počasí?</span> – počasí pro vaši obec</li>
   <li><span class="say">Dítě má teplotu 39, co mám dělat?</span> – ověřené zdravotní zdroje, vždy s radou, kdy volat lékaře</li>
   <li><span class="say">Kolik dní zbývá do Vánoc?</span> – data a výpočty dělá přesně, ne odhadem</li>
@@ -128,16 +134,16 @@ alespoň 60 GB volného místa (víc pro Wikipedii s obrázky), macOS 15 nebo no
 <ul>
   <li><b>Rodina</b> – členové, přezdívky, data narození, jazyk každého člena, kontakty, hlasový rozhovor.</li>
   <li><b>Zařízení</b> – spárované telefony a počítače; nepotřebné zařízení zde odpojíte.</li>
-  <li><b>EduPage</b> – přihlášení rodiče do školního systému; Zizi pak každou půlhodinu načte zprávy, úkoly a známky.</li>
+  <li><b>Škola</b> – Bakaláři, EduPage, Librus (Polsko), WebUntis (Německo, Rakousko) nebo KRÉTA (Maďarsko): zadáte přihlášení, u Bakalářů, Librusu, WebUntis a KRÉTY pro každé dítě zvlášť. Zizi pak každou půlhodinu načte zprávy, úkoly a známky, jen čte.</li>
   <li><b>Přístup zvenku</b> – Zizi i mimo domov, bez další aplikace. Spojení je šifrované až po váš Mac.</li>
-  <li><b>Prázdniny a svátky</b> – země a kraj.</li>
+  <li><b>Prázdniny a svátky</b> – země a kraj. Podle země Zizi uvádí i tísňová čísla, toxikologické středisko a varování.</li>
   <li><b>Záloha</b> – složka na externím disku; každou noc se tam uloží celá rodinná paměť. Nejlépe na šifrovaný disk.</li>
   <li><b>Topení přes Home Assistant</b> – viz níže.</li>
   <li><b>Domov</b> – obec pro počasí.</li>
   <li><b>Oznámení</b> – kdy pošle Zizi upozornění na mobil (každý si ho zapne zvonečkem v bočním panelu).</li>
-  <li><b>Hlasové ovládání</b> – hlas, kterým Zizi odpovídá.</li>
+  <li><b>Hlasové ovládání</b> – hlas, kterým Zizi odpovídá, pro každý jazyk rodiny zvlášť (ženský nebo mužský, kde existuje); tlačítkem <i>Poslechnout</i> si ho nejdřív pustíte.</li>
   <li><b>Děti a internet</b> – od jakého věku smějí děti vyhledávat a od jakého otevírat celé stránky.</li>
-  <li><b>Znalosti</b> – stav offline Wikipedie a sbírek.</li>
+  <li><b>Znalosti</b> – offline Wikipedie a sbírky. Přidáte Wikipedii v jakémkoli jazyce (s obrázky, bez nich nebo jen úvody) nebo ji odeberete; stahuje se na pozadí. Zizi hledá nejdřív v jazyce toho, kdo se ptá, potom v anglické.</li>
   <li><b>Vlastní Claude</b> – úpravy Zizi, viz níže.</li>
   <li><b>Systém</b> – verze, stav služeb a <b>aktualizace</b>: když vyjde nová verze, uvidíte, co se změnilo, a jedním tlačítkem aktualizujete. Zizi ji nejdřív otestuje; pokud něco nefunguje, zůstane, jak byla.</li>
 </ul>

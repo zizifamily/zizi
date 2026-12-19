@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poradnik – Zizi</title>
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="alternate" hreflang="sk" href="https://zizifamily.com/navod">
+<link rel="alternate" hreflang="cs" href="https://zizifamily.com/cs/navod">
+<link rel="alternate" hreflang="en" href="https://zizifamily.com/en/guide">
+<link rel="alternate" hreflang="de" href="https://zizifamily.com/de/anleitung">
+<link rel="alternate" hreflang="pl" href="https://zizifamily.com/pl/poradnik">
+<link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu/utmutato">
+<link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro/ghid">
+<link rel="alternate" hreflang="es" href="https://zizifamily.com/es/guia">
+<link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/guide">
+<style>
+  :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  header, .page, footer { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+  header { display: flex; justify-content: space-between; align-items: center; padding-top: 22px; padding-bottom: 8px; }
+  header a.home { display: flex; gap: 10px; align-items: center; font-weight: 700; text-decoration: none; }
+  header img { width: 32px; height: 32px; }
+  header nav a { margin-left: 12px; color: var(--muted); font-size: 15px; }
+  .page { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: start; margin-top: 16px; }
+  .toc { position: sticky; top: 16px; font-size: 15px; }
+  .toc b { display: block; margin-bottom: 6px; }
+  .toc a { display: block; padding: 4px 10px; border-radius: 10px; text-decoration: none; color: var(--muted); }
+  .toc a:hover { background: var(--paper); color: var(--ink); }
+  main { background: var(--paper); border: 1px solid var(--line); border-radius: 22px; padding: 34px 38px; min-width: 0; }
+  h1 { font-size: clamp(30px, 5vw, 42px); line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 10px; }
+  h2 { font-size: 25px; margin: 38px 0 10px; padding-top: 10px; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+  h3 { font-size: 18px; margin: 22px 0 6px; }
+  .lead { font-size: 19px; color: var(--muted); }
+  ul, ol { padding-left: 22px; } li { margin: 4px 0; }
+  code, .say { background: #f3e6d8; border-radius: 8px; padding: 1px 7px; font-size: 15px; }
+  .say { font-style: italic; }
+  pre { background: var(--deep); color: #fbe9dc; border-radius: 14px; padding: 14px 16px; overflow-x: auto; font-size: 14px; }
+  .tip { background: #fdf0e4; border-left: 4px solid var(--accent); border-radius: 10px; padding: 10px 14px; margin: 14px 0; }
+  .updated { color: var(--muted); font-size: 14px; margin-top: 28px; }
+  footer { color: var(--muted); font-size: 14px; padding: 24px; text-align: center; }
+  @media (max-width: 820px) { .page { grid-template-columns: 1fr; } .toc { position: static; }
+    .toc a { display: inline-block; } main { padding: 24px 20px; } }
+</style>
+</head>
+<body>
+<header><a class="home" href="/pl"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl" aria-current="page">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a></nav></header>
+<div class="page">
+<nav class="toc"><b>Spis treści</b><a href="#instalacia">Instalacja</a><a href="#zaciatok">Pierwsze kroki</a><a href="#homescreen">Ekran główny</a><a href="#pouzivanie">Na co dzień</a><a href="#pamat">Zapamiętaj</a><a href="#trener">Trener</a><a href="#nastavenia">Ustawienia</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Własny Claude</a><a href="#upravy">Zmiany w Zizi</a><a href="#komunita">Społeczność</a><a href="#pomoc">Pomoc</a></nav>
+<main>
+<h1>Poradnik</h1>
+<p class="lead">Wszystko o Zizi w jednym miejscu: instalacja, codzienne korzystanie, własne zmiany i dzielenie się ze społecznością.</p>
+
+<h2 id="instalacia">Instalacja</h2>
+<p>Potrzebny jest Mac z procesorem Apple (M1 lub nowszy), najlepiej Mac mini, który stale działa w domu, z 64 GB pamięci,
+co najmniej 60 GB wolnego miejsca (więcej na Wikipedię z obrazkami), macOS 15 lub nowszym, internetem i hasłem administratora Maca.</p>
+<ol>
+  <li>Proszę otworzyć <b>Terminal</b> (⌘ spacja → „Terminal”), wkleić ten wiersz i nacisnąć Enter:
+    <pre>curl -fsSL https://zizifamily.com/install.sh | bash</pre></li>
+  <li>Instalator sprawdzi Maca i zapyta, w jakich językach ma być Wikipedia, jakie fachowe zbiory (zdrowie, dom) i jakie języki głosu Państwo chcą.</li>
+  <li>Hasło administratora wpisują Państwo raz, żeby Zizi działała dalej, także po restarcie. Pobieranie modeli językowych (około 39 GB) trwa mniej więcej godzinę.</li>
+  <li>Na końcu Zizi otworzy się w przeglądarce z jednorazowym kodem: proszę wybrać język, wpisać swoje imię i kraj.</li>
+</ol>
+<div class="tip">Przerwane? Wystarczy uruchomić to samo polecenie ponownie; instalacja będzie kontynuowana od miejsca, w którym się zatrzymała. Wikipedia pobiera się w tle, a w tym czasie można już korzystać z Zizi.</div>
+
+<h2 id="zaciatok">Pierwsze kroki: rodzina i telefony</h2>
+<ol>
+  <li><b>Członkowie rodziny:</b> Ustawienia → Rodzina. Proszę dodać partnera i dzieci z datami urodzenia. Zależnie od wieku Zizi pilnuje, co dzieci mogą robić (np. korzystać z internetu).</li>
+  <li><b>Telefony i komputery:</b> Ustawienia → Urządzenia → <b>Dodaj urządzenie</b> tworzy krótki kod. Na nowym urządzeniu proszę otworzyć adres Zizi i wpisać kod. Jest ważny kilka minut i tylko raz; potem urządzenie zostaje sparowane na stałe.</li>
+  <li><b>Jako aplikacja:</b> proszę dodać Zizi do ekranu głównego telefonu, zob. <a href="#homescreen">niżej</a>.</li>
+  <li><b>Wspólne urządzenie</b> (np. głośnik w pokoju) oznacza się przy parowaniu jako wspólne: widzi tylko wspólne rzeczy.</li>
+</ol>
+
+<h2 id="homescreen">Zizi na ekranie głównym telefonu</h2>
+<p>Zizi nie ma w App Store ani w Google Play i nie potrzebuje Apple ID ani żadnego konta. To aplikacja internetowa: po zapisaniu na ekranie głównym otwiera się z ikony jak każda aplikacja, na pełnym ekranie i z powiadomieniami.</p>
+<p><b>Adres Zizi</b> jest na górze Ustawień („Adres Zizi dla rodziny”); rodzic może go skopiować albo wysłać w wiadomości. Najpierw proszę sparować telefon (Ustawienia → Urządzenia → <b>Dodaj urządzenie</b>).</p>
+<h3>iPhone i iPad</h3>
+<ol>
+  <li>Proszę otworzyć adres Zizi w <b>Safari</b> i zalogować się kodem od rodzica.</li>
+  <li>Proszę stuknąć <b>Udostępnij</b> (kwadrat ze strzałką; w nowszym iOS najpierw trzy kropki ⋯ obok adresu).</li>
+  <li>Proszę przewinąć w dół i wybrać <b>Do ekranu początkowego</b>. Jeśli widać „Otwórz jako aplikację internetową”, proszę zostawić to włączone.</li>
+  <li>Proszę stuknąć <b>Dodaj</b>. Ikona Zizi pojawi się na ekranie głównym.</li>
+</ol>
+<h3>Android</h3>
+<ol>
+  <li>Proszę otworzyć adres Zizi w <b>Chrome</b> i zalogować się kodem od rodzica.</li>
+  <li>Proszę stuknąć menu <b>⋮</b> w prawym górnym rogu.</li>
+  <li>Proszę wybrać <b>Dodaj do ekranu głównego</b> (lub <b>Zainstaluj aplikację</b>) i potwierdzić.</li>
+</ol>
+<div class="tip">Od tej chwili proszę otwierać Zizi z ikony na ekranie głównym. Na iPhonie ikonę dodaje się z Safari. Jeśli Zizi otwarta z ekranu głównego znów prosi o kod, rodzic tworzy nowy i wpisuje się go właśnie tam. iPhone pozwala na powiadomienia tylko w Zizi otwartej z ekranu głównego.</div>
+
+
+<h2 id="pouzivanie">Na co dzień</h2>
+<p>Z Zizi rozmawia się jak z człowiekiem, pisząc albo głosem. Rozumie słowacki, czeski, angielski, niemiecki, polski, węgierski, rumuński i hiszpański i odpowiada w języku każdego członka rodziny.</p>
+<ul>
+  <li><span class="say">Co Zosia ma jutro zadane?</span> – wiadomości ze szkoły i plan lekcji z Państwa systemu szkolnego</li>
+  <li><span class="say">Jaka jutro będzie pogoda?</span> – pogoda dla Państwa miejscowości</li>
+  <li><span class="say">Dziecko ma 39 stopni gorączki, co robić?</span> – sprawdzone źródła medyczne, zawsze z informacją, kiedy dzwonić do lekarza</li>
+  <li><span class="say">Ile dni zostało do Bożego Narodzenia?</span> – daty i rachunki liczone dokładnie, a nie zgadywane</li>
+  <li><b>Zdjęcia:</b> przyciskiem 📷 można wysłać do 6 zdjęć. Zdjęcie planu lekcji zapisuje się przy dziecku, do którego należy.</li>
+</ul>
+
+<h2 id="pamat">Zapamiętaj: rodzinna pamięć</h2>
+<p>Zizi pamięta tylko to, o co ją Państwo poproszą, i tylko tutaj, w domu.</p>
+<ul>
+  <li><span class="say">Zapamiętaj, że Zosia nie może jeść orzechów.</span> – zapisuje fakt dla całej rodziny</li>
+  <li><span class="say">Zapamiętaj tylko dla mnie, że…</span> – zobaczą to tylko Państwo</li>
+  <li><span class="say">Zapamiętaj to.</span> – po rozmowie: Zizi ujmie w słowa to, co ustalono, i powie dokładnie, co zapisała</li>
+  <li><span class="say">Zapomnij fakt o psie.</span> – usuwa go; jeśli pasuje kilka, zapyta, który</li>
+</ul>
+<div class="tip">Zizi nigdy nie mówi, że coś zapisała, jeśli to naprawdę nie zostało zapisane. W razie wątpliwości proszę zapytać: <span class="say">Co wiesz o Zosi?</span></div>
+<h3>Kalendarz</h3>
+<ul>
+  <li><span class="say">Wpisz do kalendarza zebranie z rodzicami 14.1. o 18:00.</span></li>
+  <li><span class="say">Wpisz to do kalendarza.</span> – wydarzenie, o którym właśnie była mowa</li>
+  <li>Ferie i święta Państwa kraju dodają się same (Ustawienia → Święta).</li>
+</ul>
+
+<h2 id="trener">Trener: proszę nauczyć Zizi swojego domu</h2>
+<p>W Trenerze uczą Państwo Zizi tego, czego nie ma nigdzie zapisanego: gdzie jest główny zawór wody, jak zrestartować piec, przepis babci, rodzinne zwyczaje.</p>
+<ol>
+  <li>Proszę otworzyć <b>Trenera</b> i zacząć od <b>obchodu domu</b>: Zizi pyta po kolei o ważne rzeczy (woda, prąd, gaz, piec…).</li>
+  <li>Przycisk <b>+</b> dodaje cokolwiek innego: tytuł, co Zizi ma wiedzieć, gdzie to jest, kroki i zdjęcia.</li>
+  <li>Szybciej w czacie: proszę wysłać zdjęcie i napisać <span class="say">to główny zawór wody, w piwnicy za pralką</span>. Zizi przygotuje lekcję i zapisze ją po Państwa „tak”.</li>
+</ol>
+<p>Gdy ktoś później zapyta <span class="say">gdzie się zakręca wodę?</span>, Zizi odpowie na podstawie lekcji i pokaże zdjęcie. Rodzice dodają i edytują lekcje i wybierają, kto może widzieć każdą z nich.</p>
+
+<h2 id="nastavenia">Ustawienia</h2>
+<p>Ustawienia widzą tylko rodzice. Co gdzie jest:</p>
+<ul>
+  <li><b>Rodzina</b> – członkowie, przezwiska, daty urodzenia, język każdego członka, kontakty, rozmowa głosowa.</li>
+  <li><b>Urządzenia</b> – sparowane telefony i komputery; urządzenie, którego już Państwo nie używają, można odłączyć.</li>
+  <li><b>Szkoła</b> – EduPage, Bakaláři (Czechy), Librus (Polska), WebUntis (Niemcy, Austria) lub KRÉTA (Węgry): proszę dodać login, w przypadku Bakaláři, Librusa, WebUntis i KRÉTA osobny dla każdego dziecka. Zizi co pół godziny odczytuje wtedy wiadomości, zadania domowe i oceny, tylko do odczytu.</li>
+  <li><b>Dostęp spoza domu</b> – Zizi poza domem, bez dodatkowej aplikacji. Połączenie jest szyfrowane aż do Państwa Maca.</li>
+  <li><b>Święta</b> – kraj i region. Od kraju zależą też numery alarmowe, ośrodek toksykologiczny i ostrzeżenia, które podaje Zizi.</li>
+  <li><b>Kopia zapasowa</b> – folder na dysku zewnętrznym; co noc zapisuje się tam cała rodzinna pamięć. Najlepiej na zaszyfrowanym dysku.</li>
+  <li><b>Ogrzewanie przez Home Assistanta</b> – zob. niżej.</li>
+  <li><b>Dom</b> – miejscowość dla pogody.</li>
+  <li><b>Powiadomienia</b> – kiedy Zizi wysyła powiadomienie na telefon (każdy włącza je dzwonkiem w panelu bocznym).</li>
+  <li><b>Głos</b> – głos, którym Zizi odpowiada, osobny dla każdego języka, którym mówi rodzina (kobiecy lub męski, jeśli jest dostępny); <i>Posłuchaj</i> najpierw go odtworzy.</li>
+  <li><b>Dzieci i internet</b> – od jakiego wieku dzieci mogą wyszukiwać i otwierać całe strony.</li>
+  <li><b>Wiedza</b> – Wikipedia offline i zbiory. Można dodać Wikipedię w dowolnym języku (z obrazkami, bez nich albo tylko wstępy) lub ją usunąć; pobiera się w tle. Zizi szuka najpierw w języku osoby, która pyta, potem po angielsku.</li>
+  <li><b>Własny Claude</b> – zmiany w Zizi, zob. niżej.</li>
+  <li><b>System</b> – wersja, usługi i <b>aktualizacje</b>: gdy wyjdzie nowa wersja, widać, co się zmieniło, i aktualizuje się ją jednym przyciskiem. Zizi najpierw ją testuje; jeśli coś się nie powiedzie, zostaje tak, jak była.</li>
+</ul>
+
+<h2 id="home-assistant">Home Assistant i ogrzewanie</h2>
+<p>Jeśli mają Państwo <a href="https://www.home-assistant.io">Home Assistanta</a> (może działać na tym samym Macu), Zizi odczytuje przez niego temperatury w pokojach i ustawia ogrzewanie.</p>
+<ol>
+  <li>W Home Assistancie proszę otworzyć swój profil → <b>Bezpieczeństwo</b> → <b>Tokeny dostępu o długim okresie ważności</b> → Utwórz token. Proszę go skopiować.</li>
+  <li>W Zizi: Ustawienia → <b>Ogrzewanie przez Home Assistanta</b>. Proszę wpisać adres (na przykład <code>http://homeassistant.local:8123</code>) i token.</li>
+  <li>Proszę kliknąć <b>Znajdź termostaty</b>. Proszę zaznaczyć te, których Zizi ma używać, i nazwać pokoje tak, jak Państwo o nich mówią („salon”, „pokój Zosi”). Zapisać.</li>
+</ol>
+<p>Potem wystarczy powiedzieć:</p>
+<ul>
+  <li><span class="say">Ile stopni jest w salonie?</span></li>
+  <li><span class="say">Ustaw salon na 21 stopni.</span> albo <span class="say">Wyłącz ogrzewanie w pokoju gościnnym.</span> – Zizi zawsze poprosi o potwierdzenie</li>
+  <li><span class="say">Salon 18 o 23:00 i 19 o 6:00.</span> – codzienny program, który Zizi wykonuje; <span class="say">Jakie mam programy?</span>, <span class="say">Anuluj program dla salonu.</span></li>
+</ul>
+<div class="tip">Ogrzewanie mogą zmieniać tylko rodzice. Dzieci mogą zapytać, ile jest stopni.</div>
+
+<h2 id="claude">Podłączenie Anthropic: Własny Claude</h2>
+<p>Z własną subskrypcją <a href="https://claude.ai">Claude</a> od firmy Anthropic mogą Państwo zmieniać Zizi zwykłymi słowami. Subskrypcja jest Państwa; Zizi nie ma do niej dostępu i bez niej działa w pełni.</p>
+<ol>
+  <li>Na Macu z Zizi proszę zainstalować <b>Claude Code</b> (link jest w Ustawienia → Własny Claude).</li>
+  <li>Proszę raz zalogować się w Terminalu: uruchomić polecenie, które pokazują Ustawienia, potwierdzić, że ufają Państwo folderowi Zizi, i wpisać <code>/login</code>.</li>
+  <li>W Ustawieniach proszę włączyć <b>Podłącz własnego Claude'a</b>. W ciągu minuty się połączy; w aplikacji Claude lub na claude.ai/code znajdą go Państwo jako „Zizi”.</li>
+</ol>
+
+<h2 id="upravy">Zmiany w Zizi</h2>
+<ol>
+  <li>W aplikacji Claude proszę otworzyć „Zizi” i napisać, czego Państwo chcą. Na przykład: <span class="say">Niech Zizi przypomina mi w każdy piątek o 17:00, żeby wystawić śmieci.</span></li>
+  <li>Claude przygotuje to z boku; Zizi w tym czasie działa dalej bez zmian.</li>
+  <li>Gotowa zmiana pojawi się w Ustawienia → Własny Claude → <b>Zmiany od Claude'a</b>. Proszę kliknąć <b>Zastosuj</b>: Zizi najpierw uruchomi testy i dopiero potem włączy zmianę i się zrestartuje. Albo wybrać <b>Odłóż</b>; nic nie zostanie usunięte, zmiana zostaje w archiwum.</li>
+</ol>
+<div class="tip">Zasady obowiązują także Claude'a: nigdy nie zmienia danych rodziny ręcznie, nigdy nie daje dzieciom więcej, niż pozwalają rodzice, i nic nie stosuje bez rodzica. Jeśli Państwa zmiana trafi na aktualizację, aktualizacja podpowie, żeby Claude je połączył.</div>
+
+<h2 id="komunita">Dzielenie się ze społecznością</h2>
+<p>Zizi jest otwarta i rośnie razem z rodzinami, które z niej korzystają.</p>
+<ul>
+  <li><b><a href="/discord">Discord</a></b> – pytania, porady, pomysły i doświadczenia innych rodzin.</li>
+  <li><b><a href="https://github.com/zizifamily/zizi/discussions">GitHub Discussions</a></b> – pomysły na funkcje i zgłaszanie błędów.</li>
+  <li><b>Państwa zmiana dla wszystkich:</b> w Ustawienia → Własny Claude → <b>Zastosowane zmiany</b> proszę kliknąć <b>Udostępnij społeczności</b> obok zmiany. Zizi pokaże dokładnie, co zostanie wysłane (tytuł, opis i zmianę w kodzie), sprawdzi, czy nie zawiera niczego z Państwa rodziny, i po Państwa zgodzie wyśle ją do zespołu Zizi. Konto nie jest potrzebne. Jeśli się przyjmie, trafi do następnej wersji i wraz z aktualizacją dotrze do innych rodzin.</li>
+  <li><b>Programiści</b> mogą też przesłać zmianę jako pull request na <a href="https://github.com/zizifamily/zizi">GitHubie</a>.</li>
+</ul>
+<div class="tip">Przed udostępnieniem proszę sprawdzić, czy zmiana nie zawiera imion, adresów ani innych danych Państwa rodziny. Rodzinna pamięć nigdy nie jest udostępniana; zostaje u Państwa w domu.</div>
+
+<h2 id="pomoc">Gdy coś nie działa</h2>
+<ul>
+  <li>Ustawienia → System pokazują, czy działają wszystkie części (Hermes, Ollama, Wikipedia).</li>
+  <li>Zizi nie odpowiada? Proszę sprawdzić, czy Mac jest włączony i ma internet. Po awarii prądu Mac z włączonym FileVault trzeba najpierw odblokować.</li>
+  <li>Proszę zapytać na <a href="/discord">Discordzie</a> albo napisać na <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+<p class="updated">Zaktualizowano 17 grudnia 2026 · <a href="/pl/prywatnosc">Prywatność</a></p>
+</main>
+</div>
+<footer>© 2026 Zizi · <a href="/pl">zizifamily.com</a></footer>
+</body>
+</html>

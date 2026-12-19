@@ -23,6 +23,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from zizi_core import credentials  # noqa: E402
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import site_languages  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
 SITE = Path(__file__).resolve().parent.parent / "site"
@@ -71,7 +73,7 @@ export default {
     if (url.pathname === "/discord") return Response.redirect("%s", 302);
     if (url.pathname === "/install.sh")
       return Response.redirect("https://raw.githubusercontent.com/zizifamily/zizi/main/install.sh", 302);
-    const path = { "/": "/index.html", "/cs": "/cs.html", "/cs/": "/cs.html", "/en": "/en.html", "/en/": "/en.html", "/sukromie": "/sukromie.html", "/cs/soukromi": "/cs-soukromi.html", "/en/privacy": "/en-privacy.html", "/navod": "/navod.html", "/cs/navod": "/cs-navod.html", "/en/guide": "/en-guide.html" }[url.pathname] || url.pathname;
+    const path = %s[url.pathname] || url.pathname;
     const file = FILES[path];
     if (!file) return Response.redirect("https://zizifamily.com/", 302);
     return new Response(bytes(file.body), { headers: {
@@ -82,7 +84,7 @@ export default {
     } });
   },
 };
-""" % (json.dumps(files), DISCORD)
+""" % (json.dumps(files), DISCORD, json.dumps(site_languages.pages()))
 
 
 def main() -> None:
