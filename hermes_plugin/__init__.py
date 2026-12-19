@@ -658,7 +658,8 @@ class ZiziMemoryProvider(MemoryProvider):
                 lines += _weather_lines(conn, lambda: zizi_core.weather.place_in(query))
             elif (zizi_core.policy.web_access(conn, who, date.today()) != zizi_core.policy.WEB_NONE
                   and zizi_core.wiki.is_world_question(query, _family_names(conn))):
-                lines += zizi_core.wiki.lookup(query, asked=asked, lang=lang)
+                lines += zizi_core.wiki.lookup(query, asked=asked, lang=lang,
+                                               to_english=lambda sk: zizi_core.understand.in_lang(sk, "en"))
             if self._source in _ONE_SPEAKER:
                 snapshot = self._snapshot(conn, who)
                 if snapshot:
