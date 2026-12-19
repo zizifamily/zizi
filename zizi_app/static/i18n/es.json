@@ -463,5 +463,9 @@
   "bakalari.removed": "La cuenta está desconectada.",
 
   "librus.disclaimer": "La conexión con Librus no es oficial: Zizi lee, con una biblioteca de la comunidad, las mismas páginas que ves en la web de Librus Synergia. Si Librus cambia su web, puede dejar de funcionar hasta que se arregle la biblioteca. Zizi solo lee de Librus y no envía nada.",
-  "librus.hint": "Un inicio de sesión de Librus Synergia (cuenta de padre o madre) suele pertenecer a un solo hijo. Añade uno por cada hijo."
+  "librus.hint": "Un inicio de sesión de Librus Synergia (cuenta de padre o madre) suele pertenecer a un solo hijo. Añade uno por cada hijo.",
+
+  "webuntis.disclaimer": "La conexión con WebUntis no es oficial: Zizi usa las mismas llamadas que la web de WebUntis, descritas por la comunidad. Si Untis las cambia, puede dejar de funcionar. Zizi solo lee de WebUntis y no marca nada como leído.",
+  "webuntis.hint": "Funciona mejor con el usuario del hijo: en muchos colegios la cuenta de padre o madre solo ve los mensajes, no los deberes ni los exámenes. Las cuentas con verificación en dos pasos aún no funcionan.",
+  "webuntis.url": "Colegio: la dirección de WebUntis del navegador, o el nombre y la ciudad"
 }

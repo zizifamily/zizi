@@ -458,5 +458,9 @@
   "bakalari.removed": "Das Konto ist getrennt.",
 
   "librus.disclaimer": "Die Verbindung zu Librus ist inoffiziell: Zizi liest mit einer Community-Bibliothek dieselben Seiten, die du im Web von Librus Synergia siehst. Wenn Librus sein Web ändert, kann sie ausfallen, bis die Bibliothek repariert ist. Zizi liest aus Librus nur und schickt nichts.",
-  "librus.hint": "Eine Anmeldung bei Librus Synergia (Elternkonto) gehört meist zu einem Kind. Füge sie für jedes Kind einzeln hinzu."
+  "librus.hint": "Eine Anmeldung bei Librus Synergia (Elternkonto) gehört meist zu einem Kind. Füge sie für jedes Kind einzeln hinzu.",
+
+  "webuntis.disclaimer": "Die Verbindung zu WebUntis ist inoffiziell: Zizi nutzt dieselben Aufrufe wie das WebUntis-Web, wie die Community sie beschreibt. Ändert Untis sie, kann sie ausfallen. Zizi liest aus WebUntis nur und markiert nichts als gelesen.",
+  "webuntis.hint": "Am besten klappt die Anmeldung des Kindes: Ein Elternkonto sieht an vielen Schulen nur Mitteilungen, keine Hausaufgaben oder Prüfungen. Konten mit Zwei-Faktor-Anmeldung gehen noch nicht.",
+  "webuntis.url": "Schule: WebUntis-Adresse aus dem Browser oder Name und Ort"
 }

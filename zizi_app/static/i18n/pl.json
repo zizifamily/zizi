@@ -468,5 +468,9 @@
   "bakalari.removed": "Konto jest odłączone.",
 
   "librus.disclaimer": "Połączenie z Librusem jest nieoficjalne: Zizi czyta te same strony, które widzisz w Librus Synergia, za pomocą biblioteki społeczności. Gdy Librus zmieni swoją stronę, może przestać działać, dopóki biblioteka nie zostanie poprawiona. Zizi z Librusa tylko czyta, niczego nie wysyła.",
-  "librus.hint": "Logowanie do Librus Synergia (konto rodzica) zwykle należy do jednego dziecka. Dodaj je osobno dla każdego dziecka."
+  "librus.hint": "Logowanie do Librus Synergia (konto rodzica) zwykle należy do jednego dziecka. Dodaj je osobno dla każdego dziecka.",
+
+  "webuntis.disclaimer": "Połączenie z WebUntis jest nieoficjalne: Zizi używa tych samych wywołań co strona WebUntis, opisanych przez społeczność. Gdy Untis je zmieni, może przestać działać. Zizi z WebUntis tylko czyta i niczego nie oznacza jako przeczytane.",
+  "webuntis.hint": "Najlepiej działa logowanie dziecka: konto rodzica w wielu szkołach widzi tylko wiadomości, bez zadań i sprawdzianów. Konta z logowaniem dwuetapowym jeszcze nie działają.",
+  "webuntis.url": "Szkoła: adres WebUntis z przeglądarki albo nazwa i miasto"
 }

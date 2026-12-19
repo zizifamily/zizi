@@ -458,5 +458,9 @@
   "bakalari.removed": "The account is disconnected.",
 
   "librus.disclaimer": "The Librus connection is unofficial: Zizi reads the same pages you see on the Librus Synergia web, using a community library. If Librus changes its web, it may stop working until the library is fixed. Zizi only reads from Librus and sends nothing.",
-  "librus.hint": "A Librus Synergia sign-in (parent account) usually belongs to one child. Add one for each child."
+  "librus.hint": "A Librus Synergia sign-in (parent account) usually belongs to one child. Add one for each child.",
+
+  "webuntis.disclaimer": "The WebUntis connection is unofficial: Zizi uses the same calls as the WebUntis web, as described by the community. If Untis changes them, it may stop working. Zizi only reads from WebUntis and marks nothing as read.",
+  "webuntis.hint": "The child's own sign-in works best: at many schools a parent account sees messages but not homework or exams. Accounts with two-factor sign-in don't work yet.",
+  "webuntis.url": "School: the WebUntis address from your browser, or the name and town"
 }
