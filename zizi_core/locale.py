@@ -19,6 +19,8 @@ LANGS: dict[str, dict[str, str]] = {
     "hu": {"name": "Magyar", "english": "Hungarian", "voice": "hu_HU-anna-medium"},
     "de": {"name": "Deutsch", "english": "German", "voice": "de_DE-thorsten-medium"},
     "en": {"name": "English", "english": "English", "voice": "en_US-lessac-medium"},
+    "ro": {"name": "Română", "english": "Romanian", "voice": "ro_RO-mihai-medium"},
+    "es": {"name": "Español", "english": "Spanish", "voice": "es_ES-davefx-medium"},
 }
 DEFAULT = "sk"
 FAMILY_KEY = "locale.family"

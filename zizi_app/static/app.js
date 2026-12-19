@@ -1414,6 +1414,40 @@ function renderDevices(devices) {
   }));
 }
 
+// Schools with a login per child (Bakaláři, Librus): the same section for each.
+const SCHOOL_SYSTEMS = { bakalari: "Bakaláři", librus: "Librus" };
+
+function renderSchoolAccounts(system, b, members) {
+  $(`s-${system}-state`).textContent = b.accounts.length
+    ? t("bakalari.state", { status: b.status || t("edupage.never") }) : t("bakalari.off", { system: SCHOOL_SYSTEMS[system] });
+  $(`s-${system}-accounts`).replaceChildren(...b.accounts.map((a) => {
+    const remove = el("button", { type: "button", className: "chip quiet", textContent: t("common.remove") });
+    remove.addEventListener("click", () => {
+      if (confirm(t("bakalari.removeConfirm", { system: SCHOOL_SYSTEMS[system], child: a.child, school: a.school || a.url }))) {
+        settingsCall(`/api/settings/school/${system}/remove`, { id: a.id }, t("bakalari.removed"));
+      }
+    });
+    return el("div", { className: "row" },
+      el("span", { className: "grow" }, `${a.child} `, el("small", { textContent: [a.school || a.url, a.class, a.username].filter(Boolean).join(" · ") })),
+      remove);
+  }));
+  $(`s-${system}-child`).replaceChildren(...members.filter((m) => m.role === "child")
+    .map((m) => new Option(m.display_name || m.name, m.id)));
+  $(`s-${system}-pass`).value = "";
+}
+
+for (const system of Object.keys(SCHOOL_SYSTEMS)) {
+  $(`s-${system}-add`).addEventListener("click", () => settingsCall(`/api/settings/school/${system}`, {
+    url: $(`s-${system}-url`)?.value, username: $(`s-${system}-user`).value, password: $(`s-${system}-pass`).value,
+    member_id: Number($(`s-${system}-child`).value) }, t("bakalari.added", { system: SCHOOL_SYSTEMS[system] })));
+  $(`s-${system}-sync`).addEventListener("click", async () => {
+    $("settings-status").textContent = t("bakalari.syncing", { system: SCHOOL_SYSTEMS[system] });
+    const res = await api(`/api/settings/school/${system}/sync`, { json: {} });
+    $("settings-status").textContent = res.ok ? tp("edupage.synced", (await res.json()).new) : await errorText(res);
+    await loadSettings();
+  });
+}
+
 function renderEdupage(e) {
   $("s-edupage-disclaimer").textContent = e.disclaimer;
   $("s-edupage-state").textContent = e.password_set
@@ -1609,6 +1643,7 @@ async function loadSettings() {
   renderFamily(data.members, data.language);
   renderDevices(data.devices);
   renderEdupage(data.edupage);
+  for (const [system, state] of Object.entries(data.school_accounts)) renderSchoolAccounts(system, state, data.members);
   $("s-home").value = data.home;
   renderAccess(data.access);
   renderAddress(data.access);

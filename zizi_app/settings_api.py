@@ -116,6 +116,7 @@ async def overview(request: web.Request) -> web.Response:
                          "count": conn.execute("SELECT count(*) FROM calendar_events WHERE source LIKE ? "
                                                "AND deleted_at IS NULL", (holidays.SOURCE + "%",)).fetchone()[0]}
         backup_state = await asyncio.to_thread(_backup_state, backup.config(conn))
+        school_accounts_state = _school_accounts_state(conn)
         rules = [{"rule": r, "label": label, "time": notify.rule_time(conn, r)}
                  for r, (_, _, label) in notify.RULES.items()]
         subscribed = {r["member_id"]: r["n"] for r in conn.execute(
@@ -132,6 +133,7 @@ async def overview(request: web.Request) -> web.Response:
         "language": {"family": family_lang, "options": {k: v["name"] for k, v in locale.LANGS.items()}},
         "holidays": holiday_state,
         "backup": backup_state,
+        "school_accounts": school_accounts_state,
         "access": {"address": tls.domain(), "zizifamily": family_address.family() is not None,
                    **family_address.STATE},
         "knowledge": await asyncio.to_thread(_knowledge),
@@ -404,6 +406,71 @@ async def revoke(request: web.Request) -> web.Response:
     return web.json_response({"ok": True})
 
 
+def _school_systems() -> dict:
+    """Schools with a login per child: the module of each (add, remove, accounts, STATUS, sync)."""
+    import zizi_bakalari
+    import zizi_bakalari.sync
+    import zizi_librus
+    return {"bakalari": (zizi_bakalari, zizi_bakalari.sync.sync), "librus": (zizi_librus, zizi_librus.sync)}
+
+
+def _school_accounts_state(conn) -> dict:
+    names = {r["id"]: r["who"] for r in conn.execute("SELECT id, COALESCE(display_name, name) AS who FROM members")}
+    return {system: {"status": settings.get(conn, module.STATUS),
+                     "accounts": [{"id": a["id"], "url": a.get("url") or "", "school": a.get("school") or "",
+                                   "class": a.get("class") or "", "child": names.get(a["member_id"], "?"),
+                                   "username": _masked(a["username"])} for a in module.accounts(conn)]}
+            for system, (module, _) in _school_systems().items()}
+
+
+def _system(request: web.Request):
+    found = _school_systems().get(request.match_info["system"])
+    if found is None:
+        raise web.HTTPNotFound()
+    return found
+
+
+async def school_account_add(request: web.Request) -> web.Response:
+    """A child's school login: tried first, kept only when it works."""
+    _parent(request)
+    module, _ = _system(request)
+    data = await body(request)
+    fields = {"username": str(data.get("username") or ""), "password": str(data.get("password") or ""),
+              "member_id": int(data.get("member_id") or 0)}
+    if request.match_info["system"] == "bakalari":
+        fields["url"] = str(data.get("url") or "")
+
+    def add() -> None:   # the login waits on the school's server: its own thread, its own connection
+        conn = db(request)
+        try:
+            module.add(conn, secrets=request.app["credentials_path"], **fields)
+        finally:
+            conn.close()
+    try:
+        await asyncio.to_thread(add)
+    except module.SetupError as exc:
+        return error(400, str(exc))
+    return web.json_response({"ok": True})
+
+
+async def school_account_remove(request: web.Request) -> web.Response:
+    _parent(request)
+    module, _ = _system(request)
+    data = await body(request)
+    conn = db(request)
+    try:
+        module.remove(conn, str(data.get("id") or ""), request.app["credentials_path"])
+    finally:
+        conn.close()
+    return web.json_response({"ok": True})
+
+
+async def school_account_sync(request: web.Request) -> web.Response:
+    _parent(request)
+    _, sync = _system(request)
+    return web.json_response(await asyncio.to_thread(sync, request.app["credentials_path"]))
+
+
 async def edupage_login(request: web.Request) -> web.Response:
     """New EduPage login: tried first, stored only when it works."""
     _parent(request)
@@ -617,6 +684,9 @@ def register(app: web.Application) -> None:
     app.router.add_post("/api/settings/contact", save_contact)
     app.router.add_post("/api/settings/contact/archive", archive_contact)
     app.router.add_post("/api/settings/device/revoke", revoke)
+    app.router.add_post("/api/settings/school/{system}", school_account_add)
+    app.router.add_post("/api/settings/school/{system}/remove", school_account_remove)
+    app.router.add_post("/api/settings/school/{system}/sync", school_account_sync)
     app.router.add_post("/api/settings/edupage", edupage_login)
     app.router.add_post("/api/settings/edupage/forget", edupage_forget)
     app.router.add_post("/api/settings/edupage/sync", edupage_sync)

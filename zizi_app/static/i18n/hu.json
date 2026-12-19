@@ -441,5 +441,22 @@
   "settings.address.copy": "Copy",
   "settings.address.copied": "Address copied.",
   "settings.address.share": "Send",
-  "settings.address.hint": "Family members open this address in their browser (Safari, Chrome). Pair a new phone first under Devices → Add device."
+  "settings.address.hint": "Family members open this address in their browser (Safari, Chrome). Pair a new phone first under Devices → Add device.",
+
+  "bakalari.disclaimer": "The Bakaláři connection is unofficial: Zizi uses the same interface as the Bakaláři OnLine app, not a service from the Bakaláři company. If they change it, it may stop working. Zizi only reads from Bakaláři and sends nothing.",
+  "bakalari.hint": "A Bakaláři account belongs to one child. Add one for each child. The address is in your browser when you sign in to the school's Bakaláři web.",
+  "bakalari.url": "School's Bakaláři address",
+  "bakalari.user": "Username",
+  "bakalari.password": "Password",
+  "bakalari.child": "Child",
+  "bakalari.add": "Add and check",
+  "bakalari.added": "The sign-in works; the {system} account is added.",
+  "bakalari.state": "Last sync: {status}.",
+  "bakalari.off": "{system}: no account connected yet.",
+  "bakalari.syncing": "Fetching news ({system})…",
+  "bakalari.removeConfirm": "Disconnect {system} for {child} ({school})? The password is deleted, downloaded data stays.",
+  "bakalari.removed": "The account is disconnected.",
+
+  "librus.disclaimer": "The Librus connection is unofficial: Zizi reads the same pages you see on the Librus Synergia web, using a community library. If Librus changes its web, it may stop working until the library is fixed. Zizi only reads from Librus and sends nothing.",
+  "librus.hint": "A Librus Synergia sign-in (parent account) usually belongs to one child. Add one for each child."
 }

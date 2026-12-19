@@ -552,6 +552,23 @@ class AppTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(data["edupage"]["username"], "ot…@example.sk")
         self.assertTrue(data["edupage"]["password_set"])
 
+    async def test_parent_adds_a_bakalari_account_for_a_child(self):
+        from unittest import mock
+        from tests.test_bakalari import FakeServer
+        self.client.session.cookie_jar.clear()
+        await self.pair("Otec")
+        dieta = self.db.execute("SELECT id FROM members WHERE name = 'Dieta'").fetchone()[0]
+        with mock.patch("urllib.request.urlopen", FakeServer()):
+            bad = await self.client.post("/api/settings/school/bakalari", json={"url": "skola.cz/bakaweb", "username": "rodic",
+                                                                          "password": "zle", "member_id": dieta}, headers=H)
+            good = await self.client.post("/api/settings/school/bakalari", json={"url": "skola.cz/bakaweb", "username": "rodic",
+                                                                           "password": "tajne-heslo", "member_id": dieta},
+                                          headers=H)
+        self.assertEqual((bad.status, good.status), (400, 200))
+        text = await (await self.client.get("/api/settings")).text()
+        self.assertNotIn("tajne-heslo", text)
+        self.assertEqual(json.loads(text)["school_accounts"]["bakalari"]["accounts"][0]["school"], "ZŠ Vymyslená")
+
     async def test_parent_adds_changes_and_archives_a_contact(self):
         self.client.session.cookie_jar.clear()
         await self.pair("Otec")

@@ -7,6 +7,7 @@ pywebpush==2.5.0
 pypdf==7.4.0
 libzim==4.1.0
 edupage-api==0.15.0
+librus-apix==1.6.0
 tinytuya==1.22.0
 mlx-whisper==0.4.3
 piper-tts==1.9.1
