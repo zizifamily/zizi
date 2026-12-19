@@ -20,9 +20,18 @@ _NUMBERS = {
     "US": ("USA", "911 (záchranka, hasiči, polícia), 988 krízová linka", "911"),
     "CA": ("Kanada", "911 (záchranka, hasiči, polícia)", "911"),
     "AU": ("Austrália", "000 (záchranka, hasiči, polícia), z mobilu aj 112", "000"),
+    "DE": ("Nemecko", "112 záchranka a hasiči, 110 polícia, 116 117 lekárska pohotovosť (nie naliehavá)", "112"),
+    "AT": ("Rakúsko", "112 tiesňová linka, 144 záchranka, 122 hasiči, 133 polícia, 141 lekárska služba", "144 alebo 112"),
+    "PL": ("Poľsko", "112 tiesňová linka, 999 záchranka, 998 hasiči, 997 polícia", "999 alebo 112"),
+    "RO": ("Rumunsko", "112 (záchranka, hasiči, polícia)", "112"),
+    "ES": ("Španielsko", "112 (záchranka, hasiči, polícia)", "112"),
+    "HU": ("Maďarsko", "112 tiesňová linka, 104 záchranka, 105 hasiči, 107 polícia", "104 alebo 112"),
 }
+# Where the fire brigade has its own number; elsewhere the general one.
+_FIRE = {"SK": "150 alebo 112", "CZ": "150 alebo 112", "PL": "998 alebo 112", "AT": "122 alebo 112",
+         "HU": "105 alebo 112"}
 _GENERIC = ("", "112 tiesňová linka (platí v celej Európe)", "112")
-_BY_LANG = {"sk": "SK", "cs": "CZ"}
+_BY_LANG = {"sk": "SK", "cs": "CZ", "de": "DE", "pl": "PL", "ro": "RO", "es": "ES", "hu": "HU"}
 
 
 def country(conn: sqlite3.Connection) -> str:
@@ -59,7 +68,7 @@ _GAS_RE = re.compile(r"\b(smrdi|citit|cit|unika|unik\w*|vonia)\b.*\bplyn\w*|\bpl
 
 
 def _fire_numbers(conn: sqlite3.Connection) -> str:
-    return "150 alebo 112" if country(conn) in ("SK", "CZ") else ambulance(conn)
+    return _FIRE.get(country(conn)) or ambulance(conn)
 
 
 def is_fire(plain: str) -> bool:

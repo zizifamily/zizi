@@ -609,6 +609,24 @@ async def _edupage_every_half_hour() -> None:
         await asyncio.sleep(SYNC_MINUTES * 60)
 
 
+async def _school_accounts_every_half_hour() -> None:
+    """Bakaláři, Librus: the schools' news like EduPage's; a failed account waits for the next run."""
+    from .settings_api import _school_systems
+    while True:
+        for name, (module, sync) in _school_systems().items():
+            conn = _db_connect()
+            try:
+                has_accounts = bool(module.accounts(conn))
+            finally:
+                conn.close()
+            if has_accounts:
+                try:
+                    log.info("%s: %s", name, await asyncio.to_thread(sync))
+                except Exception as exc:   # keep the loop alive; the status line tells the parents
+                    log.warning("%s sync failed: %s", name, type(exc).__name__)
+        await asyncio.sleep(30 * 60)
+
+
 def _run_heating_programs(failed: dict[int, float]) -> None:
     """Apply each room's due program point; a thermostat that did not answer is tried again
     after a few minutes, until it does or the next point takes over."""
@@ -708,6 +726,7 @@ async def _on_startup(app: web.Application) -> None:
     app["http"] = aiohttp.ClientSession()
     if app["sync_edupage"]:
         app["edupage"] = asyncio.create_task(_edupage_every_half_hour())
+        app["school_accounts"] = asyncio.create_task(_school_accounts_every_half_hour())
         app["heating_programs"] = asyncio.create_task(_heating_programs_every_minute())
         app["thermostat_addresses"] = asyncio.create_task(_thermostat_addresses())
         app["notifications"] = asyncio.create_task(push.every_minute(app))

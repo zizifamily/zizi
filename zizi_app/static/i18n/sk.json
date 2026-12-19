@@ -446,5 +446,22 @@
   "settings.address.copy": "Kopírovať",
   "settings.address.copied": "Adresa je skopírovaná.",
   "settings.address.share": "Poslať",
-  "settings.address.hint": "Túto adresu otvoria členovia rodiny v prehliadači (Safari, Chrome). Nový telefón najprv spárujte cez Zariadenia → Pridať zariadenie."
+  "settings.address.hint": "Túto adresu otvoria členovia rodiny v prehliadači (Safari, Chrome). Nový telefón najprv spárujte cez Zariadenia → Pridať zariadenie.",
+
+  "bakalari.disclaimer": "Prepojenie s Bakalářmi je neoficiálne: Zizi používa to isté rozhranie ako aplikácia Bakaláři OnLine, nie službu od firmy Bakaláři. Keď ho zmenia, môže prestať fungovať. Zizi z Bakalářov iba číta, nič neposiela.",
+  "bakalari.hint": "Účet v Bakalářoch patrí jednému dieťaťu. Pridajte ho pre každé dieťa zvlášť. Adresu nájdete v prehliadači, keď sa prihlásite na web Bakalářov školy.",
+  "bakalari.url": "Adresa Bakalářov školy",
+  "bakalari.user": "Prihlasovacie meno",
+  "bakalari.password": "Heslo",
+  "bakalari.child": "Dieťa",
+  "bakalari.add": "Pridať a overiť",
+  "bakalari.added": "Prihlásenie funguje, účet {system} je pridaný.",
+  "bakalari.state": "Posledná synchronizácia: {status}.",
+  "bakalari.off": "{system}: zatiaľ nie je pripojený žiadny účet.",
+  "bakalari.syncing": "Sťahujem novinky ({system})…",
+  "bakalari.removeConfirm": "Odpojiť {system} pre {child} ({school})? Heslo sa zmaže, stiahnuté údaje zostanú.",
+  "bakalari.removed": "Účet je odpojený.",
+
+  "librus.disclaimer": "Prepojenie s Librusom je neoficiálne: Zizi číta tie isté stránky, ktoré vidíš na webe Librus Synergia, pomocou komunitnej knižnice. Keď Librus zmení svoj web, môže prestať fungovať, kým sa knižnica neopraví. Zizi z Librusu iba číta, nič neposiela.",
+  "librus.hint": "Prihlásenie do Librus Synergia (konto rodiča) zvyčajne patrí jednému dieťaťu. Pridajte ho pre každé dieťa zvlášť."
 }
