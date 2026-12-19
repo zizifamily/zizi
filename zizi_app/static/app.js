@@ -1415,7 +1415,7 @@ function renderDevices(devices) {
 }
 
 // Schools with a login per child (Bakaláři, Librus): the same section for each.
-const SCHOOL_SYSTEMS = { bakalari: "Bakaláři", librus: "Librus", webuntis: "WebUntis" };
+const SCHOOL_SYSTEMS = { bakalari: "Bakaláři", librus: "Librus", webuntis: "WebUntis", kreta: "KRÉTA" };
 
 function renderSchoolAccounts(system, b, members) {
   $(`s-${system}-state`).textContent = b.accounts.length

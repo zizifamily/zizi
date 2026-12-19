@@ -491,5 +491,8 @@
   "wiki.downloadingGb": "stahuje se: {gb} GB",
   "wiki.remove": "Odebrat",
   "wiki.removeConfirm": "Odebrat Wikipedii ({lang}) a smazat její soubor z disku?",
-  "wiki.started": "Stahování začalo. Velká Wikipedie se stahuje i hodiny, Zizi mezitím normálně funguje."
+  "wiki.started": "Stahování začalo. Velká Wikipedie se stahuje i hodiny, Zizi mezitím normálně funguje.",
+  "kreta.disclaimer": "Napojení na KRÉTU je neoficiální: Zizi se přihlašuje stejně jako mobilní aplikace KRÉTA Ellenőrző, jak to popisuje komunita, ne službou firmy eKRÉTA. Pokud to změní, může přestat fungovat. Zizi z KRÉTY jen čte, nic neoznačí jako viděné a nic neposílá.",
+  "kreta.hint": "Přihlášení do KRÉTY patří jednomu dítěti – přidejte ho pro každé dítě. Kód školy (například klik012345001) je v adrese školy v KRÉTĚ: klik012345001.e-kreta.hu.",
+  "kreta.url": "Kód školy v KRÉTĚ nebo její adresa"
 }

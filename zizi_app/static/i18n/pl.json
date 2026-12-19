@@ -491,5 +491,8 @@
   "wiki.downloadingGb": "pobiera się: {gb} GB",
   "wiki.remove": "Usuń",
   "wiki.removeConfirm": "Usunąć Wikipedię ({lang}) i skasować jej plik z dysku?",
-  "wiki.started": "Pobieranie się zaczęło. Duża Wikipedia pobiera się nawet godzinami; Zizi w tym czasie działa normalnie."
+  "wiki.started": "Pobieranie się zaczęło. Duża Wikipedia pobiera się nawet godzinami; Zizi w tym czasie działa normalnie.",
+  "kreta.disclaimer": "Połączenie z KRÉTA jest nieoficjalne: Zizi loguje się tak jak aplikacja mobilna KRÉTA Ellenőrző, jak opisuje to społeczność, a nie przez usługę firmy eKRÉTA. Jeśli to zmienią, może przestać działać. Zizi tylko czyta, niczego nie oznacza jako przeczytane i nic nie wysyła.",
+  "kreta.hint": "Logowanie do KRÉTA należy do jednego dziecka – dodaj je dla każdego dziecka. Kod szkoły (np. klik012345001) jest w adresie szkoły w KRÉTA: klik012345001.e-kreta.hu.",
+  "kreta.url": "Kod szkoły w KRÉTA albo jej adres"
 }
