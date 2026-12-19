@@ -1461,16 +1461,64 @@ function renderEdupage(e) {
       el("small", { textContent: `${l.school}.edupage.org · ${l.class_name || ""}` }))));
 }
 
-function renderKnowledge(k) {
-  const wiki = Object.entries(k.wikipedia).map(([lang, file]) => `${lang.toUpperCase()} (${file.match(/\d{4}-\d{2}/)?.[0] || file})`);
+function renderKnowledge(k, w) {
   $("s-knowledge").replaceChildren(
-    el("div", { className: "row" }, el("span", { className: "grow", textContent: t("knowledge.wikipedia") }),
-      el("small", { textContent: wiki.join(", ") || t("knowledge.none") })),
+    ...wikiRows(w || { chosen: {}, files: {}, downloading: {} }, k),
     el("div", { className: "row" }, el("span", { className: "grow", textContent: t("knowledge.collections") }),
       el("small", { textContent: [tp("knowledge.ready", k.collections.length),
         k.downloading.length && tp("knowledge.downloading", k.downloading.length)].filter(Boolean).join(", ") })),
     el("div", { className: "row" }, el("span", { className: "grow", textContent: t("knowledge.freeSpace") }),
       el("small", { textContent: t("knowledge.gb", { gb: k.free_gb }) })));
+}
+
+// Offline Wikipedia in any language Kiwix publishes, as many as the disk holds.
+const langName = (code) => {
+  try { return new Intl.DisplayNames([i18n.lang], { type: "language" }).of(code) || code; } catch { return code; }
+};
+
+const wikiSize = (f) => ({ maxi: t("wiki.maxi"), nopic: t("wiki.nopic"), mini: t("wiki.mini") })[f] || f;
+
+function wikiRows(w) {
+  const rows = [el("p", { className: "hint", textContent: t("wiki.hint") })];
+  for (const [lang, size] of Object.entries(w.chosen)) {
+    const file = w.files[lang];
+    const month = file?.match(/\d{4}-\d{2}/)?.[0];
+    const sameSize = file && file.includes(`_${size}_`);
+    let status = sameSize ? t("wiki.ready", { month }) : t("wiki.waiting");
+    if (w.downloading[lang]) status = t("wiki.downloadingGb", { gb: (w.downloading[lang] / 1024 ** 3).toFixed(1) });
+    else if (file && !sameSize) status = `${t("wiki.ready", { month })} · ${t("wiki.waiting")}`;
+    const remove = make("button", "chip quiet", t("wiki.remove"));
+    remove.addEventListener("click", () => {
+      if (confirm(t("wiki.removeConfirm", { lang: langName(lang) }))) settingsCall("/api/settings/wiki/remove", { lang });
+    });
+    rows.push(el("div", { className: "row" },
+      el("span", { className: "grow", textContent: `${langName(lang)} (${lang}) · ${wikiSize(size)}` }),
+      el("small", { textContent: status }), remove));
+  }
+  const pick = el("select", { ariaLabel: t("wiki.language") }, new Option(t("wiki.choose"), ""));
+  const size = el("select", { ariaLabel: t("wiki.size") });
+  const add = make("button", "primary", t("wiki.add"));
+  let sizes = {};
+  const fillSizes = () => size.replaceChildren(...Object.entries(sizes[pick.value] || {})
+    .sort(([a], [b]) => ["maxi", "nopic", "mini"].indexOf(a) - ["maxi", "nopic", "mini"].indexOf(b))
+    .map(([flavour, bytes]) => new Option(`${wikiSize(flavour)} · ${bytes.replace(/([KMG])$/, " $1B")}`, flavour)));
+  pick.addEventListener("focus", async () => {
+    if (pick.options.length > 1) return;
+    pick.options[0].text = t("wiki.loading");
+    const res = await api("/api/settings/wiki/available");
+    if (!res.ok) { pick.options[0].text = t("wiki.choose"); $("settings-status").textContent = await errorText(res); return; }
+    sizes = (await res.json()).languages;
+    pick.options[0].text = t("wiki.choose");
+    pick.append(...Object.keys(sizes).map((code) => [code, langName(code)])
+      .sort((a, b) => a[1].localeCompare(b[1], i18n.lang))
+      .map(([code, name]) => new Option(`${name} (${code})`, code)));
+  }, { once: false });
+  pick.addEventListener("change", fillSizes);
+  add.addEventListener("click", () => {
+    if (pick.value && size.value) settingsCall("/api/settings/wiki", { lang: pick.value, size: size.value }, t("wiki.started"));
+  });
+  rows.push(el("div", { className: "wiki-add" }, pick, size, add));
+  return rows;
 }
 
 function renderSystem(s) {
@@ -1651,10 +1699,11 @@ async function loadSettings() {
   renderBackup(data.backup);
   loadHass();
   $("s-voice").value = data.voice;
+  renderVoices(data.voices);
   renderNotify(data.notify, data.push_devices, data.members);
   $("s-web-from").value = data.web.from_age;
   $("s-web-pages").value = data.web.pages_from_age;
-  renderKnowledge(data.knowledge);
+  renderKnowledge(data.knowledge, data.wiki);
   renderSystem(data.system);
 }
 
@@ -1683,7 +1732,33 @@ $("s-edupage-forget").addEventListener("click", () => {
 });
 
 $("s-home-save").addEventListener("click", () => settingsCall("/api/settings/home", { place: $("s-home").value }));
-$("s-voice-save").addEventListener("click", () => settingsCall("/api/settings/voice", { engine: $("s-voice").value }));
+$("s-voice-save").addEventListener("click", () => {
+  const voices = Object.fromEntries([...$("s-voices").querySelectorAll("select")].map((sel) => [sel.dataset.lang, sel.value]));
+  settingsCall("/api/settings/voice", { engine: $("s-voice").value, voices });
+});
+
+// One Piper voice per language the family speaks; a parent can listen before saving.
+function renderVoices(voices) {
+  const box = $("s-voices");
+  box.replaceChildren(...voices.map((v) => {
+    const select = el("select", { ariaLabel: v.name },
+      ...v.options.map((o) => {
+        const name = o.id.split("-")[1].replace(/_/g, " ");
+        const label = `${name[0].toUpperCase()}${name.slice(1)} · ${t(o.gender === "f" ? "voiceSettings.female" : "voiceSettings.male")} · ${o.accent}${o.id.endsWith("-high") ? " · HQ" : ""}`;
+        return new Option(label, o.id, false, o.id === v.chosen);
+      }));
+    select.dataset.lang = v.lang;
+    const listen = el("button", { type: "button" }, t("voiceSettings.listen"));
+    listen.addEventListener("click", async () => {
+      $("settings-status").textContent = t("voiceSettings.preparing");
+      const res = await api("/api/settings/voice/preview", { json: { lang: v.lang, voice: select.value } });
+      if (!res.ok) { $("settings-status").textContent = await errorText(res); return; }
+      $("settings-status").textContent = "";
+      new Audio(URL.createObjectURL(await res.blob())).play();
+    });
+    return el("div", { className: "voice-row" }, el("span", {}, v.name), select, listen);
+  }));
+}
 
 /* ---------- The family's own Claude: changes to Zizi made with Claude Code, applied by a parent ---------- */
 

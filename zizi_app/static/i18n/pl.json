@@ -229,9 +229,14 @@
 
   "settings.voice": "Głos",
   "voiceSettings.how": "Jak rozmawiasz z Zizi",
-  "voiceSettings.piper": "Lili – szybka (polecana)",
-  "voiceSettings.chatterbox": "Chatterbox – bardziej naturalny, eksperymentalny, ok. 5 s na zdanie",
-  "voiceSettings.hint": "Gdy Chatterbox jest za wolny albo nie działa, zdanie przeczyta Lili. Fale na dolnym pasku zaczynają rozmowę głosową.",
+  "voiceSettings.piper": "Szybki głos (polecany)",
+  "voiceSettings.chatterbox": "Chatterbox – tylko słowacki, bardziej naturalny, eksperymentalny, ok. 5 s na zdanie",
+  "voiceSettings.hint": "Gdy Chatterbox jest za wolny albo nie działa, zdanie przeczyta szybki głos. Fale na dolnym pasku zaczynają rozmowę głosową.",
+  "voiceSettings.voices": "Głos dla każdego języka",
+  "voiceSettings.female": "kobieta",
+  "voiceSettings.male": "mężczyzna",
+  "voiceSettings.listen": "Posłuchaj",
+  "voiceSettings.preparing": "Przygotowuję głos, za pierwszym razem się pobiera…",
 
   "settings.web": "Dzieci i internet",
   "web.hint": "Młodsze dzieci w ogóle nie szukają w internecie, starsze tylko przez wyniki wyszukiwania (bez otwierania całych stron). Rodzice mają cały internet.",
@@ -240,7 +245,6 @@
 
   "settings.knowledge": "Wiedza",
   "knowledge.wikipedia": "Wikipedia offline",
-  "knowledge.none": "jeszcze nie",
   "knowledge.collections": "Zbiory (zdrowie, przetrwanie, naprawy…)",
   "knowledge.ready.one": "{count} gotowy",
   "knowledge.ready.few": "{count} gotowe",
@@ -472,5 +476,20 @@
 
   "webuntis.disclaimer": "Połączenie z WebUntis jest nieoficjalne: Zizi używa tych samych wywołań co strona WebUntis, opisanych przez społeczność. Gdy Untis je zmieni, może przestać działać. Zizi z WebUntis tylko czyta i niczego nie oznacza jako przeczytane.",
   "webuntis.hint": "Najlepiej działa logowanie dziecka: konto rodzica w wielu szkołach widzi tylko wiadomości, bez zadań i sprawdzianów. Konta z logowaniem dwuetapowym jeszcze nie działają.",
-  "webuntis.url": "Szkoła: adres WebUntis z przeglądarki albo nazwa i miasto"
+  "webuntis.url": "Szkoła: adres WebUntis z przeglądarki albo nazwa i miasto",
+  "wiki.hint": "Zizi szuka najpierw w Wikipedii w języku osoby, która pyta. Języków może być tyle, ile zmieści dysk.",
+  "wiki.language": "Język",
+  "wiki.size": "Rozmiar",
+  "wiki.choose": "Dodaj Wikipedię w języku…",
+  "wiki.loading": "Wczytuję listę Wikipedii…",
+  "wiki.add": "Pobierz",
+  "wiki.maxi": "ze zdjęciami",
+  "wiki.nopic": "bez zdjęć",
+  "wiki.mini": "tylko wstępy artykułów",
+  "wiki.ready": "gotowa ({month})",
+  "wiki.waiting": "czeka na pobranie",
+  "wiki.downloadingGb": "pobiera się: {gb} GB",
+  "wiki.remove": "Usuń",
+  "wiki.removeConfirm": "Usunąć Wikipedię ({lang}) i skasować jej plik z dysku?",
+  "wiki.started": "Pobieranie się zaczęło. Duża Wikipedia pobiera się nawet godzinami; Zizi w tym czasie działa normalnie."
 }

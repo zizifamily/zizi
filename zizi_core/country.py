@@ -1,0 +1,106 @@
+"""What differs from country to country beyond the emergency numbers: the poison information
+line, sirens and phone alerts, and where a medicine's official leaflet is.
+
+Zizi's own health and crisis sources are Slovak; for a family elsewhere these lines tell the
+model what holds in their country, so it does not hand out Slovak facts as theirs. Only facts
+checked against official sources are here; a country without an entry gets none.
+"""
+
+from __future__ import annotations
+
+import sqlite3
+
+from . import emergency, holidays, settings
+
+# Poison information, around the clock (the public line; the hospital lines are for doctors).
+_POISON = {
+    "SK": "Národné toxikologické informačné centrum, nonstop 02/5477 4166",
+    "CZ": "Toxikologické informační středisko, nonstop 224 919 293 alebo 224 915 402",
+    "AT": "Vergiftungsinformationszentrale, nonstop 01 406 43 43",
+    "ES": "Servicio de Información Toxicológica, 24 h 91 562 04 20",
+    "HU": "Egészségügyi Toxikológiai Tájékoztató Szolgálat (ETTSZ), zelená linka 06 80 20 11 99",
+    "RO": "TOXAPEL (Spitalul Grigore Alexandrescu, București), 021 210 6282 alebo 021 210 6183",
+    "PL": "regionálne toxikologické centrum (číslo nevymýšľaj); pri ťažkostiach 112 alebo 999",
+}
+# Germany: the Giftnotruf of the federal state (Bundesland, as Settings → holidays names it).
+_GIFTNOTRUF = {
+    "Berlin": ("BE", "BB"), "Bonn": ("NW",), "Erfurt": ("MV", "SN", "ST", "TH"), "Freiburg": ("BW",),
+    "Göttingen": ("HB", "HH", "NI", "SH"), "Mainz": ("RP", "HE"), "München": ("BY",), "Homburg": ("SL",),
+}
+_GIFTNOTRUF_NUMBERS = {"Berlin": "030 19240", "Bonn": "0228 19240", "Erfurt": "0361 730730",
+                       "Freiburg": "0761 19240", "Göttingen": "0551 19240", "Mainz": "06131 19240",
+                       "München": "089 19240", "Homburg": "06841 19240"}
+
+# Sirens and phone alerts.
+_WARNINGS = {
+    "SK": "Sirény: „Všeobecné ohrozenie“ = 2 minúty kolísavý tón; „Koniec ohrozenia“ = 2 minúty stály tón. "
+          "Pri sirénach: ísť dovnútra, zavrieť okná, zapnúť rádio alebo televíziu.",
+    "CZ": "Sirény: „Všeobecná výstraha“ = kolísavý tón 140 sekúnd, potom hlásenie, čo sa deje. "
+          "Ísť dovnútra, zavrieť okná, sledovať rádio alebo televíziu.",
+    "DE": "Sirény (Nemecko): 1 minúta stúpajúci a klesajúci tón = výstraha, ísť dovnútra a sledovať správy; "
+          "1 minúta stály tón = koniec nebezpečenstva. Výstrahy chodia aj na mobil (Cell Broadcast) a do "
+          "aplikácie NINA.",
+    "AT": "Sirény (Rakúsko): 3 minúty stály tón = výstraha, sledovať rádio (Ö3, regionálne) a televíziu; "
+          "1 minúta stúpajúci a klesajúci tón = poplach, hneď sa ukryť v budove a sledovať správy; "
+          "1 minúta stály tón = koniec nebezpečenstva. Výstrahy chodia aj na mobil (AT-Alert).",
+    "PL": "Výstrahy chodia na mobil ako SMS Alert RCB. Pri sirénach ísť dovnútra a sledovať rádio a televíziu.",
+    "RO": "Výstrahy chodia na mobil (RO-ALERT). Pri sirénach ísť dovnútra a sledovať rádio a televíziu.",
+    "ES": "Výstrahy chodia na mobil (ES-Alert). Pri sirénach ísť dovnútra a sledovať rádio a televíziu.",
+    "HU": "Výstrahy chodia na mobil ako SMS od MOHU (odosielateľ 1840). Pri sirénach ísť dovnútra a sledovať "
+          "rádio a televíziu.",
+}
+
+# Where the official leaflet of a medicine sold in the country is (the package leaflet first).
+_MEDICINES = {
+    "CZ": "SÚKL (sukl.cz)", "DE": "Packungsbeilage; BfArM (bfarm.de)", "AT": "Gebrauchsinformation; BASG (basg.gv.at)",
+    "PL": "ulotka; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl)",
+    "RO": "prospect; ANMDMR (anm.ro)", "ES": "prospecto; CIMA (cima.aemps.es)", "HU": "betegtájékoztató; OGYÉI (ogyei.gov.hu)",
+}
+
+
+def _region(conn: sqlite3.Connection) -> str:
+    """"BY" from "DE-BY"."""
+    return (settings.get(conn, holidays.REGION) or "").upper().split("-")[-1]
+
+
+def poison_line(conn: sqlite3.Connection) -> str | None:
+    country = emergency.country(conn)
+    if country == "DE":
+        region = _region(conn)
+        centre = next((name for name, states in _GIFTNOTRUF.items() if region in states), None)
+        where = (f"Giftnotruf {centre} {_GIFTNOTRUF_NUMBERS[centre]}" if centre else
+                 "Giftnotruf spolkovej krajiny (napr. Berlín 030 19240, Mníchov 089 19240, Bonn 0228 19240)")
+        return f"Otrava (Nemecko): {where}; pri ťažkostiach najprv 112."
+    if country not in _POISON:
+        return None
+    return f"Otrava ({emergency.where(conn)}): {_POISON[country]}; pri ťažkostiach najprv {emergency.ambulance(conn)}."
+
+
+def warning_line(conn: sqlite3.Connection) -> str | None:
+    found = _WARNINGS.get(emergency.country(conn))
+    return f"Varovanie obyvateľstva ({emergency.where(conn)}): {found}" if found else None
+
+
+def abroad(conn: sqlite3.Connection) -> bool:
+    """The family lives outside Slovakia (Zizi's own health and crisis sources are Slovak)."""
+    return emergency.country(conn) not in ("SK", "")
+
+
+def medicine_line(conn: sqlite3.Connection) -> str | None:
+    """For a family abroad: Slovak leaflets are about Slovak packs."""
+    if not abroad(conn):
+        return None
+    where = emergency.where(conn)
+    official = _MEDICINES.get(emergency.country(conn))
+    return (f"Rodina žije v krajine {where}: lieky tam môžu mať iný názov, silu aj balenie ako na Slovensku. "
+            "Slovenský leták použi len ako všeobecné vodidlo a povedz to; dávku nech rodina overí na letáku "
+            f"svojho balenia{f' ({official})' if official else ''} alebo u lekárnika.")
+
+
+def preparedness_lines(conn: sqlite3.Connection) -> list[str]:
+    """Country facts that go with a crisis or preparedness question."""
+    lines = [line for line in (warning_line(conn), poison_line(conn)) if line]
+    if abroad(conn):
+        lines.append(f"Krízová príručka v Zizi je slovenská: kde sa líši od krajiny {emergency.where(conn)} "
+                     "(čísla, sirény, úrady), platí krajina rodiny a povedz to.")
+    return lines

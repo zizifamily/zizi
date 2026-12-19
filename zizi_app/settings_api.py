@@ -14,6 +14,8 @@ import re
 import shutil
 import signal
 import subprocess
+import sys
+import time
 from datetime import date, datetime
 from pathlib import Path
 
@@ -107,6 +109,10 @@ async def overview(request: web.Request) -> web.Response:
         from_age, pages_from_age = policy.age_limits(conn)
         status = settings.get(conn, "edupage.last_sync")
         family_lang = locale.family_lang(conn)
+        voices_state = [{"lang": lang, "name": locale.LANGS[lang]["name"], "chosen": locale.voice_for(conn, lang),
+                         "options": [{"id": v, "gender": g, "accent": v.split("-")[0].split("_")[1]}
+                                     for v, g in locale.VOICE_CHOICES[lang]]}
+                        for lang in locale.langs_in_use(conn)]
         voice_engine = settings.get(conn, "voice.engine", "piper")
         if voice_engine not in VOICE_ENGINES:   # "dictation" from before both were offered side by side
             voice_engine = "piper"
@@ -129,7 +135,8 @@ async def overview(request: web.Request) -> web.Response:
         "edupage": {"disclaimer": DISCLAIMER, "username": _masked(credentials.get("edupage.username", secrets)),
                     "password_set": credentials.is_set("edupage.password", secrets), "status": status, "links": links},
         "home": place, "web": {"from_age": from_age, "pages_from_age": pages_from_age},
-        "voice": voice_engine, "notify": rules, "push_devices": subscribed,
+        "wiki": await asyncio.to_thread(_wiki_state),
+        "voice": voice_engine, "voices": voices_state, "notify": rules, "push_devices": subscribed,
         "language": {"family": family_lang, "options": {k: v["name"] for k, v in locale.LANGS.items()}},
         "holidays": holiday_state,
         "backup": backup_state,
@@ -357,14 +364,19 @@ async def save_language(request: web.Request) -> web.Response:
     # The voice for a new language is downloaded now, so the first spoken answer is not slow.
     lang = data.get("family") or data.get("lang")
     if lang and lang != locale.DEFAULT:
-        request.app.loop.run_in_executor(None, _fetch_voice, lang)
+        conn = db(request)
+        try:
+            chosen = locale.voice_for(conn, lang)
+        finally:
+            conn.close()
+        request.app.loop.run_in_executor(None, _fetch_voice, lang, chosen)
     return web.json_response({"ok": True})
 
 
-def _fetch_voice(lang: str) -> None:
+def _fetch_voice(lang: str, voice: str | None = None) -> None:
     from .voice import ensure_voice
     try:
-        ensure_voice(lang)
+        ensure_voice(lang, voice)
     except OSError as exc:
         log.warning("voice for %s: %s", lang, type(exc).__name__)
 
@@ -633,16 +645,111 @@ async def save_notify(request: web.Request) -> web.Response:
 
 
 async def save_voice(request: web.Request) -> web.Response:
+    """{"engine": "piper"|"chatterbox", "voices": {lang: Piper voice}}; either may be left out."""
     _parent(request)
-    engine = str((await body(request)).get("engine") or "")
-    if engine not in VOICE_ENGINES:
+    data = await body(request)
+    engine = str(data.get("engine") or "")
+    if engine and engine not in VOICE_ENGINES:
         return error(400, "Neznámy hlas.")
+    voices = data.get("voices") or {}
     conn = db(request)
     try:
-        settings.put(conn, {"voice.engine": engine})
+        for lang, voice in voices.items():
+            locale.set_voice(conn, str(lang), str(voice))
+        if engine:
+            settings.put(conn, {"voice.engine": engine})
+    except ValueError:
+        return error(400, "Neznámy hlas.")
     finally:
         conn.close()
-    return web.json_response({"engine": engine})
+    for lang, voice in voices.items():   # downloaded now, so the first spoken answer is not slow
+        request.app.loop.run_in_executor(None, _fetch_voice, str(lang), str(voice))
+    return web.json_response({"engine": engine, "voices": voices})
+
+
+# ---------- offline Wikipedia: any language Kiwix publishes, as many as the disk holds ----------
+
+def _wiki_state() -> dict:
+    from zizi_wiki import update
+    return update.state(update.WIKI_DIR)
+
+
+_wiki_listing: dict = {}   # {"at": monotonic time, "languages": {lang: {flavour: size}}}
+
+
+async def wiki_available(request: web.Request) -> web.Response:
+    """Every Wikipedia language on Kiwix and its sizes (the listing is read at most once an hour)."""
+    _parent(request)
+    from zizi_wiki import update
+    if not _wiki_listing or time.monotonic() - _wiki_listing["at"] > 3600:
+        try:
+            listing = await asyncio.to_thread(lambda: update._get(update.BASE, timeout=30).decode())
+        except OSError:
+            return error(502, "Zoznam Wikipédií sa teraz nedal načítať. Skúste to o chvíľu.")
+        _wiki_listing.update(at=time.monotonic(), languages=update.available(listing))
+    return web.json_response({"languages": _wiki_listing["languages"]})
+
+
+def _start_wiki_update() -> None:
+    """The same update the night runs, now and in the background (it locks against itself)."""
+    subprocess.Popen([sys.executable, "-m", "zizi_wiki.update"], cwd=Path(__file__).resolve().parent.parent,
+                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
+                     start_new_session=True)
+
+
+async def wiki_add(request: web.Request) -> web.Response:
+    """{"lang": "de", "size": "maxi"|"nopic"|"mini"}: download it now (or switch its size)."""
+    _parent(request)
+    from zizi_wiki import update
+    data = await body(request)
+    lang, size = str(data.get("lang") or ""), str(data.get("size") or "")
+    known = _wiki_listing.get("languages")
+    if known is not None and size not in known.get(lang, {}):
+        return error(400, "Túto Wikipédiu Kiwix neponúka.")
+    try:
+        await asyncio.to_thread(update.add_language, update.WIKI_DIR, lang, size)
+    except ValueError:
+        return error(400, "Túto Wikipédiu Kiwix neponúka.")
+    _start_wiki_update()
+    return web.json_response(await asyncio.to_thread(_wiki_state))
+
+
+async def wiki_remove(request: web.Request) -> web.Response:
+    """{"lang": "de"}: no longer kept; its file is deleted to free the disk."""
+    _parent(request)
+    from zizi_wiki import update
+    lang = str((await body(request)).get("lang") or "")
+    if not update.LANG_RE.fullmatch(lang):
+        return error(400, "Neznámy jazyk.")
+    await asyncio.to_thread(update.remove_language, update.WIKI_DIR, lang)
+    return web.json_response(await asyncio.to_thread(_wiki_state))
+
+
+# What a voice says when a parent listens to it in Settings.
+VOICE_SAMPLES = {
+    "sk": "Ahoj, ja som Zizi. Takto budem znieť, keď sa spolu porozprávame.",
+    "cs": "Ahoj, já jsem Zizi. Takhle budu znít, když si spolu popovídáme.",
+    "pl": "Cześć, jestem Zizi. Tak będę brzmieć, kiedy będziemy rozmawiać.",
+    "hu": "Szia, Zizi vagyok. Így fogok szólni, amikor beszélgetünk.",
+    "de": "Hallo, ich bin Zizi. So klinge ich, wenn wir miteinander sprechen.",
+    "en": "Hi, I'm Zizi. This is how I will sound when we talk.",
+    "ro": "Bună, eu sunt Zizi. Așa voi suna când vorbim împreună.",
+    "es": "Hola, soy Zizi. Así sonaré cuando hablemos.",
+}
+
+
+async def voice_preview(request: web.Request) -> web.Response:
+    """{"lang", "voice"}: a short sentence in that voice (downloaded first if new)."""
+    _parent(request)
+    data = await body(request)
+    lang, voice = str(data.get("lang") or ""), str(data.get("voice") or "")
+    if voice not in dict(locale.VOICE_CHOICES.get(lang, ())):
+        return error(400, "Neznámy hlas.")
+    try:
+        audio = await asyncio.to_thread(request.app["voice"].speak, VOICE_SAMPLES[lang], lang, voice)
+    except OSError:
+        return error(502, "Hlas sa nepodarilo stiahnuť, skúste to neskôr.")
+    return web.Response(body=audio, content_type="audio/wav")
 
 
 def voice_model_for() -> None:
@@ -695,6 +802,10 @@ def register(app: web.Application) -> None:
     app.router.add_post("/api/settings/home", save_home)
     app.router.add_post("/api/settings/web", save_web)
     app.router.add_post("/api/settings/voice", save_voice)
+    app.router.add_post("/api/settings/voice/preview", voice_preview)
+    app.router.add_get("/api/settings/wiki/available", wiki_available)
+    app.router.add_post("/api/settings/wiki", wiki_add)
+    app.router.add_post("/api/settings/wiki/remove", wiki_remove)
     app.router.add_post("/api/settings/notify", save_notify)
     app.router.add_post("/api/settings/backup", save_backup)
     app.router.add_post("/api/settings/update/check", update_check)

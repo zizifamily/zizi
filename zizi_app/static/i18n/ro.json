@@ -226,9 +226,14 @@
 
   "settings.voice": "Voce",
   "voiceSettings.how": "Cum vorbești cu Zizi",
-  "voiceSettings.piper": "Lili – rapidă (recomandată)",
-  "voiceSettings.chatterbox": "Chatterbox – mai naturală, experimentală, cam 5 s pe propoziție",
-  "voiceSettings.hint": "Când Chatterbox e prea lentă sau nu merge, propoziția o citește Lili. Valurile din bara de jos pornesc conversația vocală.",
+  "voiceSettings.piper": "Voce rapidă (recomandată)",
+  "voiceSettings.chatterbox": "Chatterbox – doar slovacă, mai naturală, experimentală, cam 5 s pe propoziție",
+  "voiceSettings.hint": "Când Chatterbox e prea lentă sau nu merge, propoziția o citește vocea rapidă. Valurile din bara de jos pornesc conversația vocală.",
+  "voiceSettings.voices": "Voce pentru fiecare limbă",
+  "voiceSettings.female": "femeie",
+  "voiceSettings.male": "bărbat",
+  "voiceSettings.listen": "Ascultă",
+  "voiceSettings.preparing": "Pregătesc vocea, prima dată se descarcă…",
 
   "settings.web": "Copiii și internetul",
   "web.hint": "Copiii mai mici nu caută deloc pe internet, cei mai mari doar prin rezultatele căutării (fără să deschidă pagini întregi). Părinții au tot internetul.",
@@ -237,7 +242,6 @@
 
   "settings.knowledge": "Cunoștințe",
   "knowledge.wikipedia": "Wikipedia offline",
-  "knowledge.none": "încă nu",
   "knowledge.collections": "Colecții (sănătate, supraviețuire, reparații…)",
   "knowledge.ready.one": "{count} gata",
   "knowledge.ready.few": "{count} gata",
@@ -467,5 +471,20 @@
 
   "webuntis.disclaimer": "Legătura cu WebUntis este neoficială: Zizi folosește aceleași apeluri ca webul WebUntis, descrise de comunitate. Dacă Untis le schimbă, poate să nu mai meargă. Zizi doar citește din WebUntis și nu marchează nimic drept citit.",
   "webuntis.hint": "Merge cel mai bine autentificarea copilului: la multe școli contul de părinte vede doar mesajele, fără teme sau teste. Conturile cu autentificare în doi pași nu merg încă.",
-  "webuntis.url": "Școala: adresa WebUntis din browser sau numele și orașul"
+  "webuntis.url": "Școala: adresa WebUntis din browser sau numele și orașul",
+  "wiki.hint": "Zizi caută întâi în Wikipedia în limba celui care întreabă. Pot fi oricâte limbi, cât încape pe disc.",
+  "wiki.language": "Limba",
+  "wiki.size": "Mărime",
+  "wiki.choose": "Adaugă Wikipedia într-o limbă…",
+  "wiki.loading": "Se încarcă lista Wikipediilor…",
+  "wiki.add": "Descarcă",
+  "wiki.maxi": "cu imagini",
+  "wiki.nopic": "fără imagini",
+  "wiki.mini": "doar începutul articolelor",
+  "wiki.ready": "gata ({month})",
+  "wiki.waiting": "așteaptă descărcarea",
+  "wiki.downloadingGb": "se descarcă: {gb} GB",
+  "wiki.remove": "Elimină",
+  "wiki.removeConfirm": "Elimini Wikipedia ({lang}) și ștergi fișierul ei de pe disc?",
+  "wiki.started": "Descărcarea a început. O Wikipedia mare poate dura ore; între timp Zizi funcționează normal."
 }

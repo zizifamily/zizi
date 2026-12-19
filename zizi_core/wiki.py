@@ -1,4 +1,4 @@
-"""Wikipedia first for questions about the world: Slovak Wikipedia, English when it has nothing.
+"""Wikipedia first for questions about the world: the asker's own language, then Slovak, then English.
 
 The offline copy on this Mac (zizi_wiki, Kiwix files) answers first; the online API is the
 fallback only while that service is not running.
@@ -35,6 +35,21 @@ _SKIP = frozenset("""
     su ta tak tam ten to tu ty u uz v vo z za ze zo vies povedz vysvetli prosim zizi zisti chcem vediet
     mozes mohla dakujem
 """.split())
+# The same for the other languages the family may speak (their question asked as it was written).
+_SKIP_BY_LANG = {lang: frozenset(words.split()) for lang, words in {
+    "cs": "a ale anebo co do je jak jaky jaka jake kde kdo kdy kolik na o od po pro proc s se v ve z ze byl byla bylo",
+    "de": "der die das ein eine einer und oder ist sind war waren wer was wann wo warum wie welche welcher welches "
+          "wieviel wie viele von im in am zu mit fur den dem des es ich du mir sag erklar bitte zizi",
+    "pl": "a albo co czy do dlaczego gdzie i jak jaki jaka jakie jest kiedy kto ile na o od po w we z ze byl byla "
+          "bylo to sie powiedz wyjasnij prosze zizi",
+    "en": "a an and or the is are was were who what when where why how which much many of in on at to for by it "
+          "tell me explain please do does did zizi",
+    "es": "el la los las un una y o es son era fue quien que cuando donde por porque como cual cuanto cuantos de "
+          "del en a al con para se me dime explica zizi",
+    "ro": "a al ale si sau este sunt era cine ce cand unde de ce cum care cat cati din in la cu pe pentru un o "
+          "spune explica te rog zizi",
+    "hu": "a az egy es vagy van volt ki mi mikor hol miert hogyan melyik mennyi mondd el kerlek zizi",
+}.items()}
 _ASKING = frozenset("kto co kedy kde preco ako kolko aky aka ake akeho akej ktory ktora ktore vysvetli povedz zisti vies".split())
 # Messages about the household itself are answered from family memory, never from Wikipedia.
 _FAMILY = ("rodin", "nas ", "nasa", "nase", "nasej", "nasho", "moj", "zapamataj", "pamat", "zabudni", "vymaz")
@@ -49,8 +64,9 @@ def _plain(text: str) -> str:
     return text.casefold().translate(_DEACCENT)
 
 
-def search_terms(question: str) -> str:
-    return " ".join(w for w in _WORD_RE.findall(question) if _plain(w) not in _SKIP)
+def search_terms(question: str, lang: str = "sk") -> str:
+    skip = _SKIP_BY_LANG.get(lang, _SKIP)
+    return " ".join(w for w in _WORD_RE.findall(question) if _plain(w) not in skip)
 
 
 def is_world_question(text: str, family_names: Iterable[str]) -> bool:
@@ -78,10 +94,18 @@ def _lines(articles: list[dict]) -> list[str]:
             + [f"- {a['title']}: {' '.join(a['text'].split())} ({a['url']})" for a in articles])
 
 
-def _offline(terms: str, get: Callable[[str], dict]) -> list[str] | None:
+def _searches(question: str, asked: str | None, lang: str) -> list[tuple[str, str]]:
+    """(Wikipedia language, search words) in the order to try: the asker's own language with
+    their own words first, then Slovak and English with the Slovak words."""
+    plan = [(lang, search_terms(asked, lang))] if asked and lang != "sk" else []
+    plan += [(wiki, search_terms(question)) for wiki in LANGS if wiki != lang or not plan]
+    return [(wiki, terms) for wiki, terms in plan if terms]
+
+
+def _offline(plan: list[tuple[str, str]], get: Callable[[str], dict]) -> list[str] | None:
     """Lines from the offline copy; None when the service is not running."""
     try:
-        for lang in LANGS:
+        for lang, terms in plan:
             found = get(f"{OFFLINE}?{urllib.parse.urlencode({'q': terms, 'lang': lang, 'n': ARTICLES})}")
             if found.get("results"):
                 return _lines(found["results"])
@@ -90,18 +114,21 @@ def _offline(terms: str, get: Callable[[str], dict]) -> list[str] | None:
     return []
 
 
-def lookup(question: str, get: Callable[[str], dict] = _get_json) -> list[str]:
-    """Context lines with the intros of the best articles, or [] when nothing was found."""
-    terms = search_terms(question)
-    cached = _cache.get(terms)
+def lookup(question: str, get: Callable[[str], dict] = _get_json, asked: str | None = None,
+           lang: str = "sk") -> list[str]:
+    """Context lines with the intros of the best articles, or [] when nothing was found.
+    *question* is in Slovak; *asked* is the same question as the member wrote it in *lang*."""
+    plan = _searches(question, asked, lang)
+    key = repr(plan)
+    cached = _cache.get(key)
     if cached and time.monotonic() - cached[0] < CACHE_SECONDS:
         return cached[1]
-    lines = _offline(terms, get)
+    lines = _offline(plan, get)
     if lines is not None:
-        _cache[terms] = (time.monotonic(), lines)
+        _cache[key] = (time.monotonic(), lines)
         return lines
     lines = []
-    for lang in LANGS:
+    for lang, terms in plan:
         query = urllib.parse.urlencode({
             "action": "query", "generator": "search", "gsrsearch": terms, "gsrlimit": ARTICLES,
             "prop": "extracts|info", "exintro": 1, "explaintext": 1, "exsentences": SENTENCES,
@@ -114,5 +141,5 @@ def lookup(question: str, get: Callable[[str], dict] = _get_json) -> list[str]:
         if pages:
             lines = _lines([{"title": p["title"], "text": p["extract"], "url": p["fullurl"]} for p in pages])
             break
-    _cache[terms] = (time.monotonic(), lines)
+    _cache[key] = (time.monotonic(), lines)
     return lines

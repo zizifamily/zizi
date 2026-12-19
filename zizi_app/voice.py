@@ -47,13 +47,14 @@ def whisper_model(lang: str = DEFAULT) -> str:
     return str(WHISPER_SK) if lang == "sk" and (WHISPER_SK / "weights.safetensors").exists() else WHISPER_STOCK
 
 
-def voice_path(lang: str) -> Path:
-    return VOICES / f"{LANGS.get(lang, LANGS[DEFAULT])['voice']}.onnx"
+def voice_path(lang: str, voice: str | None = None) -> Path:
+    """*voice* (a Piper voice name) or else the language's default voice."""
+    return VOICES / f"{voice or LANGS.get(lang, LANGS[DEFAULT])['voice']}.onnx"
 
 
-def ensure_voice(lang: str) -> Path:
-    """The language's Piper voice, downloaded from the Piper voices collection the first time."""
-    path = voice_path(lang)
+def ensure_voice(lang: str, voice: str | None = None) -> Path:
+    """The Piper voice, downloaded from the Piper voices collection the first time."""
+    path = voice_path(lang, voice)
     if path.exists() and path.with_suffix(".onnx.json").exists():
         return path
     name = path.name.removesuffix(".onnx")             # sk_SK-lili-medium
@@ -96,7 +97,7 @@ class Voice:
     def __init__(self) -> None:
         # MLX and ONNX each want one caller at a time; a family produces little parallel speech.
         self._lock = threading.Lock()
-        self._piper: dict[str, object] = {}   # language → loaded voice
+        self._piper: dict[str, object] = {}   # voice name → loaded voice
         self._ffmpeg = shutil.which("ffmpeg")
 
     def warm_up(self) -> None:
@@ -132,17 +133,18 @@ class Voice:
                                             initial_prompt=hint)
         return without_repeats(result["text"].strip())
 
-    def speak(self, text: str, lang: str = DEFAULT) -> bytes:
-        """WAV audio of *text* in the language's voice (Lili in Slovak)."""
+    def speak(self, text: str, lang: str = DEFAULT, voice: str | None = None) -> bytes:
+        """WAV audio of *text* in *voice*, else the language's default voice (Lili in Slovak)."""
         text = speakable(text)
         buf = io.BytesIO()
-        path = ensure_voice(lang) if lang != DEFAULT else VOICE_PATH
+        path = VOICE_PATH if lang == DEFAULT and not voice else ensure_voice(lang, voice)
+        name = path.name.removesuffix(".onnx")
         with self._lock:
-            if lang not in self._piper:
+            if name not in self._piper:
                 from piper_tts import PiperVoice
-                self._piper[lang] = PiperVoice.load(str(path))
+                self._piper[name] = PiperVoice.load(str(path))
             with wave.open(buf, "wb") as out:
-                self._piper[lang].synthesize_wav(text or "…", out)
+                self._piper[name].synthesize_wav(text or "…", out)
         return buf.getvalue()
 
 

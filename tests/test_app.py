@@ -33,8 +33,8 @@ class FakeVoice:
         self.names, self.lang = list(names), lang
         return "Ahoj Zizi"
 
-    def speak(self, text, lang="sk"):
-        self.lang = lang
+    def speak(self, text, lang="sk", voice=None):
+        self.lang, self.voice = lang, voice
         return b"RIFF" + text.encode()
 
 
@@ -438,6 +438,51 @@ class AppTest(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await resp.json(), {"text": "Ahoj Zizi"})
         resp = await self.client.post("/api/speak", json={"text": "Dobrý deň."}, headers=H)
         self.assertEqual(resp.content_type, "audio/wav")
+
+    async def test_a_parent_adds_and_removes_a_wikipedia_language(self):
+        import tempfile
+        from pathlib import Path
+        from zizi_app import settings_api
+        from zizi_wiki import update
+        await self.pair("Otec")
+        with tempfile.TemporaryDirectory() as tmp, \
+                mock.patch.object(update, "WIKI_DIR", Path(tmp)), \
+                mock.patch.object(settings_api, "_start_wiki_update") as start, \
+                mock.patch.dict(settings_api._wiki_listing, {"at": 1e12, "languages": {"de": {"mini": "5.4G"}}}):
+            resp = await self.client.post("/api/settings/wiki", json={"lang": "de", "size": "maxi"}, headers=H)
+            self.assertEqual(resp.status, 400)   # Kiwix has no such size
+            resp = await self.client.post("/api/settings/wiki", json={"lang": "de", "size": "mini"}, headers=H)
+            self.assertEqual((await resp.json())["chosen"]["de"], "mini")
+            start.assert_called_once()
+            data = await (await self.client.get("/api/settings", headers=H)).json()
+            self.assertIn("de", data["wiki"]["chosen"])
+            resp = await self.client.post("/api/settings/wiki/remove", json={"lang": "de"}, headers=H)
+            self.assertNotIn("de", (await resp.json())["chosen"])
+        self.client.session.cookie_jar.clear()
+        await self.pair()   # a child may not
+        resp = await self.client.post("/api/settings/wiki", json={"lang": "de", "size": "mini"}, headers=H)
+        self.assertEqual(resp.status, 403)
+
+    async def test_a_parent_picks_a_voice_for_each_language(self):
+        await self.pair("Otec")
+        await self.client.post("/api/settings/language", json={"family": "de"}, headers=H)
+        data = await (await self.client.get("/api/settings", headers=H)).json()
+        german = next(v for v in data["voices"] if v["lang"] == "de")
+        self.assertEqual(german["chosen"], "de_DE-thorsten-medium")
+        self.assertIn({"id": "de_DE-kerstin-medium", "gender": "f", "accent": "DE"}, german["options"])
+        with mock.patch("zizi_app.settings_api._fetch_voice"):
+            resp = await self.client.post("/api/settings/voice", json={"voices": {"de": "de_DE-kerstin-medium"}},
+                                          headers=H)
+            self.assertEqual(resp.status, 200)
+            resp = await self.client.post("/api/settings/voice", json={"voices": {"de": "sk_SK-lili-medium"}},
+                                          headers=H)
+            self.assertEqual(resp.status, 400)   # another language's voice
+        await self.client.post("/api/speak", json={"text": "Guten Tag."}, headers=H)
+        voice = self.voice
+        self.assertEqual((voice.lang, voice.voice), ("de", "de_DE-kerstin-medium"))
+        resp = await self.client.post("/api/settings/voice/preview",
+                                      json={"lang": "de", "voice": "de_DE-thorsten-high"}, headers=H)
+        self.assertEqual((resp.content_type, voice.voice), ("audio/wav", "de_DE-thorsten-high"))
 
 
     def timetables(self):

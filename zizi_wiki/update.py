@@ -44,6 +44,10 @@ PACKS = {
              ("stack_exchange", "homebrew.stackexchange.com_en_all")],
 }
 SPARE_BYTES = 20 * 1024**3  # keep this much free on top of the new file
+# A Wikipedia language code as Kiwix names its files: "de", "bar", "zh-classical".
+LANG_RE = re.compile(r"[a-z]{2,3}(?:-[a-z]+)*")
+_LISTED_RE = re.compile(r"wikipedia_([a-z]{2,3}(?:-[a-z]+)*)_all_(maxi|nopic|mini)_(\d{4}-\d{2})\.zim</a>"
+                        r"\s+\S+\s+\S+\s+([\d.]+[KMG])")
 
 log = logging.getLogger("zizi_wiki.update")
 
@@ -68,7 +72,7 @@ def chosen(wiki_dir: Path) -> dict:
 def choose(wiki_dir: Path, wikipedia: dict[str, str], packs: list[str]) -> dict:
     """Save the family's choice; unknown sizes and packs are refused."""
     bad = [f for f in wikipedia.values() if f not in FLAVOURS] + [p for p in packs if p not in PACKS]
-    bad += [lang for lang in wikipedia if not re.fullmatch(r"[a-z]{2,3}", lang)]
+    bad += [lang for lang in wikipedia if not LANG_RE.fullmatch(lang)]
     if bad:
         raise ValueError(f"unknown choice: {bad}")
     choice = {"wikipedia": wikipedia, "packs": packs}
@@ -116,6 +120,67 @@ def download(name: str, wiki_dir: Path, base: str = BASE) -> Path:
         raise RuntimeError(f"{name}: kontrolný súčet nesedí, súbor zmazaný; stiahne sa znova.")
     part.replace(target)
     return target
+
+
+def available(listing: str) -> dict[str, dict[str, str]]:
+    """Every Wikipedia language on Kiwix with the size of its newest file per flavour:
+    {"de": {"maxi": "47G", "nopic": "19G", "mini": "5.4G"}, …}."""
+    newest: dict[tuple[str, str], tuple[str, str]] = {}
+    for lang, flavour, month, size in _LISTED_RE.findall(listing):
+        if (lang, flavour) not in newest or month > newest[lang, flavour][0]:
+            newest[lang, flavour] = (month, size)
+    found: dict[str, dict[str, str]] = {}
+    for (lang, flavour), (_, size) in sorted(newest.items()):
+        found.setdefault(lang, {})[flavour] = size
+    return found
+
+
+def add_language(wiki_dir: Path, lang: str, flavour: str) -> dict:
+    """The family wants *lang* in *flavour* (another size replaces the one they had)."""
+    choice = chosen(wiki_dir)
+    return choose(wiki_dir, {**choice["wikipedia"], lang: flavour}, choice.get("packs", []))
+
+
+def remove_language(wiki_dir: Path, lang: str) -> dict:
+    """*lang* no longer wanted: off the list, out of current.json, its files deleted."""
+    choice = chosen(wiki_dir)
+    wikipedia = {k: v for k, v in choice["wikipedia"].items() if k != lang}
+    choice = choose(wiki_dir, wikipedia, choice.get("packs", []))
+    files = current(wiki_dir)
+    if lang in files:
+        _set_current(wiki_dir, {k: v for k, v in files.items() if k != lang})
+    for path in wiki_dir.glob(f"wikipedia_{lang}_all_*.zim*"):
+        path.unlink(missing_ok=True)   # the server reopens on its next search
+    return choice
+
+
+def running(wiki_dir: Path) -> bool:
+    """Is an update (a download) going on right now?"""
+    lock_path = wiki_dir / ".update.lock"
+    if not lock_path.exists():
+        return False
+    with lock_path.open("r") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return True
+        fcntl.flock(lock, fcntl.LOCK_UN)
+    return False
+
+
+def state(wiki_dir: Path) -> dict:
+    """What Settings shows: the chosen languages, the file in use, bytes of a download under way."""
+    files = current(wiki_dir) if wiki_dir.exists() else {}
+    partial = {}
+    for part in wiki_dir.glob("wikipedia_*.zim.part") if wiki_dir.exists() else []:
+        found = re.match(r"wikipedia_(.+?)_all_", part.name)
+        if found:
+            partial[found.group(1)] = part.stat().st_size
+    choice = chosen(wiki_dir)
+    return {"chosen": choice["wikipedia"], "packs": choice.get("packs", []), "files": files,
+            "downloading": partial, "running": running(wiki_dir),
+            "free_gb": round(shutil.disk_usage(next(p for p in (wiki_dir, *wiki_dir.parents) if p.exists()))
+                             .free / 1024**3)}
 
 
 def adopt_local(wiki_dir: Path) -> dict[str, str]:

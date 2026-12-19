@@ -226,9 +226,14 @@
 
   "settings.voice": "Hlasové ovládanie",
   "voiceSettings.how": "Ako sa so Zizi rozprávaš",
-  "voiceSettings.piper": "Lili – rýchla (odporúčaná)",
-  "voiceSettings.chatterbox": "Chatterbox – prirodzenejší, skúšobný, asi 5 s na vetu",
-  "voiceSettings.hint": "Keď Chatterbox nestihne alebo nebeží, vetu prečíta Lili. Hlasový rozhovor spustia vlnky v spodnom paneli.",
+  "voiceSettings.piper": "Rýchly hlas (odporúčaný)",
+  "voiceSettings.chatterbox": "Chatterbox – len slovenčina, prirodzenejší, skúšobný, asi 5 s na vetu",
+  "voiceSettings.hint": "Keď Chatterbox nestihne alebo nebeží, vetu prečíta rýchly hlas. Hlasový rozhovor spustia vlnky v spodnom paneli.",
+  "voiceSettings.voices": "Hlas pre každý jazyk",
+  "voiceSettings.female": "žena",
+  "voiceSettings.male": "muž",
+  "voiceSettings.listen": "Vypočuť",
+  "voiceSettings.preparing": "Pripravujem hlas, prvýkrát sa sťahuje…",
 
   "settings.web": "Deti a internet",
   "web.hint": "Mladšie deti nevyhľadávajú na internete vôbec, staršie len cez výsledky vyhľadávania (bez otvárania celých stránok). Rodičia majú celý web.",
@@ -237,7 +242,6 @@
 
   "settings.knowledge": "Znalosti",
   "knowledge.wikipedia": "Wikipédia offline",
-  "knowledge.none": "zatiaľ nie",
   "knowledge.collections": "Zbierky (zdravie, prežitie, opravy…)",
   "knowledge.ready.one": "{count} hotová",
   "knowledge.ready.few": "{count} hotové",
@@ -467,5 +471,20 @@
 
   "webuntis.disclaimer": "Prepojenie s WebUntis je neoficiálne: Zizi používa tie isté volania ako web WebUntis, opísané komunitou. Keď ich Untis zmení, môže prestať fungovať. Zizi z WebUntis iba číta a nič neoznačuje ako prečítané.",
   "webuntis.hint": "Najlepšie funguje prihlásenie dieťaťa: rodičovský účet v mnohých školách nevidí úlohy ani písomky, iba správy. Účet s dvojfaktorovým overením zatiaľ nepôjde.",
-  "webuntis.url": "Škola: adresa WebUntis z prehliadača alebo názov a mesto"
+  "webuntis.url": "Škola: adresa WebUntis z prehliadača alebo názov a mesto",
+  "wiki.hint": "Zizi hľadá najprv vo Wikipédii v jazyku toho, kto sa pýta. Jazykov môže byť koľko chcete, kým stačí disk.",
+  "wiki.language": "Jazyk",
+  "wiki.size": "Veľkosť",
+  "wiki.choose": "Pridať Wikipédiu v jazyku…",
+  "wiki.loading": "Načítavam zoznam Wikipédií…",
+  "wiki.add": "Stiahnuť",
+  "wiki.maxi": "s obrázkami",
+  "wiki.nopic": "bez obrázkov",
+  "wiki.mini": "len úvody článkov",
+  "wiki.ready": "hotová ({month})",
+  "wiki.waiting": "čaká na stiahnutie",
+  "wiki.downloadingGb": "sťahuje sa: {gb} GB",
+  "wiki.remove": "Odobrať",
+  "wiki.removeConfirm": "Odobrať Wikipédiu ({lang}) a zmazať jej súbor z disku?",
+  "wiki.started": "Sťahovanie začalo. Veľká Wikipédia sa sťahuje aj hodiny, Zizi medzitým normálne funguje."
 }

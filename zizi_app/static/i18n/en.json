@@ -223,9 +223,14 @@
 
   "settings.voice": "Voice",
   "voiceSettings.how": "How you talk with Zizi",
-  "voiceSettings.piper": "Lili – fast (recommended)",
-  "voiceSettings.chatterbox": "Chatterbox – more natural, experimental, about 5 s per sentence",
-  "voiceSettings.hint": "When Chatterbox is too slow or not running, Lili reads the sentence. The waves in the bottom bar start a voice chat.",
+  "voiceSettings.piper": "Fast voice (recommended)",
+  "voiceSettings.chatterbox": "Chatterbox – Slovak only, more natural, experimental, about 5 s per sentence",
+  "voiceSettings.hint": "When Chatterbox is too slow or not running, the fast voice reads the sentence. The waves in the bottom bar start a voice chat.",
+  "voiceSettings.voices": "Voice for each language",
+  "voiceSettings.female": "woman",
+  "voiceSettings.male": "man",
+  "voiceSettings.listen": "Listen",
+  "voiceSettings.preparing": "Preparing the voice, downloading it the first time…",
 
   "settings.web": "Children and the internet",
   "web.hint": "Younger children do not search the internet at all, older ones only through search results (without opening whole pages). Parents have the whole web.",
@@ -234,7 +239,6 @@
 
   "settings.knowledge": "Knowledge",
   "knowledge.wikipedia": "Offline Wikipedia",
-  "knowledge.none": "not yet",
   "knowledge.collections": "Collections (health, survival, repairs…)",
   "knowledge.ready.one": "{count} ready",
   "knowledge.ready.other": "{count} ready",
@@ -462,5 +466,20 @@
 
   "webuntis.disclaimer": "The WebUntis connection is unofficial: Zizi uses the same calls as the WebUntis web, as described by the community. If Untis changes them, it may stop working. Zizi only reads from WebUntis and marks nothing as read.",
   "webuntis.hint": "The child's own sign-in works best: at many schools a parent account sees messages but not homework or exams. Accounts with two-factor sign-in don't work yet.",
-  "webuntis.url": "School: the WebUntis address from your browser, or the name and town"
+  "webuntis.url": "School: the WebUntis address from your browser, or the name and town",
+  "wiki.hint": "Zizi searches the Wikipedia in the asker's language first. Add as many languages as the disk holds.",
+  "wiki.language": "Language",
+  "wiki.size": "Size",
+  "wiki.choose": "Add a Wikipedia language…",
+  "wiki.loading": "Loading the list of Wikipedias…",
+  "wiki.add": "Download",
+  "wiki.maxi": "with pictures",
+  "wiki.nopic": "without pictures",
+  "wiki.mini": "article intros only",
+  "wiki.ready": "ready ({month})",
+  "wiki.waiting": "waiting to download",
+  "wiki.downloadingGb": "downloading: {gb} GB",
+  "wiki.remove": "Remove",
+  "wiki.removeConfirm": "Remove the {lang} Wikipedia and delete its file from the disk?",
+  "wiki.started": "The download has started. A large Wikipedia can take hours; Zizi works normally meanwhile."
 }

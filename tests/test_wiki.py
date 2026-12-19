@@ -84,6 +84,70 @@ class OfflineFirstTest(unittest.TestCase):
         self.assertIn("Rayleigh scattering", lines[1])
         self.assertEqual(len(urls), 2)   # sk had nothing, en had the article
 
+    def test_a_german_speaker_gets_the_german_wikipedia_first_with_their_own_words(self):
+        asked = []
+
+        def get(url):
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            asked.append((query["lang"][0], query["q"][0]))
+            return {"results": [{"title": "Johann Wolfgang von Goethe", "text": "Dichter.",
+                                 "url": "https://de.wikipedia.org/wiki/Goethe"}]} if query["lang"][0] == "de" else {}
+
+        lines = wiki.lookup("Kto bol Goethe?", get=get, asked="Wer war Goethe?", lang="de")
+        self.assertEqual(asked, [("de", "Goethe")])
+        self.assertIn("Dichter", lines[1])
+        asked.clear()
+        wiki._cache.clear()
+        get_nothing = lambda url: (asked.append(urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["lang"][0]),
+                                   {"results": []})[1]
+        wiki.lookup("Kto bol Goethe?", get=get_nothing, asked="Wer war Goethe?", lang="de")
+        self.assertEqual(asked, ["de", "sk", "en"])   # no German copy here: Slovak, then English
+
+
+LISTING = """
+<a href="wikipedia_de_all_maxi_2026-10.zim">wikipedia_de_all_maxi_2026-10.zim</a>   2026-10-02 19:22   44G
+<a href="wikipedia_de_all_maxi_2026-12.zim">wikipedia_de_all_maxi_2026-12.zim</a>   2026-12-03 10:05   47G
+<a href="wikipedia_de_all_mini_2026-12.zim">wikipedia_de_all_mini_2026-12.zim</a>   2026-12-03 10:05  5.4G
+<a href="wikipedia_bar_all_nopic_2026-11.zim">wikipedia_bar_all_nopic_2026-11.zim</a> 2026-11-01 01:00  120M
+<a href="wikipedia_de_top_maxi_2026-12.zim">wikipedia_de_top_maxi_2026-12.zim</a>   2026-12-03 10:05  1.1G
+"""
+
+
+class WikiLanguagesTest(unittest.TestCase):
+    def test_every_kiwix_language_is_offered_with_its_newest_sizes(self):
+        from zizi_wiki import update
+        self.assertEqual(update.available(LISTING), {"bar": {"nopic": "120M"}, "de": {"maxi": "47G", "mini": "5.4G"}})
+
+    def test_a_language_is_added_and_removed_with_its_file(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from zizi_wiki import update
+        with tempfile.TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            update.choose(folder, {"sk": "maxi"}, ["health"])
+            update.add_language(folder, "de", "mini")
+            update.add_language(folder, "zh-classical", "nopic")
+            self.assertEqual(update.chosen(folder)["wikipedia"], {"sk": "maxi", "de": "mini", "zh-classical": "nopic"})
+            with self.assertRaises(ValueError):
+                update.add_language(folder, "../x", "maxi")
+            with self.assertRaises(ValueError):
+                update.add_language(folder, "de", "huge")
+            (folder / "wikipedia_de_all_mini_2026-12.zim").write_bytes(b"zim")
+            (folder / "wikipedia_sk_all_maxi_2026-12.zim").write_bytes(b"zim")
+            (folder / "current.json").write_text(json.dumps({"sk": "wikipedia_sk_all_maxi_2026-12.zim",
+                                                             "de": "wikipedia_de_all_mini_2026-12.zim"}))
+            (folder / "wikipedia_zh-classical_all_nopic_2026-12.zim.part").write_bytes(b"12345")
+            state = update.state(folder)
+            self.assertEqual(state["downloading"], {"zh-classical": 5})
+            self.assertFalse(state["running"])
+            update.remove_language(folder, "de")
+            self.assertEqual(update.chosen(folder), {"wikipedia": {"sk": "maxi", "zh-classical": "nopic"},
+                                                     "packs": ["health"]})
+            self.assertEqual(update.current(folder), {"sk": "wikipedia_sk_all_maxi_2026-12.zim"})
+            self.assertFalse((folder / "wikipedia_de_all_mini_2026-12.zim").exists())
+            self.assertTrue((folder / "wikipedia_sk_all_maxi_2026-12.zim").exists())
+
 
 class CollectionUpdateTest(unittest.TestCase):
     def test_a_newer_collection_replaces_the_old_one_and_the_others_stay(self):
