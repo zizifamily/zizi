@@ -59,6 +59,7 @@ class Chunk:
     page: int | None
     heading: str | None
     text: str
+    file: str | None = None
 
     def line(self) -> str:
         where = ", ".join(p for p in (self.source, f"s. {self.page}" if self.page else None) if p)
@@ -112,7 +113,7 @@ def search(conn: sqlite3.Connection, query: str, limit: int = RESULTS, category:
         return []
     match = " OR ".join(f'"{alt}"*' for stem in wanted for alt in _ALTERNATIVES.get(stem, (stem,)))
     rows = conn.execute(
-        f"""SELECT c.page, c.heading, c.text, d.title, d.source FROM document_chunks_fts f
+        f"""SELECT c.page, c.heading, c.text, d.title, d.source, d.file FROM document_chunks_fts f
             JOIN document_chunks c ON c.id = f.rowid JOIN documents d ON d.id = c.document_id
             WHERE document_chunks_fts MATCH ? AND d.category = ? ORDER BY bm25(document_chunks_fts)
             LIMIT {CANDIDATES}""",
@@ -125,7 +126,7 @@ def search(conn: sqlite3.Connection, query: str, limit: int = RESULTS, category:
     if named_docs:
         marks = ",".join("?" * len(named_docs))
         rows = list(rows) + conn.execute(
-            f"""SELECT c.page, c.heading, c.text, d.title, d.source FROM document_chunks c
+            f"""SELECT c.page, c.heading, c.text, d.title, d.source, d.file FROM document_chunks c
                 JOIN documents d ON d.id = c.document_id WHERE d.id IN ({marks}) ORDER BY c.id""",
             named_docs).fetchall()
     # bm25 alone favours a chunk repeating one common word; require most of the question.
@@ -150,7 +151,8 @@ def search(conn: sqlite3.Connection, query: str, limit: int = RESULTS, category:
             if weight and " kg" in f" {row['text']}".lower():
                 # The table by body weight; best the one with a row for the asked weight ("13 – 15 kg").
                 score += 3 + 3 * _has_weight_row(row["text"], int(weight))
-            scored.append((-score, rank, Chunk(row["title"], row["source"], row["page"], row["heading"], row["text"])))
+            scored.append((-score, rank, Chunk(row["title"], row["source"], row["page"], row["heading"], row["text"],
+                                                      row["file"])))
     return [chunk for *_, chunk in sorted(scored, key=lambda s: s[:2])[:limit]]
 
 

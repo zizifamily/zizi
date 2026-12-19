@@ -31,6 +31,7 @@ import zizi_core.emergency  # noqa: E402
 import zizi_core.documents  # noqa: E402
 import zizi_core.family  # noqa: E402
 import zizi_core.family_calendar  # noqa: E402
+import zizi_core.handbook  # noqa: E402
 import zizi_core.heating  # noqa: E402
 import zizi_core.holidays  # noqa: E402
 import zizi_core.home_guide  # noqa: E402
@@ -647,7 +648,8 @@ class ZiziMemoryProvider(MemoryProvider):
             if "health" not in topics and zizi_core.heating.is_heating_question(plain, zizi_core.heating.names()):
                 lines += zizi_core.heating.lines(who, plain)
             if zizi_core.documents.is_preparedness_question(plain):
-                found = zizi_core.documents.search(conn, query)
+                # Found in Slovak, shown in the asker's language where Zizi's handbook has it.
+                found = zizi_core.handbook.localized(zizi_core.documents.search(conn, query), lang)
                 if found:
                     lines += ["Rodinné príručky (použi, ak sa týkajú otázky; uveď názov a stranu):"]
                     lines += [chunk.line() for chunk in found]

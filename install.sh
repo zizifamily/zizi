@@ -331,6 +331,8 @@ fi
 "$PY" deploy/configure_hermes.py
 # shellcheck disable=SC2086
 "$PY" -m zizi_wiki.update --choose $wiki --packs $packs >/dev/null
+# Zizi's own crisis handbook (searched in Slovak, shown in each member's language).
+"$PY" -m zizi_docs --manifest content/krizova-prirucka/manifest.json >/dev/null
 
 # ---------- 4. Ollama ----------
 step ollama

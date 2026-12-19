@@ -101,6 +101,6 @@ def preparedness_lines(conn: sqlite3.Connection) -> list[str]:
     """Country facts that go with a crisis or preparedness question."""
     lines = [line for line in (warning_line(conn), poison_line(conn)) if line]
     if abroad(conn):
-        lines.append(f"Krízová príručka v Zizi je slovenská: kde sa líši od krajiny {emergency.where(conn)} "
-                     "(čísla, sirény, úrady), platí krajina rodiny a povedz to.")
+        lines.append(f"Krízová príručka Zizi opisuje pri sirénach, číslach, zákonoch a linkách pomoci Slovensko: "
+                     f"kde sa líši od krajiny {emergency.where(conn)}, platí krajina rodiny a povedz to.")
     return lines
