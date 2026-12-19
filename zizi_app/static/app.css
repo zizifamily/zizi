@@ -474,3 +474,11 @@ button { cursor: pointer; border: 0; }
 .address-url { font-size: 20px; font-weight: 600; color: var(--ink); overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
 .address-actions { display: flex; gap: 8px; flex-wrap: wrap; }
 .address-card .hint { margin: 0; }
+
+/* Settings → voice: language, its voice, listen */
+.voice-row { display: grid; grid-template-columns: 7em 1fr auto; gap: 8px; align-items: center; }
+@media (max-width: 420px) { .voice-row { grid-template-columns: 1fr auto; } .voice-row > span { grid-column: 1 / -1; } }
+
+/* Settings → knowledge: add a Wikipedia language */
+.wiki-add { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
+@media (max-width: 520px) { .wiki-add { grid-template-columns: 1fr 1fr; } .wiki-add > select:first-child { grid-column: 1 / -1; } }

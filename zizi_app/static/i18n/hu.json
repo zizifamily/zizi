@@ -223,9 +223,14 @@
 
   "settings.voice": "Hangvezérlés",
   "voiceSettings.how": "Hogyan beszélgetsz Zizivel",
-  "voiceSettings.piper": "Lili – gyors (ajánlott)",
-  "voiceSettings.chatterbox": "Chatterbox – természetesebb, kísérleti, kb. 5 mp mondatonként",
-  "voiceSettings.hint": "Ha a Chatterbox nem végez időben, vagy nem fut, a mondatot Lili olvassa fel. A hangos beszélgetést az alsó sáv hullámai indítják.",
+  "voiceSettings.piper": "Gyors hang (ajánlott)",
+  "voiceSettings.chatterbox": "Chatterbox – csak szlovák, természetesebb, kísérleti, kb. 5 mp mondatonként",
+  "voiceSettings.hint": "Ha a Chatterbox nem végez időben, vagy nem fut, a mondatot a gyors hang olvassa fel. A hangos beszélgetést az alsó sáv hullámai indítják.",
+  "voiceSettings.voices": "Hang minden nyelvhez",
+  "voiceSettings.female": "nő",
+  "voiceSettings.male": "férfi",
+  "voiceSettings.listen": "Meghallgatás",
+  "voiceSettings.preparing": "A hang előkészítése, először letöltődik…",
 
   "settings.web": "Gyerekek és az internet",
   "web.hint": "A kisebb gyerekek egyáltalán nem keresnek az interneten, a nagyobbak csak a keresési találatokon keresztül (teljes oldalak megnyitása nélkül). A szülők az egész webet elérik.",
@@ -234,7 +239,6 @@
 
   "settings.knowledge": "Tudás",
   "knowledge.wikipedia": "Offline Wikipédia",
-  "knowledge.none": "még nincs",
   "knowledge.collections": "Gyűjtemények (egészség, túlélés, javítás…)",
   "knowledge.ready.one": "{count} kész",
   "knowledge.ready.other": "{count} kész",
@@ -462,5 +466,20 @@
 
   "webuntis.disclaimer": "The WebUntis connection is unofficial: Zizi uses the same calls as the WebUntis web, as described by the community. If Untis changes them, it may stop working. Zizi only reads from WebUntis and marks nothing as read.",
   "webuntis.hint": "The child's own sign-in works best: at many schools a parent account sees messages but not homework or exams. Accounts with two-factor sign-in don't work yet.",
-  "webuntis.url": "School: the WebUntis address from your browser, or the name and town"
+  "webuntis.url": "School: the WebUntis address from your browser, or the name and town",
+  "wiki.hint": "Zizi először a kérdező nyelvén írt Wikipédiában keres. Annyi nyelv lehet, amennyi a lemezre fér.",
+  "wiki.language": "Nyelv",
+  "wiki.size": "Méret",
+  "wiki.choose": "Wikipédia hozzáadása nyelv szerint…",
+  "wiki.loading": "A Wikipédiák listájának betöltése…",
+  "wiki.add": "Letöltés",
+  "wiki.maxi": "képekkel",
+  "wiki.nopic": "képek nélkül",
+  "wiki.mini": "csak a cikkek bevezetője",
+  "wiki.ready": "kész ({month})",
+  "wiki.waiting": "letöltésre vár",
+  "wiki.downloadingGb": "letöltés: {gb} GB",
+  "wiki.remove": "Eltávolítás",
+  "wiki.removeConfirm": "Eltávolítja a(z) {lang} Wikipédiát, és törli a fájlját a lemezről?",
+  "wiki.started": "A letöltés elindult. Egy nagy Wikipédia órákig is tarthat; Zizi közben normálisan működik."
 }

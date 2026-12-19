@@ -50,6 +50,11 @@ def line(conn: sqlite3.Connection) -> str:
             "elektriny, plynu či vody nevymýšľaj – je na faktúre alebo webe dodávateľa.")
 
 
+def where(conn: sqlite3.Connection) -> str:
+    """"Nemecko": the family's country by name (its code when Zizi has no name for it)."""
+    return _entry(conn)[0] or country(conn)
+
+
 def ambulance(conn: sqlite3.Connection) -> str:
     """"155 alebo 112": what to call when it is serious."""
     return _entry(conn)[2]

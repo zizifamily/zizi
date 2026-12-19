@@ -45,6 +45,7 @@ import zizi_core.timetable  # noqa: E402
 import zizi_core.understand  # noqa: E402
 import zizi_core.weather  # noqa: E402
 import zizi_core.wiki  # noqa: E402
+import zizi_core.country  # noqa: E402
 from agent.memory_provider import MemoryProvider  # noqa: E402
 
 _APP_CHAT_RE = re.compile(r"zizi-([0-9a-f]{8,64})-")   # the app's conversation ids (zizi_app.hermes)
@@ -327,7 +328,7 @@ def _answered_at_home(session_id: str) -> bool:
                             or any(word in plain for word in ("rozvrh", "vyucovan")))
 
 
-_HEALTH_AT_HOME = ("Na zdravotné otázky odpovedaj zo slovenských zdrojov v kontexte (príbalové letáky, prvá pomoc); "
+_HEALTH_AT_HOME = ("Na zdravotné otázky odpovedaj zo zdrojov v kontexte (príbalové letáky, prvá pomoc); "
                    "na internete nehľadaj. Ak tam odpoveď nie je, povedz to a odporuč lekára alebo {ambulance}.")
 
 
@@ -613,7 +614,8 @@ class ZiziMemoryProvider(MemoryProvider):
             else:
                 facts = zizi_core.find(conn, who, query, limit=_SEARCH_HITS)
             # The facts are in the family's own words; Zizi's checks below read Slovak.
-            query = zizi_core.understand.routing_text(query, zizi_core.locale.member_lang(conn, who.member_id))
+            asked, lang = query, zizi_core.locale.member_lang(conn, who.member_id)
+            query = zizi_core.understand.routing_text(query, lang)
             self._last_count = len(facts)
             urgent = zizi_core.emergency.urgent(conn, query.lower().translate(_DEACCENT))
             lines = [*urgent, zizi_core.family.now_line(datetime.now()), *zizi_core.dates.lines(query, date.today()),
@@ -649,13 +651,14 @@ class ZiziMemoryProvider(MemoryProvider):
                 if found:
                     lines += ["Rodinné príručky (použi, ak sa týkajú otázky; uveď názov a stranu):"]
                     lines += [chunk.line() for chunk in found]
+                lines += zizi_core.country.preparedness_lines(conn)
             # "Dieťa má teplotu 39" is about health, not the weather.
             if zizi_core.weather.is_weather_question(plain) and "health" not in topics:
                 # A town named in the question ("v Žiline") gets its own forecast instead of home's.
                 lines += _weather_lines(conn, lambda: zizi_core.weather.place_in(query))
             elif (zizi_core.policy.web_access(conn, who, date.today()) != zizi_core.policy.WEB_NONE
                   and zizi_core.wiki.is_world_question(query, _family_names(conn))):
-                lines += zizi_core.wiki.lookup(query)
+                lines += zizi_core.wiki.lookup(query, asked=asked, lang=lang)
             if self._source in _ONE_SPEAKER:
                 snapshot = self._snapshot(conn, who)
                 if snapshot:
@@ -757,13 +760,14 @@ def _health_lines(conn, question: str) -> list[str]:
     names = {n.lower().translate(_DEACCENT)[:4] for n in _family_names(conn)}
     ignore = {s for s in zizi_core.memory.stems(question) if s[:4] in names}
     found = zizi_core.documents.search(conn, question, limit=4, category="health", ignore=ignore)
+    local = [line for line in (zizi_core.country.medicine_line(conn), zizi_core.country.poison_line(conn)) if line]
     if not found:
         return ["Zdravie: v slovenských zdravotníckych zdrojoch sa k tomu nič nenašlo – odpovedz opatrne zo "
                 "všeobecných znalostí a povedz, že to nie je z overeného zdroja. " + _health_rules(conn),
-                zizi_core.emergency.line(conn)]
+                zizi_core.emergency.line(conn), *local]
     return (["Slovenské zdravotnícke zdroje (prvá pomoc, príbalové letáky ŠÚKL, články o chorobách) – odpovedaj "
              "podľa nich a povedz, z ktorého zdroja to je (napr. „podľa príbalového letáku …“):"]
-            + [chunk.line() for chunk in found] + [_health_rules(conn), zizi_core.emergency.line(conn)])
+            + [chunk.line() for chunk in found] + [_health_rules(conn), zizi_core.emergency.line(conn), *local])
 
 
 def _family_names(conn) -> list[str]:

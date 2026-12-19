@@ -499,6 +499,7 @@ async def speak(request: web.Request) -> web.Response:
     try:
         engine = settings.get(conn, "voice.engine", "piper")
         lang = locale.member_lang(conn, who.member_id)
+        piper_voice = locale.voice_for(conn, lang)
     finally:
         conn.close()
     if engine == "chatterbox" and lang == "sk":
@@ -511,7 +512,7 @@ async def speak(request: web.Request) -> web.Response:
                 log.warning("Chatterbox answered %s; Lili reads instead", resp.status)
         except (aiohttp.ClientError, asyncio.TimeoutError) as exc:
             log.warning("Chatterbox failed (%s); Lili reads instead", type(exc).__name__)
-    audio = await asyncio.to_thread(request.app["voice"].speak, text, lang)
+    audio = await asyncio.to_thread(request.app["voice"].speak, text, lang, piper_voice)
     return web.Response(body=audio, content_type="audio/wav")
 
 

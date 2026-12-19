@@ -226,9 +226,14 @@
 
   "settings.voice": "Voz",
   "voiceSettings.how": "Cómo hablas con Zizi",
-  "voiceSettings.piper": "Lili – rápida (recomendada)",
-  "voiceSettings.chatterbox": "Chatterbox – más natural, experimental, unos 5 s por frase",
-  "voiceSettings.hint": "Si Chatterbox va demasiado lento o no funciona, la frase la lee Lili. Las ondas de la barra de abajo inician una conversación por voz.",
+  "voiceSettings.piper": "Voz rápida (recomendada)",
+  "voiceSettings.chatterbox": "Chatterbox – solo eslovaco, más natural, experimental, unos 5 s por frase",
+  "voiceSettings.hint": "Si Chatterbox va demasiado lento o no funciona, la frase la lee la voz rápida. Las ondas de la barra de abajo inician una conversación por voz.",
+  "voiceSettings.voices": "Voz para cada idioma",
+  "voiceSettings.female": "mujer",
+  "voiceSettings.male": "hombre",
+  "voiceSettings.listen": "Escuchar",
+  "voiceSettings.preparing": "Preparando la voz, la primera vez se descarga…",
 
   "settings.web": "Los niños e internet",
   "web.hint": "Los más pequeños no buscan en internet; los mayores solo ven resultados de búsqueda (sin abrir páginas enteras). Los padres tienen toda la web.",
@@ -237,7 +242,6 @@
 
   "settings.knowledge": "Conocimientos",
   "knowledge.wikipedia": "Wikipedia sin conexión",
-  "knowledge.none": "todavía no",
   "knowledge.collections": "Colecciones (salud, supervivencia, reparaciones…)",
   "knowledge.ready.one": "{count} lista",
   "knowledge.ready.many": "{count} listas",
@@ -467,5 +471,20 @@
 
   "webuntis.disclaimer": "La conexión con WebUntis no es oficial: Zizi usa las mismas llamadas que la web de WebUntis, descritas por la comunidad. Si Untis las cambia, puede dejar de funcionar. Zizi solo lee de WebUntis y no marca nada como leído.",
   "webuntis.hint": "Funciona mejor con el usuario del hijo: en muchos colegios la cuenta de padre o madre solo ve los mensajes, no los deberes ni los exámenes. Las cuentas con verificación en dos pasos aún no funcionan.",
-  "webuntis.url": "Colegio: la dirección de WebUntis del navegador, o el nombre y la ciudad"
+  "webuntis.url": "Colegio: la dirección de WebUntis del navegador, o el nombre y la ciudad",
+  "wiki.hint": "Zizi busca primero en la Wikipedia del idioma de quien pregunta. Puede haber tantos idiomas como quepan en el disco.",
+  "wiki.language": "Idioma",
+  "wiki.size": "Tamaño",
+  "wiki.choose": "Añadir Wikipedia en un idioma…",
+  "wiki.loading": "Cargando la lista de Wikipedias…",
+  "wiki.add": "Descargar",
+  "wiki.maxi": "con imágenes",
+  "wiki.nopic": "sin imágenes",
+  "wiki.mini": "solo el inicio de los artículos",
+  "wiki.ready": "lista ({month})",
+  "wiki.waiting": "esperando descarga",
+  "wiki.downloadingGb": "descargando: {gb} GB",
+  "wiki.remove": "Quitar",
+  "wiki.removeConfirm": "¿Quitar la Wikipedia ({lang}) y borrar su archivo del disco?",
+  "wiki.started": "La descarga ha empezado. Una Wikipedia grande puede tardar horas; mientras tanto Zizi funciona con normalidad."
 }

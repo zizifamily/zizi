@@ -25,6 +25,48 @@ LANGS: dict[str, dict[str, str]] = {
 DEFAULT = "sk"
 FAMILY_KEY = "locale.family"
 
+# Other Piper voices a parent may pick per language (the first is the default above):
+# single-speaker voices of medium or high quality from the Piper voices collection.
+# f/m: a woman's or a man's voice; the locale shows the accent (es_AR: Argentina).
+VOICE_CHOICES: dict[str, tuple[tuple[str, str], ...]] = {
+    "sk": (("sk_SK-lili-medium", "f"),),
+    "cs": (("cs_CZ-jirka-medium", "m"), ("cs_CZ-kasandra-medium", "f")),
+    "pl": (("pl_PL-gosia-medium", "f"), ("pl_PL-darkman-medium", "m"), ("pl_PL-mc_speech-medium", "m")),
+    "hu": (("hu_HU-anna-medium", "f"), ("hu_HU-berta-medium", "f"), ("hu_HU-imre-medium", "m")),
+    "de": (("de_DE-thorsten-medium", "m"), ("de_DE-kerstin-medium", "f"), ("de_DE-thorsten-high", "m")),
+    "en": (("en_US-lessac-medium", "f"), ("en_US-amy-medium", "f"), ("en_US-ryan-medium", "m"),
+           ("en_GB-alba-medium", "f"), ("en_GB-alan-medium", "m"), ("en_GB-cori-medium", "f")),
+    "ro": (("ro_RO-mihai-medium", "m"),),
+    "es": (("es_ES-davefx-medium", "m"), ("es_AR-daniela-high", "f"), ("es_MX-claude-high", "m")),
+}
+
+
+def voice_key(lang: str) -> str:
+    return f"voice.piper.{lang}"
+
+
+def voice_for(conn: sqlite3.Connection, lang: str) -> str:
+    """The Piper voice the family picked for *lang*, else the language's default."""
+    lang = lang if lang in LANGS else DEFAULT
+    picked = settings.get(conn, voice_key(lang))
+    return picked if picked in dict(VOICE_CHOICES.get(lang, ())) else LANGS[lang]["voice"]
+
+
+def set_voice(conn: sqlite3.Connection, lang: str, voice: str) -> None:
+    if voice not in dict(VOICE_CHOICES.get(lang, ())):
+        raise ValueError(voice)
+    settings.put(conn, {voice_key(lang): voice})
+
+
+def langs_in_use(conn: sqlite3.Connection) -> list[str]:
+    """The family's language first, then every language a member chose for themselves."""
+    used = [family_lang(conn)]
+    for (member_id,) in conn.execute("SELECT id FROM members ORDER BY id"):
+        own = own_lang(conn, member_id)
+        if own and own not in used:
+            used.append(own)
+    return used
+
 
 def member_key(member_id: int) -> str:
     return f"locale.member.{member_id}"
