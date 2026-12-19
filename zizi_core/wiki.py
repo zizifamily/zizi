@@ -1,4 +1,5 @@
-"""Wikipedia first for questions about the world: the asker's own language, then Slovak, then English.
+"""Wikipedia first for questions about the world: the asker's own language, then English.
+Slovak Wikipedia only for those who speak Slovak with Zizi.
 
 The offline copy on this Mac (zizi_wiki, Kiwix files) answers first; the online API is the
 fallback only while that service is not running.
@@ -15,13 +16,12 @@ import re
 import time
 import urllib.parse
 import urllib.request
-from collections.abc import Callable, Iterable
+from collections.abc import Callable, Iterable, Iterator
 
 from .memory import _DEACCENT
 
 API = "https://{lang}.wikipedia.org/w/api.php"
 OFFLINE = "http://127.0.0.1:8771/search"
-LANGS = ("sk", "en")
 ARTICLES = 2
 SENTENCES = 6
 TIMEOUT = 4
@@ -39,15 +39,15 @@ _SKIP = frozenset("""
 _SKIP_BY_LANG = {lang: frozenset(words.split()) for lang, words in {
     "cs": "a ale anebo co do je jak jaky jaka jake kde kdo kdy kolik na o od po pro proc s se v ve z ze byl byla bylo",
     "de": "der die das ein eine einer und oder ist sind war waren wer was wann wo warum wie welche welcher welches "
-          "wieviel wie viele von im in am zu mit fur den dem des es ich du mir sag erklar bitte zizi",
+          "wieviel wie viele von im in am zu mit fur den dem des es ich du mir sag erklar bitte zizi für erklär",
     "pl": "a albo co czy do dlaczego gdzie i jak jaki jaka jakie jest kiedy kto ile na o od po w we z ze byl byla "
-          "bylo to sie powiedz wyjasnij prosze zizi",
+          "bylo to sie powiedz wyjasnij prosze zizi kim czym był była było się wyjaśnij proszę",
     "en": "a an and or the is are was were who what when where why how which much many of in on at to for by it "
           "tell me explain please do does did zizi",
     "es": "el la los las un una y o es son era fue quien que cuando donde por porque como cual cuanto cuantos de "
           "del en a al con para se me dime explica zizi",
     "ro": "a al ale si sau este sunt era cine ce cand unde de ce cum care cat cati din in la cu pe pentru un o "
-          "spune explica te rog zizi",
+          "spune explica te rog zizi și când cât câți spune explică",
     "hu": "a az egy es vagy van volt ki mi mikor hol miert hogyan melyik mennyi mondd el kerlek zizi",
 }.items()}
 _ASKING = frozenset("kto co kedy kde preco ako kolko aky aka ake akeho akej ktory ktora ktore vysvetli povedz zisti vies".split())
@@ -94,18 +94,42 @@ def _lines(articles: list[dict]) -> list[str]:
             + [f"- {a['title']}: {' '.join(a['text'].split())} ({a['url']})" for a in articles])
 
 
-def _searches(question: str, asked: str | None, lang: str) -> list[tuple[str, str]]:
+def _searches(question: str, asked: str | None, lang: str,
+              to_english: Callable[[str], str] | None = None) -> Iterator[tuple[str, str]]:
     """(Wikipedia language, search words) in the order to try: the asker's own language with
-    their own words first, then Slovak and English with the Slovak words."""
-    plan = [(lang, search_terms(asked, lang))] if asked and lang != "sk" else []
-    plan += [(wiki, search_terms(question)) for wiki in LANGS if wiki != lang or not plan]
-    return [(wiki, terms) for wiki, terms in plan if terms]
+    their own words, then English. *question* is in Slovak; English words come from
+    *to_english* (asked only when the own language found nothing), else the Slovak words."""
+    own = asked if asked and lang != "sk" else question
+    if lang in ("sk", "en") or not asked:
+        lang = lang if lang in ("sk", "en") else "sk"
+        yield lang, search_terms(own, lang)
+        if lang == "sk":
+            yield "en", search_terms(question)
+        return
+    yield lang, search_terms(asked, lang)
+    english = to_english(question) if to_english else None
+    yield "en", search_terms(english, "en") if english else search_terms(question)
+
+
+class _Plan:
+    """The searches, worked out once (an English translation is asked for only when needed)."""
+
+    def __init__(self, searches: Iterator[tuple[str, str]]) -> None:
+        self._searches, self._done = searches, []
+
+    def __iter__(self) -> Iterator[tuple[str, str]]:
+        yield from list(self._done)
+        for item in self._searches:
+            self._done.append(item)
+            yield item
 
 
 def _offline(plan: list[tuple[str, str]], get: Callable[[str], dict]) -> list[str] | None:
-    """Lines from the offline copy; None when the service is not running."""
+    """Lines from the offline copy; None when the service is not running. *plan* grows as it is read."""
     try:
         for lang, terms in plan:
+            if not terms:
+                continue
             found = get(f"{OFFLINE}?{urllib.parse.urlencode({'q': terms, 'lang': lang, 'n': ARTICLES})}")
             if found.get("results"):
                 return _lines(found["results"])
@@ -115,11 +139,12 @@ def _offline(plan: list[tuple[str, str]], get: Callable[[str], dict]) -> list[st
 
 
 def lookup(question: str, get: Callable[[str], dict] = _get_json, asked: str | None = None,
-           lang: str = "sk") -> list[str]:
+           lang: str = "sk", to_english: Callable[[str], str] | None = None) -> list[str]:
     """Context lines with the intros of the best articles, or [] when nothing was found.
-    *question* is in Slovak; *asked* is the same question as the member wrote it in *lang*."""
-    plan = _searches(question, asked, lang)
-    key = repr(plan)
+    *question* is in Slovak; *asked* is the same question as the member wrote it in *lang*;
+    *to_english* translates the Slovak question for English Wikipedia."""
+    plan = _Plan(_searches(question, asked, lang, to_english))
+    key = repr((lang, asked if asked and lang != "sk" else search_terms(question)))
     cached = _cache.get(key)
     if cached and time.monotonic() - cached[0] < CACHE_SECONDS:
         return cached[1]
@@ -129,6 +154,8 @@ def lookup(question: str, get: Callable[[str], dict] = _get_json, asked: str | N
         return lines
     lines = []
     for lang, terms in plan:
+        if not terms:
+            continue
         query = urllib.parse.urlencode({
             "action": "query", "generator": "search", "gsrsearch": terms, "gsrlimit": ARTICLES,
             "prop": "extracts|info", "exintro": 1, "explaintext": 1, "exsentences": SENTENCES,

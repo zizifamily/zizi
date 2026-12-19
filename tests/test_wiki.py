@@ -101,7 +101,30 @@ class OfflineFirstTest(unittest.TestCase):
         get_nothing = lambda url: (asked.append(urllib.parse.parse_qs(urllib.parse.urlparse(url).query)["lang"][0]),
                                    {"results": []})[1]
         wiki.lookup("Kto bol Goethe?", get=get_nothing, asked="Wer war Goethe?", lang="de")
-        self.assertEqual(asked, ["de", "sk", "en"])   # no German copy here: Slovak, then English
+        self.assertEqual(asked, ["de", "en"])   # no German copy here: English, never Slovak
+
+    def test_english_wikipedia_gets_english_words_translated_only_when_needed(self):
+        asked, translated = [], []
+
+        def get(url):
+            query = urllib.parse.parse_qs(urllib.parse.urlparse(url).query)
+            asked.append((query["lang"][0], query["q"][0]))
+            return {"results": []}
+
+        def to_english(sk):
+            translated.append(sk)
+            return "Who was Goethe?"
+
+        wiki.lookup("Kto bol Goethe?", get=get, asked="Kim był Goethe?", lang="pl", to_english=to_english)
+        self.assertEqual(asked, [("pl", "Goethe"), ("en", "Goethe")])
+        self.assertEqual(translated, ["Kto bol Goethe?"])
+        wiki._cache.clear()
+        asked.clear()
+        wiki.lookup("Kto bol Štefánik?", get=get, lang="sk", to_english=to_english)
+        self.assertEqual([lang for lang, _ in asked], ["sk", "en"])
+        asked.clear()
+        wiki.lookup("Kto bol Štefánik?", get=get, asked="Who was Štefánik?", lang="en")
+        self.assertEqual(asked, [("en", "Štefánik")])   # English speakers: English only
 
 
 LISTING = """
