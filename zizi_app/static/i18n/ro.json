@@ -486,5 +486,8 @@
   "wiki.downloadingGb": "se descarcă: {gb} GB",
   "wiki.remove": "Elimină",
   "wiki.removeConfirm": "Elimini Wikipedia ({lang}) și ștergi fișierul ei de pe disc?",
-  "wiki.started": "Descărcarea a început. O Wikipedia mare poate dura ore; între timp Zizi funcționează normal."
+  "wiki.started": "Descărcarea a început. O Wikipedia mare poate dura ore; între timp Zizi funcționează normal.",
+  "kreta.disclaimer": "Conectarea la KRÉTA nu este oficială: Zizi se autentifică la fel ca aplicația mobilă KRÉTA Ellenőrző, așa cum o descrie comunitatea, nu printr-un serviciu al firmei eKRÉTA. Dacă o schimbă, poate înceta să funcționeze. Zizi doar citește, nu marchează nimic ca văzut și nu trimite nimic.",
+  "kreta.hint": "O autentificare KRÉTA aparține unui singur copil – adăugați câte una pentru fiecare copil. Codul școlii (de exemplu klik012345001) este în adresa KRÉTA a școlii: klik012345001.e-kreta.hu.",
+  "kreta.url": "Codul KRÉTA al școlii sau adresa"
 }

@@ -422,10 +422,11 @@ def _school_systems() -> dict:
     """Schools with a login per child: the module of each (add, remove, accounts, STATUS, sync)."""
     import zizi_bakalari
     import zizi_bakalari.sync
+    import zizi_kreta
     import zizi_librus
     import zizi_webuntis
     return {"bakalari": (zizi_bakalari, zizi_bakalari.sync.sync), "librus": (zizi_librus, zizi_librus.sync),
-            "webuntis": (zizi_webuntis, zizi_webuntis.sync)}
+            "webuntis": (zizi_webuntis, zizi_webuntis.sync), "kreta": (zizi_kreta, zizi_kreta.sync)}
 
 
 def _school_accounts_state(conn) -> dict:
@@ -451,7 +452,7 @@ async def school_account_add(request: web.Request) -> web.Response:
     data = await body(request)
     fields = {"username": str(data.get("username") or ""), "password": str(data.get("password") or ""),
               "member_id": int(data.get("member_id") or 0)}
-    if request.match_info["system"] in ("bakalari", "webuntis"):   # the school's address; Librus has one for all
+    if request.match_info["system"] in ("bakalari", "webuntis", "kreta"):   # the school's address; Librus has one for all
         fields["url"] = str(data.get("url") or "")
 
     def add() -> None:   # the login waits on the school's server: its own thread, its own connection

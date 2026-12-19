@@ -481,5 +481,8 @@
   "wiki.downloadingGb": "wird heruntergeladen: {gb} GB",
   "wiki.remove": "Entfernen",
   "wiki.removeConfirm": "Wikipedia ({lang}) entfernen und ihre Datei löschen?",
-  "wiki.started": "Der Download hat begonnen. Eine große Wikipedia braucht Stunden; Zizi funktioniert inzwischen normal."
+  "wiki.started": "Der Download hat begonnen. Eine große Wikipedia braucht Stunden; Zizi funktioniert inzwischen normal.",
+  "kreta.disclaimer": "Die KRÉTA-Anbindung ist inoffiziell: Zizi meldet sich so an wie die mobile App KRÉTA Ellenőrző, wie es die Community beschreibt, nicht über einen Dienst der Firma eKRÉTA. Ändern sie das, kann es aufhören zu funktionieren. Zizi liest nur, markiert nichts als gesehen und sendet nichts.",
+  "kreta.hint": "Eine KRÉTA-Anmeldung gehört zu einem Kind – fügen Sie für jedes Kind eine hinzu. Der Schulcode (z. B. klik012345001) steht in der KRÉTA-Adresse der Schule: klik012345001.e-kreta.hu.",
+  "kreta.url": "KRÉTA-Code oder -Adresse der Schule"
 }
