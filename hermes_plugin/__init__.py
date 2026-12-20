@@ -37,6 +37,7 @@ import zizi_core.heating  # noqa: E402
 import zizi_core.holidays  # noqa: E402
 import zizi_core.home_guide  # noqa: E402
 import zizi_core.knowledge  # noqa: E402
+import zizi_core.language  # noqa: E402
 import zizi_core.leaflets  # noqa: E402
 import zizi_core.llm  # noqa: E402
 import zizi_core.memory  # noqa: E402
@@ -206,6 +207,12 @@ _WROTE_CALENDAR: set[str] = set()
 _TURN_TEXT: dict[str, str] = {}
 # Sessions whose dosage question left the medicine open: (the products to ask about, the language).
 _MUST_ASK: dict[str, tuple[list[str], str]] = {}
+# The language each session's speaker talks to Zizi in: a Slovak reply gets its stray Czech and
+# English words put right (zizi_core.language).
+_LANGS: dict[str, str] = {}
+# Sessions asking for a name or a year Wikipedia did not have: the reply says it is not sure.
+_UNSURE: set[str] = set()
+_HEDGE_RE = re.compile(r"nie som si ist|nie som ist|myslim|neviem|asi |mozno|over", re.I)
 # Sessions answering a health question: (every number of the leaflets given, their titles, the language).
 # A dose in the reply that is not among them was worked out or guessed, and is not said.
 _LEAFLET_NUMBERS: dict[str, tuple[set[str], list[str], str]] = {}
@@ -327,6 +334,13 @@ def _without_per_kg(text: str) -> str | None:
 
 
 def _check_claims(response_text: str = "", session_id: str = "", **_) -> str | None:
+    """transform_llm_output hook: the reply in plain Slovak for a Slovak speaker, then the checks below."""
+    fixed = zizi_core.language.fix(response_text) if _LANGS.get(session_id, "sk") == "sk" else None
+    checked = _checked(fixed or response_text, session_id)
+    return checked if checked is not None else fixed
+
+
+def _checked(response_text: str, session_id: str) -> str | None:
     """transform_llm_output hook: a reply may not claim a memory or calendar change that did not
     happen, nor give a dose it worked out per kilogram."""
     if session_id in _MUST_ASK:
@@ -338,9 +352,15 @@ def _check_claims(response_text: str = "", session_id: str = "", **_) -> str | N
         allowed, titles, lang = _LEAFLET_NUMBERS[session_id]
         if zizi_core.doses.invented_amounts(response_text, allowed):
             return zizi_core.understand.in_lang(zizi_core.doses.unverified(titles), lang)
+    if session_id in _UNSURE and not _HEDGE_RE.search(response_text.lower().translate(_DEACCENT)):
+        # The model stated a remembered name or year as fact; it is often wrong ("Jonáš Záborský").
+        _UNSURE.discard(session_id)
+        lead = zizi_core.understand.in_lang("Nie som si istá, v knihe alebo na internete si to over:",
+                                            _LANGS.get(session_id, "sk"))
+        return _checked(f"{lead} {response_text}", session_id) or f"{lead} {response_text}"
     trimmed = _without_per_kg(response_text)
     if trimmed is not None:
-        return _check_claims(trimmed, session_id) or trimmed
+        return _checked(trimmed, session_id) or trimmed
     plain = response_text.lower().translate(_DEACCENT)
     if _CALENDAR_CLAIM_RE.search(plain):   # "zapísala som do kalendára" is about the calendar, not memory
         return None if session_id in _WROTE_CALENDAR else response_text + _NOT_IN_CALENDAR
@@ -456,6 +476,7 @@ class ZiziMemoryProvider(MemoryProvider):
         try:
             who = self._identity(conn)
             self._lang = zizi_core.locale.member_lang(conn, who.member_id) if who else zizi_core.locale.DEFAULT
+            _LANGS[self._session_id] = self._lang
         finally:
             conn.close()
         # Zizi's checks read Slovak; a Czech or English message is read through its translation.
@@ -466,6 +487,7 @@ class ZiziMemoryProvider(MemoryProvider):
         _WROTE.discard(self._session_id)
         _WROTE_CALENDAR.discard(self._session_id)
         _MUST_ASK.pop(self._session_id, None)
+        _UNSURE.discard(self._session_id)
         _LEAFLET_NUMBERS.pop(self._session_id, None)
         if not self._writable:
             return
@@ -713,8 +735,12 @@ class ZiziMemoryProvider(MemoryProvider):
                 lines += _weather_lines(conn, lambda: zizi_core.weather.place_in(query))
             elif (not looked_up and zizi_core.policy.web_access(conn, who, date.today()) != zizi_core.policy.WEB_NONE
                   and zizi_core.wiki.is_world_question(query, _family_names(conn))):
-                lines += zizi_core.wiki.lookup(query, asked=asked, lang=lang,
-                                               to_english=lambda sk: zizi_core.understand.in_lang(sk, "en"))
+                found = zizi_core.wiki.lookup(query, asked=asked, lang=lang,
+                                              to_english=lambda sk: zizi_core.understand.in_lang(sk, "en"))
+                unsure = [] if found else zizi_core.wiki.unsure_lines(query)
+                if unsure:
+                    _UNSURE.add(self._session_id)
+                lines += found or unsure
             if self._source in _ONE_SPEAKER:
                 snapshot = self._snapshot(conn, who)
                 if snapshot:

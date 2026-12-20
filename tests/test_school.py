@@ -130,3 +130,11 @@ class ParentalControlIsNotSchoolTest(unittest.TestCase):
             self.assertFalse(is_school_news_question(q), q)
         for q in ("kedy je rodicovske zdruzenie?", "kedy je rodicovska?", "co pisala ucitelka?"):
             self.assertTrue(is_school_news_question(q), q)
+
+
+class TranslationIsNotSchoolTest(unittest.TestCase):
+    def test_a_language_to_translate_into_is_not_the_subject(self):
+        for q in ("preloz do anglictiny: zajtra ideme na vylet.", "ako sa povie po nemecky pes?"):
+            self.assertFalse(is_school_news_question(q), q)
+        for q in ("ake ma ulohy do anglictiny?", "co dostala z anglictiny?", "preloz mi ulohu z anglictiny"):
+            self.assertTrue(is_school_news_question(q), q)

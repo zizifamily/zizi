@@ -55,8 +55,16 @@ _NOT_SCHOOL_RE = re.compile(r"rodicovsk\w*\s+(kontrol|zamk|zamok|ochran|dohlad|f
                             r"|family\s*link|screen\s*time|cas\w* pred obrazovkou")
 
 
+# "Prelož do angličtiny", "ako sa povie po nemecky": a language to translate into, not the subject.
+_TRANSLATE_RE = re.compile(r"\b(preloz|prekla|ako sa (?:to )?(?:povie|napise|rekne)|ako je\b)")
+_INTO_LANGUAGE_RE = re.compile(r"\b(?:do|po)\s+(?:anglic|anglick|nemc|nemeck|spaniel|slovenc|slovensk|francuz|talians|"
+                               r"rus|madars|polst|polsk|cest|cesk)\w*")
+
+
 def is_school_news_question(plain_text: str) -> bool:
     plain_text = _NOT_SCHOOL_RE.sub(" ", plain_text)
+    if _TRANSLATE_RE.search(plain_text):
+        plain_text = _INTO_LANGUAGE_RE.sub(" ", plain_text)
     return any(trigger in plain_text for trigger in _TRIGGERS)
 
 

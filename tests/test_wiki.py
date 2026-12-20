@@ -201,3 +201,11 @@ class CollectionUpdateTest(unittest.TestCase):
         from zizi_wiki.update import kiwix_dir
         self.assertEqual([kiwix_dir(s) for s in ("medlineplus.gov_en_all", "mdwiki_en_all", "wiktionary_sk_all_nopic")],
                          ["zimit", "other", "wiktionary"])
+
+
+class UnsureTest(unittest.TestCase):
+    def test_a_name_or_year_not_found_is_not_stated_as_sure(self):
+        from zizi_core.wiki import unsure_lines
+        self.assertIn("Nie som si istá", unsure_lines("Kto napísal Hájnikovu ženu?")[0])
+        self.assertIn("Nie som si istá", unsure_lines("V ktorom roku vznikla Bratislava?")[0])
+        self.assertEqual(unsure_lines("Čo je fotosyntéza?"), [])

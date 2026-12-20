@@ -69,6 +69,19 @@ def search_terms(question: str, lang: str = "sk") -> str:
     return " ".join(w for w in _WORD_RE.findall(question) if _plain(w) not in skip)
 
 
+# Who wrote, painted, invented…; when or in which year: a name or a date the model may misremember.
+_FACT_RE = re.compile(r"\b(kto (?:napisal|zlozil|namaloval|vynasiel|objavil|reziroval|nakrutil|postavil|zalozil|"
+                      r"spieva|hral|vyhral)|v ktorom roku|ktoreho roku|kedy (?:sa narodil|zomrel|bol|bola|vznikl))")
+
+
+def unsure_lines(question: str) -> list[str]:
+    """When Wikipedia found nothing for a question about an author, a year or the like."""
+    if not _FACT_RE.search(_plain(question)):
+        return []
+    return ["Wikipédia k tejto otázke nič nenašla a tvoja pamäť na mená a roky býva chybná. Odpoveď preto "
+            "začni slovami „Nie som si istá – myslím, že …“ a dodaj, že si to v knihe alebo na internete treba overiť."]
+
+
 def is_world_question(text: str, family_names: Iterable[str]) -> bool:
     """A question about the world, not about the family ("Kto bol Štefánik?" yes, "Kedy má Ema …" no)."""
     plain = f" {_plain(text)} "
