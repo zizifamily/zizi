@@ -51,6 +51,7 @@ t() {
     de:disk)  echo "Zizi braucht mindestens ${NEED_GB_DISK} GB freien Speicherplatz." ;;
     de:root)  echo "Bitte starten Sie die Installation nicht mit sudo; sie fragt selbst nach dem Passwort." ;;
     de:git)  echo "Der Mac installiert gerade seine Entwicklerwerkzeuge (git). Führen Sie diesen Befehl erneut aus, sobald sie installiert sind." ;;
+    de:merge) echo "Ihre eigenen Änderungen an Zizi passen nicht zur neuen Version. Zizi bleibt, wie sie war; bitten Sie Ihren eigenen Claude, sie zusammenzuführen." ;;
     de:wiki)  echo "Offline-Wikipedia: in welchen Sprachen? Geben Sie die Kürzel durch Leerzeichen getrennt ein (z. B. en de pl hu ro es sk cs) oder 0 für keine. Weitere können Sie später in den Einstellungen hinzufügen." ;;
     de:size)  echo "Größe – 1: mit Bildern, 2: ohne Bilder, 3: nur Artikelanfänge" ;;
     de:health)  echo "Fachsammlungen zu Gesundheit, Erster Hilfe und Notfällen (~16 GB)? [J/n]" ;;
@@ -75,6 +76,7 @@ t() {
     pl:disk)  echo "Zizi potrzebuje co najmniej ${NEED_GB_DISK} GB wolnego miejsca na dysku." ;;
     pl:root)  echo "Nie uruchamiajcie instalatora przez sudo; sam poprosi o hasło." ;;
     pl:git)  echo "Mac instaluje narzędzia deweloperskie (git). Po ich zainstalowaniu uruchomcie to polecenie ponownie." ;;
+    pl:merge) echo "Wasze własne zmiany w Zizi nie pasują do nowej wersji. Zizi zostaje bez zmian; poproście własnego Claude'a o ich połączenie." ;;
     pl:wiki)  echo "Wikipedia offline: w jakich językach? Wpiszcie kody oddzielone spacjami (np. en de pl hu ro es sk cs) albo 0, jeśli żadnej. Kolejne języki można dodać później w Ustawieniach." ;;
     pl:size)  echo "Rozmiar – 1: z obrazkami, 2: bez obrazków, 3: tylko wstępy artykułów" ;;
     pl:health)  echo "Fachowe zbiory o zdrowiu, pierwszej pomocy i sytuacjach kryzysowych (po angielsku, ~16 GB)? [Y/n]" ;;
@@ -99,6 +101,7 @@ t() {
     hu:disk)  echo "Zizinek legalább ${NEED_GB_DISK} GB szabad lemezterület kell." ;;
     hu:root)  echo "Ne a sudo paranccsal indítsa a telepítőt; a jelszót maga fogja kérni." ;;
     hu:git)  echo "A Mac most telepíti a fejlesztői eszközeit (git). Ha elkészült, futtassa újra ezt a parancsot." ;;
+    hu:merge) echo "A saját módosításaik nem illeszkednek az új verzióhoz. Zizi változatlan marad; kérjék meg a saját Claude-jukat, hogy egyesítse őket." ;;
     hu:wiki)  echo "Offline Wikipédia: milyen nyelveken? Írja be a nyelvkódokat szóközzel elválasztva (pl. en de pl hu ro es sk cs), vagy 0-t, ha egyiket sem kéri. Később a Beállításokban továbbiakat is hozzáadhat." ;;
     hu:size)  echo "Méret – 1: képekkel, 2: képek nélkül, 3: csak a cikkek bevezetői" ;;
     hu:health)  echo "Szakmai gyűjtemények egészségről, elsősegélyről és vészhelyzetekről (~16 GB)? [Y/n]" ;;
@@ -117,6 +120,7 @@ t() {
     ro:disk)  echo "Zizi are nevoie de cel puțin ${NEED_GB_DISK} GB de spațiu liber pe disc." ;;
     ro:root)  echo "Nu rulați programul de instalare cu sudo; vă cere singur parola." ;;
     ro:git)  echo "Mac-ul își instalează instrumentele pentru dezvoltatori (git). Rulați din nou această comandă după ce s-au instalat." ;;
+    ro:merge) echo "Modificările voastre proprii nu se potrivesc cu noua versiune. Zizi rămâne cum era; cereți-i propriului Claude să le combine." ;;
     ro:wiki)  echo "Wikipedia offline: în ce limbi? Scrieți codurile separate prin spații (de ex. en de pl hu ro es sk cs) sau 0 pentru niciuna. Puteți adăuga altele mai târziu în Setări." ;;
     ro:size)  echo "Mărime – 1: cu imagini, 2: fără imagini, 3: doar introducerile articolelor" ;;
     ro:health)  echo "Colecții de specialitate despre sănătate, prim ajutor și situații de urgență (~16 GB)? [Y/n]" ;;
@@ -147,6 +151,7 @@ t() {
     es:disk)  echo "Zizi necesita al menos ${NEED_GB_DISK} GB de espacio libre en el disco." ;;
     es:root)  echo "No ejecutes el instalador con sudo; ya pedirá la contraseña él mismo." ;;
     es:git)  echo "El Mac está instalando sus herramientas para desarrolladores (git). Cuando terminen de instalarse, vuelve a ejecutar este comando." ;;
+    es:merge) echo "Sus propios cambios en Zizi no encajan con la nueva versión. Zizi se queda como estaba; pidan a su propio Claude que los combine." ;;
     es:wiki)  echo "Wikipedia sin conexión: ¿en qué idiomas? Escribe los códigos separados por espacios (p. ej. en de pl hu ro es sk cs), o 0 para ninguno. Puedes añadir más después en Ajustes." ;;
     es:size)  echo "Tamaño – 1: con imágenes, 2: sin imágenes, 3: solo la introducción de los artículos" ;;
     es:health)  echo "¿Colecciones especializadas de salud, primeros auxilios y emergencias (~16 GB)? [Y/n]" ;;
@@ -187,8 +192,11 @@ t() {
     cs:root)     echo "Nespouštěj instalaci přes sudo; o heslo se zeptá sama." ;;
     *:root)      echo "Don't run the installer with sudo; it asks for the password itself." ;;
     sk:git)      echo "Mac doinštaluje vývojárske nástroje (git). Po ich inštalácii spusti tento príkaz znova." ;;
+    sk:merge)     echo "Vaše vlastné úpravy Zizi nesedia s novou verziou. Zizi ostáva, ako bola; požiadajte vlastného Clauda, nech ich zlúči." ;;
     cs:git)      echo "Mac doinstaluje vývojářské nástroje (git). Po jejich instalaci spusť tento příkaz znovu." ;;
+    cs:merge)     echo "Vaše vlastní úpravy Zizi nesedí s novou verzí. Zizi zůstává, jak byla; požádejte vlastního Clauda, ať je sloučí." ;;
     *:git)       echo "The Mac is installing its developer tools (git). Run this command again once they're installed." ;;
+    *:merge)      echo "Your own changes to Zizi do not fit the new version. Zizi stays as it was; ask your own Claude to merge them." ;;
     sk:wiki)     echo "Wikipédia offline: v ktorých jazykoch? Napíš skratky oddelené medzerou (napr. sk en de pl hu ro es cs), alebo 0 pre žiadnu. Ďalšie jazyky pridáš neskôr v Nastaveniach." ;;
     cs:wiki)     echo "Wikipedie offline: v jakých jazycích? Napiš zkratky oddělené mezerou (např. cs en sk de pl hu ro es), nebo 0 pro žádnou. Další jazyky přidáš později v Nastavení." ;;
     *:wiki)      echo "Offline Wikipedia: which languages? Type codes separated by spaces (e.g. en de pl hu ro es sk cs), or 0 for none. You can add more later in Settings." ;;
@@ -304,7 +312,18 @@ fi
 # ---------- 2. code and Python ----------
 step code
 if [[ -d "$ZIZI_HOME/.git" ]]; then
-  git -C "$ZIZI_HOME" pull --ff-only --quiet
+  git -C "$ZIZI_HOME" fetch --quiet origin "$ZIZI_BRANCH"
+  # If the public history was rewritten (private details taken out of old commits), this Zizi
+  # moves, with any own changes, onto the rewritten twin of its newest commit (same date and title).
+  old= new=
+  while read -r commit key; do
+    twin=$(git -C "$ZIZI_HOME" log --format='%H %at %s' FETCH_HEAD | awk -v k="$key" '{c=$1; $1=""} substr($0,2)==k {print c; exit}')
+    [[ -n "$twin" ]] && { old=$commit; new=$twin; break; }
+  done < <(git -C "$ZIZI_HOME" log --format='%H %at %s' HEAD)
+  if [[ -n "$new" && "$new" != "$old" ]]; then
+    git -C "$ZIZI_HOME" -c user.name=Zizi -c user.email=zizi@localhost rebase --quiet --onto "$new" "$old" || { git -C "$ZIZI_HOME" rebase --abort; fail "$(t merge)"; }
+  fi
+  git -C "$ZIZI_HOME" merge --ff-only --quiet FETCH_HEAD || git -C "$ZIZI_HOME" -c user.name=Zizi -c user.email=zizi@localhost merge --quiet --no-edit FETCH_HEAD
 else
   git clone --quiet --branch "$ZIZI_BRANCH" "$ZIZI_SOURCE" "$ZIZI_HOME"
 fi

@@ -1,5 +1,6 @@
 """Updates from GitHub: applied only when merged and tested; otherwise Zizi stays as it was."""
 
+import os
 import subprocess
 import tempfile
 import unittest
@@ -73,6 +74,22 @@ class UpdateTest(unittest.TestCase):
         with self.assertRaisesRegex(updates.UpdateError, "vlastného Clauda"):
             updates.apply()
         self.assertEqual(self.head(), before)
+
+    def test_a_rewritten_history_is_followed_with_own_changes(self):
+        # The public history was rewritten to take a private detail out of an old commit.
+        write(self.upstream, "names.txt", "a real name", "names")
+        git(self.home, "pull", "-q")
+        write(self.home, "own.txt", "the family's own change", "own claude")
+        with mock.patch.dict(os.environ, FILTER_BRANCH_SQUELCH_WARNING="1"):   # no 10 s warning pause
+            git(self.upstream, "filter-branch", "-f", "--tree-filter",
+                "[ -f names.txt ] && echo 'a made-up name' > names.txt || true", "main")
+        write(self.upstream, "new.txt", "new feature", "New feature")
+        self.assertEqual(updates.check()["changes"], ["New feature"])
+        updates.apply()
+        self.assertEqual((self.home / "names.txt").read_text().strip(), "a made-up name")
+        self.assertTrue((self.home / "new.txt").exists())
+        self.assertTrue((self.home / "own.txt").exists())
+        self.assertEqual(updates.check()["behind"], 0)
 
     def test_without_a_source_there_is_nothing_to_update(self):
         git(self.home, "remote", "remove", "origin")

@@ -40,6 +40,22 @@ def source() -> str:
     return _git("remote", "get-url", "origin").stdout.strip()
 
 
+def rewritten_base(target: str = f"origin/{BRANCH}", cwd: Path | None = None) -> tuple[str, str] | None:
+    """When the public history was rewritten (private details taken out of old commits), this
+    Zizi's newest upstream commit and its rewritten twin, matched by date and title; None when
+    the histories are still the same one."""
+    twins = {}
+    for line in _git("log", "--format=%H %at %s", target, cwd=cwd).stdout.splitlines():
+        commit, key = line.split(" ", 1)
+        twins.setdefault(key, commit)
+    for line in _git("log", "--format=%H %at %s", "HEAD", cwd=cwd).stdout.splitlines():
+        commit, key = line.split(" ", 1)
+        if key in twins:
+            # The same commit means the same history; only a rewritten twin needs moving onto.
+            return None if twins[key] == commit else (commit, twins[key])
+    return None
+
+
 def check() -> dict:
     """Fetch the newest Zizi and count what is new; STATE is updated and returned."""
     STATE.update(checked=time.time(), error="")
@@ -53,7 +69,9 @@ def check() -> dict:
     if fetched is None or fetched.returncode != 0:
         STATE.update(error="offline")
         return dict(STATE)
-    log = _git("log", "--format=%s", f"HEAD..origin/{BRANCH}").stdout.strip().splitlines()
+    base = rewritten_base()
+    since = base[1] if base else "HEAD"
+    log = _git("log", "--format=%s", f"{since}..origin/{BRANCH}").stdout.strip().splitlines()
     STATE.update(behind=len(log), changes=log[:10])
     return dict(STATE)
 
@@ -85,6 +103,14 @@ def apply() -> str:
         if added.returncode != 0:
             raise UpdateError(f"Aktualizáciu sa nepodarilo pripraviť:\n{_tail(added)}")
         tree = work / "zizi"
+        base = rewritten_base(cwd=tree)
+        if base:
+            # The family's own changes since their newest upstream commit, moved onto its twin.
+            moved_over = _git("rebase", "--onto", base[1], base[0], cwd=tree, timeout=300)
+            if moved_over.returncode != 0:
+                _git("rebase", "--abort", cwd=tree)
+                raise UpdateError("Nová verzia koliduje s vašimi vlastnými úpravami. Požiadajte vlastného Clauda, "
+                                  "nech ich zlúči s aktualizáciou.")
         merged = _git("merge", "--no-edit", "-m", "Aktualizácia Zizi", f"origin/{BRANCH}", cwd=tree)
         if merged.returncode != 0:
             _git("merge", "--abort", cwd=tree)
@@ -104,7 +130,9 @@ def apply() -> str:
         result = _git("rev-parse", "HEAD", cwd=tree).stdout.strip()
         if _git("rev-parse", "HEAD").stdout.strip() != start:
             raise UpdateError("Medzitým sa Zizi zmenila; skúste aktualizáciu znova.")
-        moved = _git("merge", "--ff-only", result)
+        # After a rewritten history the result is not a descendant of the old one: the tests
+        # passed on it, and nothing in the folder is unsaved (checked above).
+        moved = _git("reset", "--hard", "--quiet", result) if base else _git("merge", "--ff-only", result)
         if moved.returncode != 0:
             raise UpdateError(f"Aktualizáciu sa nepodarilo použiť:\n{_tail(moved)}")
     except subprocess.TimeoutExpired as exc:
