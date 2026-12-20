@@ -44,6 +44,8 @@ Las pastillas de yoduro potásico se toman solo cuando las autoridades lo indica
 
 ## Fuentes
 
+Fuentes en las que se basa este capítulo:
+
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de Eslovaquia, Oficina de Distrito de Považská Bystrica: Principios generales y actuaciones ante situaciones de emergencia, https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf
 - Ministerio del Interior de Eslovaquia, Oficina de Distrito de Sabinov: Procedimientos recomendados ante una emergencia, https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_sabinov/odbor_krizoveho_riadenia/informacie_pre_obyvatelstvo/Odporucane%20postupy%20pri%20vzniku%20mimoriadnej%20udalosti.pdf

@@ -2,7 +2,7 @@
 
 ## Warning
 
-In Slovakia, flood danger is announced by a siren with a steady tone for 6 minutes. In Slovakia, flood warnings and river levels are published by the Slovak Hydrometeorological Institute (SHMÚ) at www.shmu.sk.
+Flood danger is announced by the siren signals and phone alerts of your country (ask Zizi, she knows them for your country), and on the radio, on TV and by the local council. Flood warnings and river levels are published by your country's weather and hydrological service; follow them when heavy rain is forecast.
 
 ## When the water is rising
 
@@ -38,6 +38,8 @@ In Slovakia, flood danger is announced by a siren with a steady tone for 6 minut
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministry of the Interior of the Slovak Republic, District Office Trebišov: What to do when a siren sounds, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf
-- Slovak Hydrometeorological Institute (Slovenský hydrometeorologický ústav), https://www.shmu.sk
+- Slovak Hydrometeorological Institute, https://www.shmu.sk

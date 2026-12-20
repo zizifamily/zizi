@@ -49,6 +49,12 @@ class LocalizeTest(unittest.TestCase):
         family_doc = Chunk("Návod ku kotlu", "rodina", 3, "Svetlo", "…", None)
         self.assertIs(handbook.localize(family_doc, "de"), family_doc)
 
+    def test_no_slovak_text_for_a_member_speaking_another_language(self):
+        self.assertEqual(handbook.localized([self.chunk()], "pl"), [])
+        self.assertEqual(handbook.localized([self.chunk()], "sk"), [self.chunk()])
+        own = Chunk("Rodinný návod", "rodina", 1, "Svetlo", "…", "nas-kotol.pdf")
+        self.assertEqual(handbook.localized([own], "pl"), [own])
+
     def test_a_translation_with_other_headings_is_not_used(self):
         (handbook.ROOT / "de" / "p-01.md").write_text("# Stromausfall\n\n## Licht\n\nText.\n", encoding="utf-8")
         handbook._sections.cache_clear()

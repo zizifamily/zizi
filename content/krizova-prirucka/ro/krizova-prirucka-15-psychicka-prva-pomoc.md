@@ -26,7 +26,7 @@ Este sprijinul omenesc obișnuit pentru cineva aflat în șoc. Nu este terapie �
 
 ## Cum vorbiți cu copiii și cum îi liniștiți când le e frică de un atac sau de război
 
-După Ministerul Educației din Slovacia:
+Ce îi ajută pe copii:
 - Vorbiți potrivit vârstei și sincer. Nu negați nimic și nu minimalizați. Ajută regula „s-a întâmplat…, acum știm…”.
 - Feriți copiii mai mici de informații inutile și de știri false. Explicați-le că nu tot ce apare pe rețelele sociale e adevărat.
 - Începeți prin a întreba cum se simte copilul. Dacă nu vrea să vorbească, respectați asta, dar spuneți-i că sunteți acolo pentru el.
@@ -47,7 +47,7 @@ Imediat:
 - când nu se poate îngriji de sine sau de copii,
 - când își poate face rău lui sau altora.
 
-Nu lăsați un astfel de om singur și sunați la 112 sau la ambulanță (în Slovacia la 155).
+Nu lăsați un astfel de om singur și sunați la 112.
 
 Curând și la aceste greutăți:
 - insomnie îndelungată,
@@ -68,20 +68,17 @@ La un copil căutați ajutor dacă:
 
 Mâncați, odihniți-vă, limitați alcoolul și cafeaua și vorbiți cu cei apropiați. Nu sunteți răspunzători să rezolvați totul.
 
-## Linii de ajutor din Slovacia (verificate la 6. 12. 2026)
+## Linii de ajutor
 
-- Linia națională de sprijin pentru sănătatea mintală (Národná linka na podporu duševného zdravia): 0800 193 193, zilnic 10:00–22:00, gratuit și anonim.
-- Linia de încredere Nezábudka (Linka dôvery Nezábudka): 0800 800 566, non-stop.
-- IPčko, linie de ajutor în criză: 0800 500 333, non-stop, și chat pe ipcko.sk.
-- Linia de siguranță pentru copii și tineri (Linka detskej istoty): 116 111, non-stop. Consiliere pentru părinți: 0800 500 500, miercurea 13:30–19:30.
-- Linia pentru copii dispăruți: 116 000, non-stop.
-- Linia de încredere pentru copii (Linka detskej dôvery): 0800 221 021, în zilele lucrătoare 8:00–20:00.
-- Viac ako ni(c)k, linia națională pentru copiii în pericol: doar chat pe viacakonick.gov.sk, non-stop.
-- Linia națională pentru femeile care trec prin violență (Národná linka pre ženy zažívajúce násilie): 0800 212 212, non-stop.
+- 116 111: linia de ajutor pentru copii și tineri, gratuită. Numărul este comun în toată UE.
+- 116 000: linia pentru copii dispăruți, de asemenea un număr comun în toată UE.
+- Aproape fiecare țară are o linie de criză sau de încredere pentru adulți, o linie pentru sănătatea mintală, o linie de consiliere pentru părinți și o linie pentru femeile care trec prin violență, multe dintre ele gratuite și non-stop. Numerele din țara voastră vi le spune Zizi; întrebați-o și scrieți-le în lista de contacte.
 
-Când o viață e în pericol, sunați la 112 sau la ambulanță (în Slovacia la 155).
+Când o viață e în pericol, sunați la 112.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - OMS (WHO): Psychological first aid – Guide for field workers (Primul ajutor psihologic – ghid pentru lucrătorii din teren, 2011), https://www.who.int/publications/i/item/9789241548205
 - Ministerul Educației al Slovaciei (Ministerstvo školstva SR): Amenințarea cu un atac – cum vorbim cu copiii (2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf

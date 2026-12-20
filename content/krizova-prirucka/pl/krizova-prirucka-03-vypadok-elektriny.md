@@ -21,11 +21,11 @@
 
 Przy braku prądu często przestaje działać też ogrzewanie, bo piec i pompy potrzebują elektryczności.
 
-- Cała rodzina przenosi się do jednego pokoju, najlepiej najmniejszego i najcieplejszego. Tam też śpicie.
+- Cała rodzina przenosi się do jednego pokoju, najlepiej najmniejszego i najcieplejszego. Tam też wszyscy śpią.
 - Zamknij drzwi do pozostałych pokoi, uszczelnij szpary, zasłoń okna zasłonami albo kocami.
 - Na podłogę połóż dywany albo kilka warstw koców.
-- Ubierajcie się na cebulkę, na noc czapka i skarpety, dzieci i seniorów sprawdzaj częściej.
-- Jedzcie regularnie i pijcie ciepłe napoje. Alkohol rozgrzewa tylko na chwilę i osłabia osąd.
+- Ubierz się na cebulkę, na noc czapka i skarpety; dzieci i seniorów sprawdzaj częściej.
+- Jedz regularnie i pij ciepłe napoje. Alkohol rozgrzewa tylko na chwilę i osłabia osąd.
 - Łóżka przesuń w najcieplejsze miejsce pokoju, dalej od okna.
 
 ## Bezpieczne gotowanie i ogrzewanie bez prądu
@@ -56,6 +56,8 @@ Przy braku prądu często przestaje działać też ogrzewanie, bo piec i pompy p
 - Przejrzyj jedzenie w lodówce i zamrażarce; to, co budzi wątpliwości, wyrzuć.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstwo Spraw Wewnętrznych Czech (Ministerstvo vnitra ČR): 72 hodin – Když vypadne elektrický proud (gdy zabraknie prądu), https://72h.gov.cz/cs/bez-elektriny

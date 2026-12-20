@@ -10,7 +10,7 @@ Pořadí je: utéct, schovat se, a teprve když není jiná možnost, bránit se
 - Jen když vám hrozí přímé nebezpečí, braňte se čímkoli: hasicí přístroj, opasek, klíče, konvice, hůl.
 - Jste venku? Okamžitě odejděte co nejdál.
 - Pomozte zraněným, jen pokud tím neohrozíte sebe.
-- Když jste v bezpečí, volejte 158 (policie na Slovensku) nebo 112. Jinak netelefonujte, linky musí zůstat volné.
+- Když jste v bezpečí, volejte 112 nebo policii. Jinak netelefonujte, linky musí zůstat volné.
 
 ## Výbuch nebo bomba
 
@@ -18,7 +18,7 @@ Pořadí je: utéct, schovat se, a teprve když není jiná možnost, bránit se
 - Nezapalujte oheň a nezapínejte elektrické spotřebiče, může unikat plyn.
 - Chraňte si dýchací cesty před prachem a kouřem, například šátkem přes ústa a nos.
 - Pokud to jde bez rizika, zavřete hlavní přívod plynu a vypněte elektřinu.
-- Volejte 158 nebo 112.
+- Volejte 112.
 
 ## Podezřelá zásilka nebo předmět
 
@@ -26,12 +26,12 @@ Pořadí je: utéct, schovat se, a teprve když není jiná možnost, bránit se
 - Vložte ji do igelitového sáčku nebo jiného vhodného obalu.
 - Odejděte z místnosti, zavřete ji a nikoho do ní nepouštějte.
 - Umyjte si ruce vodou a mýdlem.
-- Volejte 158 nebo 112 a řiďte se pokyny. Zásilku si převezme policie nebo jiná záchranná složka.
+- Volejte 112 a řiďte se pokyny. Zásilku si převezme policie nebo jiná záchranná složka.
 
 ## Když jste svědkem útoku
 
 - Odejděte z ohroženého místa a ukryjte se v nejbližší vhodné budově.
-- Volejte 158 nebo 112, jinak netelefonujte.
+- Volejte 112, jinak netelefonujte.
 - Plňte pokyny policie a záchranářů.
 - Informace sledujte jen z oficiálních zdrojů.
 - Fotky ani videa z místa nesdílejte na sociálních sítích. Mohou být zneužity.
@@ -43,5 +43,7 @@ Pořadí je: utéct, schovat se, a teprve když není jiná možnost, bránit se
 - Nechte je ptát se a mluvit o pocitech.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf

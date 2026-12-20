@@ -30,7 +30,7 @@ A fűtés meghibásodás, gáz- vagy áramkimaradás miatt is leállhat.
 - Öltözzenek rétegesen: aláöltözet, gyapjú, zokni, sapka; hálózsákban és dunyha alatt aludjanak.
 - A csecsemők, kisgyerekek, idősek és betegek viselik legrosszabbul a hideget; rájuk gyakrabban nézzen rá.
 - Egyenek meleg ételt és igyanak meleg italokat, alkoholt ne igyanak.
-- Ha a ház annyira kihűl, hogy nem lehet benne kibírni, beszéljen meg valamit a rokonokkal; Szlovákiában a községnek kötelessége szállást biztosítani a hirtelen bajba került embereknek.
+- Ha a ház annyira kihűl, hogy nem lehet benne kibírni, beszéljen meg valamit a rokonokkal, vagy kérjen segítséget a községtől (önkormányzattól); válság idején a hatóságok általában szükségszállást biztosítanak a hirtelen bajba került embereknek.
 
 ## Biztonságos tartalékfűtés
 
@@ -45,6 +45,8 @@ A fűtés meghibásodás, gáz- vagy áramkimaradás miatt is leállhat.
 - Ha nem működik a hűtő, télen egyes élelmiszereket a szabadban is tárolhat, állatoktól, nedvességtől és közvetlen napfénytől védve.
 
 ## Források
+
+A fejezet a következő forrásokon alapul:
 
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Válságkezelési Szekció: Mit tegyünk válság vagy fegyveres konfliktus esetén (brosúra), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Cseh Belügyminisztérium (Ministerstvo vnitra ČR): 72 hodin – Víz, https://72h.gov.cz/cs/voda

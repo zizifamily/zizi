@@ -57,7 +57,9 @@ When the power goes, the heating often stops too, because the boiler and the pum
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – When the power goes out, https://72h.gov.cz/cs/bez-elektriny
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+- Ministry of the Interior of the Czech Republic: 72 hours – When the power goes out, https://72h.gov.cz/cs/bez-elektriny
 - Ministry of the Interior of the Czech Republic: 72 hours – Information and communication, https://72h.gov.cz/cs/informace-komunikace
 - Ministry of the Interior of the Czech Republic: 72 hours – Water, https://72h.gov.cz/cs/voda

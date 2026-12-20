@@ -15,7 +15,7 @@
 - Copiii mici adesea nu simt setea; oferiți-le des de băut: apă, apă minerală plată, ceai neîndulcit.
 - Copiii trebuie să bea înainte, în timpul și după joacă și sport.
 - Un copil sub 1 an nu trebuie să stea deloc în soare direct.
-- Insolația apare când capul nu e protejat: febră, durere de cap, respirație și puls rapide, greață. Duceți copilul la umbră, dați-i să bea și puneți-i pe ceafă o batistă udă cu apă rece. Dacă starea nu se îmbunătățește, sunați la medic; dacă e inconștient sau într-o stare gravă, sunați la ambulanță (în Slovacia la 155).
+- Insolația apare când capul nu e protejat: febră, durere de cap, respirație și puls rapide, greață. Duceți copilul la umbră, dați-i să bea și puneți-i pe ceafă o batistă udă cu apă rece. Dacă starea nu se îmbunătățește, sunați la medic; dacă e inconștient sau într-o stare gravă, sunați la 112.
 
 ## Vârstnicii pe caniculă
 
@@ -41,9 +41,11 @@
 - Conduceți doar când trebuie, riscați să rămâneți blocați; nu blocați drumurile deszăpezite pe care merg salvatorii.
 - Nu parcați sub copaci și lângă clădiri șubrede.
 - La vijelie rămâneți acasă, închideți ferestrele, strângeți din curte obiectele libere și evitați pădurile și parcurile.
-- Prognozele și avertizările pentru Slovacia le publică Institutul Hidrometeorologic Slovac (Slovenský hydrometeorologický ústav) pe www.shmu.sk.
+- Prognozele și avertizările de vreme rea le publică serviciul meteorologic al țării voastre; urmăriți-le.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - Autoritatea de Sănătate Publică a Slovaciei (Úrad verejného zdravotníctva SR): Protejează-ți sănătatea în timpul caniculei de vară, https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
 - Autoritatea de Sănătate Publică a Slovaciei (Úrad verejného zdravotníctva SR): O vară sigură pentru grupurile vulnerabile (copii și vârstnici), https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-

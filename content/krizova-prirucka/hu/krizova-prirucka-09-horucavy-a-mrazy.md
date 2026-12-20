@@ -15,7 +15,7 @@
 - A kisgyerekek gyakran nem érzik a szomjúságot; kínálja őket gyakran itallal: vízzel, szénsavmentes ásványvízzel, cukrozatlan teával.
 - A gyerekek igyanak játék és sport előtt, közben és után is.
 - Az 1 évesnél kisebb gyerek egyáltalán ne legyen a tűző napon.
-- Napszúrás a fedetlen fejet érő naptól alakul ki: láz, fejfájás, gyors légzés és pulzus, hányinger. Vigye a gyereket árnyékba, adjon neki inni, és a tarkójára tegyen hideg vízbe mártott zsebkendőt. Ha az állapota nem javul, hívjon orvost; eszméletvesztésnél vagy súlyos állapotban hívja a mentőket (Szlovákiában a 155-öt).
+- Napszúrás a fedetlen fejet érő naptól alakul ki: láz, fejfájás, gyors légzés és pulzus, hányinger. Vigye a gyereket árnyékba, adjon neki inni, és a tarkójára tegyen hideg vízbe mártott zsebkendőt. Ha az állapota nem javul, hívjon orvost; eszméletvesztésnél vagy súlyos állapotban hívja a 112-t.
 
 ## Idősek a hőségben
 
@@ -41,9 +41,11 @@
 - Csak akkor üljön autóba, ha muszáj, mert elakadhat; ne torlaszolja el a letakarított utakat, amelyeken a mentők közlekednek.
 - Ne parkoljon fák alatt és rozoga épületek mellett.
 - Viharos szélben maradjon otthon, csukja be az ablakokat, az udvarról vigye be a szabadon álló tárgyakat, és kerülje az erdőket és a parkokat.
-- Szlovákiában az előrejelzéseket és a figyelmeztetéseket a Szlovák Hidrometeorológiai Intézet teszi közzé a www.shmu.sk oldalon.
+- Az előrejelzéseket és az időjárási figyelmeztetéseket az ország meteorológiai szolgálata teszi közzé; kövesse őket és a hatóságok utasításait.
 
 ## Források
+
+A fejezet a következő forrásokon alapul:
 
 - Szlovák Közegészségügyi Hivatal (Úrad verejného zdravotníctva SR): Óvja egészségét a nyári hőségben, https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
 - Szlovák Közegészségügyi Hivatal (Úrad verejného zdravotníctva SR): Biztonságos nyár az érzékeny csoportoknak (gyerekek és idősek), https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-

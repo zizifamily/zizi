@@ -26,7 +26,7 @@ Es el apoyo humano de siempre para una persona en estado de shock. No es una ter
 
 ## Cómo hablar con los niños y tranquilizarlos cuando tienen miedo de un ataque o de una guerra
 
-Según el Ministerio de Educación de Eslovaquia:
+Lo que aconsejan los expertos en educación:
 - Hable según su edad y con sinceridad. No niegue ni minimice nada. Ayuda la fórmula «ha pasado…, ahora sabemos…».
 - Proteja a los más pequeños de la información innecesaria y de los bulos. Explíqueles que no todo lo que sale en las redes sociales es verdad.
 - Empiece preguntando al niño cómo está. Si no quiere hablar, respételo, pero dígale que usted está ahí.
@@ -47,7 +47,7 @@ De inmediato:
 - cuando no es capaz de cuidar de sí misma o de los niños,
 - cuando puede hacerse daño a sí misma o a otros.
 
-No deje sola a esa persona y llame al 112 (en Eslovaquia también al 155).
+No deje sola a esa persona y llame al 112.
 
 Pronto, también si aparecen estas dificultades:
 - insomnio prolongado,
@@ -68,20 +68,18 @@ En el caso de un niño, busque ayuda si:
 
 Coma, descanse, limite el alcohol y el café y hable con sus seres queridos. Usted no tiene la obligación de solucionarlo todo.
 
-## Líneas de ayuda en Eslovaquia (comprobadas el 6. 12. 2026)
+## Líneas de ayuda
 
-- Línea nacional de apoyo a la salud mental: 0800 193 193, todos los días de 10:00 a 22:00, gratuita y anónima.
-- Línea de confianza Nezábudka: 0800 800 566, las 24 horas.
-- IPčko, línea de ayuda en crisis: 0800 500 333, las 24 horas, también chat en ipcko.sk.
-- Línea de seguridad infantil (Linka detskej istoty) para niños y jóvenes: 116 111, las 24 horas. Asesoría para padres: 0800 500 500, los miércoles de 13:30 a 19:30.
-- Línea para niños desaparecidos: 116 000, las 24 horas.
-- Línea de confianza infantil (Linka detskej dôvery): 0800 221 021, los días laborables de 8:00 a 20:00.
-- Viac ako ni(c)k, línea nacional para niños en peligro: solo chat en viacakonick.gov.sk, las 24 horas.
-- Línea nacional para mujeres que sufren violencia: 0800 212 212, las 24 horas.
+- En su país hay líneas de crisis y de apoyo a la salud mental, a menudo gratuitas, anónimas y abiertas las 24 horas. Pregunte a Zizi por los números de su país.
+- 116 111: línea de ayuda a la infancia y a la juventud, un número común en toda la UE.
+- 116 000: línea para niños desaparecidos, un número común en toda la UE.
+- También hay líneas para mujeres que sufren violencia y asesoría para padres; Zizi le puede decir cuáles hay en su país.
 
-Si hay peligro para la vida, llame al 112 (en Eslovaquia también al 155).
+Si hay peligro para la vida, llame al 112.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - OMS: Psychological first aid – Guide for field workers (Primeros auxilios psicológicos: guía para trabajadores de campo, 2011), https://www.who.int/publications/i/item/9789241548205
 - Ministerio de Educación de Eslovaquia (Ministerstvo školstva SR): Amenaza de ataque – cómo hablar con los niños (2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf

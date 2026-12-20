@@ -2,7 +2,7 @@
 
 ## Ostrzeżenie
 
-Na Słowacji zagrożenie wodą ogłasza syrena dźwiękiem ciągłym przez 6 minut. Ostrzeżenia przed powodziami i stan rzek na Słowacji publikuje Słowacki Instytut Hydrometeorologiczny (SHMÚ) na www.shmu.sk.
+Przed powodzią ostrzegają syreny, alerty w telefonie, radio i telewizja. Ostrzeżenia i stan rzek publikuje krajowa służba meteorologiczna i hydrologiczna. Jaki sygnał oznacza zagrożenie wodą i gdzie sprawdzić stan rzek w twoim kraju, zapytaj Zizi.
 
 ## Gdy woda się podnosi
 
@@ -37,6 +37,8 @@ Na Słowacji zagrożenie wodą ogłasza syrena dźwiękiem ciągłym przez 6 min
 - Z bezpiecznego miejsca dzwoń na 112.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstwo Spraw Wewnętrznych Słowacji, Urząd Powiatowy Trebišov: Čo robiť, keď zaznie siréna (co robić, gdy zawyje syrena), https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

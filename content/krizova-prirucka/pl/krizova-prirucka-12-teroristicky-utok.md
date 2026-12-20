@@ -10,7 +10,7 @@ Kolejność jest taka: uciekaj, ukryj się, a dopiero gdy nie ma innego wyjścia
 - Tylko gdy grozi ci bezpośrednie niebezpieczeństwo, broń się czymkolwiek: gaśnica, pasek, klucze, czajnik, kij.
 - Jesteś na zewnątrz? Natychmiast oddal się jak najdalej.
 - Pomagaj rannym tylko wtedy, gdy nie narażasz siebie.
-- Gdy jesteś bezpieczny, dzwoń na 112 (na Słowacji policja także pod 158). Poza tym nie dzwoń, linie muszą zostać wolne.
+- Gdy jesteś bezpieczny, dzwoń na 112. Poza tym nie dzwoń, linie muszą zostać wolne.
 
 ## Wybuch albo bomba
 
@@ -18,7 +18,7 @@ Kolejność jest taka: uciekaj, ukryj się, a dopiero gdy nie ma innego wyjścia
 - Nie zapalaj ognia i nie włączaj urządzeń elektrycznych, może ulatniać się gaz.
 - Chroń drogi oddechowe przed pyłem i dymem, na przykład chustą na ustach i nosie.
 - Jeśli da się to zrobić bez ryzyka, zakręć główny dopływ gazu i wyłącz prąd.
-- Dzwoń na 112 (na Słowacji policja także pod 158).
+- Dzwoń na 112.
 
 ## Podejrzana przesyłka albo przedmiot
 
@@ -26,12 +26,12 @@ Kolejność jest taka: uciekaj, ukryj się, a dopiero gdy nie ma innego wyjścia
 - Włóż ją do foliowej torby albo innego odpowiedniego opakowania.
 - Wyjdź z pomieszczenia, zamknij je i nikogo do niego nie wpuszczaj.
 - Umyj ręce wodą z mydłem.
-- Dzwoń na 112 (na Słowacji policja także pod 158) i stosuj się do poleceń. Przesyłkę przejmie policja albo inne służby ratunkowe.
+- Dzwoń na 112 i stosuj się do poleceń. Przesyłkę przejmie policja albo inne służby ratunkowe.
 
 ## Jeśli jesteś świadkiem ataku
 
 - Oddal się z zagrożonego miejsca i ukryj w najbliższym odpowiednim budynku.
-- Dzwoń na 112 (na Słowacji policja także pod 158), poza tym nie dzwoń.
+- Dzwoń na 112, poza tym nie dzwoń.
 - Wykonuj polecenia policji i ratowników.
 - Informacje śledź tylko z oficjalnych źródeł.
 - Nie udostępniaj zdjęć ani filmów z miejsca zdarzenia w mediach społecznościowych. Mogą zostać wykorzystane w złym celu.
@@ -43,5 +43,7 @@ Kolejność jest taka: uciekaj, ukryj się, a dopiero gdy nie ma innego wyjścia
 - Pozwól im pytać i mówić o uczuciach.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf

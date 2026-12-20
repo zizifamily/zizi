@@ -3,15 +3,12 @@
 ## Números de emergencia
 
 - 112: número único de emergencias europeo, las 24 horas, conecta con bomberos, ambulancia y policía.
-- 150: bomberos en Eslovaquia.
-- 155: emergencias sanitarias (ambulancia) en Eslovaquia.
-- 158: policía en Eslovaquia.
-- 159: policía municipal en Eslovaquia.
-- 18 300: servicio de rescate en montaña en Eslovaquia.
+- Además del 112, su país tiene sus propios números de bomberos, ambulancia, policía y rescate en montaña. Pregunte a Zizi; los conoce para su país. Apúntelos en papel junto a los demás contactos.
+- 116 111 (línea de ayuda a la infancia) y 116 000 (niños desaparecidos) son números comunes en toda la UE.
 
 ## SMS al 112
 
-En Eslovaquia también se puede enviar un SMS al 112, gratis, desde cualquier móvil con tarjeta SIM eslovaca. Está pensado sobre todo para personas con discapacidad auditiva y para quienes no pueden hablar. Cuando el mensaje llega, recibirá una confirmación; a partir de ese momento el operador ya está atendiendo su emergencia y no hace falta repetir el SMS. No envíe SMS de prueba; en Eslovaquia, el mal uso de la línea puede castigarse con una multa de hasta 1 659 euros.
+En muchos países también se puede avisar al 112 por SMS o con una aplicación, sobre todo las personas con discapacidad auditiva y quienes no pueden hablar. Si funciona en su país y cómo, pregunte a Zizi. Si recibe una confirmación, el operador ya está atendiendo su emergencia y no hace falta repetir el mensaje. No envíe mensajes de prueba; el mal uso de la línea de emergencias se castiga.
 
 ## Cómo hablar con el operador
 
@@ -43,7 +40,7 @@ Cuando llega una crisis, la familia puede estar repartida (trabajo, colegio, act
 ## Información durante una crisis
 
 - Fíese de las fuentes oficiales: la radio y la televisión públicas, los avisos del municipio, las webs de los ministerios, del ayuntamiento, de la policía y de los bomberos.
-- En Eslovaquia, el Ministerio del Interior publica información en www.minv.sk y en las redes sociales «Civilná ochrana & 112»; el tiempo y las inundaciones, en www.shmu.sk.
+- Siga también las alertas en el móvil de su país y las páginas y redes sociales oficiales de protección civil; el tiempo y las inundaciones, en el servicio meteorológico de su país.
 - Antes de compartir una noticia, compruébela: quién la ha escrito, si se puede confirmar en otro sitio y si busca asustarle o enfadarle.
 - Llame solo cuando haga falta, para no saturar la red; envíe SMS cortos.
 
@@ -53,6 +50,8 @@ Cuando llega una crisis, la familia puede estar repartida (trabajo, colegio, act
 - Ofrézcase a hacer la compra, a llevarles en coche o a pasar recados y mensajes.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de Eslovaquia, Sección de Gestión de Crisis: SMS al número de emergencias 112 (folleto), https://www.minv.sk/swift_data/source/miestna_statna_sprava/ou_prievidza/co/SMS%20POMOC%20112_uprava_final.pdf

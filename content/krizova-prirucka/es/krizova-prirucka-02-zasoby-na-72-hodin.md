@@ -6,7 +6,7 @@ Ante una avería grande o una catástrofe, la ayuda llega primero a quienes est�
 
 ## Cuánta agua tener en casa
 
-El Ministerio del Interior de Eslovaquia recomienda de 3 a 5 litros de agua potable por persona y día. El cálculo: número de personas × número de días × 3 a 5 litros.
+Se recomiendan de 3 a 5 litros de agua potable por persona y día. El cálculo: número de personas × número de días × 3 a 5 litros.
 
 - 1 persona para 3 días: de 9 a 15 litros.
 - 2 personas para 3 días: de 18 a 30 litros.
@@ -67,6 +67,8 @@ Elija alimentos que aguanten a temperatura ambiente y que se puedan comer fríos
 - El depósito del coche lleno.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de la República Checa (Ministerstvo vnitra ČR): 72 hodin – Provisiones de emergencia, https://72h.gov.cz/cs/nouzove-zasoby

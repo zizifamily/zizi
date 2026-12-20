@@ -2,7 +2,7 @@
 
 ## Figyelmeztetés
 
-Szlovákiában az árvízveszélyt 6 percig tartó folyamatos szirénahang jelzi. Az árvízi figyelmeztetéseket és a folyók vízállását a Szlovák Hidrometeorológiai Intézet teszi közzé a www.shmu.sk oldalon.
+Az árvízveszélyt szirénajelzés, a telefonra érkező riasztás vagy a hatóságok bemondása jelzi. Hogy az Ön országában melyik jelzés jelenti az árvizet, kérdezze meg Zizit, ő tudja az Ön országára. Az árvízi figyelmeztetéseket és a folyók vízállását az ország meteorológiai és vízügyi szolgálata teszi közzé; kövesse a hatóságok utasításait.
 
 ## Ha emelkedik a víz
 
@@ -37,6 +37,8 @@ Szlovákiában az árvízveszélyt 6 percig tartó folyamatos szirénahang jelzi
 - Biztonságos helyről hívja a 112-t.
 
 ## Források
+
+A fejezet a következő forrásokon alapul:
 
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Válságkezelési Szekció: Mit tegyünk válság vagy fegyveres konfliktus esetén (brosúra), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Tőketerebesi Járási Hivatal (Okresný úrad Trebišov): Mit tegyünk, ha megszólal a sziréna, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

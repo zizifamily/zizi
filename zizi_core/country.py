@@ -86,21 +86,25 @@ def abroad(conn: sqlite3.Connection) -> bool:
     return emergency.country(conn) not in ("SK", "")
 
 
-def medicine_line(conn: sqlite3.Connection) -> str | None:
-    """For a family abroad: Slovak leaflets are about Slovak packs."""
+def medicine_line(conn: sqlite3.Connection, lang: str = "sk") -> str | None:
+    """For a family abroad: Slovak leaflets are about Slovak packs (and only Slovak speakers see them)."""
     if not abroad(conn):
         return None
     where = emergency.where(conn)
     official = _MEDICINES.get(emergency.country(conn))
-    return (f"Rodina žije v krajine {where}: lieky tam môžu mať iný názov, silu aj balenie ako na Slovensku. "
-            "Slovenský leták použi len ako všeobecné vodidlo a povedz to; dávku nech rodina overí na letáku "
-            f"svojho balenia{f' ({official})' if official else ''} alebo u lekárnika.")
+    otherwise = ("inak použi slovenský leták len ako všeobecné vodidlo a povedz to" if lang == "sk" else
+                 "inak povedz, že leták tamojšieho lieku Zizi nemá, a odpovedz opatrne")
+    return (f"Rodina žije v krajine {where}: lieky tam môžu mať iný názov, silu aj balenie. "
+            f"Ak je vyššie leták lieku z jej krajiny, dávkovanie ber z neho a povedz názov tamojšieho lieku; "
+            f"{otherwise}. Dávku nech rodina overí na letáku svojho balenia{f' ({official})' if official else ''} "
+            "alebo u lekárnika.")
 
 
-def preparedness_lines(conn: sqlite3.Connection) -> list[str]:
-    """Country facts that go with a crisis or preparedness question."""
+def preparedness_lines(conn: sqlite3.Connection, lang: str = "sk") -> list[str]:
+    """Country facts that go with a crisis or preparedness question (the Slovak handbook names
+    Slovak numbers and sirens; its translations name none)."""
     lines = [line for line in (warning_line(conn), poison_line(conn)) if line]
-    if abroad(conn):
+    if abroad(conn) and lang == "sk":
         lines.append(f"Krízová príručka Zizi opisuje pri sirénach, číslach, zákonoch a linkách pomoci Slovensko: "
                      f"kde sa líši od krajiny {emergency.where(conn)}, platí krajina rodiny a povedz to.")
     return lines

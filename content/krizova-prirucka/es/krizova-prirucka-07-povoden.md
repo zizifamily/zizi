@@ -2,7 +2,7 @@
 
 ## Aviso
 
-En Eslovaquia, el peligro por agua se anuncia con una sirena de tono continuo durante 6 minutos. Los avisos de inundación y el estado de los ríos de Eslovaquia los publica el Instituto Hidrometeorológico Eslovaco en www.shmu.sk.
+El peligro de inundación se anuncia con la sirena y las alertas en el móvil de su país (pregunte a Zizi; conoce las señales de su país), por la radio, la televisión y la megafonía del municipio. Los avisos de inundación y el estado de los ríos los publica el servicio meteorológico de su país; siga también las instrucciones de las autoridades.
 
 ## Cuando sube el agua
 
@@ -37,6 +37,8 @@ En Eslovaquia, el peligro por agua se anuncia con una sirena de tono continuo du
 - Desde un lugar seguro, llame al 112.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de Eslovaquia, Oficina de Distrito de Trebišov: Qué hacer cuando suena la sirena, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

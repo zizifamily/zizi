@@ -6,7 +6,7 @@ La o avarie mare sau la o calamitate, ajutorul ajunge mai întâi la cei aflați
 
 ## Câtă apă să aveți acasă
 
-Ministerul de Interne al Slovaciei recomandă 3 până la 5 litri de apă potabilă de persoană pe zi. Calculul: numărul de persoane × numărul de zile × 3 până la 5 litri.
+Se recomandă 3 până la 5 litri de apă potabilă de persoană pe zi. Calculul: numărul de persoane × numărul de zile × 3 până la 5 litri.
 
 - 1 persoană pentru 3 zile: 9 până la 15 litri.
 - 2 persoane pentru 3 zile: 18 până la 30 de litri.
@@ -67,6 +67,8 @@ Alegeți alimente care rezistă la temperatura camerei și care se pot mânca re
 - Rezervorul mașinii plin.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerul de Interne al Cehiei (Ministerstvo vnitra ČR): 72 hodin – Provizii de urgență (Nouzové zásoby), https://72h.gov.cz/cs/nouzove-zasoby

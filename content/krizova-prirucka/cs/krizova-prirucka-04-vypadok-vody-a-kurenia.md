@@ -30,7 +30,7 @@ Topení může vypadnout kvůli poruše nebo výpadku plynu či elektřiny.
 - Oblékejte se do vrstev: termoprádlo, vlna, ponožky, čepice; spěte ve spacácích a pod peřinami.
 - Miminka, malé děti, senioři a nemocní snášejí chlad nejhůř; kontrolujte je častěji.
 - Jezte teplé jídlo a pijte teplé nápoje, alkohol nepijte.
-- Když dům vychladne a nedá se v něm vydržet, domluvte se s příbuznými; na Slovensku má obec lidem v náhlé nouzi zajistit přístřeší.
+- Když dům vychladne a nedá se v něm vydržet, domluvte se s příbuznými nebo se zeptejte obce, kde je nouzové ubytování nebo vytápěné místo.
 
 ## Bezpečné náhradní topení
 
@@ -45,6 +45,8 @@ Topení může vypadnout kvůli poruše nebo výpadku plynu či elektřiny.
 - Když nejde lednice, některé potraviny můžete v zimě skladovat venku, chráněné před zvířaty, vlhkem a přímým sluncem.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra ČR: 72 hodin – Voda, https://72h.gov.cz/cs/voda

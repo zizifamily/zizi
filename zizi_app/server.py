@@ -28,6 +28,7 @@ from zizi_core import backup, locale, understand
 from zizi_core.devices import APP_SOURCE, CODE_TTL, create_pairing_code, pair_device, revoke_device
 from zizi_core.paths import DATA
 import zizi_hass
+import zizi_leaflets
 
 from . import chats, family_address, hermes, own_claude, home_api, home_teach, local, progress, push, settings_api, setup_api, tls, updates, vision
 from .common import COOKIE, body as _json, db as _db, device as _device, error as _error
@@ -693,6 +694,24 @@ async def _holidays_monthly(app: web.Application) -> None:
         await asyncio.sleep(6 * 3600)
 
 
+async def _leaflets_daily(app: web.Application) -> None:
+    """The official medicine leaflets of the family's country, fetched once it is chosen (zizi_leaflets)."""
+    def run() -> None:
+        conn = _db_connect(app["db_path"])
+        try:
+            if zizi_leaflets.due(conn, date.today()):
+                zizi_leaflets.sync(conn, log=log.info)
+        finally:
+            conn.close()
+    await asyncio.sleep(120)   # after the start, when the server is quiet
+    while True:
+        try:
+            await asyncio.to_thread(run)
+        except Exception as exc:   # offline: the next check tries again
+            log.warning("leaflets update failed: %s", type(exc).__name__)
+        await asyncio.sleep(3 * 3600)
+
+
 async def _backup_nightly(app: web.Application) -> None:
     """The family's backup to the chosen disk, once a night (zizi_core.backup)."""
     def run() -> str | None:
@@ -737,6 +756,7 @@ async def _on_startup(app: web.Application) -> None:
             own_claude.keep_running(lambda: _db_connect(app["db_path"]), "", app["own_claude"]))
         app["holidays"] = asyncio.create_task(_holidays_monthly(app))
         app["backup"] = asyncio.create_task(_backup_nightly(app))
+        app["leaflets"] = asyncio.create_task(_leaflets_daily(app))
         app["updates"] = asyncio.create_task(_updates_every_six_hours())
     # Load Whisper and Piper in the background: the server answers meanwhile.
     app["warm_up"] = asyncio.create_task(asyncio.to_thread(app["voice"].warm_up))

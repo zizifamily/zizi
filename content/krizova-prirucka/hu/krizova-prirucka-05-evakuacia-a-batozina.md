@@ -23,11 +23,11 @@ Az evakuálást a község vagy az állam rendeli el, ha életveszély áll fenn
 
 ## Mennyit nyomhat a csomag
 
-Szlovákiában szervezett evakuáláskor a csomag legfeljebb ennyit nyomhat:
+Szervezett evakuáláskor a hatóságok megmondhatják, mennyi csomagot vihet magával; kövesse az utasításaikat. Általános szabályként:
 
-- 25 kg egy felnőttnél,
-- 15 kg egy gyereknél,
-- ehhez jön még 5 kg kézipoggyász.
+- csak annyit pakoljon, amennyit maga is el tud vinni hosszabb úton is,
+- a gyerek csomagja legyen könnyebb, mint a felnőtté,
+- a legfontosabb dolgok (iratok, gyógyszerek, telefon) egy kis kézipoggyászba kerüljenek.
 
 A csomagra tegyen névcímkét névvel és telefonszámmal.
 
@@ -60,6 +60,8 @@ Ha gyerekekkel evakuál, gondoljon arra, mire van szüksége a gyereknek, és mi
 - Veszélyes anyag kiszabadulásakor az állatokat etesse meg, adjon nekik vizet, és tegye őket szállítóboxba.
 
 ## Források
+
+A fejezet a következő forrásokon alapul:
 
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Válságkezelési Szekció: Mit tegyünk válság vagy fegyveres konfliktus esetén (brosúra), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Trencséni Járási Hivatal (Okresný úrad Trenčín): Evakuálás, https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf

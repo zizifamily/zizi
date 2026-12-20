@@ -1,0 +1,675 @@
+[
+ {
+  "item": "epar-esomeprazol-nexium-control-20.pdf",
+  "product": "Nexium Control 20 mg gyomornedv-ellenálló tabletta / kemény kapszula",
+  "substance": "ezomeprazol",
+  "same": true,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/hu/documents/product-information/nexium-control-epar-product-information_hu.pdf",
+  "format": "pdf",
+  "publisher": "Európai Gyógyszerügynökség (EMA)",
+  "note": "EMA product information (SmPC + leaflet; leaflet starts on page 33)"
+ },
+ {
+  "item": "epar-pantoprazol-controloc-control-20.pdf",
+  "product": "Controloc Control 20 mg gyomornedv-ellenálló tabletta",
+  "substance": "pantoprazol",
+  "same": true,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/hu/documents/product-information/controloc-control-epar-product-information_hu.pdf",
+  "format": "pdf",
+  "publisher": "Európai Gyógyszerügynökség (EMA)",
+  "note": "EMA product information (SmPC + leaflet; leaflet starts on page 15)"
+ },
+ {
+  "item": "pil-acetylcystein-acc-20-roztok-deti.pdf",
+  "product": "ACC 20 mg/ml belsőleges oldat",
+  "substance": "acetilcisztein",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000055323_20260520090458.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-acetylcystein-acc-long-600.pdf",
+  "product": "ACC HOT 600 mg por belsőleges oldathoz",
+  "substance": "acetilcisztein",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000055347_20260520090713.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "ACC Long Instant 600 mg powder no longer authorised in HU (ACC Instant revoked); ACC Hot 600 mg powder for oral solution is the nearest ACC powder"
+ },
+ {
+  "item": "pil-aciklovir-herpesin-krem.pdf",
+  "product": "TELVIRAN 50 mg/g krém",
+  "substance": "aciklovir",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000013606_20230324130010.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Herpesin cream not authorised in HU; local aciclovir 50 mg/g cream"
+ },
+ {
+  "item": "pil-aciklovir-zovirax-krem.pdf",
+  "product": "ZOVIRAX ajakherpesz krém",
+  "substance": "aciklovir",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000018800_20250704102949.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "sold in HU as \"Zovirax ajakherpesz krém\" (cold-sore cream, 50 mg/g)"
+ },
+ {
+  "item": "pil-ambroxol-ambrobene-30-tbl.pdf",
+  "product": "TEVA-AMBROBENE 30 mg tabletta",
+  "substance": "ambroxol-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017266_20210208161526.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "sold in HU as Teva-Ambrobene 30 mg"
+ },
+ {
+  "item": "pil-ambroxol-mucosolvan-junior-sirup.pdf",
+  "product": "TEVA-AMBROBENE 15 mg/5 ml szirup",
+  "substance": "ambroxol-hidroklorid",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017265_20241011114351.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Mucosolvan not authorised in HU; ambroxol syrup 15 mg/5 ml"
+ },
+ {
+  "item": "pil-antacidum-gaviscon-duo-efekt.pdf",
+  "product": "GAVISCON FORTE borsmenta ízű belsőleges szuszpenzió",
+  "substance": "nátrium-alginát / nátrium-hidrogén-karbonát / kalcium-karbonát",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000226967_20250218094722.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "same formula as Gaviscon Duo Efekt (500/213/325 mg per 10 ml), sold in HU as Gaviscon Forte"
+ },
+ {
+  "item": "pil-antacidum-maalox-tbl.pdf",
+  "product": "GASTRACID narancsos ízű rágótabletta",
+  "substance": "víztartalmú alumínium-oxid / magnézium-hidroxid",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000022311_20140107143902.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Maalox (Acido-Git Maalox) authorisation revoked in HU; local Al/Mg hydroxide chewable tablet, 400/400 mg"
+ },
+ {
+  "item": "pil-antacidum-rennie.pdf",
+  "product": "RENNIE NARANCS rágótabletta",
+  "substance": "kalcium-karbonát / magnézium-karbonát",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000134449_20211126150319.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-benzydamin-cetylpyridinium-septolete-extra-sprej.pdf",
+  "product": "SEPTOLETE EXTRA 1,5 mg/ml + 5 mg/ml szájnyálkahártyán alkalmazott oldatos spray",
+  "substance": "benzidamin-hidroklorid / cetilpiridinium-klorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000106871_20201204134546.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-pastilky.pdf",
+  "product": "TANTUM VERDE MENTA 3 mg szopogató tabletta",
+  "substance": "benzidamin-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011025_20260325151311.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-roztok.pdf",
+  "product": "TANTUM VERDE 1,5 mg/ml szájnyálkahártyán alkalmazott oldat",
+  "substance": "benzidamin-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011024_20260121154202.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-bilastin-omarit-ocne-kvapky.pdf",
+  "missing": "Bilastine eye drops (Omarit) are not authorised in Hungary; no bilastine eye drops on the OGYI register"
+ },
+ {
+  "item": "pil-bilastin-stada-20.pdf",
+  "product": "BILASTINE TEVA 20 mg tabletta",
+  "substance": "bilasztin",
+  "same": false,
+  "otc": false,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000188800_20250417151324.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Bilastine Stada 20 mg is on the HU register without a marketed pack or leaflet; Bilastine Teva 20 mg used. Prescription-only in HU"
+ },
+ {
+  "item": "pil-butamirat-guaifenezin-stoptussin-kvapky.pdf",
+  "missing": "No butamirate + guaifenesin combination is authorised in Hungary"
+ },
+ {
+  "item": "pil-butamirat-sinecod-sirup.pdf",
+  "product": "SINECOD szirup",
+  "substance": "butamirát-citrát",
+  "same": true,
+  "otc": false,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017311_20250331134003.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "prescription-only in HU"
+ },
+ {
+  "item": "pil-cetirizin-zyrtec-10.pdf",
+  "product": "ZYRTEC 10 mg filmtabletta",
+  "substance": "cetirizin-dihidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017348_20231211123148.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-desloratadin-dasseltino-5.pdf",
+  "product": "DASSERGO 5 mg filmtabletta",
+  "substance": "dezloratadin",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000050364_20220722144201.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Dasseltino not sold in HU; Krka desloratadine 5 mg sold in HU as Dassergo"
+ },
+ {
+  "item": "pil-dexpantenol-panthenol-spray.pdf",
+  "product": "PANTHENOL külsőleges spray",
+  "substance": "dexpantenol",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000013522_20230925140717.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-krem.pdf",
+  "product": "RECREOL 50 mg/g krém",
+  "substance": "dexpantenol",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000176349_20220114101515.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-antitussicum.pdf",
+  "product": "ROBITUSSIN ANTITUSSICUM szirup",
+  "substance": "dextrometorfán-hidrobromid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017294_20260313132643.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-junior.pdf",
+  "product": "ROBITUSSIN JUNIOR szirup",
+  "substance": "dextrometorfán-hidrobromid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017295_20260313132700.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-diklofenak-voltaren-emulgel.pdf",
+  "product": "VOLTAREN EMULGEL 1% gél",
+  "substance": "diklofenák-dietilamin",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000015754_20261016105214.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-dimetinden-fenistil-gel.pdf",
+  "product": "FENISTIL 1 mg/g gél",
+  "substance": "dimetindén-maleát",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000013551_20250606133929.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-diosmektit-smecta.pdf",
+  "product": "SMECTA 3 g por szuszpenzióhoz",
+  "substance": "dioszmektit",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011382_20260223121452.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-guaifenezin-robitussin-expectorans.pdf",
+  "product": "ROBITUSSIN EXPECTORANS szirup",
+  "substance": "guaifenezin",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017191_20250716152844.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-hydrokortizon-hydrocortison-leciva-mast.pdf",
+  "product": "HYDROCORTISON-WAGNER 10 mg/g kenőcs",
+  "substance": "hidrokortizon-acetát",
+  "same": false,
+  "otc": false,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000122063_20200818122205.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Hydrocortison Léčiva not sold in HU; local hydrocortisone acetate 10 mg/g ointment, prescription-only in HU"
+ },
+ {
+  "item": "pil-hylak-forte-kvapky.pdf",
+  "missing": "Hylak forte is not authorised in Hungary and there is no medicine with the same composition"
+ },
+ {
+  "item": "pil-ibuprofen-dolgit-gel.pdf",
+  "product": "DOLGIT gél",
+  "substance": "ibuprofén",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000015745_20241202112337.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-ibuprofen-ibalgin-400-tbl.pdf",
+  "product": "ALGOFLEX FORTE DOLO 400 mg filmtabletta",
+  "substance": "ibuprofén",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000015603_20261103130435.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Ibalgin not sold in HU; ibuprofen 400 mg film-coated tablet from the same company (Opella)"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-2-sus.pdf",
+  "product": "NUROFEN eperízű 20 mg/ml belsőleges szuszpenzió gyermekeknek",
+  "substance": "ibuprofén",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000023787_20241202135259.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-4-sus.pdf",
+  "product": "NUROFEN eperízű 40 mg/ml belsőleges szuszpenzió gyermekeknek",
+  "substance": "ibuprofén",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000032837_20250611203741.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-60-capiky.pdf",
+  "product": "NUROFEN 60 mg végbélkúp gyermekeknek",
+  "substance": "ibuprofén",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000024082_20241202141744.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-ketotifen-zaditen-ocne-kvapky.pdf",
+  "missing": "Ketotifen eye drops are no longer authorised in Hungary (Zaditen and the only generic are revoked)"
+ },
+ {
+  "item": "pil-klotrimazol-canesten-krem.pdf",
+  "product": "CANESTEN 10 mg/g krém",
+  "substance": "klotrimazol",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000019231_20211202150959.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-kyselina-acetylsalicylova-aspirin-500.pdf",
+  "product": "ASPIRIN 500 mg tabletta",
+  "substance": "acetilszalicilsav",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000019700_20240508162245.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-laktuloza-lactecon.pdf",
+  "product": "LAEVOLAC szirup",
+  "substance": "laktulóz",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011353_20220527152052.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Lactecon not sold in HU; local lactulose syrup (oral solution)"
+ },
+ {
+  "item": "pil-loperamid-imodium-2.pdf",
+  "product": "IMODIUM 2 mg kemény kapszula",
+  "substance": "loperamid-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011391_20260720070435.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-loratadin-claritine-10.txt",
+  "product": "CLARITINE 10 mg tabletta",
+  "substance": "loratadin",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017369_20211220092518.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-magnezium-magne-b6-tbl.pdf",
+  "product": "MAGNE B6 bevont tabletta",
+  "substance": "magnézium-laktát-dihidrát / piridoxin-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011815_20261022114018.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-magnezium-magnerot-500.pdf",
+  "product": "MAGNEROT tabletta",
+  "substance": "magnézium-orotát-dihidrát",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011812_20261119132157.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-melatonin-vitabalans-3.pdf",
+  "product": "MELATONIN VITABALANS 3 mg tabletta",
+  "substance": "melatonin",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000210962_20250408112736.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "leaflet covers 3 mg and 5 mg"
+ },
+ {
+  "item": "pil-moxastin-kinedryl.pdf",
+  "missing": "Moxastine/caffeine (Kinedryl) is not authorised in Hungary; local travel-sickness medicines contain other substances (e.g. dimenhydrinate)"
+ },
+ {
+  "item": "pil-oxymetazolin-afrin-005.txt",
+  "product": "AFRIN 0,5 mg/ml oldatos orrspray",
+  "substance": "oximetazolin-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000016889_20211202155639.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-001-dojcata.pdf",
+  "product": "NASIVIN BABY 0,1 mg/ml tartósítószermentes oldatos orrcsepp",
+  "substance": "oximetazolin-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000018985_20260609163422.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "sold in HU as Nasivin Baby (preservative-free drops); shared leaflet with Nasivin Kids spray"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-0025-deti.pdf",
+  "product": "NASIVIN KIDS 0,25 mg/ml tartósítószermentes oldatos orrspray",
+  "substance": "oximetazolin-hidroklorid",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000018986_20260609163052.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "sold in HU as Nasivin Kids (preservative-free spray); shared leaflet with Nasivin Baby drops"
+ },
+ {
+  "item": "pil-paracetamol-kofein-panadol-extra.pdf",
+  "product": "PANADOL RAPID EXTRA 500 mg/65 mg filmtabletta",
+  "substance": "paracetamol / koffein",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000016214_20260129170439.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "sold in HU as Panadol Rapid Extra 500 mg/65 mg"
+ },
+ {
+  "item": "pil-paracetamol-panadol-baby-125-capiky.pdf",
+  "product": "MEXALEN 125 mg végbélkúp csecsemőknek",
+  "substance": "paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000016181_20250324112022.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Panadol Baby suppositories not sold in HU; local paracetamol 125 mg suppository for infants"
+ },
+ {
+  "item": "pil-paracetamol-panadol-sus-deti.pdf",
+  "product": "PANADOL BABY 24 mg/ml belsőleges szuszpenzió",
+  "substance": "paracetamol",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000016186_20250422111907.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "sold in HU as Panadol Baby 24 mg/ml suspension"
+ },
+ {
+  "item": "pil-paracetamol-paralen-100-capiky.pdf",
+  "product": "MEXALEN 125 mg végbélkúp csecsemőknek",
+  "substance": "paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000016181_20250324112022.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "no 100 mg paracetamol suppository in HU; nearest is 125 mg for infants"
+ },
+ {
+  "item": "pil-paracetamol-paralen-125-tbl-deti.pdf",
+  "product": "PARAMAX JUNIOR 250 mg tabletta",
+  "substance": "paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000029794_20250304144144.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "no 125 mg paracetamol tablet in HU; nearest children's tablet is 250 mg (leaflet also covers 500 mg and 1 g)"
+ },
+ {
+  "item": "pil-paracetamol-paralen-500-tbl.pdf",
+  "product": "RUBOPHEN 500 mg tabletta",
+  "substance": "paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000016179_20250602112630.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Paralen not sold in HU; paracetamol 500 mg tablet from the same company (Zentiva)"
+ },
+ {
+  "item": "pil-paracetamol-paralen-sus-deti.pdf",
+  "product": "MEXALEN BABY 24 mg/ml belsőleges oldat",
+  "substance": "paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000034870_20250227103244.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Paralen Sus not sold in HU; local paracetamol 24 mg/ml for children, oral solution instead of suspension"
+ },
+ {
+  "item": "pil-saccharomyces-enterol-250.pdf",
+  "product": "ENTEROL 250 mg kemény kapszula",
+  "substance": "liofilizált Saccharomyces boulardii CNCM I-745",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000021240_20260408145434.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-septofort-2-pastilky.pdf",
+  "product": "SEPTOFORT tabletta",
+  "substance": "klórhexidin-diglükonát",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000011009_20250321141215.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-simetikon-espumisan-40.pdf",
+  "product": "ESPUMISAN GYÖNGY 40 mg lágy kapszula",
+  "substance": "szimetikon",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000021434_20230503105254.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "sold in HU as Espumisan Gyöngy 40 mg soft capsule"
+ },
+ {
+  "item": "pil-simetikon-sab-simplex-deti.pdf",
+  "product": "INFACOL belsőleges szuszpenzió",
+  "substance": "szimetikon",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000019686_20250811143551.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "SAB Simplex authorisation revoked in HU; local simeticone suspension for infants"
+ },
+ {
+  "item": "pil-sulfadiazin-strieborny-dermazin.pdf",
+  "product": "DERMAZIN 10 mg/g krém",
+  "substance": "ezüst-szulfadiazin",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000013594_20221004163057.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-umele-slzy-vidisic-gel.txt",
+  "product": "VIDISIC szemgél",
+  "substance": "karbomer",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000017606_20170718100232.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-005-deti.pdf",
+  "product": "XILOMARE KID 0,5 mg/ml oldatos orrspray",
+  "substance": "xilometazolin-hidroklorid",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000116192_20200804083035.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Olynth not sold in HU; local xylometazoline 0.5 mg/ml spray for children"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-01.pdf",
+  "product": "XILOMARE 1 mg/ml oldatos orrspray",
+  "substance": "xilometazolin-hidroklorid",
+  "same": false,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000116193_20200804082838.doc",
+  "format": "doc",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)",
+  "note": "Olynth not sold in HU; local xylometazoline 1 mg/ml spray"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-mast.pdf",
+  "product": "RECREOL 50 mg/g kenőcs",
+  "substance": "dexpantenol",
+  "same": true,
+  "otc": true,
+  "url": "https://ogyi.gov.hu/kiseroirat/bh/bh_0000176346_20220114101526.doc",
+  "format": "docx",
+  "publisher": "OGYI – Országos Gyógyszerészeti Intézet (OGYÉI gyógyszer-adatbázis)"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-express.pdf",
+  "missing": "NYDA is not marketed in Hungary (no Hungarian instructions from the manufacturer); no other dimeticone lice product with official Hungarian instructions found"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-plus.pdf",
+  "missing": "NYDA is not marketed in Hungary (no Hungarian instructions from the manufacturer); no other dimeticone lice product with official Hungarian instructions found"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sprej.html",
+  "product": "Paranit Express Spray fejtetű elleni spray",
+  "substance": "izopropil-mirisztát, propilénglikol-monolaurát, paraffinum liquidum (orvostechnikai eszköz)",
+  "same": false,
+  "otc": true,
+  "url": "https://s3.eu-west-3.amazonaws.com/perrigo.com/paranix-hu-assets/documents/inline-documents/Artwork_LF33680A_Paranit_Express%20Spray%202min_Leaflet_95ml_HU_edit%20(1).pdf",
+  "format": "pdf",
+  "publisher": "Perrigo / Omega Pharma (official Paranit site paranit.hu)",
+  "note": "Paranit Radikal spray not sold in HU; Paranit Express Spray (2-minute treatment) is the Paranit lice spray in HU; instructions PDF linked from paranit.hu"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sampon.html",
+  "product": "Paranit fejtetű és serke elleni kezelő sampon",
+  "substance": "rovarirtószer-mentes fizikai hatású kezelő sampon (orvostechnikai eszköz)",
+  "same": false,
+  "otc": true,
+  "url": "https://s3.eu-west-3.amazonaws.com/perrigo.com/paranix-hu-assets/documents/inline-documents/Artwork_LF30031A_Paranit_Treatment%20Shampoo%202.0%20with%20comb%2015MIN_Leaflet_200ml_HU_edit%20(1).pdf",
+  "format": "pdf",
+  "publisher": "Perrigo / Omega Pharma (official Paranit site paranit.hu)",
+  "note": "Paranit Radikal shampoo not sold in HU; Paranit treatment shampoo (15-minute treatment); instructions PDF linked from paranit.hu"
+ },
+ {
+  "item": "ifu-ors-hipp-ors-200-jablko.pdf",
+  "missing": "HiPP ORS 200 is not sold in Hungary (not on hipp.hu) and no oral rehydration solution is on the OGYI medicines register; no local ORS with official online instructions found"
+ }
+]

@@ -1,0 +1,681 @@
+[
+ {
+  "item": "epar-esomeprazol-nexium-control-20.pdf",
+  "product": "Nexium Control 20 mg magensaftresistente Tabletten",
+  "substance": "Esomeprazol",
+  "same": true,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/de/documents/product-information/nexium-control-epar-product-information_de.pdf",
+  "format": "pdf",
+  "publisher": "Europäische Arzneimittel-Agentur (EMA)"
+ },
+ {
+  "item": "epar-pantoprazol-controloc-control-20.pdf",
+  "product": "CONTROLOC Control 20 mg magensaftresistente Tabletten",
+  "substance": "Pantoprazol",
+  "same": true,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/de/documents/product-information/controloc-control-epar-product-information_de.pdf",
+  "format": "pdf",
+  "publisher": "Europäische Arzneimittel-Agentur (EMA)"
+ },
+ {
+  "item": "pil-acetylcystein-acc-20-roztok-deti.pdf",
+  "product": "Husten ACC 20 mg/ml - Lösung zum Einnehmen",
+  "substance": "Acetylcystein",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/143681__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Sandoz ACC, sold in Austria as \"Husten ACC\"; children from 2 years"
+ },
+ {
+  "item": "pil-acetylcystein-acc-long-600.pdf",
+  "product": "Husten ACC direkt 600 mg - Pulver zum Einnehmen im Beutel",
+  "substance": "Acetylcystein",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/137740__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Sandoz ACC 600 mg direct powder, sold in Austria as \"Husten ACC direkt\""
+ },
+ {
+  "item": "pil-aciklovir-herpesin-krem.pdf",
+  "product": "Activir - Fieberblasencreme",
+  "substance": "Aciclovir",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-23279__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Herpesin not sold in Austria; aciclovir 5 % cream without prescription"
+ },
+ {
+  "item": "pil-aciklovir-zovirax-krem.pdf",
+  "product": "Zovirax 5 % - Creme",
+  "substance": "Aciclovir",
+  "same": true,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-18064__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "prescription-only in Austria; Activir Fieberblasencreme is the OTC aciclovir cream"
+ },
+ {
+  "item": "pil-ambroxol-ambrobene-30-tbl.pdf",
+  "product": "Ambrobene 30 mg - Tabletten",
+  "substance": "Ambroxol",
+  "same": true,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-19115__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "prescription-only in Austria per register; Ambrolan 30 mg tablets are OTC"
+ },
+ {
+  "item": "pil-ambroxol-mucosolvan-junior-sirup.pdf",
+  "product": "Mucosolvan Kinder 15 mg / 5 ml Saft",
+  "substance": "Ambroxol",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-17347__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Austrian name \"Mucosolvan Kinder\", 15 mg/5 ml syrup"
+ },
+ {
+  "item": "pil-antacidum-gaviscon-duo-efekt.pdf",
+  "product": "Gaviscon Dual Mintgeschmack 500 mg/213 mg/325 mg Suspension zum Einnehmen",
+  "substance": "Natriumalginat, Natriumhydrogencarbonat, Calciumcarbonat",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/143115__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Gaviscon Duo Efekt is sold in Austria as Gaviscon Dual"
+ },
+ {
+  "item": "pil-antacidum-maalox-tbl.pdf",
+  "missing": "no aluminium hydroxide + magnesium hydroxide chewable tablet authorised in Austria (Maalox not registered); nearest antacids: Rennie, Talcid (hydrotalcite)"
+ },
+ {
+  "item": "pil-antacidum-rennie.pdf",
+  "product": "Rennie Orange 680 mg/80 mg Kautabletten",
+  "substance": "Calciumcarbonat, schweres basisches Magnesiumcarbonat",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/141294__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "pil-benzydamin-cetylpyridinium-septolete-extra-sprej.pdf",
+  "product": "Tantum Verde Protect 1,5 mg/ml + 5 mg/ml Spray zur Anwendung in der Mundhöhle, Lösung",
+  "substance": "Benzydaminhydrochlorid, Cetylpyridiniumchlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/142206__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Septolete not sold in Austria; same substances and strengths"
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-pastilky.pdf",
+  "product": "Tantum Verde 3 mg - Pastillen mit Minzgeschmack",
+  "substance": "Benzydaminhydrochlorid",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-18192__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-roztok.pdf",
+  "product": "Tantum Verde - Lösung zum Gurgeln",
+  "substance": "Benzydaminhydrochlorid",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/14505__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "1.5 mg/ml = 0.15 %"
+ },
+ {
+  "item": "pil-bilastin-omarit-ocne-kvapky.pdf",
+  "product": "Olisir 6 mg/ml Augentropfen, Lösung",
+  "substance": "Bilastin",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/141629__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "same Menarini bilastine 6 mg/ml eye drops under the Olisir name"
+ },
+ {
+  "item": "pil-bilastin-stada-20.pdf",
+  "product": "Olisir 20 mg Tabletten",
+  "substance": "Bilastin",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-30199__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Bilastin STADA not in Austria; Olisir is the OTC bilastine 20 mg tablet"
+ },
+ {
+  "item": "pil-butamirat-guaifenezin-stoptussin-kvapky.pdf",
+  "missing": "butamirate (alone or with guaifenesin) is not authorised in Austria"
+ },
+ {
+  "item": "pil-butamirat-sinecod-sirup.pdf",
+  "missing": "butamirate is not authorised in Austria; other dry-cough syrups use dextromethorphan or pentoxyverine"
+ },
+ {
+  "item": "pil-cetirizin-zyrtec-10.pdf",
+  "product": "Zyrtec 10 mg - Filmtabletten",
+  "substance": "Cetirizindihydrochlorid",
+  "same": true,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-19030__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "prescription-only in Austria per register; generic cetirizine 10 mg (e.g. Cetirizin Genericon) is OTC"
+ },
+ {
+  "item": "pil-desloratadin-dasseltino-5.pdf",
+  "product": "Desloratadin Genericon 5 mg Filmtabletten",
+  "substance": "Desloratadin",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-31147__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Dasseltino not in Austria; OTC desloratadine 5 mg film-coated tablet"
+ },
+ {
+  "item": "pil-dexpantenol-panthenol-spray.pdf",
+  "missing": "no dexpanthenol-only skin spray is authorised as a medicine in Austria (panthenol foams are sold as cosmetics); Bepanthen cream/ointment are the registered alternatives"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-krem.pdf",
+  "product": "Recreol 50 mg/g Creme",
+  "substance": "Dexpanthenol",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/140430__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-antitussicum.pdf",
+  "product": "Wick Formel 44 Hustenstiller - Sirup 20 mg / 15 ml",
+  "substance": "Dextromethorphanhydrobromid",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-20403__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "strength differs: 20 mg/15 ml (1.33 mg/ml) instead of 7.5 mg/5 ml (1.5 mg/ml)"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-junior.pdf",
+  "product": "easybronchial STOP JUNIOR 1,5 mg/ml Sirup",
+  "substance": "Dextromethorphanhydrobromid",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/136709__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "strength differs: 1.5 mg/ml instead of 3.75 mg/5 ml (0.75 mg/ml); children's syrup, follow its own dosing"
+ },
+ {
+  "item": "pil-diklofenak-voltaren-emulgel.pdf",
+  "product": "Voltadol Schmerzgel",
+  "substance": "Diclofenac-Diethylamin",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-23820__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Austrian name of Voltaren Emulgel (Haleon), 11.6 mg/g gel"
+ },
+ {
+  "item": "pil-dimetinden-fenistil-gel.pdf",
+  "product": "Fenistil - Gel",
+  "substance": "Dimetindenmaleat",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/16084__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "pil-diosmektit-smecta.pdf",
+  "missing": "diosmectite (Smecta) is not authorised in Austria"
+ },
+ {
+  "item": "pil-guaifenezin-robitussin-expectorans.pdf",
+  "product": "WICK 200 mg/15 ml Hustenlöser-Sirup",
+  "substance": "Guaifenesin",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-31757__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "strength differs: 200 mg/15 ml (13.3 mg/ml) instead of 100 mg/5 ml (20 mg/ml)"
+ },
+ {
+  "item": "pil-hydrokortizon-hydrocortison-leciva-mast.pdf",
+  "product": "Ekzemsalbe \"F\" - Agepha",
+  "substance": "Hydrocortisonacetat",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/11119__DOTC_GEBR_INFO.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "1 % hydrocortisone acetate ointment; prescription-only in Austria (0.5 % creams are OTC)"
+ },
+ {
+  "item": "pil-hylak-forte-kvapky.pdf",
+  "product": "Hylak forte - Tropfen",
+  "substance": "Stoffwechselprodukte von Darmbakterien (E. coli, L. acidophilus, L. helveticus, E. faecalis)",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/10835__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "pil-ibuprofen-dolgit-gel.pdf",
+  "product": "Dolgit akut Schmerzgel, 50 mg / g Gel",
+  "substance": "Ibuprofen",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-21736__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Austrian name \"Dolgit akut Schmerzgel\", 50 mg/g"
+ },
+ {
+  "item": "pil-ibuprofen-ibalgin-400-tbl.pdf",
+  "product": "Ibuprofen Zentiva 400 mg Filmtabletten",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/140762__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Ibalgin not in Austria; Zentiva's ibuprofen 400 mg film-coated tablet"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-2-sus.pdf",
+  "product": "Nureflex 20 mg/ml orale Suspension für Kinder",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-23256__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "same Reckitt product, sold in Austria as Nureflex; prescription-only per register"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-4-sus.pdf",
+  "product": "Nureflex Junior Erdbeer 40 mg/ml Suspension zum Einnehmen",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-30062__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "same Reckitt product, sold in Austria as Nureflex Junior; prescription-only per register"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-60-capiky.pdf",
+  "product": "Nureflex 60 mg Zäpfchen für Kinder",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-26592__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "same Reckitt product, sold in Austria as Nureflex; prescription-only per register"
+ },
+ {
+  "item": "pil-ketotifen-zaditen-ocne-kvapky.pdf",
+  "product": "Zaditen 0,025% - Augentropfen",
+  "substance": "Ketotifen",
+  "same": true,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-23998__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "prescription-only in Austria"
+ },
+ {
+  "item": "pil-klotrimazol-canesten-krem.pdf",
+  "product": "Canesten Clotrimazol - Creme",
+  "substance": "Clotrimazol",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/15397__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "pil-kyselina-acetylsalicylova-aspirin-500.pdf",
+  "product": "Aspirin Express 500 mg überzogene Tabletten",
+  "substance": "Acetylsalicylsäure",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/135296__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Bayer Aspirin; plain 500 mg tablet not sold in Austria, coated tablet instead"
+ },
+ {
+  "item": "pil-laktuloza-lactecon.pdf",
+  "product": "Laevolac 10 g/15 ml Lösung zum Einnehmen",
+  "substance": "Lactulose",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-29353__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Lactecon not in Austria; lactulose 667 mg/ml oral solution"
+ },
+ {
+  "item": "pil-loperamid-imodium-2.pdf",
+  "product": "Imodium 2 mg Kapseln",
+  "substance": "Loperamidhydrochlorid",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/16789__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "pil-loratadin-claritine-10.txt",
+  "product": "Clarityn 10 mg - Tabletten",
+  "substance": "Loratadin",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-19490__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Claritine is called Clarityn in Austria (Bayer)"
+ },
+ {
+  "item": "pil-magnezium-magne-b6-tbl.pdf",
+  "missing": "no magnesium + vitamin B6 combination is authorised as a medicine in Austria (Magne B6 not registered)"
+ },
+ {
+  "item": "pil-magnezium-magnerot-500.pdf",
+  "product": "Magnerot 32,8 mg Tabletten",
+  "substance": "Magnesiumorotat-Dihydrat",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/142791__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "500 mg magnesium orotate = 32.8 mg magnesium; Austrian name states the magnesium content"
+ },
+ {
+  "item": "pil-melatonin-vitabalans-3.pdf",
+  "product": "Mellozzan 3 mg Tabletten",
+  "substance": "Melatonin",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/141861__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "prescription-only in Austria; melatonin over the counter is only sold as food supplements; leaflet covers 0.5–5 mg"
+ },
+ {
+  "item": "pil-moxastin-kinedryl.pdf",
+  "missing": "moxastine is not authorised in Austria; nearest travel-sickness medicine: Neo-Emedyl (dimenhydrinate + caffeine)"
+ },
+ {
+  "item": "pil-oxymetazolin-afrin-005.txt",
+  "product": "WICK Nasivin Classic 0,05 % - Spray",
+  "substance": "Oxymetazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/12194__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Afrin not in Austria; oxymetazoline 0.05 % nasal spray"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-001-dojcata.pdf",
+  "product": "WICK Nasiben Baby sanft 0,01 % - Dosiertropfer",
+  "substance": "Oxymetazolinhydrochlorid",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-27063__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Austrian 0.01 % infant drops are called Nasiben Baby; prescription-only per register"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-0025-deti.pdf",
+  "product": "WICK Nasivin Kinder sanft 0,025 % - Spray",
+  "substance": "Oxymetazolinhydrochlorid",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-22717__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Nasivin Soft is called \"Nasivin Kinder sanft\" in Austria"
+ },
+ {
+  "item": "pil-paracetamol-kofein-panadol-extra.pdf",
+  "product": "Vivimed 333mg/50mg - Tabletten",
+  "substance": "Paracetamol, Coffein",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-30548__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Panadol not in Austria; strength differs: 333 mg/50 mg instead of 500 mg/65 mg"
+ },
+ {
+  "item": "pil-paracetamol-panadol-baby-125-capiky.pdf",
+  "product": "ben-u-ron 125 mg Zäpfchen",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-21876__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Panadol not in Austria; prescription-only per register"
+ },
+ {
+  "item": "pil-paracetamol-panadol-sus-deti.pdf",
+  "product": "Ben-u-ron Saft",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-21875__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "strength differs: 200 mg/5 ml (40 mg/ml) instead of 24 mg/ml – doses in ml are not interchangeable"
+ },
+ {
+  "item": "pil-paracetamol-paralen-100-capiky.pdf",
+  "product": "Mexaratio 125 mg - Zäpfchen",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/1-18097__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "strength differs: 125 mg instead of 100 mg (ben-u-ron 75 mg suppositories also exist); prescription-only per register"
+ },
+ {
+  "item": "pil-paracetamol-paralen-125-tbl-deti.pdf",
+  "missing": "no paracetamol 125 mg (or other children's) tablet authorised in Austria; children's alternatives are syrup, suppositories or Paradolor 250 mg granules"
+ },
+ {
+  "item": "pil-paracetamol-paralen-500-tbl.pdf",
+  "product": "Mexalen 500 mg - Tabletten",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-18099__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Paralen not in Austria; paracetamol 500 mg tablets"
+ },
+ {
+  "item": "pil-paracetamol-paralen-sus-deti.pdf",
+  "product": "Mexaratio 200 mg/5 ml - Sirup",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-18100__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "strength differs: 200 mg/5 ml (40 mg/ml) instead of 24 mg/ml – doses in ml are not interchangeable"
+ },
+ {
+  "item": "pil-saccharomyces-enterol-250.pdf",
+  "product": "Yomogi - Kapseln",
+  "substance": "Saccharomyces boulardii (Trockenhefe)",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-23695__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Enterol not in Austria; S. boulardii 250 mg capsules"
+ },
+ {
+  "item": "pil-septofort-2-pastilky.pdf",
+  "missing": "ambazone (Septofort) is not authorised in Austria"
+ },
+ {
+  "item": "pil-simetikon-espumisan-40.pdf",
+  "product": "Lefax 42 mg Kautabletten",
+  "substance": "Simeticon",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-25444__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "no simeticone capsules in Austria; form differs: 42 mg chewable tablets"
+ },
+ {
+  "item": "pil-simetikon-sab-simplex-deti.pdf",
+  "product": "Sab Simplex - Tropfen",
+  "substance": "Simeticon",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/13455__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "69.19 mg/ml drops"
+ },
+ {
+  "item": "pil-sulfadiazin-strieborny-dermazin.pdf",
+  "product": "Flammazine - Creme",
+  "substance": "Sulfadiazin-Silber",
+  "same": false,
+  "otc": false,
+  "url": "https://medikamente.basg.gv.at/documents/17189__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Dermazin not in Austria; silver sulfadiazine 1 % cream, prescription-only"
+ },
+ {
+  "item": "pil-umele-slzy-vidisic-gel.txt",
+  "product": "Carbomer AGEPHA 0,2% Augengel",
+  "substance": "Carbomer",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/138214__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Vidisic not in Austria; carbomer 2 mg/g (0.2 %) eye gel"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-005-deti.pdf",
+  "product": "Otrivin 0,05 % - Nasenspray ohne Konservierungsmittel",
+  "substance": "Xylometazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-23655__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Olynth not in Austria; xylometazoline 0.05 % spray for children, preservative-free"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-01.pdf",
+  "product": "Otrivin 0,1 % - Nasenspray ohne Konservierungsmittel",
+  "substance": "Xylometazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-23656__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "Olynth not in Austria; xylometazoline 0.1 % spray, preservative-free"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-mast.pdf",
+  "product": "Recreol 50 mg/g Salbe",
+  "substance": "Dexpanthenol",
+  "same": true,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/140431__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-express.pdf",
+  "product": "NYDA express Pumpspray (Medizinprodukt gegen Läuse und Nissen)",
+  "substance": "Dimeticon",
+  "same": true,
+  "otc": true,
+  "url": "https://www.nyda.at/nyda/nyda-express/",
+  "format": "html",
+  "publisher": "G. Pohl-Boskamp GmbH & Co. KG / Gebro Pharma GmbH (official site nyda.at)",
+  "note": "instructions are on the official Austrian product page (no PDF offered)"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-plus.pdf",
+  "product": "NYDA express Fluid (Medizinprodukt gegen Läuse und Nissen)",
+  "substance": "Dimeticon",
+  "same": false,
+  "otc": true,
+  "url": "https://www.nyda.at/nyda/nyda-express/",
+  "format": "html",
+  "publisher": "G. Pohl-Boskamp GmbH & Co. KG / Gebro Pharma GmbH (official site nyda.at)",
+  "note": "NYDA plus not sold in Austria; NYDA express fluid (for long hair) is; instructions on the official product page"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sprej.html",
+  "product": "NYDA express Pumpspray (Medizinprodukt gegen Läuse und Nissen)",
+  "substance": "Dimeticon",
+  "same": false,
+  "otc": true,
+  "url": "https://www.nyda.at/nyda/nyda-express/",
+  "format": "html",
+  "publisher": "G. Pohl-Boskamp GmbH & Co. KG / Gebro Pharma GmbH (official site nyda.at)",
+  "note": "Paranit not sold in Austria; dimeticone lice spray as local equivalent"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sampon.html",
+  "missing": "Paranit is not sold in Austria and no dimeticone lice shampoo with official Austrian instructions was found; NYDA express (spray/fluid) is the local dimeticone product"
+ },
+ {
+  "item": "ifu-ors-hipp-ors-200-jablko.pdf",
+  "product": "Normhydral - lösliches Pulver",
+  "substance": "Glucose, Natriumchlorid, Natriumcitrat, Kaliumchlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://medikamente.basg.gv.at/documents/1-21601__DMTC_GEBR_INFO_BF.pdf",
+  "format": "pdf",
+  "publisher": "BASG – Medikamente Info Austria (Arzneispezialitätenregister)",
+  "note": "oral rehydration powder to dissolve (registered medicine) instead of ready-to-drink HiPP ORS 200; Normolyt für Kinder is the Rx paediatric variant"
+ }
+]

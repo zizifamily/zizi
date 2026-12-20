@@ -1,57 +1,30 @@
 # Povinnosti občanů v krizi a ve válce
 
-Tady je stručně, co může slovenský stát žádat od lidí na Slovensku. Vše v této kapitole vychází ze slovenských zákonů uvedených na konci a platí na Slovensku. V konkrétní situaci platí to, co oznámí úřady.
+V krizi i ve válce má stát právo žádat od lidí víc než v běžném životě. Co přesně smí požadovat, určují zákony vaší země; tady je jen obecný přehled. V konkrétní situaci vždy platí to, co oznámí úřady. Zizi vám ráda řekne víc o pravidlech vaší země.
 
 ## Při mimořádné události (povodeň, havárie, požár)
 
-Podle slovenského zákona o civilní ochraně máte právo na včasné varování, evakuaci, ukrytí, informace a na okamžitou pomoc. Zároveň musíte:
-- dodržovat pokyny okresního úřadu, obce a záchranářů,
-- řídit se pokyny k ukrytí a evakuaci,
-- chránit potraviny, vodu, zvířata a krmivo, které máte,
-- vykonat krátkodobé práce na ochranu života, zdraví a majetku, pokud vás o to požádají,
-- půjčit věci, které vlastníte (například nářadí nebo auto),
-- poskytnout prostory pro nouzové ubytování postiženým lidem a záchranářům.
+Máte právo na včasné varování, informace, ukrytí, evakuaci a okamžitou pomoc. Zároveň se od vás čeká, že budete dodržovat pokyny úřadů, obce a záchranářů, hlavně k ukrytí a evakuaci. Úřady vás mohou požádat o krátkodobou pomoc, o zapůjčení věcí (například nářadí nebo auta) nebo o ubytování postižených lidí.
 
 ## V krizové situaci (i v nouzovém stavu)
 
-Podle slovenského zákona o hospodářské mobilizaci vám okresní úřad může uložit:
-- pracovní povinnost: náleží za ni odměna; neukládá se například lidem mladším 18 let a nad důchodovým věkem, těhotným ženám a kojícím matkám,
-- věcné plnění, tedy půjčit věc, například auto, za náhradu ve výši obvyklého nájemného.
-
-Dále:
-- Stát může regulovat spotřebu, například přídělovým systémem.
-- Máte právo na dodávku životně důležitého zboží přes obec trvalého pobytu.
-- Kdo se nepodřídí pracovní povinnosti nebo věcnému plnění, může dostat pokutu až 330 eur. Za porušení omezení spotřeby elektřiny, plynu, tepla, vody nebo paliv hrozí pokuta až 1 650 eur.
+Podle zákonů vaší země vám úřady mohou uložit pracovní povinnost nebo zapůjčení věcí, obvykle za odměnu nebo náhradu. Stát může také regulovat spotřebu, například přídělovým systémem nebo omezením dodávek elektřiny, plynu či vody. Kdo takové povinnosti nebo omezení nedodrží, může dostat pokutu.
 
 ## Omezení, která se mohou vyhlásit
 
-- Nouzový stav (nejvýše 90 dní): omezení pohybu a pobytu.
-- Výjimečný stav (nejvýše 60 dní, prodloužit se dá o 30): i zákaz vycházení.
-- Válečný stav: například evakuace, odevzdání motorových vozidel, odevzdání zbraní do úschovy, povolení k pobytu mimo obec.
-- Válka: například zákaz vycházení v určenou dobu, zatemňování obydlí, nošení ochranných masek, pobyt v krytech.
+Ve vážné krizi nebo ve válce mohou úřady omezit pohyb a pobyt, vyhlásit zákaz vycházení, nařídit evakuaci, zatemnění nebo pobyt v krytech. Sledujte oficiální hlášení a řiďte se jimi.
 
-## Branná povinnost (jen muži)
+## Branná povinnost
 
-- Týká se mužů, občanů SR s trvalým pobytem na Slovensku. Platí od 1. ledna roku, ve kterém dovrší 19 let, do 31. prosince roku, ve kterém dovrší 55. Ženy ji mohou převzít dobrovolně.
-- Odvod a povolání registrovaných mužů k mimořádné službě se konají jen ve válce nebo ve válečném stavu. V nouzovém a výjimečném stavu se povolávají jen vojáci z povolání a vojáci v záloze.
-- Povolávací rozkaz posílá okresní úřad v sídle kraje do vlastních rukou. Kdo ho nedostane, musí nastoupit podle mobilizačního oznámení nebo výzvy.
-- Odmítnout převzetí rozkazu je totéž jako ho dostat. Odvolat se proti němu nedá. Kdo nenastoupí a neoznámí důvod, může ho předvést policie.
-- Odklad nástupu se dá dostat například kvůli pracovní neschopnosti, když je muž jediným živitelem rodiny nebo když rodinu postihla mimořádná událost.
-- Rozkaz platí jako bezplatná jízdenka ve vlaku, autobusu i v MHD.
-- Odepřít výkon mimořádné služby se dá jen předem, prohlášením podaným do 31. ledna. V krizové situaci už se podat nedá.
+Zda a koho stát může povolat k vojenské službě, kdo může dostat odklad a jak se dá službu odmítnout, určují zákony vaší země. Povolávací rozkaz berte vážně a řiďte se jím; pokud máte otázky, obraťte se na úřad, který ho vydal.
 
 ## Pracovní povinnost, ubytování a věci ve válce
 
-- Pracovní povinnost ukládá okresní úřad rozhodnutím.
-- Nedá se uložit:
-  - lidem mladším 18 nebo starším 65 let,
-  - těhotným ženám,
-  - ženě nebo osamělému muži, kteří se starají o dítě do 15 let,
-  - tomu, kdo se stará o bezmocného člověka nebo o člověka nad 70 let.
-- Může se vyžadovat ubytování v dočasně neobývané budově nebo půjčení věci, například auta. Věc se nevyžádá, pokud by to ohrozilo obživu rodiny, a vrátí se, když pomine důvod.
-- Za všechno náleží peněžní náhrada, splatná do 6 měsíců od uzavření míru.
+Ve válce může stát vyžadovat práci, ubytování nebo zapůjčení věcí, například auta. Výjimky mají obvykle děti, starší lidé, těhotné ženy a ti, kdo se starají o malé děti nebo bezmocné lidi; přesná pravidla a náhrady určuje zákon vaší země. Mějte doklady celé rodiny pohromadě a po ruce.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Slovenský zákon č. 42/1994 Z. z. o civilní ochraně obyvatelstva, § 15; shrnutí: Okresní úřad Košice – okolí, Informace pro veřejnost (2020), minv.sk
 - Slovenský zákon č. 179/2011 Z. z. o hospodářské mobilizaci, § 21, 22, 27, 28, 32, https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2011/179/

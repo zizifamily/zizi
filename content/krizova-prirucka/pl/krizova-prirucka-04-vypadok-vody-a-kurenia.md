@@ -19,7 +19,7 @@
 
 - Spłuczkę da się spuścić raz, potem już się nie napełni.
 - Przy braku wody i prądu korzystaj z toalety tylko wtedy, gdy trzeba.
-- Toaleta awaryjna: worek na śmieci do muszli, do niego papier, gazety albo żwirek dla kota, zawiązać, włożyć do dwóch kolejnych worków i wyrzucić do śmieci.
+- Toaleta awaryjna: do muszli włóż worek na śmieci, wrzuć do niego papier, gazety albo żwirek dla kota, po użyciu zawiąż go, włóż do dwóch kolejnych worków i wyrzuć do śmieci.
 
 ## Gdy nie działa ogrzewanie
 
@@ -27,10 +27,10 @@ Ogrzewanie może przestać działać przez awarię, brak gazu albo prądu.
 
 - Utrzymuj ciepło tylko w jednym pomieszczeniu i tam przebywa oraz śpi cała rodzina.
 - Zamknij drzwi do pozostałych pokoi, uszczelnij szpary, zasłoń okna zasłonami albo kocami, na podłogę połóż dywany.
-- Ubierajcie się na cebulkę: bielizna termiczna, wełna, skarpety, czapka; śpijcie w śpiworach i pod pierzynami.
+- Ubierz się na cebulkę: bielizna termiczna, wełna, skarpety, czapka; śpij w śpiworze albo pod pierzyną.
 - Niemowlęta, małe dzieci, seniorzy i chorzy znoszą zimno najgorzej; sprawdzaj ich częściej.
-- Jedzcie ciepłe posiłki i pijcie ciepłe napoje, nie pijcie alkoholu.
-- Jeśli dom się wychłodzi i nie da się w nim wytrzymać, umówcie się z krewnymi; gmina ma obowiązek zapewnić schronienie ludziom w nagłej potrzebie.
+- Jedz ciepłe posiłki i pij ciepłe napoje, nie pij alkoholu.
+- Jeśli dom się wychłodzi i nie da się w nim wytrzymać, umów się z krewnymi albo zapytaj w gminie, gdzie można się ogrzać i przenocować.
 
 ## Bezpieczne ogrzewanie zastępcze
 
@@ -45,6 +45,8 @@ Ogrzewanie może przestać działać przez awarię, brak gazu albo prądu.
 - Gdy lodówka nie działa, niektóre produkty możesz zimą przechowywać na zewnątrz, zabezpieczone przed zwierzętami, wilgocią i bezpośrednim słońcem.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstwo Spraw Wewnętrznych Czech (Ministerstvo vnitra ČR): 72 hodin – Voda (woda), https://72h.gov.cz/cs/voda

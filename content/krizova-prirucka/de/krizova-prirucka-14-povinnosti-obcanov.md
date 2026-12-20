@@ -1,57 +1,49 @@
 # Pflichten der Bürger in der Krise und im Krieg
 
-Dieses Kapitel gilt in der Slowakei. Hier steht kurz, was der slowakische Staat von den Menschen verlangen kann. Die genauen Bedingungen regeln die am Ende genannten slowakischen Gesetze. In einer konkreten Situation gilt, was die Behörden bekannt geben.
+In einer Krise und im Krieg kann der Staat von den Menschen mehr verlangen als sonst. Welche Pflichten genau gelten, regeln die Gesetze Ihres Landes. In einer konkreten Situation gilt, was die Behörden bekannt geben. Hier steht nur, was in den meisten europäischen Ländern ähnlich ist.
 
 ## Bei einem Notfall (Hochwasser, Unfall, Brand)
 
-Nach dem slowakischen Zivilschutzgesetz haben Sie das Recht auf rechtzeitige Warnung, Evakuierung, Schutz, Information und sofortige Hilfe. Gleichzeitig müssen Sie:
-- die Anweisungen des Bezirksamts, der Gemeinde und der Rettungskräfte befolgen,
-- den Anweisungen zum Schutzsuchen und zur Evakuierung folgen,
-- Ihre Lebensmittel, Ihr Wasser, Ihre Tiere und Ihr Futter schützen,
-- kurzfristige Arbeiten zum Schutz von Leben, Gesundheit und Eigentum leisten, wenn man Sie darum bittet,
-- Sachmittel, die Ihnen gehören, ausleihen (zum Beispiel Werkzeug oder ein Auto),
-- betroffenen Menschen und Rettungskräften Räume für eine Notunterkunft zur Verfügung stellen.
+Sie haben ein Recht auf rechtzeitige Warnung, Information, Schutz und Hilfe. Gleichzeitig wird von Ihnen erwartet:
+- die Anweisungen der Behörden, der Gemeinde und der Rettungskräfte zu befolgen,
+- den Anweisungen zum Schutzsuchen und zur Evakuierung zu folgen,
+- sich und Ihre Familie, Ihre Vorräte und Ihre Tiere so gut wie möglich zu schützen,
+- im Rahmen Ihrer Möglichkeiten zu helfen, wenn die Behörden oder Rettungskräfte Sie darum bitten.
 
 ## In einer Krisensituation (auch im Notstand)
 
-Nach dem slowakischen Gesetz über die wirtschaftliche Mobilmachung kann Ihnen das Bezirksamt auferlegen:
-- eine Arbeitspflicht: Dafür steht Ihnen eine Vergütung zu; sie wird zum Beispiel nicht Menschen unter 18 Jahren und über dem Rentenalter, Schwangeren und stillenden Müttern auferlegt,
-- eine Sachleistung, also eine Sache auszuleihen, zum Beispiel ein Auto, gegen eine Entschädigung in Höhe der üblichen Miete.
+In einer schweren Krise können die Behörden nach dem Recht Ihres Landes zum Beispiel:
+- Menschen zu Arbeiten heranziehen, die für die Versorgung oder den Schutz der Bevölkerung nötig sind,
+- Sachen wie Fahrzeuge oder Gebäude vorübergehend in Anspruch nehmen, in der Regel gegen eine Entschädigung,
+- den Verbrauch regeln, zum Beispiel durch Zuteilungen von Lebensmitteln, Brennstoff, Strom oder Wasser.
 
-Außerdem:
-- Der Staat kann den Verbrauch regeln, zum Beispiel durch Zuteilungen.
-- Sie haben ein Recht auf die Versorgung mit lebenswichtigen Gütern über die Gemeinde Ihres ständigen Wohnsitzes.
-- Wer sich der Arbeitspflicht oder der Sachleistung nicht fügt, kann ein Bußgeld bis 330 Euro bekommen. Für Verstöße gegen Verbrauchsbeschränkungen bei Strom, Gas, Wärme, Wasser oder Brennstoffen droht ein Bußgeld bis 1 650 Euro.
+Wer sich solchen Anordnungen widersetzt, kann bestraft werden. Bewahren Sie schriftliche Anordnungen und Bestätigungen auf.
 
 ## Einschränkungen, die ausgerufen werden können
 
-- Notstand (höchstens 90 Tage): Einschränkung der Bewegungsfreiheit und des Aufenthalts.
-- Ausnahmezustand (höchstens 60 Tage, verlängerbar um 30): auch eine Ausgangssperre.
-- Kriegszustand: zum Beispiel Evakuierung, Abgabe von Kraftfahrzeugen, Abgabe von Waffen zur Verwahrung, Genehmigung für den Aufenthalt außerhalb der Gemeinde.
-- Krieg: zum Beispiel Ausgangssperre zu bestimmten Zeiten, Verdunkelung der Wohnungen, Tragen von Schutzmasken, Aufenthalt in Schutzräumen.
+Je nach Lage und nach dem Recht Ihres Landes können die Behörden zum Beispiel ausrufen:
+- Einschränkungen der Bewegungsfreiheit oder des Aufenthalts in bestimmten Gebieten,
+- eine Ausgangssperre zu bestimmten Zeiten,
+- eine Evakuierung,
+- im Krieg auch Verdunkelung der Wohnungen, den Aufenthalt in Schutzräumen oder andere Schutzmaßnahmen.
 
-## Wehrpflicht in der Slowakei (nur Männer)
+Solche Maßnahmen gelten in der Regel nur für eine begrenzte Zeit und werden öffentlich bekannt gegeben.
 
-- Sie betrifft Männer, slowakische Staatsbürger mit ständigem Wohnsitz in der Slowakei. Sie gilt vom 1. Januar des Jahres, in dem sie 19 Jahre alt werden, bis zum 31. Dezember des Jahres, in dem sie 55 werden. Frauen können sie freiwillig übernehmen.
-- Musterung und Einberufung registrierter Männer zum außerordentlichen Dienst finden nur im Krieg oder im Kriegszustand statt. Im Notstand und im Ausnahmezustand werden nur Berufssoldaten und Reservisten einberufen.
-- Den Einberufungsbescheid schickt das Bezirksamt am Sitz der Region zu eigenen Händen. Wer ihn nicht bekommt, muss sich nach der Mobilmachungsbekanntmachung oder dem Aufruf melden.
-- Die Annahme des Bescheids zu verweigern ist dasselbe, wie ihn zu erhalten. Widerspruch dagegen ist nicht möglich. Wer sich nicht meldet und keinen Grund mitteilt, kann von der Polizei vorgeführt werden.
-- Einen Aufschub des Dienstantritts kann man zum Beispiel bei Arbeitsunfähigkeit bekommen, wenn der Mann der einzige Ernährer der Familie ist oder wenn die Familie von einem Notfall betroffen ist.
-- Der Bescheid gilt als kostenlose Fahrkarte in Zug, Bus und im öffentlichen Nahverkehr.
-- Den außerordentlichen Dienst verweigern kann man nur im Voraus, mit einer Erklärung, die bis zum 31. Januar eingereicht wird. In einer Krisensituation kann man sie nicht mehr einreichen.
+## Wehrpflicht und Einberufung
+
+- Ob es eine Wehrpflicht gibt, wen sie betrifft und in welchem Alter, regelt jedes Land selbst.
+- Im Krieg oder bei einer Mobilmachung kann der Staat Menschen zum Dienst einberufen. Wie die Einberufung zugestellt wird und wo man sich meldet, geben die Behörden bekannt.
+- Eine Einberufung zu ignorieren hat in der Regel rechtliche Folgen. Ob und wie man einen Aufschub oder eine Befreiung beantragen kann, erfahren Sie bei den zuständigen Behörden Ihres Landes; manches muss man schon im Voraus regeln.
 
 ## Arbeitspflicht, Unterbringung und Sachen im Krieg
 
-- Die Arbeitspflicht legt das Bezirksamt per Bescheid auf.
-- Sie kann nicht auferlegt werden:
-  - Menschen unter 18 oder über 65 Jahren,
-  - Schwangeren,
-  - einer Frau oder einem alleinstehenden Mann, die sich um ein Kind unter 15 Jahren kümmern,
-  - wer sich um einen pflegebedürftigen Menschen oder einen Menschen über 70 Jahren kümmert.
-- Verlangt werden kann eine Unterbringung in einem vorübergehend unbewohnten Gebäude oder das Ausleihen einer Sache, zum Beispiel eines Autos. Eine Sache wird nicht verlangt, wenn dadurch die Ernährung der Familie gefährdet wäre, und sie wird zurückgegeben, wenn der Grund entfällt.
-- Für alles steht eine Geldentschädigung zu, fällig innerhalb von 6 Monaten nach dem Friedensschluss.
+- Im Krieg kann der Staat Menschen zu Arbeiten verpflichten, Unterbringung in Gebäuden verlangen oder Sachen wie ein Auto in Anspruch nehmen. Für Kinder, Schwangere, ältere Menschen und für die, die sich um Kinder oder Pflegebedürftige kümmern, gelten oft Ausnahmen.
+- In der Regel steht Ihnen dafür eine Entschädigung zu; lassen Sie sich alles schriftlich bestätigen.
+- Halten Sie Ihre Dokumente bereit: Personalausweis oder Reisepass, Unterlagen zum Militärdienst, wenn Sie welche haben, und Nachweise über Fahrzeuge oder Eigentum.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Slowakisches Gesetz Nr. 42/1994 Z. z. über den Zivilschutz der Bevölkerung, § 15; Zusammenfassung: Bezirksamt Košice-Umgebung, Informationen für die Öffentlichkeit (2020), minv.sk
 - Slowakisches Gesetz Nr. 179/2011 Z. z. über die wirtschaftliche Mobilmachung, § 21, 22, 27, 28, 32, https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2011/179/

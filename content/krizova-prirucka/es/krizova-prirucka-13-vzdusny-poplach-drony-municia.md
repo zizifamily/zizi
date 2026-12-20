@@ -1,21 +1,21 @@
 # Alerta aérea, drones y munición
 
-## Cómo reconocer una alerta aérea en Eslovaquia
+## Cómo reconocer una alerta aérea
 
-En Eslovaquia, la sirena suena 2 minutos con tono ondulante (sube y baja), igual que en el peligro general. Si la sirena puede hacerlo, justo después se oye tres veces la frase «Atención, alerta aérea» (en eslovaco: «Pozor, vzdušný poplach»). Se declara cuando hay riesgo de un ataque desde el aire contra el territorio de Eslovaquia o cuando ya se está produciendo.
+La alerta aérea se anuncia con la sirena y las alertas en el móvil de su país, a menudo junto con un aviso hablado. Cómo suena exactamente depende del país; pregunte a Zizi, conoce las señales de su país. Se declara cuando hay riesgo de un ataque desde el aire o cuando ya se está produciendo.
 
 ## Qué hacer durante una alerta aérea
 
-Eslovaquia todavía no tiene una guía pública propia para un ataque desde el aire. Los primeros pasos son los mismos que con cualquier sirena en Eslovaquia; los siguientes proceden de la guía oficial del Estado polaco.
+Siga siempre las instrucciones de las autoridades. Estos pasos sirven en general.
 
-Según las instrucciones eslovacas para cuando suena la sirena:
+Los primeros pasos, como con cualquier sirena:
 - Si está en la calle, entre enseguida en el edificio sólido más cercano.
 - Si está en casa, quédese y reúna a la familia.
 - No vaya a recoger a los niños al colegio; el centro se ocupará de ellos.
 - Apague cualquier fuego abierto.
 - Llame por teléfono solo si es urgente y siga la radio y la televisión.
 
-Según la guía oficial del Estado polaco (Poradnik bezpieczeństwa):
+Después:
 - El mejor refugio es un espacio sin ventanas con paredes y techo gruesos: un sótano, un garaje subterráneo, un paso subterráneo.
 - En casa, vaya a una habitación central, lejos de las ventanas, junto a un muro de carga.
 - Baje al refugio por las escaleras, no en ascensor.
@@ -25,7 +25,6 @@ Según la guía oficial del Estado polaco (Poradnik bezpieczeństwa):
 
 ## Ha encontrado un dron o sus restos
 
-Todavía no hay una guía oficial eslovaca. Las autoridades polacas aconsejan:
 - No lo toque, no lo mueva y no le haga fotos de cerca.
 - Aléjese al menos 100 metros y no deje que nadie se acerque, sobre todo los niños.
 - Llame al 112 y no cuelgue hasta que el operador se lo diga.
@@ -36,7 +35,7 @@ Un dron militar puede llevar explosivos o sustancias peligrosas.
 
 - No la toque, no la mueva y no le tire nada encima.
 - Aléjese y no deje que nadie se acerque.
-- Llame al 112 (en Eslovaquia también a la policía, 158). En Eslovaquia, la ley obliga a comunicar a la policía sin demora el hallazgo de un arma o de munición.
+- Llame al 112 o a la policía. En la mayoría de los países, la ley obliga a comunicar sin demora el hallazgo de un arma o de munición.
 - La policía acordona la zona y un artificiero se encarga de neutralizar la munición.
 
 ## Cómo explicárselo a los niños
@@ -44,6 +43,8 @@ Un dron militar puede llevar explosivos o sustancias peligrosas.
 Dígales a los niños con claridad: un objeto metálico desconocido, los restos de un dron o cualquier cosa que parezca una bala o una granada no se recoge nunca. Tienen que alejarse y decírselo a un adulto.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Decreto eslovaco n.º 388/2006 Z. z. del Ministerio del Interior, § 4 apdo. 2 y anexo, punto 3.6, https://static.slov-lex.sk/static/SK/ZZ/2006/388/20130201.html
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Oficina de Distrito de Trebišov: Qué hacer cuando suena la sirena, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

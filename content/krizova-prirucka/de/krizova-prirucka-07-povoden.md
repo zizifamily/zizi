@@ -2,7 +2,7 @@
 
 ## Warnung
 
-In der Slowakei kündigt eine Sirene mit gleichbleibendem Ton 6 Minuten lang eine Gefahr durch Wasser an. Hochwasserwarnungen und Pegelstände veröffentlicht dort das Slowakische Hydrometeorologische Institut (SHMÚ) auf www.shmu.sk.
+Vor Hochwasser warnen Sirenen, Handy-Warnungen, Radio, Fernsehen und die Gemeinde. Welches Sirenensignal und welche Warnungen es in Ihrem Land gibt, weiß Zizi; fragen Sie sie danach. Hochwasserwarnungen und Pegelstände veröffentlicht der staatliche Wetter- oder Hochwasserdienst Ihres Landes. Folgen Sie den Anweisungen der Behörden.
 
 ## Wenn das Wasser steigt
 
@@ -37,6 +37,8 @@ In der Slowakei kündigt eine Sirene mit gleichbleibendem Ton 6 Minuten lang ein
 - Rufen Sie von einem sicheren Ort aus die 112 an.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Abteilung Krisenmanagement: Im Fall einer Krise oder eines bewaffneten Konflikts (Broschüre), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Bezirksamt Trebišov: Was tun, wenn die Sirene ertönt, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

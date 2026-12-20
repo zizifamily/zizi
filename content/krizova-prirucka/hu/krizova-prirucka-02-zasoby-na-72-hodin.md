@@ -6,7 +6,7 @@ Nagy üzemzavar vagy katasztrófa idején a segítség először azokhoz jut el,
 
 ## Mennyi víz legyen otthon
 
-A szlovák Belügyminisztérium fejenként naponta 3–5 liter ivóvizet ajánl. A számítás: a személyek száma × a napok száma × 3–5 liter.
+Fejenként naponta 3–5 liter ivóvízzel számoljon. A számítás: a személyek száma × a napok száma × 3–5 liter.
 
 - 1 ember 3 napra: 9–15 liter.
 - 2 ember 3 napra: 18–30 liter.
@@ -67,6 +67,8 @@ Olyan ételt válasszon, amely szobahőmérsékleten is eláll, és hidegen is e
 - Tele tank az autóban.
 
 ## Források
+
+A fejezet a következő forrásokon alapul:
 
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Válságkezelési Szekció: Mit tegyünk válság vagy fegyveres konfliktus esetén (brosúra), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Cseh Belügyminisztérium (Ministerstvo vnitra ČR): 72 hodin – Vészhelyzeti készletek, https://72h.gov.cz/cs/nouzove-zasoby

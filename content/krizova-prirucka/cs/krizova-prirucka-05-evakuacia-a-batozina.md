@@ -23,11 +23,7 @@ Evakuaci vyhlašuje obec nebo stát, když je ohrožen život, například při 
 
 ## Kolik může zavazadlo vážit
 
-Na Slovensku smí zavazadlo při organizované evakuaci vážit nejvýše:
-
-- 25 kg pro dospělého,
-- 15 kg pro dítě,
-- a k tomu 5 kg příručního zavazadla.
+Při organizované evakuaci mohou úřady omezit, kolik a jak těžká zavazadla si smíte vzít; řiďte se jejich pokyny. Balte jen to nejnutnější, aby každý unesl své zavazadlo sám, a k tomu malé příruční zavazadlo s tím, co potřebujete hned.
 
 Zavazadlo označte jmenovkou se jménem a telefonním číslem.
 
@@ -60,6 +56,8 @@ Při evakuaci s dětmi myslete na to, co dítě potřebuje a co ho uklidní.
 - Při úniku nebezpečné látky zvířata nakrmte, dejte jim vodu a zavřete je do přepravek.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra SR, Okresní úřad Trenčín: Evakuácia, https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf

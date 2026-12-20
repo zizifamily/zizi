@@ -1,57 +1,30 @@
 # Obowiązki obywateli w kryzysie i podczas wojny
 
-Ten rozdział opisuje prawo słowackie: w skrócie, czego państwo słowackie może wymagać od ludzi. Dokładne warunki określają ustawy wymienione na końcu. W konkretnej sytuacji obowiązuje to, co ogłoszą władze.
+W kryzysie i podczas wojny państwo może wymagać od ludzi więcej niż zwykle. Co dokładnie, określa prawo twojego kraju; w konkretnej sytuacji obowiązuje to, co ogłoszą władze. Ten rozdział mówi tylko o tym, co jest wspólne dla większości krajów. Zizi może ci powiedzieć więcej o zasadach w twoim kraju.
 
 ## Przy zdarzeniu nadzwyczajnym (powódź, awaria, pożar)
 
-Według słowackiej ustawy o ochronie ludności masz prawo do wczesnego ostrzeżenia, ewakuacji, ukrycia, informacji i natychmiastowej pomocy. Jednocześnie musisz:
-- przestrzegać poleceń urzędu powiatowego, gminy i ratowników,
-- stosować się do poleceń dotyczących ukrycia i ewakuacji,
-- chronić posiadaną żywność, wodę, zwierzęta i paszę,
-- wykonać krótkotrwałe prace dla ochrony życia, zdrowia i mienia, jeśli cię o to poproszą,
-- użyczyć rzeczy, które posiadasz (na przykład narzędzi albo samochodu),
-- udostępnić pomieszczenia na awaryjne zakwaterowanie poszkodowanym i ratownikom.
+Masz prawo do ostrzeżenia, informacji i pomocy. Jednocześnie stosuj się do poleceń władz, gminy i ratowników, także do poleceń ukrycia się albo ewakuacji. Władze mogą cię poprosić o krótką pomoc przy ratowaniu ludzi i mienia albo o użyczenie rzeczy czy pomieszczeń.
 
 ## W sytuacji kryzysowej (także w stanie nadzwyczajnym)
 
-Według słowackiej ustawy o mobilizacji gospodarczej urząd powiatowy może ci nałożyć:
-- obowiązek pracy: należy się za nią wynagrodzenie; nie nakłada się go na przykład na osoby poniżej 18 lat i powyżej wieku emerytalnego, kobiety w ciąży i matki karmiące piersią,
-- świadczenie rzeczowe, czyli użyczenie rzeczy, na przykład samochodu, za odszkodowaniem w wysokości zwykłego czynszu najmu.
-
-Ponadto:
-- Państwo może regulować zużycie, na przykład przydziałami.
-- Masz prawo do dostaw towarów niezbędnych do życia przez gminę stałego pobytu.
-- Kto nie podporządkuje się obowiązkowi pracy albo świadczeniu rzeczowemu, może dostać karę do 330 euro. Za naruszenie ograniczeń zużycia prądu, gazu, ciepła, wody albo paliw grozi kara nawet do 1 650 euro.
+W poważnym kryzysie władze mogą nakazać pracę na rzecz ogółu albo użyczenie rzeczy, na przykład samochodu, zwykle za wynagrodzeniem albo odszkodowaniem. Mogą też ograniczyć zużycie prądu, gazu, wody czy paliw albo wprowadzić przydziały. Za nieprzestrzeganie takich nakazów grożą kary.
 
 ## Ograniczenia, które mogą zostać ogłoszone
 
-- Stan nadzwyczajny (núdzový stav, najwyżej 90 dni): ograniczenie przemieszczania się i pobytu.
-- Stan wyjątkowy (výnimočný stav, najwyżej 60 dni, można przedłużyć o 30): także zakaz wychodzenia z domu.
-- Stan wojenny (vojnový stav): na przykład ewakuacja, oddanie pojazdów, oddanie broni do przechowania, zezwolenie na pobyt poza gminą.
-- Wojna: na przykład zakaz wychodzenia w określonych godzinach, zaciemnianie domów, noszenie masek ochronnych, pobyt w schronach.
+W stanie nadzwyczajnym, wyjątkowym albo wojennym władze mogą na przykład ograniczyć przemieszczanie się, wprowadzić godzinę policyjną, zarządzić ewakuację, zaciemnianie domów albo pobyt w schronach. Śledź oficjalne komunikaty i stosuj się do nich.
 
-## Obowiązek służby wojskowej (tylko mężczyźni)
+## Obowiązek służby wojskowej
 
-- Dotyczy mężczyzn, obywateli Słowacji ze stałym pobytem na Słowacji. Obowiązuje od 1 stycznia roku, w którym kończą 19 lat, do 31 grudnia roku, w którym kończą 55 lat. Kobiety mogą go przyjąć dobrowolnie.
-- Pobór i powołanie zarejestrowanych mężczyzn do służby nadzwyczajnej odbywają się tylko podczas wojny albo w stanie wojennym. W stanie nadzwyczajnym i wyjątkowym powołuje się tylko żołnierzy zawodowych i żołnierzy rezerwy.
-- Kartę powołania wysyła urząd powiatowy w siedzibie kraju (regionu), do rąk własnych. Kto jej nie otrzyma, musi się stawić zgodnie z obwieszczeniem mobilizacyjnym albo wezwaniem.
-- Odmowa przyjęcia karty to to samo, co jej otrzymanie. Nie można się od niej odwołać. Kto się nie stawi i nie poda powodu, może zostać doprowadzony przez policję.
-- Odroczenie stawiennictwa można dostać na przykład z powodu niezdolności do pracy, jeśli mężczyzna jest jedynym żywicielem rodziny albo jeśli rodzinę dotknęło zdarzenie nadzwyczajne.
-- Karta powołania służy jako bezpłatny bilet w pociągu, autobusie i komunikacji miejskiej.
-- Odmówić pełnienia służby nadzwyczajnej można tylko z wyprzedzeniem, oświadczeniem złożonym do 31 stycznia. W sytuacji kryzysowej nie można go już złożyć.
+Kto podlega poborowi i kiedy można zostać powołanym, zależy od prawa twojego kraju. Jeśli dostaniesz wezwanie, nie ignoruj go; terminy i ewentualne odroczenie wyjaśnisz w urzędzie, który je wysłał. Dokumenty tożsamości i wojskowe trzymaj w domu w znanym miejscu, razem z bagażem ewakuacyjnym.
 
 ## Obowiązek pracy, zakwaterowanie i rzeczy podczas wojny
 
-- Obowiązek pracy nakłada urząd powiatowy decyzją.
-- Nie można go nałożyć:
-  - na osoby poniżej 18 albo powyżej 65 lat,
-  - na kobiety w ciąży,
-  - na kobietę albo samotnego mężczyznę, którzy opiekują się dzieckiem do 15 lat,
-  - na tego, kto opiekuje się osobą niesamodzielną albo osobą powyżej 70 lat.
-- Można zażądać zakwaterowania w czasowo niezamieszkanym budynku albo użyczenia rzeczy, na przykład samochodu. Rzeczy się nie zażąda, jeśli zagroziłoby to utrzymaniu rodziny, i zostanie zwrócona, gdy minie powód.
-- Za wszystko należy się odszkodowanie pieniężne, płatne w ciągu 6 miesięcy od zawarcia pokoju.
+Podczas wojny władze mogą nakazać pracę, zakwaterowanie innych osób albo oddanie rzeczy do użytku. Zwykle są z tego zwolnieni na przykład dzieci, kobiety w ciąży i ci, którzy opiekują się małymi dziećmi albo osobami niesamodzielnymi. Za oddane rzeczy i pracę zwykle należy się odszkodowanie. Zachowaj każdą decyzję na piśmie.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Słowacka ustawa nr 42/1994 Z. z. o ochronie ludności, § 15; podsumowanie: Urząd Powiatowy Košice – okolie, Informacje dla mieszkańców (2020), minv.sk
 - Słowacka ustawa nr 179/2011 Z. z. o mobilizacji gospodarczej, § 21, 22, 27, 28, 32, https://www.slov-lex.sk/pravne-predpisy/SK/ZZ/2011/179/

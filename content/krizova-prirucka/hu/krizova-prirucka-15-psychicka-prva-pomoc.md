@@ -26,7 +26,6 @@ Egyszerű emberi támogatás annak, aki sokkos állapotban van. Nem terápia, é
 
 ## Hogyan beszéljen a gyerekekkel, és hogyan nyugtassa meg őket, ha félnek egy támadástól vagy a háborútól
 
-A szlovák oktatási minisztérium szerint:
 - Beszéljen az életkoruknak megfelelően és őszintén. Semmit ne tagadjon le, és ne kicsinyeljen. Segít a „ez történt…, most ezt tudjuk…” szabály.
 - A kisebb gyerekeket óvja a felesleges információktól és az álhírektől. Magyarázza el, hogy nem minden igaz, ami a közösségi médiában van.
 - Kezdje azzal a kérdéssel, hogy van a gyerek. Ha nem akar beszélni, tartsa tiszteletben, de mondja meg neki, hogy Ön itt van.
@@ -47,7 +46,7 @@ Azonnal:
 - ha nem tud gondoskodni magáról vagy a gyerekeiről,
 - ha kárt tehet magában vagy másokban.
 
-Az ilyen embert ne hagyja egyedül, és hívja a 112-t (Szlovákiában a 155-öt is).
+Az ilyen embert ne hagyja egyedül, és hívja a 112-t.
 
 Hamarosan ezeknél a nehézségeknél is:
 - tartós álmatlanság,
@@ -68,20 +67,17 @@ Gyereknél kérjen segítséget, ha:
 
 Egyen, pihenjen, fogyasszon kevesebb alkoholt és kávét, és beszélgessen a hozzátartozóival. Nem az Ön felelőssége, hogy mindent megoldjon.
 
-## Segélyvonalak Szlovákiában (ellenőrizve: 2026. 12. 6.)
+## Segélyvonalak
 
-- Nemzeti lelki egészség-támogató vonal (Národná linka na podporu duševného zdravia): 0800 193 193, naponta 10:00–22:00, ingyenes és névtelen.
-- Nezábudka lelkisegély-vonal (Linka dôvery Nezábudka): 0800 800 566, éjjel-nappal.
-- IPčko, krízis-segélyvonal: 0800 500 333, éjjel-nappal, chat is az ipcko.sk oldalon.
-- Gyermekbiztonsági vonal gyerekeknek és fiataloknak (Linka detskej istoty): 116 111, éjjel-nappal. Szülői tanácsadás: 0800 500 500, szerdánként 13:30–19:30.
-- Eltűnt gyermekek vonala: 116 000, éjjel-nappal.
-- Gyermek-lelkisegélyvonal (Linka detskej dôvery): 0800 221 021, munkanapokon 8:00–20:00.
-- Viac ako ni(c)k, nemzeti vonal veszélyeztetett gyerekeknek: csak chat a viacakonick.gov.sk oldalon, éjjel-nappal.
-- Nemzeti vonal erőszakot elszenvedő nőknek: 0800 212 212, éjjel-nappal.
+- 116 111: segélyvonal gyerekeknek és fiataloknak, EU-szerte egységes szám.
+- 116 000: eltűnt gyermekek forródrótja, EU-szerte egységes szám.
+- Minden országban működik ingyenes lelkisegély- vagy krízisvonal felnőtteknek, gyakran éjjel-nappal és névtelenül, sokszor chattel is, valamint segélyvonal az erőszakot elszenvedőknek és tanácsadás szülőknek. Hogy az Ön országában melyik számot hívhatja, kérdezze meg Zizit, ő tudja őket az Ön országára.
 
-Életveszélyben hívja a 112-t (Szlovákiában a 155-öt is).
+Életveszélyben hívja a 112-t.
 
 ## Források
+
+A fejezet a következő forrásokon alapul:
 
 - WHO: Psychological first aid – Guide for field workers (Lelki elsősegély – útmutató terepen dolgozóknak, 2011), https://www.who.int/publications/i/item/9789241548205
 - Szlovák Oktatási Minisztérium (Ministerstvo školstva SR): Támadás fenyegetése – hogyan beszéljünk a gyerekekkel (2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf

@@ -15,12 +15,12 @@
 - Małe dzieci często nie czują pragnienia; często proponuj im picie: wodę, niegazowaną wodę mineralną, niesłodzoną herbatę.
 - Dzieci powinny pić przed, w trakcie i po zabawie i sporcie.
 - Dziecko do 1 roku życia nie powinno w ogóle przebywać na pełnym słońcu.
-- Udar słoneczny grozi przy nieosłoniętej głowie: gorączka, ból głowy, szybki oddech i puls, nudności. Przenieś dziecko do cienia, daj mu pić i połóż mu na karku chusteczkę zmoczoną w chłodnej wodzie. Jeśli stan się nie poprawia, wezwij lekarza, a przy utracie przytomności albo ciężkim stanie dzwoń po pogotowie ratunkowe (na Słowacji 155).
+- Udar słoneczny grozi przy nieosłoniętej głowie: gorączka, ból głowy, szybki oddech i puls, nudności. Przenieś dziecko do cienia, daj mu pić i połóż mu na karku chusteczkę zmoczoną w chłodnej wodzie. Jeśli stan się nie poprawia, wezwij lekarza, a przy utracie przytomności albo ciężkim stanie dzwoń po pogotowie ratunkowe na 112.
 
 ## Seniorzy w upale
 
 - Osoby starsze tracą poczucie pragnienia; mniej więcej 1,5 do 2 litrów płynów rozłóż równomiernie na cały dzień.
-- Wychodzić tylko rano albo wieczorem, z jak najmniejszym wysiłkiem.
+- Seniorzy powinni wychodzić tylko rano albo wieczorem i jak najmniej się wysilać.
 - Chorych i samotnych krewnych i sąsiadów podczas upałów odwiedzaj albo do nich dzwoń.
 
 ## Klimatyzacja
@@ -41,9 +41,11 @@
 - Samochodem jedź tylko wtedy, gdy musisz, grozi utknięcie; nie blokuj odśnieżonych dróg, którymi jadą ratownicy.
 - Nie parkuj pod drzewami i przy budynkach w złym stanie.
 - Podczas wichury zostań w domu, zamknij okna, uprzątnij z podwórka luźne przedmioty i unikaj lasów i parków.
-- Prognozy i ostrzeżenia na Słowacji publikuje Słowacki Instytut Hydrometeorologiczny (SHMÚ) na www.shmu.sk.
+- Śledź prognozy i ostrzeżenia krajowej służby meteorologicznej; Zizi powie ci, która to jest w twoim kraju.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Urząd Zdrowia Publicznego Słowacji (Úrad verejného zdravotníctva SR): Chráň svoje zdravie počas letných horúčav (chroń swoje zdrowie podczas letnich upałów), https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
 - Urząd Zdrowia Publicznego Słowacji: Bezpečné leto pre citlivé skupiny ľudí (bezpieczne lato dla grup wrażliwych: dzieci i seniorzy), https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-

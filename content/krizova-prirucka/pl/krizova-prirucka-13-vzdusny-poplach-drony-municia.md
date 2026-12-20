@@ -2,20 +2,18 @@
 
 ## Jak rozpoznać alarm powietrzny
 
-Na Słowacji syrena wyje przez 2 minuty dźwiękiem modulowanym (narasta i opada), tak samo jak przy ogólnym zagrożeniu. Jeśli syrena to umożliwia, zaraz po niej trzy razy rozlega się słowacki komunikat „Pozor, vzdušný poplach” („Uwaga, alarm powietrzny”). Ogłasza się go, gdy grozi albo następuje atak z powietrza na terytorium Słowacji.
+Alarm powietrzny ogłasza się, gdy grozi albo następuje atak z powietrza. Każdy kraj ogłasza go po swojemu: syreną, komunikatem głosowym, alertem w telefonie, w radiu i telewizji. Jak brzmi i wygląda alarm powietrzny tam, gdzie mieszkasz, zapytaj Zizi; zna sygnały twojego kraju.
 
 ## Co robić podczas alarmu powietrznego
 
-Słowacja nie ma jeszcze osobnej publicznej instrukcji na wypadek ataku z powietrza. Pierwsze kroki są takie same jak przy każdej syrenie, kolejne pochodzą z polskiego rządowego poradnika.
-
-Według słowackich zaleceń na wypadek syreny:
+Pierwsze kroki są takie same jak przy każdej syrenie:
 - Na zewnątrz od razu wejdź do najbliższego solidnego budynku.
 - W domu zostań i zbierz rodzinę.
-- Nie odbieraj dzieci ze szkoły, szkoła się nimi zaopiekuje.
+- Jeśli władze nie mówią inaczej, nie jedź po dzieci do szkoły; szkoła się nimi zaopiekuje.
 - Zgaś otwarty ogień.
-- Dzwoń tylko w pilnej sprawie i śledź radio i telewizję.
+- Dzwoń tylko w pilnej sprawie i śledź radio, telewizję i alerty w telefonie.
 
-Według polskiego rządowego poradnika (Poradnik bezpieczeństwa):
+Dalej:
 - Najlepszym schronieniem jest pomieszczenie bez okien z grubymi ścianami i stropem: piwnica, garaż podziemny, przejście podziemne.
 - W domu przejdź do pomieszczenia w środku, z dala od okien, przy ścianie nośnej.
 - Do schronienia idź schodami, nie windą.
@@ -25,7 +23,6 @@ Według polskiego rządowego poradnika (Poradnik bezpieczeństwa):
 
 ## Znalazłeś drona albo jego szczątki
 
-Słowackiej oficjalnej instrukcji jeszcze nie ma. Polskie władze radzą:
 - Nie dotykaj go, nie przesuwaj i nie fotografuj z bliska.
 - Oddal się na co najmniej 100 metrów i nikogo do niego nie dopuszczaj, zwłaszcza dzieci.
 - Dzwoń na 112 i nie rozłączaj się, dopóki operator ci nie powie.
@@ -36,7 +33,7 @@ Dron wojskowy może zawierać materiał wybuchowy albo substancje niebezpieczne.
 
 - Nie dotykaj jej, nie ruszaj i niczym w nią nie rzucaj.
 - Oddal się i nikogo do niej nie dopuszczaj.
-- Dzwoń na policję: na Słowacji 158 albo 112. Na Słowacji znalezienie broni lub amunicji trzeba bez zwłoki zgłosić policji, nakazuje to ustawa.
+- Dzwoń na 112 albo na policję. Znalezienie broni lub amunicji trzeba zgłosić bez zwłoki; w wielu krajach nakazuje to prawo.
 - Policja zabezpieczy miejsce, a amunicję unieszkodliwi saper.
 
 ## Jak to wytłumaczyć dzieciom
@@ -44,6 +41,8 @@ Dron wojskowy może zawierać materiał wybuchowy albo substancje niebezpieczne.
 Powiedz dzieciom jasno: nieznanego metalowego przedmiotu, szczątków drona ani niczego, co wygląda jak nabój albo granat, nigdy nie podnosimy. Trzeba odejść i powiedzieć o tym dorosłemu.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Słowackie rozporządzenie MSW nr 388/2006 Z. z., § 4 ust. 2 i załącznik, pkt 3.6, https://static.slov-lex.sk/static/SK/ZZ/2006/388/20130201.html
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Urząd Powiatowy Trebišov: Čo robiť, keď zaznie siréna (co robić, gdy zawyje syrena), https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

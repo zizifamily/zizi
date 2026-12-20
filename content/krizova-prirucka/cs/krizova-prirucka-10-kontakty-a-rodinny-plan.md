@@ -3,15 +3,12 @@
 ## Tísňová čísla
 
 - 112: jednotné evropské tísňové číslo, nonstop, spojí vás s hasiči, záchrankou i policií.
-- 150: hasiči na Slovensku.
-- 155: zdravotnická záchranná služba na Slovensku.
-- 158: policie na Slovensku.
-- 159: městská policie na Slovensku.
-- 18 300: horská záchranná služba na Slovensku.
+- Vlastní čísla hasičů, záchranky, policie nebo horské služby se v každé zemi liší. Zeptejte se Zizi, ona je zná pro vaši zemi, a zapište si je na papír.
+- 116 111 (linka pro děti a mladé) a 116 000 (linka pro pohřešované děti) jsou čísla platná v celé EU.
 
 ## SMS na 112
 
-Na Slovensku se dá na 112 poslat i SMS, z jakéhokoli mobilu se slovenskou SIM kartou, zdarma. Je určená hlavně lidem se sluchovým postižením a těm, kdo nemohou mluvit. Po doručení přijde potvrzení, to už operátor řeší vaši tíseň a SMS není potřeba opakovat. Neposílejte zkušební SMS; za zneužití linky hrozí na Slovensku pokuta až 1 659 eur.
+V mnoha zemích se dá tísňová linka kontaktovat i textovou zprávou nebo aplikací, hlavně pro lidi se sluchovým postižením a pro ty, kdo nemohou mluvit. Někde je potřeba se předem zaregistrovat; zeptejte se Zizi, jak to funguje ve vaší zemi. Neposílejte zkušební zprávy; zneužití tísňové linky se trestá.
 
 ## Jak mluvit s operátorem
 
@@ -28,7 +25,7 @@ Když přijde krize, rodina může být rozdělená (práce, škola, kroužek) a
 - Místo setkání u domu (například před vchodem nebo u známého stromu).
 - Místo setkání mimo čtvrť nebo obec, když se domů nedá vrátit.
 - Jeden příbuzný nebo známý v jiném městě, kterému každý dá vědět, kde je.
-- Kdo vyzvedne které dítě a kdo se postará o prarodiče, nemocné a zvířata. Podle slovenských pokynů děti při siréně ze školy nevyzvedávejte, škola se o ně postará do dalších pokynů.
+- Kdo vyzvedne které dítě a kdo se postará o prarodiče, nemocné a zvířata. Při siréně děti ze školy obvykle nevyzvedávejte, škola se o ně postará do dalších pokynů; řiďte se pokyny úřadů a školy.
 - Kde je hlavní jistič, uzávěr vody a plynu a kdo je umí zavřít.
 - Kde je zásoba vody, jídla, lékárnička a evakuační zavazadlo.
 
@@ -43,7 +40,7 @@ Když přijde krize, rodina může být rozdělená (práce, škola, kroužek) a
 ## Informace během krize
 
 - Spoléhejte na oficiální zdroje: veřejnoprávní rozhlas a televizi, obecní rozhlas, weby ministerstev, obce, policie, hasičů.
-- Na Slovensku zveřejňuje Ministerstvo vnitra SR informace na www.minv.sk a na sociálních sítích Civilná ochrana & 112; počasí a povodně na www.shmu.sk.
+- Úřady vaší země (ministerstvo vnitra nebo civilní ochrana, meteorologická služba) zveřejňují informace na svých webech a sociálních sítích; Zizi vám řekne, které to jsou.
 - Než zprávu sdílíte, ověřte si ji: kdo ji napsal, jestli se dá ověřit jinde a jestli vás nechce vystrašit nebo rozzlobit.
 - Telefonujte, jen když je to nutné, abyste nepřetížili síť; posílejte krátké SMS.
 
@@ -53,6 +50,8 @@ Když přijde krize, rodina může být rozdělená (práce, škola, kroužek) a
 - Nabídněte nákup, odvoz nebo předávání zpráv.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra SR, Sekce krizového řízení: SMS na číslo tiesňového volania 112 (leták), https://www.minv.sk/swift_data/source/miestna_statna_sprava/ou_prievidza/co/SMS%20POMOC%20112_uprava_final.pdf

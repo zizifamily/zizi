@@ -15,7 +15,7 @@
 - Malé děti často nemají pocit žízně; nabízejte jim pití často: vodu, neperlivou minerálku, neslazený čaj.
 - Děti mají pít před hrou a sportem, během nich i po nich.
 - Dítě do 1 roku nemá být na přímém slunci vůbec.
-- Úpal vzniká na nechráněnou hlavu: horečka, bolest hlavy, rychlé dýchání a tep, nevolnost. Dítě dejte do stínu, dejte mu pít a na zátylek mu přiložte kapesník namočený ve studené vodě. Když se stav nelepší, volejte lékaře, při bezvědomí nebo vážném stavu 155 (záchranná služba na Slovensku).
+- Úpal vzniká na nechráněnou hlavu: horečka, bolest hlavy, rychlé dýchání a tep, nevolnost. Dítě dejte do stínu, dejte mu pít a na zátylek mu přiložte kapesník namočený ve studené vodě. Když se stav nelepší, volejte lékaře, při bezvědomí nebo vážném stavu 112.
 
 ## Senioři ve vedru
 
@@ -41,9 +41,11 @@
 - Autem jezděte, jen když musíte, hrozí uváznutí; nezatarasujte odklizené silnice, kudy jezdí záchranáři.
 - Neparkujte pod stromy a u chatrných budov.
 - Při vichřici zůstaňte doma, zavřete okna, ze dvora ukliďte volné předměty a vyhněte se lesům a parkům.
-- Předpovědi a výstrahy pro Slovensko vydává Slovenský hydrometeorologický ústav na www.shmu.sk.
+- Předpovědi a výstrahy vydává meteorologická služba vaší země; sledujte je, Zizi vám řekne, kde je najdete.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Úřad veřejného zdravotnictví SR: Chráň svoje zdravie počas letných horúčav, https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
 - Úřad veřejného zdravotnictví SR: Bezpečné leto pre citlivé skupiny ľudí (děti a senioři), https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-

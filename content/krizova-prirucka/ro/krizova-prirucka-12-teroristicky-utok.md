@@ -10,7 +10,7 @@ Ordinea este: fugiți, ascundeți-vă și, doar când nu mai există altă posib
 - Doar când sunteți în pericol direct, apărați-vă cu orice: stingător, curea, chei, ceainic, băț.
 - Sunteți afară? Plecați imediat cât mai departe.
 - Ajutați-i pe răniți doar dacă nu vă puneți astfel în pericol.
-- Când sunteți în siguranță, sunați la poliție (în Slovacia la 158) sau la 112. Altfel nu sunați, liniile trebuie să rămână libere.
+- Când sunteți în siguranță, sunați la 112. Altfel nu sunați, liniile trebuie să rămână libere.
 
 ## Explozie sau bombă
 
@@ -18,7 +18,7 @@ Ordinea este: fugiți, ascundeți-vă și, doar când nu mai există altă posib
 - Nu aprindeți foc și nu porniți aparate electrice, s-ar putea să fie o scurgere de gaz.
 - Protejați-vă căile respiratorii de praf și fum, de exemplu cu o eșarfă peste gură și nas.
 - Dacă se poate fără risc, închideți robinetul principal de gaz și opriți curentul.
-- Sunați la poliție (în Slovacia la 158) sau la 112.
+- Sunați la 112.
 
 ## Colet sau obiect suspect
 
@@ -26,12 +26,12 @@ Ordinea este: fugiți, ascundeți-vă și, doar când nu mai există altă posib
 - Puneți-l într-o pungă de plastic sau în alt ambalaj potrivit.
 - Ieșiți din cameră, închideți-o și nu lăsați pe nimeni să intre.
 - Spălați-vă pe mâini cu apă și săpun.
-- Sunați la poliție (în Slovacia la 158) sau la 112 și urmați instrucțiunile. Coletul îl preia poliția sau un alt serviciu de intervenție.
+- Sunați la 112 și urmați instrucțiunile. Coletul îl preia poliția sau un alt serviciu de intervenție.
 
 ## Dacă sunteți martorul unui atac
 
 - Plecați din locul periculos și adăpostiți-vă în cea mai apropiată clădire potrivită.
-- Sunați la poliție (în Slovacia la 158) sau la 112; altfel nu sunați.
+- Sunați la 112; altfel nu sunați.
 - Urmați instrucțiunile poliției și ale salvatorilor.
 - Urmăriți informațiile doar din surse oficiale.
 - Nu distribuiți pe rețelele sociale fotografii sau filmări de la fața locului. Pot fi folosite abuziv.
@@ -43,5 +43,7 @@ Ordinea este: fugiți, ascundeți-vă și, doar când nu mai există altă posib
 - Lăsați-i să pună întrebări și să vorbească despre ce simt.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf

@@ -2,7 +2,7 @@
 
 ## Wo Sie Schutz suchen
 
-Bei den meisten Gefahren (Sirene mit auf- und abschwellendem Ton, Austritt eines gefährlichen Stoffes, schweres Unwetter) ist der beste Schutz das nächste feste Gebäude: die eigene Wohnung, die Schule, die Arbeit, ein Geschäft oder ein Amt. Eine Bushaltestelle oder ein Auto ist kein Schutz. Meiden Sie Gebäude mit viel Glas und Häuser in schlechtem Zustand.
+Bei den meisten Gefahren (Sirene, die vor Gefahr warnt, Austritt eines gefährlichen Stoffes, schweres Unwetter) ist der beste Schutz das nächste feste Gebäude: die eigene Wohnung, die Schule, die Arbeit, ein Geschäft oder ein Amt. Eine Bushaltestelle oder ein Auto ist kein Schutz. Meiden Sie Gebäude mit viel Glas und Häuser in schlechtem Zustand.
 
 ## Wie Sie Ihre Wohnung zum Schutzraum machen
 
@@ -43,6 +43,8 @@ Kaliumjodid-Tabletten nimmt man nur auf ausdrückliche Anweisung der Behörden b
 - Helfen Sie älteren und kranken Menschen und Familien mit kleinen Kindern.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Abteilung Krisenmanagement: Im Fall einer Krise oder eines bewaffneten Konflikts (Broschüre), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Bezirksamt Považská Bystrica: Allgemeine Grundsätze und Vorgehen in eingetretenen Situationen, https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf

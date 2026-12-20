@@ -2,7 +2,7 @@
 
 ## Varování
 
-Na Slovensku ohlašuje ohrožení vodou siréna stálým tónem po dobu 6 minut. Výstrahy před povodněmi a stav řek na Slovensku zveřejňuje Slovenský hydrometeorologický ústav na www.shmu.sk.
+Před povodní varují sirény, zprávy do mobilu, rozhlas a televize; signály sirén a varovné zprávy vaší země zná Zizi. Výstrahy před povodněmi a stav řek zveřejňuje meteorologická nebo hydrologická služba vaší země; Zizi vám řekne, kde je najdete.
 
 ## Když voda stoupá
 
@@ -37,6 +37,8 @@ Na Slovensku ohlašuje ohrožení vodou siréna stálým tónem po dobu 6 minut.
 - Z bezpečného místa volejte 112.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra SR, Okresní úřad Trebišov: Čo robiť, keď zaznie siréna, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

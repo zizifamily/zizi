@@ -57,6 +57,8 @@ Cuando se va la luz, muchas veces también deja de funcionar la calefacción, po
 
 ## Fuentes
 
+Fuentes en las que se basa este capítulo:
+
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de la República Checa (Ministerstvo vnitra ČR): 72 hodin – Cuando se va la luz, https://72h.gov.cz/cs/bez-elektriny
 - Ministerio del Interior de la República Checa: 72 hodin – Información y comunicación, https://72h.gov.cz/cs/informace-komunikace

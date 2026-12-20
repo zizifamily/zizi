@@ -1,0 +1,630 @@
+[
+ {
+  "item": "epar-esomeprazol-nexium-control-20.pdf",
+  "product": "Nexium Control 20 mg magensaftresistente Tabletten",
+  "substance": "Esomeprazol",
+  "same": true,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/de/documents/product-information/nexium-control-epar-product-information_de.pdf",
+  "format": "pdf",
+  "publisher": "Europäische Arzneimittel-Agentur (EMA)",
+  "note": "EPAR product information (SmPC + package leaflet) in German"
+ },
+ {
+  "item": "epar-pantoprazol-controloc-control-20.pdf",
+  "product": "Pantozol Control 20 mg magensaftresistente Tabletten",
+  "substance": "Pantoprazol",
+  "same": false,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/de/documents/product-information/pantozol-control-epar-product-information_de.pdf",
+  "format": "pdf",
+  "publisher": "Europäische Arzneimittel-Agentur (EMA)",
+  "note": "same Takeda pantoprazole 20 mg OTC product, sold in Germany as Pantozol Control; EPAR product information (SmPC + package leaflet)"
+ },
+ {
+  "item": "pil-acetylcystein-acc-20-roztok-deti.pdf",
+  "product": "ACC Kindersaft 20 mg/ml Lösung zum Einnehmen",
+  "substance": "Acetylcystein",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/acc-kindersaft-20-mgml-loesung-zum-einnehmen~daf5711f-ba79-563b-b0b3-b6b2f37c92ef/acc-kindersaft-20-mgml-loesung-zum-einnehmen~45a6a7f3-5eb5-5fdd-98c8-cc186144d0b7",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Hexal AG",
+  "note": "German name of the ACC 20 mg/ml oral solution"
+ },
+ {
+  "item": "pil-acetylcystein-acc-long-600.pdf",
+  "product": "ACC direkt 600 mg Pulver zum Einnehmen im Beutel",
+  "substance": "Acetylcystein",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/acc-direkt-600-mg-pulver-zum-einnehmen-im-beutel~90c93e77-d7a9-54bf-88a2-7ff391a3fc10/acc-direkt-600-mg-pulver-zum-einnehmen-im-beutel~619e9465-4d5e-5cda-ab64-d538ba21a7c7",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Hexal AG",
+  "note": "German counterpart of ACC Long Instant (600 mg oral powder in sachet)"
+ },
+ {
+  "item": "pil-aciklovir-herpesin-krem.pdf",
+  "product": "Zovirax Lippenherpescreme 5 % Creme",
+  "substance": "Aciclovir",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/zovirax-lippenherpescreme-5-aciclovir~015f9ab2-69f0-5961-af19-e637a932faaa/zovirax-lippenherpescreme-5-aciclovir~ce7d82a0-9a22-5ec4-91ae-7e55f744869d",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Haleon Germany GmbH",
+  "note": "no official leaflet found for a generic aciclovir 5 % cream; Zovirax Lippenherpescreme used instead"
+ },
+ {
+  "item": "pil-aciklovir-zovirax-krem.pdf",
+  "product": "Zovirax Lippenherpescreme 5 % Creme",
+  "substance": "Aciclovir",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/zovirax-lippenherpescreme-5-aciclovir~015f9ab2-69f0-5961-af19-e637a932faaa/zovirax-lippenherpescreme-5-aciclovir~ce7d82a0-9a22-5ec4-91ae-7e55f744869d",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Haleon Germany GmbH"
+ },
+ {
+  "item": "pil-ambroxol-ambrobene-30-tbl.pdf",
+  "product": "Ambroxol acis 30 mg Trinktabletten",
+  "substance": "Ambroxolhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/ambroxol-acis-30-mg-trinktabletten-tabletten~f8fb78d3-b8c3-56dc-99fa-0e80e6cdcb9d/ambroxol-acis-30-mg-trinktabletten-tabletten~69b94fca-6c15-510c-b631-84a7aede6156",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), mibe GmbH Arzneimittel",
+  "note": "tablets to be dissolved in water ('Trinktabletten'); same strength"
+ },
+ {
+  "item": "pil-ambroxol-mucosolvan-junior-sirup.pdf",
+  "product": "Mucosolvan Kindersaft 30 mg/5 ml Lösung zum Einnehmen",
+  "substance": "Ambroxolhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/mucosolvan-kindersaft-30-mg5-ml-loesung-zum-einnehmen~d83f7fc5-6060-5a9a-a1a1-82b86cba02fe/mucosolvan-kindersaft-30-mg5-ml-loesung-zum-einnehmen~c819f5cd-f011-5ce0-9d75-231a676a977c",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), A. Nattermann & Cie. GmbH (Opella)",
+  "note": "strength differs: 30 mg/5 ml instead of 15 mg/5 ml"
+ },
+ {
+  "item": "pil-antacidum-gaviscon-duo-efekt.pdf",
+  "missing": "Gaviscon Dual is sold in Germany, but Reckitt publishes no downloadable German leaflet (not in GI 4.0 or PatientenInfo-Service; gaviscon.de has none) and no equivalent alginate antacid leaflet was found in official sources"
+ },
+ {
+  "item": "pil-antacidum-maalox-tbl.pdf",
+  "product": "Maaloxan 25 mVal Kautabletten",
+  "substance": "Algeldrat (Aluminiumhydroxid), Magnesiumhydroxid",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/maaloxan-25-mval-kautablette~6c75f988-0bce-5bbd-86a8-b485701ed2c5/maaloxan-25-mval-kautablette~5b8eb53c-bee4-5d0f-b3f0-a55e5018c00e",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), A. Nattermann & Cie. GmbH (Opella)",
+  "note": "German brand of Maalox chewable tablets"
+ },
+ {
+  "item": "pil-antacidum-rennie.pdf",
+  "product": "Rennie Kautabletten 680 mg/80 mg",
+  "substance": "Calciumcarbonat, schweres Magnesiumcarbonat",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/rennie-kautabletten~72c51415-e764-513e-a095-c28690a4c121/rennie-kautabletten~6392f3e0-e4fa-5b47-aebd-29cad9711ce2",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Bayer Vital GmbH"
+ },
+ {
+  "item": "pil-benzydamin-cetylpyridinium-septolete-extra-sprej.pdf",
+  "product": "Tantum Verde Duo 1,5 mg/ml + 5 mg/ml Spray zur Anwendung in der Mundhöhle",
+  "substance": "Benzydaminhydrochlorid, Cetylpyridiniumchlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/tantum-verde-duo-15-mgml-5-mgml-spray-zur-anwendung-in-der-mundhoehle-loesung~c09120ca-6efc-59d4-be81-c70f1aaae543/tantum-verde-duo-15-mgml-5-mgml-spray-zur-anwendung-in-der-mundhoehle-loesung~0439aaec-d6cb-5184-b046-a0b1e26744d9",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Angelini Pharma S.p.A.",
+  "note": "same substances and strengths as Septolete extra spray"
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-pastilky.pdf",
+  "product": "Tantum Verde mit Minzgeschmack 3 mg Lutschtabletten",
+  "substance": "Benzydaminhydrochlorid",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/tantum-verde-mit-minzgeschmack-3-mg-lutschtabletten~e5bb4ced-3b9d-54e3-ba52-7788c6f331f7/tantum-verde-mit-minzgeschmack-3-mg-lutschtabletten~4cf4f45b-01fa-5d4b-8a83-e0e96af24f17",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Angelini Pharma S.p.A."
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-roztok.pdf",
+  "product": "Tantum Verde 1,5 mg/ml Lösung zur Anwendung in der Mundhöhle",
+  "substance": "Benzydaminhydrochlorid",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/tantum-verde-15-mgml-loesung-zur-anwendung-in-der-mundhoehle~bcc8216b-f442-5e3d-95a4-f4eb5155bf45/tantum-verde-15-mgml-loesung-zur-anwendung-in-der-mundhoehle~cb4304bf-8fcb-5fae-8cb0-e7d44dde1893",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Angelini Pharma S.p.A.",
+  "note": "1.5 mg/ml = 0.15 %"
+ },
+ {
+  "item": "pil-bilastin-omarit-ocne-kvapky.pdf",
+  "missing": "no bilastine eye drops found in German official leaflet sources"
+ },
+ {
+  "item": "pil-bilastin-stada-20.pdf",
+  "product": "Bilastin PUREN 20 mg Tabletten",
+  "substance": "Bilastin",
+  "same": false,
+  "otc": false,
+  "url": "https://gebrauchsinformation4-0.de/pdf/bilastin-puren-20-mg-tabletten~bb19b871-b6d2-526c-b0c7-9c56cbc8511d/bilastin-puren-20-mg-tabletten~355d011e-ffd5-5648-bb9c-12e43e21f0f9",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), PUREN Pharma GmbH & Co. KG",
+  "note": "generic bilastine 20 mg"
+ },
+ {
+  "item": "pil-butamirat-guaifenezin-stoptussin-kvapky.pdf",
+  "missing": "butamirate/guaifenesin combination not marketed in Germany"
+ },
+ {
+  "item": "pil-butamirat-sinecod-sirup.pdf",
+  "missing": "butamirate is not marketed in Germany"
+ },
+ {
+  "item": "pil-cetirizin-zyrtec-10.pdf",
+  "product": "Zyrtec 10 mg Filmtabletten",
+  "substance": "Cetirizindihydrochlorid",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/zyrtec-10-mg-filmtabletten~84b6d46c-ebd1-5c14-ba47-a7ee0749625b/zyrtec-10-mg-filmtabletten~c2ee67c4-c5ef-5526-a494-2cf352224c5f",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), UCB Pharma GmbH"
+ },
+ {
+  "item": "pil-desloratadin-dasseltino-5.pdf",
+  "product": "Desloratadin Aristo 5 mg Filmtabletten",
+  "substance": "Desloratadin",
+  "same": false,
+  "otc": false,
+  "url": "https://gebrauchsinformation4-0.de/pdf/desloratadin-aristo-5-mg-filmtabletten~3074c08d-4c64-5a06-918f-1680beafd7f6/desloratadin-aristo-5-mg-filmtabletten~05ce0899-7731-50c9-b9b1-167b02a2d9fd",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Aristo Pharma GmbH",
+  "note": "generic desloratadine 5 mg"
+ },
+ {
+  "item": "pil-dexpantenol-panthenol-spray.pdf",
+  "missing": "no official German leaflet found for a dexpanthenol skin spray (not in GI 4.0 or PatientenInfo-Service)"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-krem.pdf",
+  "product": "Panthenol mibe Wund- und Heilcreme 50 mg/g Creme",
+  "substance": "Dexpanthenol",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/panthenol-mibe-wund-und-heilcreme-50-mgg-creme~12d2e243-7070-59f8-ad9f-f5c9f0590b71/panthenol-mibe-wund-und-heilcreme-50-mgg-creme~ae757240-2ca6-5926-8b71-b3eb9355998b",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), mibe GmbH Arzneimittel"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-antitussicum.pdf",
+  "product": "WICK Husten-Sirup gegen Reizhusten mit Honig 20 mg/15 ml Sirup",
+  "substance": "Dextromethorphanhydrobromid",
+  "same": false,
+  "otc": true,
+  "url": "https://assets.ctfassets.net/awqi6umurpzg/6XNOEmEvOCdhcFiyMgD9Ta/09b9873bd675f5c0608f100906ce14a7/Dry_Cough_de-PIL-clean_12_2023_RtQ_PZN_811589.pdf",
+  "format": "pdf",
+  "publisher": "Procter & Gamble (official wick.de leaflet download)",
+  "note": "strength differs slightly: 20 mg/15 ml (1.33 mg/ml) instead of 7.5 mg/5 ml (1.5 mg/ml); for adults and adolescents from 14 years"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-junior.pdf",
+  "missing": "no dextromethorphan cough syrup for children with an official German leaflet found (the WICK syrup is only for ages 14+)"
+ },
+ {
+  "item": "pil-diklofenak-voltaren-emulgel.pdf",
+  "product": "Voltaren Schmerzgel 11,6 mg/g Gel",
+  "substance": "Diclofenac-Diethylamin",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/voltaren-schmerzgel-116-mgg-gel~1db917ae-33d8-5cb4-a302-87d890c78354/voltaren-schmerzgel-116-mgg-gel~dd5a9de6-d442-5599-877a-23e1b1288e3b",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Haleon Germany GmbH",
+  "note": "Voltaren Emulgel 1.16 % is prescription-only in Germany; the OTC version with the same substance and strength is Voltaren Schmerzgel"
+ },
+ {
+  "item": "pil-dimetinden-fenistil-gel.pdf",
+  "product": "Fenistil Gel 1 mg/g",
+  "substance": "Dimetindenmaleat",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/fenistil-gel-dimetindenmaleat-1-mgg~1710bb38-83ae-5323-b595-bc060f5f6532/fenistil-gel-dimetindenmaleat-1-mgg~496ed994-a670-5ccd-8b60-7366be9d07bb",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Haleon Germany GmbH"
+ },
+ {
+  "item": "pil-diosmektit-smecta.pdf",
+  "missing": "diosmectite (Smecta) is not authorised in Germany"
+ },
+ {
+  "item": "pil-guaifenezin-robitussin-expectorans.pdf",
+  "product": "WICK Husten-Löser Sirup mit Honigaroma 200 mg/15 ml",
+  "substance": "Guaifenesin",
+  "same": false,
+  "otc": true,
+  "url": "https://assets.ctfassets.net/awqi6umurpzg/xP0EWzEyhscze6lYLAxXQ/0296c929bae998e66cb7a6044fc2d980/Gebrauchsinformation_WICK_Husten-Loeser_Sirup_German-clean.pdf",
+  "format": "pdf",
+  "publisher": "Procter & Gamble (official wick.de leaflet download)",
+  "note": "strength differs: 200 mg/15 ml (13.3 mg/ml) instead of 100 mg/5 ml (20 mg/ml); for adults and adolescents from 14 years"
+ },
+ {
+  "item": "pil-hydrokortizon-hydrocortison-leciva-mast.pdf",
+  "product": "FeniHydrocort Creme 0,5 %",
+  "substance": "Hydrocortison",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/fenihydrocort-creme-05~21495f43-c10c-5459-ab81-8b10f5cff948/fenihydrocort-creme-05~797f2041-45b1-5aaf-9ea2-0a96be167c62",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Haleon Germany GmbH",
+  "note": "strength and form differ: 0.5 % cream (highest OTC strength in Germany) instead of 1 % ointment"
+ },
+ {
+  "item": "pil-hylak-forte-kvapky.pdf",
+  "missing": "Hylak forte is not marketed in Germany; no equivalent found"
+ },
+ {
+  "item": "pil-ibuprofen-dolgit-gel.pdf",
+  "product": "Dolgit Schmerzgel 50 mg/g Gel",
+  "substance": "Ibuprofen",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/dolgit-schmerzgel-50-mgg-gel~6b8471d0-f766-514a-9bc2-98ea33409667/dolgit-schmerzgel-50-mgg-gel~c15d1aa2-e157-5151-97f5-d9c7bcd9af3d",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Dolorgiet GmbH & Co. KG"
+ },
+ {
+  "item": "pil-ibuprofen-ibalgin-400-tbl.pdf",
+  "product": "IbuHEXAL akut 400 mg Filmtabletten",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/ibuhexal-akut-400-mg-filmtabletten~5520859d-61c7-58a5-b33e-56826346418a/ibuhexal-akut-400-mg-filmtabletten~ee983f6e-4af7-59cb-aac6-d4570508c4a0",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Hexal AG"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-2-sus.pdf",
+  "product": "Ibuflam Kindersaft 20 mg/ml gegen Fieber und Schmerzen, Suspension zum Einnehmen",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/ibuflam-kindersaft-20-mgml-gegen-fieber-und-schmerzen-20-mgml-suspension-zum-einnehmen~b5cde63f-cb6f-5b4a-bb62-cadb1787a68e/ibuflam-kindersaft-20-mgml-gegen-fieber-und-schmerzen-20-mgml-suspension-zum-einnehmen~857149a8-5dea-51a4-86e9-fe920abd494d",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Winthrop Arzneimittel GmbH / Zentiva Pharma GmbH",
+  "note": "Nurofen Junior 20 mg/ml is sold in Germany but Reckitt publishes no downloadable leaflet; same-strength equivalent used"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-4-sus.pdf",
+  "product": "Eudorlin Ibuprofen 40 mg/ml Suspension zum Einnehmen",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/eudorlin-ibuprofen-40-mgml-suspension-zum-einnehmen~94197ffa-cbf2-5a40-8316-13041cf53c00/eudorlin-ibuprofen-40-mgml-suspension-zum-einnehmen~eed94122-18b1-555e-8733-830aef2666ac",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Berlin-Chemie AG",
+  "note": "Nurofen Junior 40 mg/ml is sold in Germany but Reckitt publishes no downloadable leaflet; same-strength equivalent used"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-60-capiky.pdf",
+  "product": "Ibuprofen Pädia 75 mg Zäpfchen",
+  "substance": "Ibuprofen",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/ibuprofen-paedia-75-mg-zaepfchen~14189d05-3c81-5f92-a4f6-5bf32e9858f7/ibuprofen-paedia-75-mg-zaepfchen~c5d2b61d-3a31-5298-a37a-37fdf0c4de04",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Pädia GmbH",
+  "note": "strength differs: 75 mg instead of 60 mg, for children from 8 months (Nurofen Junior 60 mg Zäpfchen is sold in Germany but has no downloadable official leaflet)"
+ },
+ {
+  "item": "pil-ketotifen-zaditen-ocne-kvapky.pdf",
+  "product": "Zaditen ophtha 0,25 mg/ml Augentropfen",
+  "substance": "Ketotifen (als Ketotifenfumarat)",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/zaditen-ophtha-025-mgml-augentropfen~bcf08819-20f1-5a06-a4ed-5e11877c3ae0/zaditen-ophtha-025-mgml-augentropfen~f9d1f2f1-b55b-51c8-ae9d-9afd6d2adb6f",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Laboratoires Théa / Théa Pharma GmbH"
+ },
+ {
+  "item": "pil-klotrimazol-canesten-krem.pdf",
+  "product": "Canesten Creme 10 mg/g",
+  "substance": "Clotrimazol",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/canesten-creme-10-mgg-creme~353c76a2-4796-5ad3-83d4-cf7092fdc8f8/canesten-creme-10-mgg-creme~ba871cd1-2dbf-5400-8749-b009db03b5f5",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Bayer Vital GmbH"
+ },
+ {
+  "item": "pil-kyselina-acetylsalicylova-aspirin-500.pdf",
+  "product": "Aspirin 500 mg überzogene Tabletten",
+  "substance": "Acetylsalicylsäure",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/aspirin-500-mg-ueberzogene-tabletten~ef771ba7-a923-52cb-96ff-898c7093a95d/aspirin-500-mg-ueberzogene-tabletten~87970f32-5c45-538a-bcc1-8b8d5af1e3cb",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Bayer Vital GmbH"
+ },
+ {
+  "item": "pil-laktuloza-lactecon.pdf",
+  "product": "Bifiteral 667 g/l Sirup",
+  "substance": "Lactulose",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/bifiteral-667-gl~00e60fe8-4c21-534b-8274-32ce0967c174/bifiteral-667-gl-sirup~cbb4542f-bbd2-5ea6-9c58-e46ea3a95b87",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Cooper Consumer Health Deutschland GmbH"
+ },
+ {
+  "item": "pil-loperamid-imodium-2.pdf",
+  "product": "LOPERAMID PUREN akut 2 mg Hartkapseln",
+  "substance": "Loperamidhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/loperamid-puren-akut-2-mg-hartkapseln~41069e1d-c487-5560-b755-09cbe0165f45/loperamid-puren-akut-2-mg-hartkapseln~294af87b-05e7-5acc-a5a4-aa0be68edc47",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), PUREN Pharma GmbH & Co. KG",
+  "note": "Imodium akut is sold in Germany but has no downloadable official leaflet; same-strength OTC equivalent used"
+ },
+ {
+  "item": "pil-loratadin-claritine-10.txt",
+  "missing": "loratadine 10 mg is sold in Germany (e.g. Lisino, generics), but no official downloadable German leaflet was found (not in GI 4.0 or PatientenInfo-Service)"
+ },
+ {
+  "item": "pil-magnezium-magne-b6-tbl.pdf",
+  "missing": "magnesium + vitamin B6 combination (Magne B6) is not authorised as a medicine in Germany"
+ },
+ {
+  "item": "pil-magnezium-magnerot-500.pdf",
+  "product": "Magnerot CLASSIC N Tabletten (Magnesiumorotat-Dihydrat 500 mg = 32,8 mg Magnesium)",
+  "substance": "Magnesiumorotat-Dihydrat",
+  "same": true,
+  "otc": true,
+  "url": "https://www.magnerot.de/assets/files/woerwagpharma-magnerot-classic-n-gi.pdf",
+  "format": "pdf",
+  "publisher": "Wörwag Pharma GmbH & Co. KG (official magnerot.de leaflet)"
+ },
+ {
+  "item": "pil-melatonin-vitabalans-3.pdf",
+  "product": "Circadin 2 mg Retardtabletten",
+  "substance": "Melatonin",
+  "same": false,
+  "otc": false,
+  "url": "https://www.ema.europa.eu/de/documents/product-information/circadin-epar-product-information_de.pdf",
+  "format": "pdf",
+  "publisher": "Europäische Arzneimittel-Agentur (EMA)",
+  "note": "melatonin medicines are prescription-only in Germany; strength and form differ: 2 mg prolonged-release instead of 3 mg; EPAR product information (SmPC + package leaflet)"
+ },
+ {
+  "item": "pil-moxastin-kinedryl.pdf",
+  "missing": "moxastine (Kinedryl) is not authorised in Germany"
+ },
+ {
+  "item": "pil-oxymetazolin-afrin-005.txt",
+  "product": "WICK Nasivin Nasenspray ohne Konservierungsstoffe für Erwachsene und Schulkinder 0,05 %",
+  "substance": "Oxymetazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://assets.ctfassets.net/awqi6umurpzg/1JRXUa2xqfSirfZ6KLJkkx/a2f82f9ea2fccd34253e934f5f9ae943/DE_PL_Nasivin_Nasenspray_o_K_Erw___Schulkinder_202409_PZN_13246062.pdf",
+  "format": "pdf",
+  "publisher": "Procter & Gamble (official wick.de leaflet download)"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-001-dojcata.pdf",
+  "product": "WICK Nasivin Dosiertropfer ohne Konservierungsstoffe Baby 0,01 %",
+  "substance": "Oxymetazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://assets.ctfassets.net/awqi6umurpzg/XbPBQ7w54L4ODsdXr9I6c/1833667c9589d23bc3bbb8136b9036ba/DE_PL_Nasivin_Dosiertropfer_O.K._Baby_202409_PZN_13245683.pdf",
+  "format": "pdf",
+  "publisher": "Procter & Gamble (official wick.de leaflet download)",
+  "note": "German Nasivin 0.01 % for babies (dosing dropper)"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-0025-deti.pdf",
+  "product": "WICK Nasivin Nasenspray ohne Konservierungsstoffe Kleinkinder 0,025 %",
+  "substance": "Oxymetazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://assets.ctfassets.net/awqi6umurpzg/3FTPc26klZrLBGao3FizRO/98769eb472ae097a83a0d236fb4b3939/Nasivin_Nasenspray_o_K_Kleinkinder_202409.pdf",
+  "format": "pdf",
+  "publisher": "Procter & Gamble (official wick.de leaflet download)",
+  "note": "German Nasivin 0.025 % spray for small children"
+ },
+ {
+  "item": "pil-paracetamol-kofein-panadol-extra.pdf",
+  "missing": "no paracetamol + caffeine (without other substances) product with an official German leaflet found"
+ },
+ {
+  "item": "pil-paracetamol-panadol-baby-125-capiky.pdf",
+  "product": "ben-u-ron 125 mg Zäpfchen",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://www.ben-u-ron.de/media/695/download/GI_benZ_125mg_2026-07_clean.pdf?v=1",
+  "format": "pdf",
+  "publisher": "bene-Arzneimittel GmbH (official ben-u-ron.de leaflet)"
+ },
+ {
+  "item": "pil-paracetamol-panadol-sus-deti.pdf",
+  "product": "ben-u-ron Saft 40 mg/ml",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://www.ben-u-ron.de/media/494/download/Patinfo_bSaft_2025-01.pdf?v=1",
+  "format": "pdf",
+  "publisher": "bene-Arzneimittel GmbH (official ben-u-ron.de leaflet)",
+  "note": "strength differs: 40 mg/ml instead of 24 mg/ml; dose in ml is different"
+ },
+ {
+  "item": "pil-paracetamol-paralen-100-capiky.pdf",
+  "product": "ben-u-ron 125 mg Zäpfchen",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://www.ben-u-ron.de/media/695/download/GI_benZ_125mg_2026-07_clean.pdf?v=1",
+  "format": "pdf",
+  "publisher": "bene-Arzneimittel GmbH (official ben-u-ron.de leaflet)",
+  "note": "strength differs: 125 mg instead of 100 mg (no 100 mg suppository in Germany)"
+ },
+ {
+  "item": "pil-paracetamol-paralen-125-tbl-deti.pdf",
+  "product": "ben-u-ron direkt 250 mg Granulat",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://www.ben-u-ron.de/media/498/download/Patinfo_bendirekt_250mg_2025-01.pdf?v=1",
+  "format": "pdf",
+  "publisher": "bene-Arzneimittel GmbH (official ben-u-ron.de leaflet)",
+  "note": "no 125 mg paracetamol tablets for children in Germany; nearest children's oral product: 250 mg granules for children 4–11 years"
+ },
+ {
+  "item": "pil-paracetamol-paralen-500-tbl.pdf",
+  "product": "ben-u-ron 500 mg Tabletten",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://www.ben-u-ron.de/media/705/download/GI_benT_OTC_500mg_clean_2026-06.pdf?v=1",
+  "format": "pdf",
+  "publisher": "bene-Arzneimittel GmbH (official ben-u-ron.de leaflet)"
+ },
+ {
+  "item": "pil-paracetamol-paralen-sus-deti.pdf",
+  "product": "ben-u-ron Saft 40 mg/ml",
+  "substance": "Paracetamol",
+  "same": false,
+  "otc": true,
+  "url": "https://www.ben-u-ron.de/media/494/download/Patinfo_bSaft_2025-01.pdf?v=1",
+  "format": "pdf",
+  "publisher": "bene-Arzneimittel GmbH (official ben-u-ron.de leaflet)",
+  "note": "strength differs: 40 mg/ml instead of 24 mg/ml; dose in ml is different"
+ },
+ {
+  "item": "pil-saccharomyces-enterol-250.pdf",
+  "product": "Perenterol forte 250 mg Kapseln",
+  "substance": "Saccharomyces boulardii (Saccharomyces cerevisiae HANSEN CBS 5926), Trockenhefe",
+  "same": false,
+  "otc": true,
+  "url": "https://www.patienteninfo-service.de/gi/14028/pdf3",
+  "format": "pdf",
+  "publisher": "PatientenInfo-Service (Rote Liste Service GmbH), MEDICE Arzneimittel Pütter GmbH & Co. KG",
+  "note": "same Biocodex product as Enterol, German brand Perenterol forte"
+ },
+ {
+  "item": "pil-septofort-2-pastilky.pdf",
+  "missing": "domiphen bromide lozenges (Septofort) are not authorised in Germany"
+ },
+ {
+  "item": "pil-simetikon-espumisan-40.pdf",
+  "product": "Espumisan Perlen 40 mg Weichkapseln",
+  "substance": "Simeticon",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/espumisan-perlen-40-mg-weichkapseln~fe89ab97-84ff-56ee-a0e3-224f3af82917/espumisan-perlen-40-mg-weichkapseln~a9e9e247-ea36-5b60-b6da-e957325d6fb9",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Berlin-Chemie AG"
+ },
+ {
+  "item": "pil-simetikon-sab-simplex-deti.pdf",
+  "product": "sab simplex 69,19 mg/ml Suspension zum Einnehmen",
+  "substance": "Simeticon",
+  "same": true,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/sab-simplex-6919-mgml-suspension-zum-einnehmen~da3f8a0e-46f0-518a-9019-91e4831aba57/sab-simplex-6919-mgml-suspension-zum-einnehmen~9d6e3dae-498b-5a75-8a2e-8467546e7c8c",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Pfizer Pharma GmbH"
+ },
+ {
+  "item": "pil-sulfadiazin-strieborny-dermazin.pdf",
+  "missing": "silver sulfadiazine cream is prescription-only in Germany and no official downloadable leaflet was found"
+ },
+ {
+  "item": "pil-umele-slzy-vidisic-gel.txt",
+  "product": "Siccapos Gel 2,0 mg/g Augengel",
+  "substance": "Carbomer",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/siccapos-gel-20-mgg-augengel~8c687ad5-80af-5798-8bbf-c43304abdc6b/siccapos-gel-20-mgg-augengel~a5b40cd4-072a-5319-bed9-80668e4b98c9",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), URSAPHARM Arzneimittel GmbH",
+  "note": "Vidisic is sold in Germany but has no downloadable official leaflet; same substance and strength"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-005-deti.pdf",
+  "product": "Otriven 0,05 % Dosierspray ohne Konservierungsstoffe",
+  "substance": "Xylometazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/otriven-005-dosierspray-ohne-konservierungsstoffe~33bf8f79-1af6-52fe-8449-8f7c7acc09da/otriven-005-dosierspray-ohne-konservierungsstoffe~48e93f94-b5cf-548f-a566-edcf6aedb93c",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Haleon Germany GmbH",
+  "note": "Olynth is sold in Germany but has no downloadable official leaflet; same substance and strength"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-01.pdf",
+  "product": "Otriven gegen Schnupfen 0,1 % Dosierspray ohne Konservierungsstoffe",
+  "substance": "Xylometazolinhydrochlorid",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/otriven-gegen-schnupfen-01-dosierspray-ohne-konservierungsstoffe~9dd6f304-7129-5e21-8f67-066895aa9933/otriven-gegen-schnupfen-01-dosierspray-ohne-konservierungsstoffe~e4509b29-775a-532e-8e41-11028a4a1f24",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Haleon Germany GmbH",
+  "note": "Olynth is sold in Germany but has no downloadable official leaflet; same substance and strength"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-mast.pdf",
+  "product": "Bepanthen Wund- und Heilsalbe 50 mg/g Salbe",
+  "substance": "Dexpanthenol",
+  "same": false,
+  "otc": true,
+  "url": "https://gebrauchsinformation4-0.de/pdf/bepanthen-wund-und-heilsalbe-50-mgg-salbe~f7996cc9-7a20-5c6c-8e12-a5af09d16ea0/bepanthen-wund-und-heilsalbe-50-mgg-salbe~75eb6412-fcf2-5693-918c-1cc0fd664646",
+  "format": "pdf",
+  "publisher": "Gebrauchsinformation 4.0 (GI 4.0), Bayer Vital GmbH"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-express.pdf",
+  "product": "NYDA express Läusespray",
+  "substance": "Dimeticon",
+  "same": true,
+  "otc": true,
+  "url": "https://www.nyda.de/media/323/download?attachment",
+  "format": "pdf",
+  "publisher": "G. Pohl-Boskamp GmbH & Co. KG (official nyda.de instructions for use)",
+  "note": "medical device"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-plus.pdf",
+  "product": "NYDA Läusespray",
+  "substance": "Dimeticon",
+  "same": false,
+  "otc": true,
+  "url": "https://www.nyda.de/media/322/download?attachment",
+  "format": "pdf",
+  "publisher": "G. Pohl-Boskamp GmbH & Co. KG (official nyda.de instructions for use)",
+  "note": "medical device; 'NYDA plus' is not sold in Germany, the original NYDA Läusespray (dimeticone) is used instead"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sprej.html",
+  "product": "NYDA Läusespray",
+  "substance": "Dimeticon",
+  "same": false,
+  "otc": true,
+  "url": "https://www.nyda.de/media/322/download?attachment",
+  "format": "pdf",
+  "publisher": "G. Pohl-Boskamp GmbH & Co. KG (official nyda.de instructions for use)",
+  "note": "medical device; Paranit is not sold in Germany, another dimeticone lice spray used instead"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sampon.html",
+  "missing": "Paranit is not sold in Germany and no dimeticone lice shampoo with official German instructions was found"
+ },
+ {
+  "item": "ifu-ors-hipp-ors-200-jablko.pdf",
+  "missing": "HiPP ORS 200 is sold in Germany (Karotten-Reisschleim), but hipp.de blocks automated downloads (HTTP 429 bot challenge), so no official German PDF could be verified"
+ }
+]

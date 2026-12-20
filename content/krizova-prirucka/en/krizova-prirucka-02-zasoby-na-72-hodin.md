@@ -6,7 +6,7 @@ In a major breakdown or disaster, help goes first to those in the greatest need.
 
 ## How much water to keep at home
 
-The Slovak Ministry of the Interior recommends 3 to 5 litres of drinking water per person per day. To work it out: number of people × number of days × 3 to 5 litres.
+Civil protection authorities recommend 3 to 5 litres of drinking water per person per day. To work it out: number of people × number of days × 3 to 5 litres.
 
 - 1 person for 3 days: 9 to 15 litres.
 - 2 people for 3 days: 18 to 30 litres.
@@ -68,8 +68,10 @@ Choose food that keeps at room temperature and can be eaten cold or made quickly
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – Emergency supplies, https://72h.gov.cz/cs/nouzove-zasoby
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+- Ministry of the Interior of the Czech Republic: 72 hours – Emergency supplies, https://72h.gov.cz/cs/nouzove-zasoby
 - Ministry of the Interior of the Czech Republic: 72 hours – Water, https://72h.gov.cz/cs/voda
 - Ministry of the Interior of the Czech Republic: 72 hours – Food, https://72h.gov.cz/cs/jidlo
 - Ministry of the Interior of the Czech Republic: 72 hours – Talking with children, https://72h.gov.cz/cs/deti

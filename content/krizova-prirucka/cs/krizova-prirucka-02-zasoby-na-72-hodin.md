@@ -6,7 +6,7 @@ Při velké poruše nebo pohromě přijde pomoc nejdřív k těm, kdo jsou v nej
 
 ## Kolik vody mít doma
 
-Slovenské ministerstvo vnitra doporučuje 3 až 5 litrů pitné vody na osobu a den. Výpočet: počet lidí × počet dní × 3 až 5 litrů.
+Počítejte se 3 až 5 litry pitné vody na osobu a den. Výpočet: počet lidí × počet dní × 3 až 5 litrů.
 
 - 1 člověk na 3 dny: 9 až 15 litrů.
 - 2 lidé na 3 dny: 18 až 30 litrů.
@@ -67,6 +67,8 @@ Vybírejte jídlo, které vydrží při pokojové teplotě a dá se sníst stude
 - Plná nádrž v autě.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra ČR: 72 hodin – Nouzové zásoby, https://72h.gov.cz/cs/nouzove-zasoby

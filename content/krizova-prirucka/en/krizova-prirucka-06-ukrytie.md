@@ -44,7 +44,9 @@ Potassium iodide tablets are taken only when the authorities expressly tell you 
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministry of the Interior of the Slovak Republic, District Office Považská Bystrica: General principles and actions in emergencies, https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf
 - Ministry of the Interior of the Slovak Republic, District Office Sabinov: Recommended steps when an emergency occurs, https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_sabinov/odbor_krizoveho_riadenia/informacie_pre_obyvatelstvo/Odporucane%20postupy%20pri%20vzniku%20mimoriadnej%20udalosti.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – Taking shelter, https://72h.gov.cz/cs/ukryt
+- Ministry of the Interior of the Czech Republic: 72 hours – Taking shelter, https://72h.gov.cz/cs/ukryt

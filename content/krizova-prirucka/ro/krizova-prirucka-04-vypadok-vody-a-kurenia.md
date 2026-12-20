@@ -30,7 +30,7 @@
 - Îmbrăcați-vă în straturi: lenjerie termică, lână, șosete, căciulă; dormiți în saci de dormit și sub plăpumi.
 - Bebelușii, copiii mici, vârstnicii și bolnavii suportă cel mai greu frigul; verificați-i mai des.
 - Mâncați mâncare caldă și beți băuturi calde, nu beți alcool.
-- Dacă locuința se răcește și nu se mai poate sta în ea, înțelegeți-vă cu rudele. În Slovacia, primăria trebuie să le asigure adăpost oamenilor aflați într-o nevoie neașteptată.
+- Dacă locuința se răcește și nu se mai poate sta în ea, înțelegeți-vă cu rudele. Dacă nu aveți unde merge, întrebați la primărie sau la autorități; în caz de nevoie, ele ajută cu un adăpost.
 
 ## Încălzire de rezervă, în siguranță
 
@@ -45,6 +45,8 @@
 - Când nu merge frigiderul, iarna puteți păstra unele alimente afară, ferite de animale, de umezeală și de soarele direct.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerul de Interne al Cehiei (Ministerstvo vnitra ČR): 72 hodin – Apa (Voda), https://72h.gov.cz/cs/voda

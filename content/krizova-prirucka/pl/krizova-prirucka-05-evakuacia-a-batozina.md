@@ -23,11 +23,7 @@ Ewakuację ogłasza gmina albo państwo, gdy zagrożone jest życie, na przykła
 
 ## Ile może ważyć bagaż
 
-Na Słowacji przy zorganizowanej ewakuacji bagaż może ważyć najwyżej:
-
-- 25 kg dla dorosłego,
-- 15 kg dla dziecka,
-- a do tego 5 kg bagażu podręcznego.
+Bagaż ewakuacyjny powinien być taki, żeby każdy uniósł go sam i doszedł z nim kawałek pieszo: najlepiej plecak, dla dziecka mały i lekki. Przy zorganizowanej ewakuacji władze mogą ogłosić, ile bagaż może ważyć; wtedy się tego trzymaj.
 
 Bagaż oznacz zawieszką z imieniem, nazwiskiem i numerem telefonu.
 
@@ -60,6 +56,8 @@ Przy ewakuacji z dziećmi pomyśl o tym, czego dziecko potrzebuje i co je uspoko
 - Przy wycieku niebezpiecznej substancji nakarm zwierzęta, daj im wodę i zamknij je w transporterach.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstwo Spraw Wewnętrznych Słowacji, Urząd Powiatowy Trenčín: Evakuácia (ewakuacja), https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf

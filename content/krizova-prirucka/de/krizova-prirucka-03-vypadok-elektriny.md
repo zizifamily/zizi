@@ -57,6 +57,8 @@ Bei einem Stromausfall fällt oft auch die Heizung aus, weil Heizkessel und Pump
 
 ## Quellen
 
+Dieses Kapitel stützt sich auf folgende Quellen:
+
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Abteilung Krisenmanagement: Im Fall einer Krise oder eines bewaffneten Konflikts (Broschüre), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra ČR (Innenministerium Tschechiens): 72 hodin – Když vypadne elektrický proud (Wenn der Strom ausfällt), https://72h.gov.cz/cs/bez-elektriny
 - Ministerstvo vnitra ČR (Innenministerium Tschechiens): 72 hodin – Informace a komunikace (Information und Kommunikation), https://72h.gov.cz/cs/informace-komunikace

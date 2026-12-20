@@ -26,7 +26,7 @@ Je to obyčejná lidská podpora pro člověka v šoku. Není to terapie a zvlá
 
 ## Jak mluvit s dětmi a uklidnit je, když se bojí útoku nebo války
 
-Podle slovenského ministerstva školství:
+Odborníci na dětskou psychologii radí:
 - Mluvte přiměřeně věku a pravdivě. Nic nepopírejte ani nezlehčujte. Pomůže pravidlo „stalo se…, teď víme…“.
 - Menší děti chraňte před zbytečnými informacemi a hoaxy. Vysvětlete, že ne všechno na sociálních sítích je pravda.
 - Začněte otázkou, jak se dítě má. Když nechce mluvit, respektujte to, ale řekněte mu, že jste tu.
@@ -47,7 +47,7 @@ Ihned:
 - když se nedokáže postarat o sebe nebo o děti,
 - když může ublížit sobě nebo jiným.
 
-Takového člověka nenechávejte samotného a volejte 112 nebo 155 (záchranná služba na Slovensku).
+Takového člověka nenechávejte samotného a volejte 112.
 
 Brzy i při těchto potížích:
 - dlouhá nespavost,
@@ -68,20 +68,17 @@ U dítěte vyhledejte pomoc, když:
 
 Jezte, odpočívejte, omezte alkohol a kávu a mluvte s blízkými. Nejste zodpovědní za vyřešení všeho.
 
-## Linky pomoci na Slovensku (ověřeno 6. 12. 2026)
+## Linky pomoci
 
-- Národná linka na podporu duševného zdravia: 0800 193 193, denně 10:00–22:00, zdarma a anonymně.
-- Linka dôvery Nezábudka: 0800 800 566, nonstop.
-- IPčko, krizová linka pomoci: 0800 500 333, nonstop, také chat na ipcko.sk.
-- Linka detskej istoty pro děti a mladé: 116 111, nonstop. Rodičovská poradna: 0800 500 500, ve středu 13:30–19:30.
-- Linka pro pohřešované děti: 116 000, nonstop.
-- Linka detskej dôvery: 0800 221 021, v pracovní dny 8:00–20:00.
-- Viac ako ni(c)k, národní linka pro ohrožené děti: jen chat na viacakonick.gov.sk, nonstop.
-- Národní linka pro ženy zažívající násilí: 0800 212 212, nonstop.
+- 116 111: linka pro děti a mladé, číslo platné v celé EU, zdarma.
+- 116 000: linka pro pohřešované děti, číslo platné v celé EU.
+- Krizová linka, linka důvěry, linka pro rodiče nebo linka pro ženy zažívající násilí: každá země má vlastní čísla. Zeptejte se Zizi, ona vám řekne čísla pro vaši zemi, a zapište si je na papír.
 
-V ohrožení života volejte 112 nebo 155 (záchranná služba na Slovensku).
+V ohrožení života volejte 112.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - WHO: Psychological first aid – Guide for field workers (2011), https://www.who.int/publications/i/item/9789241548205
 - Ministerstvo školství SR: Hrozba útokom – ako hovoriť s deťmi (2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf

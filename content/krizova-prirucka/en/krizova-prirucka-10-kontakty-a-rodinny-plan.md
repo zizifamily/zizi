@@ -2,16 +2,13 @@
 
 ## Emergency numbers
 
-- 112: the single European emergency number, around the clock, connects you to the fire brigade, ambulance and police.
-- 150: fire brigade (in Slovakia).
-- 155: ambulance (in Slovakia).
-- 158: police (in Slovakia).
-- 159: municipal police (in Slovakia).
-- 18 300: mountain rescue service (in Slovakia).
+- 112: the single European emergency number, free and around the clock, connects you to the fire brigade, ambulance and police in every EU country.
+- Many countries also have their own direct numbers for the fire brigade, ambulance, police and mountain rescue. Ask Zizi: she knows the emergency numbers of your country.
+- Write the numbers on paper and teach the children at least 112.
 
 ## Text message to 112
 
-In Slovakia you can also send a text message to 112, free of charge, from any mobile phone with a Slovak SIM card. It is meant mainly for people who are deaf or hard of hearing and for those who cannot speak. Once it is delivered you get a confirmation; at that point the operator is already dealing with your emergency and you do not need to send it again. Do not send test messages; in Slovakia misusing the line can bring a fine of up to 1 659 euros.
+In many countries you can also contact the emergency services by text message or through an emergency app. It is meant mainly for people who are deaf or hard of hearing and for those who cannot speak. Find out in advance how it works in your country (ask Zizi). If you get a confirmation, the operator is already dealing with your emergency and you do not need to send it again. Do not send test messages and never misuse emergency lines; it can be punished.
 
 ## How to talk to the operator
 
@@ -43,7 +40,7 @@ When a crisis comes, the family may be apart (work, school, after-school activit
 ## Information during a crisis
 
 - Rely on official sources: public radio and TV, local announcements, the websites of ministries, the local council, the police and the fire brigade.
-- In Slovakia, the Ministry of the Interior publishes information at www.minv.sk and on its social media accounts "Civilná ochrana & 112" (Civil protection & 112); weather and floods at www.shmu.sk.
+- Find out in advance where your country's civil protection and weather service publish warnings (websites, social media, phone alerts) and follow those.
 - Before sharing a message, check it: who wrote it, whether it can be confirmed elsewhere, and whether it is trying to scare you or make you angry.
 - Phone only when you need to, so you do not overload the network; send short text messages.
 
@@ -54,10 +51,12 @@ When a crisis comes, the family may be apart (work, school, after-school activit
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministry of the Interior of the Slovak Republic, Crisis Management Section: Text message to the emergency number 112 (leaflet), https://www.minv.sk/swift_data/source/miestna_statna_sprava/ou_prievidza/co/SMS%20POMOC%20112_uprava_final.pdf
 - Ministry of the Interior of the Slovak Republic, District Office Košice: The emergency line 112 (guide for schools), https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_kosice/o04_okr/den112ocamideti/2015/PomockaSkolamVytv_Sutaz_DEN112.pdf
 - Ministry of the Interior of the Slovak Republic, District Office Trebišov: What to do when a siren sounds, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – Emergency supplies, https://72h.gov.cz/cs/nouzove-zasoby
+- Ministry of the Interior of the Czech Republic: 72 hours – Emergency supplies, https://72h.gov.cz/cs/nouzove-zasoby
 - Ministry of the Interior of the Czech Republic: 72 hours – Information and communication, https://72h.gov.cz/cs/informace-komunikace
 - Ministry of the Interior of the Czech Republic: 72 hours – Helping neighbours, https://72h.gov.cz/cs/sousedi

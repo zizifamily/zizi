@@ -57,6 +57,8 @@ Při výpadku proudu často přestane fungovat i topení, protože kotel i čerp
 
 ## Zdroje
 
+Podklady, ze kterých tato kapitola vychází:
+
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra ČR: 72 hodin – Když vypadne elektrický proud, https://72h.gov.cz/cs/bez-elektriny
 - Ministerstvo vnitra ČR: 72 hodin – Informace a komunikace, https://72h.gov.cz/cs/informace-komunikace

@@ -44,6 +44,8 @@ Tabletki jodku potasu przyjmuje się tylko na wyraźne polecenie władz przy awa
 
 ## Źródła
 
+Ten rozdział opiera się na następujących źródłach:
+
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstwo Spraw Wewnętrznych Słowacji, Urząd Powiatowy Považská Bystrica: Všeobecné zásady a činnosti pri vzniknutých situáciách (ogólne zasady postępowania w sytuacjach zagrożenia), https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf
 - Ministerstwo Spraw Wewnętrznych Słowacji, Urząd Powiatowy Sabinov: Odporúčané postupy pri vzniku mimoriadnej udalosti (zalecane postępowanie przy zdarzeniu nadzwyczajnym), https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_sabinov/odbor_krizoveho_riadenia/informacie_pre_obyvatelstvo/Odporucane%20postupy%20pri%20vzniku%20mimoriadnej%20udalosti.pdf

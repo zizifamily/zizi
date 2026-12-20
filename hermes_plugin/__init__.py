@@ -36,6 +36,7 @@ import zizi_core.heating  # noqa: E402
 import zizi_core.holidays  # noqa: E402
 import zizi_core.home_guide  # noqa: E402
 import zizi_core.knowledge  # noqa: E402
+import zizi_core.leaflets  # noqa: E402
 import zizi_core.llm  # noqa: E402
 import zizi_core.memory  # noqa: E402
 import zizi_core.policy  # noqa: E402
@@ -638,8 +639,15 @@ class ZiziMemoryProvider(MemoryProvider):
             lines += zizi_core.family.records(conn, who, query)
             plain = query.lower().translate(_DEACCENT)
             topics = zizi_core.knowledge.topics(plain)
+            looked_up = False
             if "health" in topics or zizi_core.documents.names_a_title(conn, plain, "health"):
-                lines += _health_lines(conn, query)
+                lines += _health_lines(conn, query, asked, lang)
+                # Instead of the Slovak illness articles: the member's own-language Wikipedia.
+                if lang != "sk" and (zizi_core.policy.web_access(conn, who, date.today())
+                                     != zizi_core.policy.WEB_NONE):
+                    lines += zizi_core.wiki.lookup(query, asked=asked, lang=lang,
+                                                   to_english=lambda sk: zizi_core.understand.in_lang(sk, "en"))
+                    looked_up = True
             lines += _collection_lines(query, topics)
             if zizi_core.timetable.is_school_question(plain):
                 lines += zizi_core.timetable.day_lines(conn, who, plain, datetime.now())
@@ -653,12 +661,12 @@ class ZiziMemoryProvider(MemoryProvider):
                 if found:
                     lines += ["Rodinné príručky (použi, ak sa týkajú otázky; uveď názov a stranu):"]
                     lines += [chunk.line() for chunk in found]
-                lines += zizi_core.country.preparedness_lines(conn)
+                lines += zizi_core.country.preparedness_lines(conn, lang)
             # "Dieťa má teplotu 39" is about health, not the weather.
             if zizi_core.weather.is_weather_question(plain) and "health" not in topics:
                 # A town named in the question ("v Žiline") gets its own forecast instead of home's.
                 lines += _weather_lines(conn, lambda: zizi_core.weather.place_in(query))
-            elif (zizi_core.policy.web_access(conn, who, date.today()) != zizi_core.policy.WEB_NONE
+            elif (not looked_up and zizi_core.policy.web_access(conn, who, date.today()) != zizi_core.policy.WEB_NONE
                   and zizi_core.wiki.is_world_question(query, _family_names(conn))):
                 lines += zizi_core.wiki.lookup(query, asked=asked, lang=lang,
                                                to_english=lambda sk: zizi_core.understand.in_lang(sk, "en"))
@@ -758,19 +766,28 @@ _HEALTH_RULES = (
     "pretrvávajúcich ťažkostiach odporuč lekára.")
 
 
-def _health_lines(conn, question: str) -> list[str]:
-    """Slovak first-aid guides, medicine leaflets and illness articles the question is about."""
+def _health_lines(conn, question: str, asked: str = "", lang: str = "sk") -> list[str]:
+    """First-aid guides, medicine leaflets and illness articles the question is about.
+
+    They are Slovak: a member speaking another language gets only the leaflets of the family's
+    own country (zizi_core.leaflets.shown), never Slovak texts."""
     names = {n.lower().translate(_DEACCENT)[:4] for n in _family_names(conn)}
     ignore = {s for s in zizi_core.memory.stems(question) if s[:4] in names}
     found = zizi_core.documents.search(conn, question, limit=4, category="health", ignore=ignore)
-    local = [line for line in (zizi_core.country.medicine_line(conn), zizi_core.country.poison_line(conn)) if line]
-    if not found:
-        return ["Zdravie: v slovenských zdravotníckych zdrojoch sa k tomu nič nenašlo – odpovedz opatrne zo "
+    cc = zizi_core.emergency.country(conn)
+    own_country = zizi_core.leaflets.local_lines(conn, found, question, asked or question)
+    found = [chunk for chunk in found if zizi_core.leaflets.shown(chunk, lang, cc)]
+    local = [line for line in (zizi_core.country.medicine_line(conn, lang), zizi_core.country.poison_line(conn)) if line]
+    if not found and not own_country:
+        return ["Zdravie: v zdravotníckych zdrojoch Zizi sa k tomu nič nenašlo – odpovedz opatrne zo "
                 "všeobecných znalostí a povedz, že to nie je z overeného zdroja. " + _health_rules(conn),
                 zizi_core.emergency.line(conn), *local]
-    return (["Slovenské zdravotnícke zdroje (prvá pomoc, príbalové letáky ŠÚKL, články o chorobách) – odpovedaj "
-             "podľa nich a povedz, z ktorého zdroja to je (napr. „podľa príbalového letáku …“):"]
-            + [chunk.line() for chunk in found] + [_health_rules(conn), zizi_core.emergency.line(conn), *local])
+    head = (["Slovenské zdravotnícke zdroje (prvá pomoc, príbalové letáky ŠÚKL, články o chorobách) – odpovedaj "
+             "podľa nich a povedz, z ktorého zdroja to je (napr. „podľa príbalového letáku …“):"] if lang == "sk" else
+            ["Príbalové letáky – odpovedaj podľa nich a povedz, z ktorého letáku to je; slovenské názvy "
+             "ani slovenské zdroje nespomínaj:"] if found else [])
+    return (head + [chunk.line() for chunk in found] + own_country
+            + [_health_rules(conn), zizi_core.emergency.line(conn), *local])
 
 
 def _family_names(conn) -> list[str]:

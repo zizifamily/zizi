@@ -15,7 +15,7 @@
 - Young children often do not feel thirsty; offer them drinks often: water, still mineral water, unsweetened tea.
 - Children should drink before, during and after play and sport.
 - A child under 1 year should not be in direct sun at all.
-- Sunstroke comes from an uncovered head: fever, headache, fast breathing and pulse, nausea. Move the child into the shade, give them something to drink and put a handkerchief soaked in cold water on the back of their neck. If they do not get better, call a doctor; if they are unconscious or seriously unwell, call 155 (the ambulance number in Slovakia).
+- Sunstroke comes from an uncovered head: fever, headache, fast breathing and pulse, nausea. Move the child into the shade, give them something to drink and put a handkerchief soaked in cold water on the back of their neck. If they do not get better, call a doctor; if they are unconscious or seriously unwell, call 112.
 
 ## Older people in the heat
 
@@ -41,11 +41,13 @@
 - Drive only when you must, as you may get stuck; do not block cleared roads that rescuers use.
 - Do not park under trees or next to flimsy buildings.
 - In a windstorm stay at home, close the windows, clear loose objects from the garden and avoid forests and parks.
-- In Slovakia, forecasts and weather warnings are issued by the Slovak Hydrometeorological Institute (SHMÚ) at www.shmu.sk.
+- Follow the forecasts and weather warnings of your country's weather service, on the radio, on TV or on its website.
 
 ## Sources
 
-- Public Health Authority of the Slovak Republic (Úrad verejného zdravotníctva SR): Protect your health during summer heat, https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
+Sources this chapter is based on:
+
+- Public Health Authority of the Slovak Republic: Protect your health during summer heat, https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
 - Public Health Authority of the Slovak Republic: A safe summer for vulnerable groups (children and older people), https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – When the power goes out, https://72h.gov.cz/cs/bez-elektriny
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+- Ministry of the Interior of the Czech Republic: 72 hours – When the power goes out, https://72h.gov.cz/cs/bez-elektriny

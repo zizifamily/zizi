@@ -5,7 +5,7 @@
 - Primero las vidas, después las cosas. Avise a todos los que estén en la vivienda o en la casa.
 - Intente apagar un fuego pequeño enseguida: con un extintor o una manta ignífuga.
 - No apague nunca con agua el aceite que arde en una sartén. Apague el fuego de la cocina y tape la sartén con una tapa o con una manta ignífuga.
-- Si no consigue apagar el fuego enseguida, no se arriesgue: salga, cierre la puerta al salir y, desde un lugar seguro, llame a los bomberos al 112 (en Eslovaquia también al 150).
+- Si no consigue apagar el fuego enseguida, no se arriesgue: salga, cierre la puerta al salir y, desde un lugar seguro, llame a los bomberos al 112.
 - Si se puede hacer sin peligro, cierre la llave del gas y corte la luz.
 - Avise a los vecinos y ayude a las personas mayores, a los enfermos y a los niños.
 - No vuelva nunca a entrar en una casa en llamas.
@@ -14,7 +14,7 @@
 
 - El mayor peligro son los gases tóxicos de la combustión que lleva el humo.
 - En un lugar lleno de humo, muévase agachado, cerca del suelo, y protéjase la boca y la nariz con un trapo húmedo.
-- Si el pasillo o la escalera están llenos de humo, no salga. Quédese en la vivienda, cierre la puerta, tape las rendijas con toallas mojadas, hágase ver en la ventana o en el balcón y llame al 112 (en Eslovaquia también al 150): dirección, piso y número de vivienda.
+- Si el pasillo o la escalera están llenos de humo, no salga. Quédese en la vivienda, cierre la puerta, tape las rendijas con toallas mojadas, hágase ver en la ventana o en el balcón y llame al 112: dirección, piso y número de vivienda.
 
 ## Cuando llegan los bomberos
 
@@ -33,6 +33,8 @@
 - Sepa dónde están el interruptor general y las llaves del agua y del gas.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Cuerpo de Bomberos de la República Checa (Hasičský záchranný sbor ČR): folleto «En su casa no tiene por qué haber un incendio», https://hzscr.gov.cz/soubor/letak-aby-doma-nehorelo-final-pdf.aspx

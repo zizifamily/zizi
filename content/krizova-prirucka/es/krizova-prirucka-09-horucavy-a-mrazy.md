@@ -15,7 +15,7 @@
 - Los niños pequeños a menudo no sienten sed; ofrézcales de beber con frecuencia: agua, agua mineral sin gas, té sin azúcar.
 - Los niños deben beber antes, durante y después de jugar o hacer deporte.
 - Un bebé de menos de 1 año no debe estar nunca al sol directo.
-- La insolación aparece cuando la cabeza no está protegida: fiebre, dolor de cabeza, respiración y pulso rápidos, náuseas. Ponga al niño a la sombra, dele de beber y colóquele en la nuca un pañuelo mojado en agua fresca. Si no mejora, llame al médico; si pierde el conocimiento o está muy mal, llame al 112 (en Eslovaquia también al 155).
+- La insolación aparece cuando la cabeza no está protegida: fiebre, dolor de cabeza, respiración y pulso rápidos, náuseas. Ponga al niño a la sombra, dele de beber y colóquele en la nuca un pañuelo mojado en agua fresca. Si no mejora, llame al médico; si pierde el conocimiento o está muy mal, llame al 112.
 
 ## Las personas mayores con calor
 
@@ -41,9 +41,11 @@
 - Use el coche solo si es imprescindible, porque puede quedarse atrapado; no bloquee las carreteras despejadas por las que pasan los equipos de rescate.
 - No aparque bajo los árboles ni junto a edificios en mal estado.
 - Con vendaval, quédese en casa, cierre las ventanas, retire del patio los objetos sueltos y evite bosques y parques.
-- En Eslovaquia, las previsiones y los avisos meteorológicos los publica el Instituto Hidrometeorológico Eslovaco en www.shmu.sk.
+- Siga las previsiones y los avisos del servicio meteorológico de su país.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Oficina de Salud Pública de Eslovaquia (Úrad verejného zdravotníctva SR): Proteja su salud durante el calor del verano, https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
 - Oficina de Salud Pública de Eslovaquia: Un verano seguro para los grupos sensibles (niños y mayores), https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-

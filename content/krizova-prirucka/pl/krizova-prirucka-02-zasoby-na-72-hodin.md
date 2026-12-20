@@ -6,7 +6,7 @@ Przy dużej awarii albo klęsce pomoc trafia najpierw do tych, którzy są w naj
 
 ## Ile wody mieć w domu
 
-Słowackie Ministerstwo Spraw Wewnętrznych zaleca 3 do 5 litrów wody pitnej na osobę dziennie. Obliczenie: liczba osób × liczba dni × 3 do 5 litrów.
+Zaleca się 3 do 5 litrów wody pitnej na osobę dziennie. Obliczenie: liczba osób × liczba dni × 3 do 5 litrów.
 
 - 1 osoba na 3 dni: 9 do 15 litrów.
 - 2 osoby na 3 dni: 18 do 30 litrów.
@@ -33,7 +33,7 @@ Wybieraj jedzenie, które wytrzyma w temperaturze pokojowej i da się zjeść na
 - Mleko UHT, soki, herbata, kawa.
 - Ryż i makaron wymagają dużo wody i energii; kuskus i płatki owsiane wystarczy zalać wodą.
 - Pamiętaj o alergiach i dietach w rodzinie.
-- Otwieracz do konserw, zapałki, kuchenka turystyczna z paliwem (używać tylko przy wietrzeniu).
+- Otwieracz do konserw, zapałki, kuchenka turystyczna z paliwem (używaj jej tylko przy otwartym oknie).
 
 ## Dzieci i niemowlęta
 
@@ -67,6 +67,8 @@ Wybieraj jedzenie, które wytrzyma w temperaturze pokojowej i da się zjeść na
 - Pełny bak w samochodzie.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstwo Spraw Wewnętrznych Czech (Ministerstvo vnitra ČR): 72 hodin – Nouzové zásoby (zapasy awaryjne), https://72h.gov.cz/cs/nouzove-zasoby

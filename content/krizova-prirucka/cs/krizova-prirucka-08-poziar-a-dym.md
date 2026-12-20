@@ -5,7 +5,7 @@
 - Nejdřív životy, až potom věci. Upozorněte všechny v bytě nebo v domě.
 - Malý požár zkuste uhasit hned: hasicím přístrojem nebo hasicí dekou.
 - Hořící olej na pánvi nikdy nehaste vodou. Vypněte sporák a pánev přikryjte poklicí nebo hasicí dekou.
-- Když oheň hned neuhasíte, neriskujte: odejděte, zavřete za sebou dveře a z bezpečného místa volejte hasiče na 150 (číslo hasičů na Slovensku) nebo 112.
+- Když oheň hned neuhasíte, neriskujte: odejděte, zavřete za sebou dveře a z bezpečného místa volejte 112 nebo číslo hasičů ve vaší zemi (zeptejte se Zizi).
 - Pokud to jde bezpečně, zavřete přívod plynu a vypněte elektřinu.
 - Varujte sousedy a pomozte starším, nemocným a dětem.
 - Do hořícího domu se nikdy nevracejte.
@@ -14,7 +14,7 @@
 
 - Největší nebezpečí jsou jedovaté zplodiny hoření v kouři.
 - V zakouřeném prostoru se pohybujte u země a ústa a nos si chraňte navlhčenou látkou.
-- Když je chodba nebo schodiště plné kouře, nevycházejte do něj. Zůstaňte v bytě, zavřete dveře, škvíry utěsněte mokrými ručníky, ukažte se v okně nebo na balkoně a volejte 150 nebo 112: adresa, patro, číslo bytu.
+- Když je chodba nebo schodiště plné kouře, nevycházejte do něj. Zůstaňte v bytě, zavřete dveře, škvíry utěsněte mokrými ručníky, ukažte se v okně nebo na balkoně a volejte 112: adresa, patro, číslo bytu.
 
 ## Když přijíždějí hasiči
 
@@ -33,6 +33,8 @@
 - Vězte, kde je hlavní jistič a uzávěr vody a plynu.
 
 ## Zdroje
+
+Podklady, ze kterých tato kapitola vychází:
 
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Hasičský záchranný sbor ČR: Leták „U Vás doma hořet nemusí“, https://hzscr.gov.cz/soubor/letak-aby-doma-nehorelo-final-pdf.aspx

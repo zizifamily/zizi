@@ -57,6 +57,8 @@ La o pană de curent se oprește adesea și încălzirea, pentru că și central
 
 ## Surse
 
+Sursele pe care se bazează acest capitol:
+
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerul de Interne al Cehiei (Ministerstvo vnitra ČR): 72 hodin – Când se întrerupe curentul (Když vypadne elektrický proud), https://72h.gov.cz/cs/bez-elektriny
 - Ministerul de Interne al Cehiei (Ministerstvo vnitra ČR): 72 hodin – Informații și comunicare (Informace a komunikace), https://72h.gov.cz/cs/informace-komunikace

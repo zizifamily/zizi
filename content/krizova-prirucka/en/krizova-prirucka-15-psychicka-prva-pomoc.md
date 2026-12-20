@@ -26,7 +26,7 @@ It is simple human support for someone in shock. It is not therapy, and anyone c
 
 ## How to talk with children and calm them when they are afraid of an attack or war
 
-According to the Slovak Ministry of Education:
+Advice for parents:
 - Speak truthfully and in a way that suits their age. Do not deny anything or play it down. The pattern "this happened…, now we know…" helps.
 - Protect younger children from unnecessary information and hoaxes. Explain that not everything on social media is true.
 - Start by asking how your child is. If they do not want to talk, respect that, but tell them you are there.
@@ -47,7 +47,7 @@ Straight away:
 - when they cannot look after themselves or their children,
 - when they might hurt themselves or others.
 
-Do not leave such a person alone, and call 112 or 155 (the ambulance number in Slovakia).
+Do not leave such a person alone, and call 112.
 
 Soon, also with these difficulties:
 - long-lasting sleeplessness,
@@ -68,27 +68,25 @@ For a child, seek help if they:
 
 Eat, rest, cut down on alcohol and coffee and talk with people close to you. You are not responsible for solving everything.
 
-## Helplines in Slovakia (checked on 6 December 2026)
+## Helplines
 
-- National Mental Health Support Line (Národná linka na podporu duševného zdravia): 0800 193 193, daily 10:00–22:00, free and anonymous.
-- Nezábudka Helpline (Linka dôvery Nezábudka): 0800 800 566, around the clock.
-- IPčko crisis helpline: 0800 500 333, around the clock, also chat at ipcko.sk.
-- Linka detskej istoty, for children and young people: 116 111, around the clock. Parents' advice line: 0800 500 500, Wednesdays 13:30–19:30.
-- Missing children hotline: 116 000, around the clock.
-- Linka detskej dôvery (children's helpline): 0800 221 021, weekdays 8:00–20:00.
-- Viac ako ni(c)k, the national line for children at risk: chat only at viacakonick.gov.sk, around the clock.
-- National line for women experiencing violence: 0800 212 212, around the clock.
+- Every country has crisis helplines and mental health lines, many of them free, anonymous and open around the clock. Ask Zizi for the numbers in your country.
+- 116 111: helpline for children and young people, an EU-wide number.
+- 116 000: missing children hotline, an EU-wide number.
+- Many countries also have helplines for parents and for women experiencing violence; ask Zizi for them too.
 
-If a life is in danger, call 112 or 155 (the ambulance number in Slovakia).
+If a life is in danger, call 112.
 
 ## Sources
 
+Sources this chapter is based on:
+
 - WHO: Psychological first aid – Guide for field workers (2011), https://www.who.int/publications/i/item/9789241548205
-- Ministry of Education of the Slovak Republic (Ministerstvo školstva SR): Threat of attack – how to talk with children (2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf
-- National Mental Health Support Line (Národná linka na podporu duševného zdravia, Slovak Ministry of Health): When tragedies affect us too; Services and help, https://nlpdz.sk/sk/sluzby-a-pomoc/
-- National Pedagogical Institute of the Czech Republic (Národní pedagogický institut ČR): Stressful situations in children (2022), https://ukrajina.npi.cz/files/stresove-situace-u-deti.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – Support in difficult times, https://www.72h.gov.cz/cs/podpora
-- League for Mental Health (Liga za duševné zdravie): Nezábudka Helpline, https://www.linkanezabudka.sk
+- Ministry of Education of the Slovak Republic: Threat of attack – how to talk with children (2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf
+- National Mental Health Support Line: When tragedies affect us too; Services and help, https://nlpdz.sk/sk/sluzby-a-pomoc/
+- National Pedagogical Institute of the Czech Republic: Stressful situations in children (2022), https://ukrajina.npi.cz/files/stresove-situace-u-deti.pdf
+- Ministry of the Interior of the Czech Republic: 72 hours – Support in difficult times, https://www.72h.gov.cz/cs/podpora
+- League for Mental Health: Nezábudka Helpline, https://www.linkanezabudka.sk
 - IPčko, https://ipcko.sk
 - Linka detskej istoty, https://www.ldi.sk
 - Linka detskej dôvery, https://www.linkadetskejdovery.sk

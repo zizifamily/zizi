@@ -10,7 +10,7 @@ El orden es: huir, esconderse y, solo si no queda otra opción, defenderse.
 - Solo si corre un peligro directo, defiéndase con cualquier cosa: un extintor, un cinturón, las llaves, un hervidor, un palo.
 - ¿Está en la calle? Aléjese de inmediato lo más posible.
 - Ayude a los heridos solo si con ello no se pone en peligro.
-- Cuando esté a salvo, llame al 112 (en Eslovaquia también a la policía, 158). Si no, no llame: las líneas deben quedar libres.
+- Cuando esté a salvo, llame al 112. Si no, no llame: las líneas deben quedar libres.
 
 ## Explosión o bomba
 
@@ -18,7 +18,7 @@ El orden es: huir, esconderse y, solo si no queda otra opción, defenderse.
 - No encienda fuego ni aparatos eléctricos: puede haber una fuga de gas.
 - Protéjase las vías respiratorias del polvo y del humo, por ejemplo con un pañuelo sobre la boca y la nariz.
 - Si se puede hacer sin riesgo, cierre la llave general del gas y corte la luz.
-- Llame al 112 (en Eslovaquia también al 158).
+- Llame al 112.
 
 ## Paquete u objeto sospechoso
 
@@ -26,12 +26,12 @@ El orden es: huir, esconderse y, solo si no queda otra opción, defenderse.
 - Métalo en una bolsa de plástico o en otro envoltorio adecuado.
 - Salga de la habitación, ciérrela y no deje entrar a nadie.
 - Lávese las manos con agua y jabón.
-- Llame al 112 (en Eslovaquia también al 158) y siga las instrucciones. La policía u otro servicio de emergencia se hará cargo del paquete.
+- Llame al 112 y siga las instrucciones. La policía u otro servicio de emergencia se hará cargo del paquete.
 
 ## Si presencia un atentado
 
 - Aléjese del lugar de peligro y refúgiese en el edificio adecuado más cercano.
-- Llame al 112 (en Eslovaquia también al 158); si no, no llame.
+- Llame al 112; si no, no llame.
 - Siga las instrucciones de la policía y de los equipos de rescate.
 - Infórmese solo por fuentes oficiales.
 - No comparta fotos ni vídeos del lugar en las redes sociales. Se pueden usar con malas intenciones.
@@ -43,5 +43,7 @@ El orden es: huir, esconderse y, solo si no queda otra opción, defenderse.
 - Deje que pregunten y que hablen de lo que sienten.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf

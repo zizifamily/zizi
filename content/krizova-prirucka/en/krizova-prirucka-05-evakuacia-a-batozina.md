@@ -23,11 +23,7 @@ An evacuation is ordered by the local council or the state when lives are in dan
 
 ## How much luggage you can take
 
-In Slovakia, in an organised evacuation your luggage may weigh at most:
-
-- 25 kg for an adult,
-- 15 kg for a child,
-- plus 5 kg of hand luggage.
+In an organised evacuation the amount of luggage is usually limited; the authorities will tell you how much you can take. Pack so that each person can carry their own bag for a long walk, and keep the most important things in a small bag you never put down.
 
 Put a label with a name and phone number on each bag.
 
@@ -61,7 +57,9 @@ When evacuating with children, think about what your child needs and what will c
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministry of the Interior of the Slovak Republic, District Office Trenčín: Evacuation, https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – Evacuation, https://72h.gov.cz/cs/evakuace
+- Ministry of the Interior of the Czech Republic: 72 hours – Evacuation, https://72h.gov.cz/cs/evakuace
 - Ministry of the Interior of the Czech Republic: 72 hours – Talking with children, https://72h.gov.cz/cs/deti

@@ -2,20 +2,20 @@
 
 ## Wie Sie einen Luftalarm erkennen
 
-In der Slowakei ertönt die Sirene 2 Minuten lang mit auf- und abschwellendem Ton, genau wie bei allgemeiner Gefahr. Wenn die Sirene es kann, folgt direkt danach dreimal der Satz „Pozor, vzdušný poplach“ („Achtung, Luftalarm“). Er wird ausgelöst, wenn ein Angriff aus der Luft auf das Gebiet der Slowakei droht oder stattfindet.
+Wie ein Luftalarm klingt und wie er angekündigt wird, ist von Land zu Land verschieden: ein Sirenenton, eine gesprochene Durchsage, eine Warnung aufs Handy oder in einer Warn-App. Die Signale und Handy-Warnungen Ihres Landes kennt Zizi; fragen Sie sie danach. Ein Luftalarm wird ausgelöst, wenn ein Angriff aus der Luft droht oder stattfindet.
 
 ## Was Sie bei Luftalarm tun
 
-Die Slowakei hat bisher keine eigene öffentliche Anleitung für einen Angriff aus der Luft. Die ersten Schritte sind dieselben wie bei jeder Sirene, die weiteren stammen aus dem polnischen staatlichen Ratgeber.
+Die ersten Schritte sind dieselben wie bei jeder Sirene. Folgen Sie immer zuerst den Anweisungen der Behörden.
 
-Nach den slowakischen Anweisungen bei einer Sirene:
+Die ersten Schritte:
 - Draußen gehen Sie sofort in das nächste feste Gebäude.
 - Zu Hause bleiben Sie und holen die Familie zusammen.
 - Holen Sie die Kinder nicht aus der Schule ab, die Schule kümmert sich um sie.
 - Löschen Sie offenes Feuer.
 - Telefonieren Sie nur in dringenden Fällen und verfolgen Sie Radio und Fernsehen.
 
-Nach dem polnischen staatlichen Ratgeber (Poradnik bezpieczeństwa):
+Schutz vor einem Angriff aus der Luft:
 - Der beste Schutz ist ein Raum ohne Fenster mit dicken Wänden und Decke: Keller, Tiefgarage, Unterführung.
 - Zu Hause gehen Sie in einen innen liegenden Raum, weg von den Fenstern, an eine tragende Wand.
 - Gehen Sie über die Treppe in den Schutzraum, nicht mit dem Aufzug.
@@ -25,7 +25,6 @@ Nach dem polnischen staatlichen Ratgeber (Poradnik bezpieczeństwa):
 
 ## Sie haben eine Drohne oder Teile davon gefunden
 
-Eine offizielle slowakische Anleitung gibt es bisher nicht. Die polnischen Behörden raten:
 - Berühren Sie sie nicht, bewegen Sie sie nicht und fotografieren Sie sie nicht aus der Nähe.
 - Gehen Sie mindestens 100 Meter weg und lassen Sie niemanden heran, vor allem keine Kinder.
 - Rufen Sie die 112 an und legen Sie nicht auf, bis die Leitstelle es Ihnen sagt.
@@ -36,7 +35,7 @@ Eine Militärdrohne kann Sprengstoff oder gefährliche Stoffe enthalten.
 
 - Berühren Sie sie nicht, bewegen Sie sie nicht und werfen Sie nichts darauf.
 - Gehen Sie weg und lassen Sie niemanden heran.
-- Rufen Sie die Polizei unter 112 (in der Slowakei auch 158) an. In der Slowakei schreibt das Gesetz vor, den Fund einer Waffe oder von Munition der Polizei unverzüglich zu melden.
+- Rufen Sie die Polizei unter 112 an. Melden Sie den Fund von Waffen oder Munition der Polizei sofort; in vielen Ländern ist das gesetzlich vorgeschrieben.
 - Die Polizei sichert den Ort und ein Sprengstoffexperte macht die Munition unschädlich.
 
 ## Wie Sie es Kindern erklären
@@ -44,6 +43,8 @@ Eine Militärdrohne kann Sprengstoff oder gefährliche Stoffe enthalten.
 Sagen Sie Kindern klar: Einen unbekannten Metallgegenstand, Teile einer Drohne oder irgendetwas, das wie eine Patrone oder Granate aussieht, nie aufheben. Sie sollen weggehen und es einem Erwachsenen sagen.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Slowakische Verordnung des Innenministeriums Nr. 388/2006 Z. z., § 4 Abs. 2 und Anhang, Punkt 3.6, https://static.slov-lex.sk/static/SK/ZZ/2006/388/20130201.html
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Bezirksamt Trebišov: Was tun, wenn die Sirene ertönt, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

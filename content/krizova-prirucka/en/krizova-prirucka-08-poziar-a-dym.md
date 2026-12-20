@@ -5,7 +5,7 @@
 - Lives first, belongings later. Warn everyone in the flat or house.
 - Try to put out a small fire straight away: with a fire extinguisher or a fire blanket.
 - Never put out burning oil in a pan with water. Switch off the cooker and cover the pan with a lid or a fire blanket.
-- If you cannot put the fire out straight away, do not take risks: get out, close the door behind you and from a safe place call the fire brigade on 150 (the Slovak fire number) or 112.
+- If you cannot put the fire out straight away, do not take risks: get out, close the door behind you and from a safe place call the fire brigade on 112.
 - If it is safe to do so, turn off the gas supply and switch off the electricity.
 - Warn your neighbours and help older people, people who are ill and children.
 - Never go back into a burning building.
@@ -14,7 +14,7 @@
 
 - The greatest danger is the poisonous fumes in the smoke.
 - In a smoke-filled space, stay low and protect your mouth and nose with a damp cloth.
-- If the hallway or stairwell is full of smoke, do not go out into it. Stay in your flat, close the door, seal the gaps with wet towels, show yourself at the window or on the balcony and call 150 or 112: address, floor, flat number.
+- If the hallway or stairwell is full of smoke, do not go out into it. Stay in your flat, close the door, seal the gaps with wet towels, show yourself at the window or on the balcony and call 112: address, floor, flat number.
 
 ## When the firefighters arrive
 
@@ -34,7 +34,9 @@
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
-- Fire and Rescue Service of the Czech Republic (Hasičský záchranný sbor ČR): leaflet "Your home does not have to burn" ("U Vás doma hořet nemusí"), https://hzscr.gov.cz/soubor/letak-aby-doma-nehorelo-final-pdf.aspx
-- Fire and Rescue Service of the Czech Republic: Safe at home (Doma bezpečně), https://hzscr.gov.cz/soubor/doma-bezpecne-pdf.aspx
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – Emergency supplies (smoke and gas alarms), https://72h.gov.cz/cs/nouzove-zasoby
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+- Fire and Rescue Service of the Czech Republic: leaflet "Your home does not have to burn", https://hzscr.gov.cz/soubor/letak-aby-doma-nehorelo-final-pdf.aspx
+- Fire and Rescue Service of the Czech Republic: Safe at home, https://hzscr.gov.cz/soubor/doma-bezpecne-pdf.aspx
+- Ministry of the Interior of the Czech Republic: 72 hours – Emergency supplies (smoke and gas alarms), https://72h.gov.cz/cs/nouzove-zasoby

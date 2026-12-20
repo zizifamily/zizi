@@ -57,6 +57,8 @@
 
 ## Források
 
+A fejezet a következő forrásokon alapul:
+
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Válságkezelési Szekció: Mit tegyünk válság vagy fegyveres konfliktus esetén (brosúra), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Cseh Belügyminisztérium (Ministerstvo vnitra ČR): 72 hodin – Ha elmegy az áram, https://72h.gov.cz/cs/bez-elektriny
 - Cseh Belügyminisztérium (Ministerstvo vnitra ČR): 72 hodin – Tájékozódás és kommunikáció, https://72h.gov.cz/cs/informace-komunikace

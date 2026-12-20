@@ -23,11 +23,7 @@ Evacuarea o declară primăria sau statul când viața oamenilor e în pericol, 
 
 ## Cât poate cântări bagajul
 
-În Slovacia, la o evacuare organizată, bagajul poate cântări cel mult:
-
-- 25 kg pentru un adult,
-- 15 kg pentru un copil,
-- plus 5 kg de bagaj de mână.
+La o evacuare organizată, bagajul trebuie să fie ușor: luați doar ce puteți duce singuri, de obicei un rucsac sau o valiză de persoană și un bagaj de mână mic. Dacă autoritățile stabilesc o limită de greutate, o anunță împreună cu evacuarea; respectați-o.
 
 Puneți pe bagaj o etichetă cu numele și numărul de telefon.
 
@@ -60,6 +56,8 @@ Când evacuați cu copii, gândiți-vă la ce îi trebuie copilului și la ce î
 - La scurgerea unei substanțe periculoase, hrăniți animalele, dați-le apă și închideți-le în cuștile de transport.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Oficiul districtual Trenčín: Evacuarea, https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf

@@ -26,7 +26,7 @@ To zwykłe ludzkie wsparcie dla człowieka w szoku. To nie jest terapia i każdy
 
 ## Jak rozmawiać z dziećmi i je uspokoić, gdy boją się ataku albo wojny
 
-Według słowackiego ministerstwa edukacji:
+Co pomaga:
 - Mów odpowiednio do wieku i zgodnie z prawdą. Niczemu nie zaprzeczaj i niczego nie bagatelizuj. Pomaga zasada „stało się…, teraz wiemy…”.
 - Młodsze dzieci chroń przed zbędnymi informacjami i fałszywymi wiadomościami. Wytłumacz, że nie wszystko w mediach społecznościowych jest prawdą.
 - Zacznij od pytania, jak dziecko się czuje. Jeśli nie chce mówić, uszanuj to, ale powiedz mu, że jesteś obok.
@@ -47,7 +47,7 @@ Natychmiast:
 - gdy nie potrafi zadbać o siebie albo o dzieci,
 - gdy może zrobić krzywdę sobie albo innym.
 
-Takiej osoby nie zostawiaj samej i dzwoń na 112 (na Słowacji pogotowie także pod 155).
+Takiej osoby nie zostawiaj samej i dzwoń na 112.
 
 Wkrótce także przy takich trudnościach:
 - długotrwała bezsenność,
@@ -68,21 +68,17 @@ Przy dziecku szukaj pomocy, jeśli:
 
 Jedz, odpoczywaj, ogranicz alkohol i kawę i rozmawiaj z bliskimi. Nie odpowiadasz za rozwiązanie wszystkiego.
 
-## Telefony zaufania (sprawdzone 6. 12. 2026)
+## Telefony zaufania
 
-Poniższe numery działają na Słowacji.
-- Národná linka na podporu duševného zdravia (krajowy telefon wsparcia zdrowia psychicznego): 0800 193 193, codziennie 10:00–22:00, bezpłatnie i anonimowo.
-- Linka dôvery Nezábudka (telefon zaufania): 0800 800 566, całodobowo.
-- IPčko, kryzysowy telefon pomocy: 0800 500 333, całodobowo, także czat na ipcko.sk.
-- Linka detskej istoty, telefon dla dzieci i młodzieży: 116 111, całodobowo. Poradnia dla rodziców: 0800 500 500, w środy 13:30–19:30.
-- Telefon w sprawie zaginionych dzieci: 116 000, całodobowo.
-- Linka detskej dôvery (telefon zaufania dla dzieci): 0800 221 021, w dni robocze 8:00–20:00.
-- Viac ako ni(c)k, krajowa linia dla dzieci w zagrożeniu: tylko czat na viacakonick.gov.sk, całodobowo.
-- Národná linka pre ženy zažívajúce násilie (krajowy telefon dla kobiet doświadczających przemocy): 0800 212 212, całodobowo.
+- 116 111: telefon zaufania dla dzieci i młodzieży, ten sam numer w całej Unii Europejskiej.
+- 116 000: telefon w sprawie zaginionych dzieci, ten sam numer w całej Unii Europejskiej.
+- Telefon zaufania i kryzysowy telefon pomocy dla dorosłych, poradnia dla rodziców i telefon dla osób doświadczających przemocy działają w każdym kraju pod własnymi numerami. Zapytaj Zizi o numery w twoim kraju i zapisz je, zanim będą potrzebne.
 
-Przy zagrożeniu życia dzwoń na 112 (na Słowacji pogotowie także pod 155).
+Przy zagrożeniu życia dzwoń na 112.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - WHO: Psychological first aid – Guide for field workers (2011), https://www.who.int/publications/i/item/9789241548205
 - Ministerstwo Edukacji Słowacji (Ministerstvo školstva SR): Hrozba útokom – ako hovoriť s deťmi (groźba ataku – jak rozmawiać z dziećmi, 2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf

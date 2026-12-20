@@ -23,11 +23,7 @@ Eine Evakuierung ordnet die Gemeinde oder der Staat an, wenn Leben in Gefahr ist
 
 ## Wie schwer das Gepäck sein darf
 
-Bei einer organisierten Evakuierung in der Slowakei darf das Gepäck höchstens wiegen:
-
-- 25 kg für einen Erwachsenen,
-- 15 kg für ein Kind,
-- und dazu 5 kg Handgepäck.
+Bei einer organisierten Evakuierung kann die Menge an Gepäck begrenzt sein; folgen Sie dazu den Anweisungen der Behörden. Packen Sie so, dass jeder sein Gepäck selbst eine längere Strecke tragen kann: ein Rucksack lässt die Hände frei, Kinder tragen nur ein leichtes Gepäckstück.
 
 Versehen Sie das Gepäck mit einem Anhänger mit Namen und Telefonnummer.
 
@@ -60,6 +56,8 @@ Bei einer Evakuierung mit Kindern denken Sie daran, was das Kind braucht und was
 - Wenn ein gefährlicher Stoff ausgetreten ist, füttern Sie die Tiere, geben Sie ihnen Wasser und setzen Sie sie in die Transportboxen.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Abteilung Krisenmanagement: Im Fall einer Krise oder eines bewaffneten Konflikts (Broschüre), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Bezirksamt Trenčín: Evakuierung, https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf

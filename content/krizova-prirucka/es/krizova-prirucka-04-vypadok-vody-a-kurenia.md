@@ -30,7 +30,7 @@ La calefacción puede fallar por una avería o por un corte de gas o de luz.
 - Vístase por capas: ropa térmica, lana, calcetines, gorro; duerman en sacos de dormir y bajo edredones.
 - Los bebés, los niños pequeños, los mayores y los enfermos son quienes peor llevan el frío; revíselos más a menudo.
 - Coma comida caliente y tome bebidas calientes; no beba alcohol.
-- Si la casa se enfría tanto que no se puede estar en ella, póngase de acuerdo con familiares. En Eslovaquia, el municipio tiene la obligación de dar alojamiento a las personas en una necesidad urgente.
+- Si la casa se enfría tanto que no se puede estar en ella, póngase de acuerdo con familiares o amigos. Si no tiene adónde ir, pida ayuda al ayuntamiento o a las autoridades; en una emergencia suelen organizar alojamiento provisional.
 
 ## Calefacción de recambio segura
 
@@ -45,6 +45,8 @@ La calefacción puede fallar por una avería o por un corte de gas o de luz.
 - Si la nevera no funciona, en invierno puede guardar algunos alimentos fuera, protegidos de los animales, de la humedad y del sol directo.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de la República Checa (Ministerstvo vnitra ČR): 72 hodin – Agua, https://72h.gov.cz/cs/voda

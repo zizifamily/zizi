@@ -2,7 +2,7 @@
 
 ## Avertizarea
 
-În Slovacia, pericolul de inundație este anunțat de sirenă printr-un sunet continuu timp de 6 minute. Avertizările de inundații și nivelul râurilor din Slovacia le publică Institutul Hidrometeorologic Slovac (Slovenský hydrometeorologický ústav) pe www.shmu.sk.
+Pericolul de inundație se anunță prin sirenă, prin alertă pe telefon, la radio și la televizor. Ce semnale și alerte folosește țara voastră vă spune Zizi. Avertizările de inundații și nivelul râurilor le publică serviciul meteorologic și hidrologic al țării voastre; urmăriți-le când plouă mult sau se topește zăpada.
 
 ## Când apa crește
 
@@ -37,6 +37,8 @@
 - Dintr-un loc sigur sunați la 112.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Oficiul districtual Trebišov: Ce faceți când se aude sirena, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

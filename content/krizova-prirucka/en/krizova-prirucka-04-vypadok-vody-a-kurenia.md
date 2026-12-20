@@ -30,7 +30,7 @@ Heating can fail because of a fault or a cut in the gas or electricity supply.
 - Dress in layers: thermal underwear, wool, socks, a hat; sleep in sleeping bags and under duvets.
 - Babies, young children, older people and people who are ill suffer most from the cold; check on them more often.
 - Eat hot food and have hot drinks, do not drink alcohol.
-- If the house gets too cold to bear, arrange to stay with relatives; in Slovakia the local council has to provide shelter for people in sudden need.
+- If the house gets too cold to bear, arrange to stay with relatives, or ask the local council about emergency shelter for people in sudden need.
 
 ## Safe backup heating
 
@@ -46,8 +46,10 @@ Heating can fail because of a fault or a cut in the gas or electricity supply.
 
 ## Sources
 
-- Ministry of the Interior of the Slovak Republic (Ministerstvo vnútra SR), Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
-- Ministry of the Interior of the Czech Republic (Ministerstvo vnitra ČR): 72 hours – Water, https://72h.gov.cz/cs/voda
+Sources this chapter is based on:
+
+- Ministry of the Interior of the Slovak Republic, Crisis Management Section: In case of crisis or armed conflict (brochure), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
+- Ministry of the Interior of the Czech Republic: 72 hours – Water, https://72h.gov.cz/cs/voda
 - Ministry of the Interior of the Czech Republic: 72 hours – When the power goes out, https://72h.gov.cz/cs/bez-elektriny
 - Ministry of the Interior of the Czech Republic: 72 hours – Emergency supplies, https://72h.gov.cz/cs/nouzove-zasoby
 - Ministry of the Interior of the Slovak Republic, District Office Trenčín: Evacuation (emergency supplies and accommodation), https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf

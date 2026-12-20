@@ -2,15 +2,15 @@
 
 ## Mit jelentenek az egyes szirénahangok
 
-Szlovákiában a szirénát arról ismeri fel, hogyan szól és meddig tart. A szirénát mindig bemondás követi a rádióban, a televízióban vagy a községi hangosbemondóban, amely elmondja, mi történik.
+Minden ország saját szirénajelzéseket használ: más hang és más időtartam jelenti az általános veszélyt, az árvizet, a légiriadót, a veszély végét és a próbát. Sok országban a sziréna mellett a telefonra is érkezik riasztás. Hogy az Ön országában melyik jelzés mit jelent, és mikor tartják a próbát, kérdezze meg Zizit, ő tudja az Ön országára.
 
-- Általános veszély: hullámzó (emelkedő és ereszkedő) hang 2 percen át. Azt jelenti, hogy rendkívüli esemény fenyeget vagy már bekövetkezett, például veszélyes anyag szivárgott ki.
-- Árvízveszély: folyamatos hang 6 percen át. Azt jelenti, hogy árvíz vagy pusztító áradás fenyeget, például egy gát átszakadása után.
-- A veszély vége: folyamatos hang 2 percen át, ismétlés nélkül. A veszély elmúlt, a továbbiakban kövesse a hatóságok bemondásait.
-- Szirénapróba: folyamatos hang 2 percen át, Szlovákiában általában minden hónap második péntekén 12:00-kor. A próbát előre bejelentik a médiában.
-- Légiriadó: ugyanaz a 2 perces hullámzó hang, utána háromszor elhangzik szlovákul a mondat: „Pozor, vzdušný poplach” (Figyelem, légiriadó). Akkor rendelik el, ha légitámadás fenyeget vagy történik. Hogy ilyenkor mit tegyen, a Légiriadó, drónok és lőszerek című fejezetben olvasható.
+- Általános veszély: rendkívüli esemény fenyeget vagy már bekövetkezett, például veszélyes anyag szivárgott ki.
+- Árvízveszély: árvíz vagy pusztító áradás fenyeget, például egy gát átszakadása után.
+- Légiriadó: légitámadás fenyeget vagy történik. Hogy ilyenkor mit tegyen, a Légiriadó, drónok és lőszerek című fejezetben olvasható.
+- A veszély vége: a veszély elmúlt, a továbbiakban kövesse a hatóságok bemondásait.
+- Szirénapróba: a rendszeres próbát előre bejelentik.
 
-A próba és a veszély vége ugyanúgy szól (2 perc folyamatos hang). Ha folyamatos hangot nem a hónap második péntekén 12:00-kor hall, figyelje a bemondást, hogy mit jelent.
+A szirénát általában bemondás követi a rádióban, a televízióban, a hangosbemondóban vagy a telefonon, amely elmondja, mi történik. Ha nem biztos benne, mit hallott, figyelje a bemondást.
 
 ## Mit tegyen azonnal, ha megszólal a sziréna
 
@@ -26,11 +26,13 @@ Ez a rendszeres próbán kívül megszólaló szirénára vonatkozik.
 
 ## Melyik jelzésre mit tegyen
 
-- 2 perces hullámzó hangnál: maradjon bent, és zárja le a helyiséget, amíg a bemondás többet nem mond.
-- 6 perces folyamatos hangnál: menjen magasabbra, ne a pincébe vagy a mélygarázsba, és készítse elő az evakuációs csomagot.
+- Általános veszély jelzésénél: maradjon bent, és zárja le a helyiséget, amíg a bemondás többet nem mond.
+- Árvízveszély jelzésénél: menjen magasabbra, ne a pincébe vagy a mélygarázsba, és készítse elő az evakuációs csomagot.
 - Vegyi anyag kiszabadulásakor ne a pincébe húzódjon; a legtöbb gáz nehezebb a levegőnél, és a talaj közelében marad.
 
 ## Források
+
+A fejezet a következő forrásokon alapul:
 
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Válságkezelési Szekció: Mit tegyünk válság vagy fegyveres konfliktus esetén (brosúra), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Tőketerebesi Járási Hivatal (Okresný úrad Trebišov): Mit tegyünk, ha megszólal a sziréna, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

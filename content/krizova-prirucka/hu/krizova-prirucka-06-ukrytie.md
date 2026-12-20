@@ -44,6 +44,8 @@ A kálium-jodid tablettát csak a hatóságok kifejezett utasítására kell bev
 
 ## Források
 
+A fejezet a következő forrásokon alapul:
+
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Válságkezelési Szekció: Mit tegyünk válság vagy fegyveres konfliktus esetén (brosúra), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Vágbesztercei Járási Hivatal (Okresný úrad Považská Bystrica): Általános elvek és teendők bekövetkezett helyzetekben, https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf
 - Szlovák Belügyminisztérium (Ministerstvo vnútra SR), Kisszebeni Járási Hivatal (Okresný úrad Sabinov): Ajánlott teendők rendkívüli esemény bekövetkezésekor, https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_sabinov/odbor_krizoveho_riadenia/informacie_pre_obyvatelstvo/Odporucane%20postupy%20pri%20vzniku%20mimoriadnej%20udalosti.pdf

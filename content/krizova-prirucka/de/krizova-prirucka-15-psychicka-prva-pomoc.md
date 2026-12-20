@@ -26,7 +26,7 @@ Es ist ganz normale menschliche Unterstützung für jemanden, der unter Schock s
 
 ## Wie Sie mit Kindern sprechen und sie beruhigen, wenn sie Angst vor einem Anschlag oder Krieg haben
 
-Nach dem slowakischen Bildungsministerium:
+Was Fachleute für Kinder empfehlen:
 - Sprechen Sie altersgerecht und ehrlich. Leugnen und verharmlosen Sie nichts. Hilfreich ist die Regel „passiert ist…, jetzt wissen wir…“.
 - Schützen Sie jüngere Kinder vor unnötigen Informationen und Falschmeldungen. Erklären Sie, dass nicht alles in sozialen Netzwerken wahr ist.
 - Beginnen Sie mit der Frage, wie es dem Kind geht. Wenn es nicht reden will, respektieren Sie das, aber sagen Sie ihm, dass Sie da sind.
@@ -47,7 +47,7 @@ Sofort:
 - wenn er sich nicht um sich selbst oder die Kinder kümmern kann,
 - wenn er sich selbst oder anderen schaden könnte.
 
-Lassen Sie einen solchen Menschen nicht allein und rufen Sie die 112 (in der Slowakei auch 155) an.
+Lassen Sie einen solchen Menschen nicht allein und rufen Sie die 112 an.
 
 Bald auch bei diesen Beschwerden:
 - lange Schlaflosigkeit,
@@ -68,20 +68,18 @@ Bei einem Kind suchen Sie Hilfe, wenn es:
 
 Essen Sie, ruhen Sie sich aus, trinken Sie wenig Alkohol und Kaffee und sprechen Sie mit Ihren Angehörigen. Sie sind nicht dafür verantwortlich, alles zu lösen.
 
-## Hilfetelefone in der Slowakei (geprüft am 6. 12. 2026)
+## Hilfetelefone
 
-- Národná linka na podporu duševného zdravia (Nationales Telefon für psychische Gesundheit): 0800 193 193, täglich 10:00–22:00, kostenlos und anonym.
-- Linka dôvery Nezábudka (Sorgentelefon Nezábudka): 0800 800 566, rund um die Uhr.
-- IPčko, Krisentelefon: 0800 500 333, rund um die Uhr, auch Chat auf ipcko.sk.
-- Linka detskej istoty (Telefon für Kinder und Jugendliche): 116 111, rund um die Uhr. Elternberatung: 0800 500 500, mittwochs 13:30–19:30.
-- Telefon für vermisste Kinder: 116 000, rund um die Uhr.
-- Linka detskej dôvery (Kinder-Sorgentelefon): 0800 221 021, werktags 8:00–20:00.
-- Viac ako ni(c)k, nationales Angebot für gefährdete Kinder: nur Chat auf viacakonick.gov.sk, rund um die Uhr.
-- Nationales Telefon für Frauen, die Gewalt erleben: 0800 212 212, rund um die Uhr.
+- Krisen- und Sorgentelefone, Telefone für psychische Gesundheit, Elternberatung und Hilfetelefone für Frauen, die Gewalt erleben, gibt es in jedem Land, oft kostenlos, anonym und rund um die Uhr. Die Nummern Ihres Landes kennt Zizi; fragen Sie sie danach und schreiben Sie die wichtigsten auf Papier.
+- 116 111: Kinder- und Jugendtelefon, eine europaweit einheitliche Nummer.
+- 116 000: Hotline für vermisste Kinder, eine europaweit einheitliche Nummer.
+- Viele Hilfetelefone bieten auch einen Chat an, für Kinder und Jugendliche, die lieber schreiben als sprechen.
 
-Bei Lebensgefahr rufen Sie die 112 (in der Slowakei auch 155) an.
+Bei Lebensgefahr rufen Sie die 112 an.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - WHO: Psychological first aid – Guide for field workers (2011), https://www.who.int/publications/i/item/9789241548205
 - Ministerstvo školstva SR (Bildungsministerium der Slowakei): Drohender Anschlag – wie man mit Kindern spricht (2024), https://www.minedu.sk/data/att/3a5/29785.8d44ea.pdf

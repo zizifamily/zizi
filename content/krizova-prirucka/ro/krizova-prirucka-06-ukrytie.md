@@ -44,6 +44,8 @@ Pastilele de iodură de potasiu se iau doar la indicația expresă a autorităț
 
 ## Surse
 
+Sursele pe care se bazează acest capitol:
+
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Oficiul districtual Považská Bystrica: Principii generale și acțiuni în situațiile apărute, https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Oficiul districtual Sabinov: Proceduri recomandate la apariția unei situații de urgență, https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_sabinov/odbor_krizoveho_riadenia/informacie_pre_obyvatelstvo/Odporucane%20postupy%20pri%20vzniku%20mimoriadnej%20udalosti.pdf

@@ -3,15 +3,12 @@
 ## Numere de urgență
 
 - 112: numărul unic european de urgență, non-stop, vă face legătura cu pompierii, ambulanța și poliția.
-- 150: pompierii (în Slovacia).
-- 155: serviciul de ambulanță (în Slovacia).
-- 158: poliția (în Slovacia).
-- 159: poliția locală (în Slovacia).
-- 18 300: salvamontul (în Slovacia).
+- Țara voastră poate avea și numere separate pentru pompieri, ambulanță, poliție sau salvamont, precum și un centru de informare toxicologică (pentru otrăviri). Zizi le știe pentru țara voastră; întrebați-o și scrieți-le în lista de contacte.
+- 116 111 (linia de ajutor pentru copii și tineri) și 116 000 (linia pentru copii dispăruți) sunt numere comune în toată UE.
 
 ## SMS la 112
 
-În Slovacia, la 112 se poate trimite și un SMS, gratuit, de pe orice telefon mobil cu cartelă SIM slovacă. Este gândit mai ales pentru persoanele cu deficiențe de auz și pentru cei care nu pot vorbi. După livrare primiți o confirmare; din acel moment operatorul se ocupă deja de urgența voastră și nu trebuie să repetați SMS-ul. Nu trimiteți SMS-uri de probă; în Slovacia, pentru folosirea abuzivă a liniei se poate primi o amendă de până la 1 659 de euro.
+În multe țări europene, la 112 se poate trimite și un SMS sau se poate folosi o aplicație de urgență. Sunt gândite mai ales pentru persoanele cu deficiențe de auz și pentru cei care nu pot vorbi. Dacă și cum funcționează în țara voastră (uneori trebuie o înregistrare dinainte) vă spune Zizi. Nu trimiteți SMS-uri de probă și nu sunați la 112 fără motiv; folosirea abuzivă a liniei de urgență poate fi pedepsită.
 
 ## Cum vorbiți cu operatorul
 
@@ -43,7 +40,7 @@ Când vine o criză, familia poate fi despărțită (serviciu, școală, activit
 ## Informații în timpul unei crize
 
 - Bazați-vă pe surse oficiale: radioul și televiziunea publică, stația de amplificare a localității, site-urile ministerelor, ale primăriei, ale poliției și ale pompierilor.
-- În Slovacia, Ministerul de Interne publică informații pe www.minv.sk și pe rețelele sociale Civilná ochrana & 112 (Protecția civilă & 112); vremea și inundațiile pe www.shmu.sk.
+- Autoritățile publică informații pe site-urile lor și pe rețelele sociale ale protecției civile; vremea și inundațiile, serviciul meteorologic al țării. Care sunt sursele oficiale din țara voastră vă spune Zizi.
 - Înainte să distribuiți o știre, verificați-o: cine a scris-o, dacă se poate confirma și din altă parte și dacă nu cumva vrea să vă sperie sau să vă înfurie.
 - Sunați doar când e nevoie, ca să nu supraîncărcați rețeaua; trimiteți SMS-uri scurte.
 
@@ -53,6 +50,8 @@ Când vine o criză, familia poate fi despărțită (serviciu, școală, activit
 - Oferiți-vă să faceți cumpărături, să-i duceți cu mașina sau să transmiteți mesaje.
 
 ## Surse
+
+Sursele pe care se bazează acest capitol:
 
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: În caz de criză sau conflict armat (broșură), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerul de Interne al Slovaciei (Ministerstvo vnútra SR), Secția de management al crizelor: SMS la numărul de urgență 112 (pliant), https://www.minv.sk/swift_data/source/miestna_statna_sprava/ou_prievidza/co/SMS%20POMOC%20112_uprava_final.pdf

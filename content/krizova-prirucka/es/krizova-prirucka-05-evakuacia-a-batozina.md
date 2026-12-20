@@ -23,11 +23,11 @@ La evacuación la ordena el municipio o el Estado cuando hay peligro para la vid
 
 ## Cuánto puede pesar el equipaje
 
-En Eslovaquia, en una evacuación organizada el equipaje puede pesar como máximo:
+En una evacuación organizada, el equipaje suele estar limitado a lo que cada uno puede llevar solo. Siga lo que indiquen las autoridades.
 
-- 25 kg por adulto,
-- 15 kg por niño,
-- y además 5 kg de equipaje de mano.
+- Prepare una mochila o maleta por persona que pueda llevar sin ayuda.
+- Los niños, una mochila pequeña a su medida.
+- Lleve aparte una bolsa de mano pequeña con lo más importante (documentos, medicamentos, dinero).
 
 Ponga en el equipaje una etiqueta con el nombre y un número de teléfono.
 
@@ -60,6 +60,8 @@ Si evacúa con niños, piense en lo que el niño necesita y en lo que le tranqui
 - Si hay una fuga de una sustancia peligrosa, dé de comer y de beber a los animales y métalos en sus transportines.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de Eslovaquia, Oficina de Distrito de Trenčín: Evacuación, https://www.minv.sk/swift_data/source/verejna_sprava/obu_trencin/informacie_pre_obcanov/okr/2015/co/ocoakr/Evakuacia.pdf

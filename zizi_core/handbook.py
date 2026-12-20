@@ -70,9 +70,15 @@ def localize(chunk: Chunk, lang: str) -> Chunk:
 
 
 def localized(chunks: list[Chunk], lang: str) -> list[Chunk]:
-    """*chunks* in *lang*; two Slovak pieces of one section become that section once."""
+    """*chunks* in *lang*; two Slovak pieces of one section become that section once.
+
+    A member speaking another language never gets Zizi's Slovak text: a section without its
+    translation is left out for them. (Documents the family imported themselves stay as they are.)"""
     out, seen = [], set()
-    for chunk in (localize(c, lang) for c in chunks):
+    for original in chunks:
+        chunk = localize(original, lang)
+        if lang != "sk" and chunk is original and original.file and (ROOT / original.file).is_file():
+            continue
         key = (chunk.title, chunk.heading, chunk.text)
         if key not in seen:
             seen.add(key)

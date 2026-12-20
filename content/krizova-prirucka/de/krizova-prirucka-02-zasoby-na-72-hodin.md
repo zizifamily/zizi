@@ -6,7 +6,7 @@ Bei einer großen Störung oder einer Katastrophe kommt Hilfe zuerst zu denen, d
 
 ## Wie viel Wasser Sie zu Hause haben sollten
 
-Das slowakische Innenministerium empfiehlt 3 bis 5 Liter Trinkwasser pro Person und Tag. Die Rechnung: Anzahl der Personen × Anzahl der Tage × 3 bis 5 Liter.
+Rechnen Sie mit 3 bis 5 Litern Trinkwasser pro Person und Tag. Die Rechnung: Anzahl der Personen × Anzahl der Tage × 3 bis 5 Liter.
 
 - 1 Person für 3 Tage: 9 bis 15 Liter.
 - 2 Personen für 3 Tage: 18 bis 30 Liter.
@@ -67,6 +67,8 @@ Wählen Sie Lebensmittel, die bei Zimmertemperatur halten und sich kalt essen od
 - Ein voller Tank im Auto.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Abteilung Krisenmanagement: Im Fall einer Krise oder eines bewaffneten Konflikts (Broschüre), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra ČR (Innenministerium Tschechiens): 72 hodin – Nouzové zásoby (Notvorräte), https://72h.gov.cz/cs/nouzove-zasoby

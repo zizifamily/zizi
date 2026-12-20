@@ -1,16 +1,13 @@
 # Señales de alarma de las sirenas
 
-## Qué significa cada tono de sirena en Eslovaquia
+## Qué significan las sirenas y las alertas
 
-En Eslovaquia, la sirena se reconoce por cómo suena y por cuánto dura. Después de la sirena siempre llega un aviso por la radio, la televisión o la megafonía del municipio que explica qué está pasando.
+Cada país tiene sus propias señales de sirena y sus propias alertas en el móvil: cómo suenan, cuánto duran y cuándo se hacen las pruebas. Pregunte a Zizi; conoce las señales y las alertas de su país. Después de una sirena casi siempre llega un aviso por la radio, la televisión, el móvil o la megafonía del municipio que explica qué está pasando.
 
-- Peligro general: tono ondulante (sube y baja) durante 2 minutos. Significa que hay riesgo de una emergencia o que ya se ha producido, por ejemplo una fuga de una sustancia peligrosa.
-- Peligro por agua: tono continuo durante 6 minutos. Significa que hay riesgo de inundación o de una crecida destructiva, por ejemplo tras la rotura de una presa.
-- Fin del peligro: tono continuo durante 2 minutos, sin repetición. El peligro ha pasado; a partir de ahí siga los avisos de las autoridades.
-- Prueba de sirenas: tono continuo durante 2 minutos, normalmente el segundo viernes de cada mes a las 12:00. La prueba se anuncia con antelación en los medios.
-- Alerta aérea: el mismo tono ondulante de 2 minutos, seguido tres veces de la frase «Atención, alerta aérea» (en eslovaco: «Pozor, vzdušný poplach»). Se declara cuando hay riesgo de un ataque desde el aire o cuando ya se está produciendo. Qué hacer se explica en el capítulo Alerta aérea, drones y munición.
-
-En Eslovaquia, la prueba y el fin del peligro suenan igual (2 minutos de tono continuo). Si el tono continuo suena en otro momento que no sea el segundo viernes a las 12:00, escuche el aviso para saber qué significa.
+- Una sirena puede avisar de un peligro general (por ejemplo, una fuga de una sustancia peligrosa), de una inundación, de una alerta aérea o del fin del peligro.
+- Muchos países prueban sus sirenas con regularidad; la prueba se anuncia con antelación.
+- Si oye una sirena fuera de una prueba anunciada, tómela en serio y escuche el aviso para saber qué significa.
+- Qué hacer en una alerta aérea se explica en el capítulo Alerta aérea, drones y munición.
 
 ## Qué hacer en cuanto suena la sirena
 
@@ -26,11 +23,13 @@ Esto vale para una sirena fuera de la prueba periódica.
 
 ## Qué hacer según la señal
 
-- Con el tono ondulante de 2 minutos: quédese dentro y selle la habitación hasta que el aviso diga algo más.
-- Con el tono continuo de 6 minutos: suba a un piso más alto, no baje al sótano ni a un garaje subterráneo, y prepare el equipaje de evacuación.
+- Ante un peligro general: quédese dentro y selle la habitación hasta que el aviso diga algo más.
+- Ante un peligro por agua (inundación): suba a un piso más alto, no baje al sótano ni a un garaje subterráneo, y prepare el equipaje de evacuación.
 - Si hay una fuga de una sustancia química, no se refugie en el sótano; la mayoría de los gases pesan más que el aire y se quedan a ras de suelo.
 
 ## Fuentes
+
+Fuentes en las que se basa este capítulo:
 
 - Ministerio del Interior de Eslovaquia (Ministerstvo vnútra SR), Sección de Gestión de Crisis: En caso de crisis o de conflicto armado (folleto), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerio del Interior de Eslovaquia, Oficina de Distrito de Trebišov: Qué hacer cuando suena la sirena, https://www.minv.sk/swift_data/source/verejna_sprava/obvodny_urad_trebisov/dokumenty/co/informacie_pre_obcanov/2_co_robit_ked_zaznie_sirena.pdf

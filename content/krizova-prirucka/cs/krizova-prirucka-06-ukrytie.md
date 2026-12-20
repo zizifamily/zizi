@@ -44,6 +44,8 @@ Tablety jodidu draselného se berou jen na výslovný pokyn úřadů při jadern
 
 ## Zdroje
 
+Podklady, ze kterých tato kapitola vychází:
+
 - Ministerstvo vnitra SR, Sekce krizového řízení: V prípade krízy alebo ozbrojeného konfliktu (brožura), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra SR, Okresní úřad Považská Bystrica: Všeobecné zásady a činnosti pri vzniknutých situáciách, https://www.minv.sk/swift_data/source/verejna_sprava/obu_povazska_bystrica/ocokr/2011/VSEOBECNE%20ZASADY%20A%20CINNOSTI%20PRI%20VZNIKNUTYCH%20SITUACIACH.pdf
 - Ministerstvo vnitra SR, Okresní úřad Sabinov: Odporúčané postupy pri vzniku mimoriadnej udalosti, https://www.minv.sk/swift_data/source/miestna_statna_sprava/okres_sabinov/odbor_krizoveho_riadenia/informacie_pre_obyvatelstvo/Odporucane%20postupy%20pri%20vzniku%20mimoriadnej%20udalosti.pdf

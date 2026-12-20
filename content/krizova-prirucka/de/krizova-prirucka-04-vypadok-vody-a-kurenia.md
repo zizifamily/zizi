@@ -30,7 +30,7 @@ Die Heizung kann wegen eines Defekts oder eines Ausfalls von Gas oder Strom ausf
 - Ziehen Sie sich in Schichten an: Thermowäsche, Wolle, Socken, Mütze; schlafen Sie in Schlafsäcken und unter Federbetten.
 - Babys, kleine Kinder, ältere und kranke Menschen vertragen Kälte am schlechtesten; schauen Sie öfter nach ihnen.
 - Essen Sie warme Mahlzeiten und trinken Sie warme Getränke, keinen Alkohol.
-- Wenn das Haus auskühlt und man es darin nicht aushält, sprechen Sie sich mit Verwandten ab; in der Slowakei muss die Gemeinde Menschen in plötzlicher Not eine Unterkunft bereitstellen.
+- Wenn das Haus auskühlt und man es darin nicht aushält, sprechen Sie sich mit Verwandten ab oder fragen Sie bei der Gemeinde nach einer Notunterkunft oder einem beheizten Raum.
 
 ## Sicher heizen mit Ersatzheizung
 
@@ -45,6 +45,8 @@ Die Heizung kann wegen eines Defekts oder eines Ausfalls von Gas oder Strom ausf
 - Wenn der Kühlschrank nicht läuft, können Sie manche Lebensmittel im Winter draußen lagern, geschützt vor Tieren, Feuchtigkeit und direkter Sonne.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Ministerstvo vnútra SR (Innenministerium der Slowakei), Abteilung Krisenmanagement: Im Fall einer Krise oder eines bewaffneten Konflikts (Broschüre), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Ministerstvo vnitra ČR (Innenministerium Tschechiens): 72 hodin – Voda (Wasser), https://72h.gov.cz/cs/voda

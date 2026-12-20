@@ -5,7 +5,7 @@
 - Najpierw życie, dopiero potem rzeczy. Zaalarmuj wszystkich w mieszkaniu czy domu.
 - Mały pożar spróbuj ugasić od razu: gaśnicą albo kocem gaśniczym.
 - Płonącego oleju na patelni nigdy nie gaś wodą. Wyłącz kuchenkę i przykryj patelnię pokrywką albo kocem gaśniczym.
-- Jeśli nie ugasisz ognia od razu, nie ryzykuj: wyjdź, zamknij za sobą drzwi i z bezpiecznego miejsca wezwij straż pożarną: na Słowacji 150 albo 112.
+- Jeśli nie ugasisz ognia od razu, nie ryzykuj: wyjdź, zamknij za sobą drzwi i z bezpiecznego miejsca wezwij straż pożarną pod numerem 112.
 - Jeśli da się to zrobić bezpiecznie, zakręć dopływ gazu i wyłącz prąd.
 - Ostrzeż sąsiadów i pomóż osobom starszym, chorym i dzieciom.
 - Nigdy nie wracaj do płonącego domu.
@@ -14,7 +14,7 @@
 
 - Największym niebezpieczeństwem są trujące produkty spalania w dymie.
 - W zadymionym miejscu poruszaj się przy ziemi i chroń usta i nos zwilżoną tkaniną.
-- Jeśli korytarz albo klatka schodowa są pełne dymu, nie wychodź tam. Zostań w mieszkaniu, zamknij drzwi, uszczelnij szpary mokrymi ręcznikami, pokaż się w oknie albo na balkonie i dzwoń po straż (na Słowacji 150) albo na 112: adres, piętro, numer mieszkania.
+- Jeśli korytarz albo klatka schodowa są pełne dymu, nie wychodź tam. Zostań w mieszkaniu, zamknij drzwi, uszczelnij szpary mokrymi ręcznikami, pokaż się w oknie albo na balkonie i dzwoń po straż na 112: podaj adres, piętro, numer mieszkania.
 
 ## Gdy przyjeżdża straż pożarna
 
@@ -33,6 +33,8 @@
 - Wiedz, gdzie jest główny wyłącznik prądu i zawór wody i gazu.
 
 ## Źródła
+
+Ten rozdział opiera się na następujących źródłach:
 
 - Ministerstwo Spraw Wewnętrznych Słowacji (Ministerstvo vnútra SR), Sekcja Zarządzania Kryzysowego: V prípade krízy alebo ozbrojeného konfliktu (broszura: na wypadek kryzysu lub konfliktu zbrojnego), https://www.minv.sk/swift_data/source/images/co-robit-v-pripade-krizy-alebo-ozbrojeneho-konfliktu.pdf
 - Czeska Straż Pożarna (Hasičský záchranný sbor ČR): ulotka „U Vás doma hořet nemusí” (u was w domu nie musi się palić), https://hzscr.gov.cz/soubor/letak-aby-doma-nehorelo-final-pdf.aspx

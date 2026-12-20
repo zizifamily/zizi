@@ -15,7 +15,7 @@
 - Kleine Kinder spüren oft keinen Durst; bieten Sie ihnen oft etwas zu trinken an: Wasser, stilles Mineralwasser, ungesüßten Tee.
 - Kinder sollen vor, während und nach dem Spielen und Sport trinken.
 - Ein Kind unter 1 Jahr soll überhaupt nicht in die direkte Sonne.
-- Ein Sonnenstich entsteht bei ungeschütztem Kopf: Fieber, Kopfschmerzen, schneller Atem und Puls, Übelkeit. Bringen Sie das Kind in den Schatten, geben Sie ihm zu trinken und legen Sie ihm ein in kaltes Wasser getauchtes Taschentuch in den Nacken. Wenn es nicht besser wird, rufen Sie einen Arzt, bei Bewusstlosigkeit oder schlechtem Zustand die 112 (in der Slowakei auch 155).
+- Ein Sonnenstich entsteht bei ungeschütztem Kopf: Fieber, Kopfschmerzen, schneller Atem und Puls, Übelkeit. Bringen Sie das Kind in den Schatten, geben Sie ihm zu trinken und legen Sie ihm ein in kaltes Wasser getauchtes Taschentuch in den Nacken. Wenn es nicht besser wird, rufen Sie einen Arzt, bei Bewusstlosigkeit oder schlechtem Zustand die 112.
 
 ## Ältere Menschen bei Hitze
 
@@ -41,9 +41,11 @@
 - Fahren Sie nur Auto, wenn Sie müssen, Sie könnten stecken bleiben; blockieren Sie keine geräumten Straßen, über die Rettungskräfte fahren.
 - Parken Sie nicht unter Bäumen und neben baufälligen Gebäuden.
 - Bei Sturm bleiben Sie zu Hause, schließen Sie die Fenster, räumen Sie lose Gegenstände vom Hof und meiden Sie Wälder und Parks.
-- In der Slowakei veröffentlicht das Slowakische Hydrometeorologische Institut (SHMÚ) Vorhersagen und Warnungen auf www.shmu.sk.
+- Vorhersagen und Unwetterwarnungen veröffentlicht der staatliche Wetterdienst Ihres Landes; achten Sie auch auf Warnungen aufs Handy.
 
 ## Quellen
+
+Dieses Kapitel stützt sich auf folgende Quellen:
 
 - Úrad verejného zdravotníctva SR (Gesundheitsbehörde der Slowakei): Schütze deine Gesundheit während der Sommerhitze, https://www.uvzsr.sk/web/uvz/chran-svoje-zdravie-pocas-letnych-horucav
 - Úrad verejného zdravotníctva SR (Gesundheitsbehörde der Slowakei): Sicherer Sommer für empfindliche Gruppen (Kinder und Senioren), https://www.uvzsr.sk/web/uvz/tla%C4%8Dov%C3%A9-spr%C3%A1vy/-/asset_publisher/xeme/content/bezpecne-leto-pre-citlive-skupiny-ludi-deti-a-seniori-
