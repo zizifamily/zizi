@@ -81,14 +81,30 @@ def sections(conn: sqlite3.Connection, document: int, routed: str, asked: str) -
     scored = []
     for order, (page, heading, text, title, source, file) in enumerate(rows):
         words = _plain(f"{heading or ''} {text}")
-        score = len(wanted & _stems(words))
+        # Shared words decide only among equals: a long warning repeats the medicine's name more
+        # often than the dosage table does.
+        score = min(len(wanted & _stems(words)), 3)
         if dose and any(w in words for w in _DOSE_WORDS):
             score += 3
-        if weight and " kg" in f" {words}":
-            score += 3 + 3 * _has_weight_row(words, weight)
+        if weight and re.search(r"\d\s*kg", words):
+            score += 5 + 5 * _has_weight_row(words, weight)
         if score:
             scored.append((-score, order, Chunk(title, source, page, heading, text, file)))
-    return [chunk for *_, chunk in sorted(scored, key=lambda s: s[:2])[:RESULTS]]
+    best = sorted(scored, key=lambda s: s[:2])[:RESULTS]
+    out = []
+    for _, order, chunk in best:
+        # A dosage table runs on into the next piece of the leaflet: the rows for heavier children.
+        # The table can start at the end of one piece and fill the next two.
+        text, last = chunk.text, chunk.text
+        for following in rows[order + 1:order + 3]:
+            if not (weight and re.search(r"\d\s*kg", _plain(last))):
+                break
+            last = following[2]
+            text = f"{text} {last}"
+        if text != chunk.text:
+            chunk = Chunk(chunk.title, chunk.source, chunk.page, chunk.heading, text, chunk.file)
+        out.append(chunk)
+    return out
 
 
 def local_lines(conn: sqlite3.Connection, found: list[Chunk], routed: str, asked: str) -> list[str]:
@@ -105,3 +121,12 @@ def local_lines(conn: sqlite3.Connection, found: list[Chunk], routed: str, asked
         lines.insert(0, f"Leták lieku, ako sa predáva v krajine rodiny ({emergency.where(conn)}) – "
                         "dávkovanie a upozornenia ber z neho, nie zo slovenského:")
     return lines
+
+
+def local_title(conn: sqlite3.Connection, slovak_file: str | None, cc: str) -> str | None:
+    """The name of the product standing for a Slovak leaflet in the family's country."""
+    document = local_document(conn, slovak_file, cc)
+    if document is None:
+        return None
+    (title,) = conn.execute("SELECT title FROM documents WHERE id = ?", (document,)).fetchone()
+    return title

@@ -29,6 +29,7 @@ import zizi_core.contacts  # noqa: E402
 import zizi_core.dates  # noqa: E402
 import zizi_core.emergency  # noqa: E402
 import zizi_core.documents  # noqa: E402
+import zizi_core.doses  # noqa: E402
 import zizi_core.family  # noqa: E402
 import zizi_core.family_calendar  # noqa: E402
 import zizi_core.handbook  # noqa: E402
@@ -203,6 +204,11 @@ _WROTE: set[str] = set()
 _WROTE_CALENDAR: set[str] = set()
 # The current question of each session, for the tool guard.
 _TURN_TEXT: dict[str, str] = {}
+# Sessions whose dosage question left the medicine open: (the products to ask about, the language).
+_MUST_ASK: dict[str, tuple[list[str], str]] = {}
+# Sessions answering a health question: (every number of the leaflets given, their titles, the language).
+# A dose in the reply that is not among them was worked out or guessed, and is not said.
+_LEAFLET_NUMBERS: dict[str, tuple[set[str], list[str], str]] = {}
 # The stable family lines each session's system prompt was built with (see zizi_core.family.STABLE_HEADING).
 _SNAPSHOTS: dict[str, list[str]] = {}
 _STATE_DB = HERMES_HOME / "state.db"
@@ -307,8 +313,34 @@ _CALENDAR_CLAIM_RE = re.compile(r"\b(zapisal|zapisane|zapisem|pridal|pridane|pri
                                 r".{0,60}\bkalend")
 
 
+# A dose worked out per kilogram ("10 mg/kg, teda pri 15 kg 150 mg = 2 a pol čapíka"): at home only
+# the leaflet's own row for the child's age or weight is safe, so such sentences are taken out.
+_PER_KG_RE = re.compile(r"(?:[^.!?\n]|[.,](?=\d))*\bmg\s*/\s*kg\b(?:[^.!?\n]|[.,](?=\d))*[.!?]?[ \t]*", re.I)
+
+
+def _without_per_kg(text: str) -> str | None:
+    if not _PER_KG_RE.search(text):
+        return None
+    # A line that announced the removed sentences ("Pre dieťa s 15 kg platí:") goes with them.
+    text = re.sub(r"[^.!?\n]*:[ \t]*(?=\x00)", "", _PER_KG_RE.sub("\x00", text))
+    return re.sub(r"\n{3,}", "\n\n", text.replace("\x00", "")).strip()
+
+
 def _check_claims(response_text: str = "", session_id: str = "", **_) -> str | None:
-    """transform_llm_output hook: a reply may not claim a memory or calendar change that did not happen."""
+    """transform_llm_output hook: a reply may not claim a memory or calendar change that did not
+    happen, nor give a dose it worked out per kilogram."""
+    if session_id in _MUST_ASK:
+        # The one thing to say here is the question which medicine it is: a model left to word it
+        # asked for the weight it had just been told, or gave a dose anyway.
+        products, lang = _MUST_ASK[session_id]
+        return zizi_core.understand.in_lang(zizi_core.doses.question(products), lang)
+    if session_id in _LEAFLET_NUMBERS:
+        allowed, titles, lang = _LEAFLET_NUMBERS[session_id]
+        if zizi_core.doses.invented_amounts(response_text, allowed):
+            return zizi_core.understand.in_lang(zizi_core.doses.unverified(titles), lang)
+    trimmed = _without_per_kg(response_text)
+    if trimmed is not None:
+        return _check_claims(trimmed, session_id) or trimmed
     plain = response_text.lower().translate(_DEACCENT)
     if _CALENDAR_CLAIM_RE.search(plain):   # "zapísala som do kalendára" is about the calendar, not memory
         return None if session_id in _WROTE_CALENDAR else response_text + _NOT_IN_CALENDAR
@@ -433,6 +465,8 @@ class ZiziMemoryProvider(MemoryProvider):
         _TURN_TEXT[self._session_id] = message
         _WROTE.discard(self._session_id)
         _WROTE_CALENDAR.discard(self._session_id)
+        _MUST_ASK.pop(self._session_id, None)
+        _LEAFLET_NUMBERS.pop(self._session_id, None)
         if not self._writable:
             return
         if zizi_core.is_bare_remember(message):
@@ -640,8 +674,19 @@ class ZiziMemoryProvider(MemoryProvider):
             plain = query.lower().translate(_DEACCENT)
             topics = zizi_core.knowledge.topics(plain)
             looked_up = False
+            health_query = query
+            if (earlier and zizi_core.doses.names_form(f"{query} {asked}")
+                    and not zizi_core.doses.is_dose_question(plain)):
+                # "Ten 4 % sirup": the answer to Zizi's "which one do you have?" after a dosage question,
+                # also a second answer ("máme aj čapíky") – the last dosage question of the talk.
+                for said in reversed(earlier):
+                    before = zizi_core.understand.routing_text(said, lang)
+                    if zizi_core.doses.is_dose_question(before.lower().translate(_DEACCENT)):
+                        health_query = f"{before} {query}"
+                        topics = ["health", *[t for t in topics if t != "health"]]
+                        break
             if "health" in topics or zizi_core.documents.names_a_title(conn, plain, "health"):
-                lines += _health_lines(conn, query, asked, lang)
+                lines += _health_lines(conn, health_query, asked, lang, self._session_id)
                 # Instead of the Slovak illness articles: the member's own-language Wikipedia.
                 if lang != "sk" and (zizi_core.policy.web_access(conn, who, date.today())
                                      != zizi_core.policy.WEB_NONE):
@@ -757,7 +802,9 @@ def _health_rules(conn, text: str = "") -> str:
 
 
 _HEALTH_RULES = (
-    "Dávkovanie uvádzaj PRESNE tak, ako je v letáku, nič neprepočítavaj ani neprispôsobuj. Pri deťoch platí dávka "
+    "Dávkovanie uvádzaj PRESNE tak, ako je v letáku, nič neprepočítavaj ani neprispôsobuj: nenásob hmotnosť "
+    "dávkou na kilogram, nedeľ tablety ani čapíky a mg/kg vôbec nespomínaj – povedz len riadok letáku pre vek "
+    "alebo hmotnosť dieťaťa. Pri deťoch platí dávka "
     "podľa veku alebo hmotnosti z letáku; keď hmotnosť dieťaťa nevieš, spýtaj sa na ňu. Liek býva vo viacerých "
     "formách (sirup, čapíky, tablety s inou silou): uveď dávku pre formu, ktorú majú, alebo sa na ňu spýtaj – "
     "nikdy nemiešaj čísla z dvoch letákov. Keď liek alebo dávka "
@@ -766,7 +813,7 @@ _HEALTH_RULES = (
     "pretrvávajúcich ťažkostiach odporuč lekára.")
 
 
-def _health_lines(conn, question: str, asked: str = "", lang: str = "sk") -> list[str]:
+def _health_lines(conn, question: str, asked: str = "", lang: str = "sk", session_id: str = "") -> list[str]:
     """First-aid guides, medicine leaflets and illness articles the question is about.
 
     They are Slovak: a member speaking another language gets only the leaflets of the family's
@@ -775,9 +822,35 @@ def _health_lines(conn, question: str, asked: str = "", lang: str = "sk") -> lis
     ignore = {s for s in zizi_core.memory.stems(question) if s[:4] in names}
     found = zizi_core.documents.search(conn, question, limit=4, category="health", ignore=ignore)
     cc = zizi_core.emergency.country(conn)
+    asking = []
+    if zizi_core.doses.is_dose_question(question.lower().translate(_DEACCENT)):
+        # Several forms or strengths and the question names none: no dose from any of them.
+        # All forms of the medicine in Zizi, not only those the search happened to rank.
+        kept, which = zizi_core.doses.choose(zizi_core.doses.siblings(conn, found), f"{question} {asked}")
+        # Of each leaflet left, its dosage part (the whole table by weight), not whatever piece the
+        # search ranked: a guessed dose comes from a missing row.
+        found, seen = [], set()
+        for chunk in kept:
+            row = conn.execute("SELECT id FROM documents WHERE file = ?", (chunk.file,)).fetchone()
+            if row is None:
+                found.append(chunk)
+            elif row[0] not in seen:
+                seen.add(row[0])
+                found += zizi_core.leaflets.sections(conn, row[0], question, asked or question)
+        asking = list(dict.fromkeys(zizi_core.doses.product(
+            zizi_core.leaflets.local_title(conn, c.file, cc)
+            or (c.title if zizi_core.leaflets.shown(c, lang, cc) else "")) for c in which))
+        asking = [name for name in asking if name]
     own_country = zizi_core.leaflets.local_lines(conn, found, question, asked or question)
     found = [chunk for chunk in found if zizi_core.leaflets.shown(chunk, lang, cc)]
     local = [line for line in (zizi_core.country.medicine_line(conn, lang), zizi_core.country.poison_line(conn)) if line]
+    if asking:
+        # No leaflet text at all: a dose table of another medicine would only invite a guess.
+        _MUST_ASK[session_id] = (asking, lang)
+        return [zizi_core.doses.ask_line(asking), _health_rules(conn), zizi_core.emergency.line(conn), *local]
+    shown_texts = [chunk.text for chunk in found] + own_country
+    _LEAFLET_NUMBERS[session_id] = (zizi_core.doses.numbers_in(shown_texts),
+                                    list(dict.fromkeys(zizi_core.doses.product(c.title) for c in found)), lang)
     if not found and not own_country:
         return ["Zdravie: v zdravotníckych zdrojoch Zizi sa k tomu nič nenašlo – odpovedz opatrne zo "
                 "všeobecných znalostí a povedz, že to nie je z overeného zdroja. " + _health_rules(conn),
