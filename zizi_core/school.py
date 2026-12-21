@@ -175,6 +175,7 @@ _SCALES = {
     "IT": (1, 10, "10 je najlepšia; od 6 prospel"),
     "NL": (1, 10, "10 je najlepšia, 1 najhoršia; od 5,5 prospel; býva aj s desatinami"),
     "BR": (0, 10, "10 je najlepšia, 0 najhoršia; hranica prospechu závisí od školy (často 5 alebo 6)"),
+    "UA": (1, 12, "12 je najlepšia, 1 najhoršia; 10–12 vysoká úroveň, 7–9 dostatočná, 4–6 stredná, 1–3 počiatočná"),
 }
 _SLOVAK_SCALE = _SCALES["SK"]
 

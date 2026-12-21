@@ -31,13 +31,18 @@ _NUMBERS = {
     # Brazil has no 112: each service its own number.
     "BR": ("Brazília", "192 záchranka (SAMU), 193 hasiči (Bombeiros), 190 polícia, 199 civilná ochrana "
                        "(Defesa Civil)", "192 (SAMU)"),
+    # Ukraine: 112 everywhere, the services' own numbers stay (the law on system 112, 2012).
+    "UA": ("Ukrajina", "112 tiesňová linka, 101 hasiči a záchranári (DSNS), 102 polícia, 103 záchranka, "
+                       "104 plynová pohotovosť", "103 alebo 112"),
 }
 # Where the fire brigade has its own number; elsewhere the general one.
 _FIRE = {"SK": "150 alebo 112", "CZ": "150 alebo 112", "PL": "998 alebo 112", "AT": "122 alebo 112",
-         "HU": "105 alebo 112", "IT": "115 alebo 112", "BR": "193"}
+         "HU": "105 alebo 112", "IT": "115 alebo 112", "BR": "193", "UA": "101 alebo 112"}
+# Where a gas leak has its own number; elsewhere the fire brigade's.
+_GAS = {"UA": "104 (plynová pohotovosť) alebo 101"}
 _GENERIC = ("", "112 tiesňová linka (platí v celej Európe)", "112")
 _BY_LANG = {"sk": "SK", "cs": "CZ", "de": "DE", "pl": "PL", "ro": "RO", "es": "ES", "hu": "HU", "nl": "NL",
-            "it": "IT", "pt": "BR"}
+            "it": "IT", "pt": "BR", "uk": "UA"}
 
 
 def country(conn: sqlite3.Connection) -> str:
@@ -105,5 +110,5 @@ def urgent(conn: sqlite3.Connection, plain: str) -> list[str]:
     else:
         steps = ("1) Nezapínaj ani nevypínaj svetlá a spotrebiče, nepoužívaj oheň ani zvonček. 2) Otvor okná a dvere. "
                  "3) Ak to ide bezpečne, zatvor hlavný uzáver plynu (miesto podľa Trénera nižšie). 4) Všetci von. "
-                 f"5) Volaj zvonku {_fire_numbers(conn)}.")
+                 f"5) Volaj zvonku {_GAS.get(country(conn)) or _fire_numbers(conn)}.")
     return [rule, steps, "Na konci jednou vetou: „Si v bezpečí? Napíš mi, čo sa deje.“"]

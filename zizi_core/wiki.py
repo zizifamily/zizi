@@ -56,6 +56,8 @@ _SKIP_BY_LANG = {lang: frozenset(words.split()) for lang, words in {
     "it": "il lo la i gli le un uno una e o ed e sono era erano chi che cosa quando dove perche come quale quali "
           "quanto quanti di del della dei delle in nel nella a al alla con per su mi dimmi spiega spiegami favore "
           "zizi",
+    "uk": "і й та або чи це є був була було були хто що коли де чому як який яка яке які якого скільки в у на "
+          "з із до від про для по за мені мене розкажи поясни скажи будь ласка зізі zizi",
 }.items()}
 _ASKING = frozenset("kto co kedy kde preco ako kolko aky aka ake akeho akej ktory ktora ktore vysvetli povedz zisti vies".split())
 # Messages about the household itself are answered from family memory, never from Wikipedia.

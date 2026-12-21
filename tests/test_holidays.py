@@ -103,6 +103,30 @@ class HolidaysTest(unittest.TestCase):
         self.assertNotIn("2026-11-20", entries)                      # before this month: not added
         self.assertNotIn("vacation", [r[0] for r in self.db.execute("SELECT kind FROM calendar_events")])
 
+    def test_ukraines_holidays_are_computed_and_are_working_days_under_martial_law(self):
+        settings.put(self.db, {holidays.COUNTRY: "UA", holidays.REGION: ""})
+        holidays.sync(self.db, TODAY, self.source)
+        self.assertEqual(self.source.asked, [])            # the source has nothing for Ukraine
+        entries = dict((d, t) for t, d in self.entries())
+        self.assertEqual(entries["2026-12-25"], "Vianoce")            # since 2023 on 25 December
+        self.assertNotIn("2027-01-07", entries)
+        self.assertEqual(entries["2027-05-02"], "Veľká noc (pravoslávna)")   # Orthodox Easter 2027
+        self.assertEqual(entries["2027-06-20"], "Trojica")
+        self.assertEqual(entries["2027-07-15"], "Deň ukrajinskej štátnosti")
+        self.assertEqual(entries["2027-10-01"], "Deň obrancov a obrankýň Ukrajiny")
+        # Martial law: no day off, school goes on, and the conversation says so.
+        self.assertIsNone(holidays.off_on(self.db, date(2026, 12, 25)))
+        [line] = holidays.lines(self.db, TODAY)
+        self.assertIn("vojnového stavu", line)
+        self.assertNotIn("školy sú zatvorené", line)
+        self.assertIn("Vianoce", line)
+
+    def test_ukraine_is_offered_though_the_source_does_not_list_it(self):
+        listed = lambda path, **_: [{"isoCode": "SK", "name": _name("Slovensko")}]
+        self.assertEqual(holidays.countries(listed), [{"code": "SK", "name": "Slovensko"},
+                                                      {"code": "UA", "name": "Ukrajina"}])
+        self.assertEqual(holidays.regions("UA", lambda *_, **__: self.fail("asked the source")), [])
+
 
 if __name__ == "__main__":
     unittest.main()

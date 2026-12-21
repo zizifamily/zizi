@@ -51,6 +51,10 @@ class ChooseTest(unittest.TestCase):
         self.assertEqual(doses.forms("Wie viele Zäpfchen?"), {"suppository"})
         self.assertEqual(doses.forms("ile syropu"), {"liquid"})
         self.assertEqual(doses.forms("hány végbélkúp"), {"suppository"})
+        self.assertEqual(doses.forms("Скільки сиропу?"), {"liquid"})
+        self.assertEqual(doses.forms("а свічки?"), {"suppository"})
+        self.assertEqual(doses.numbers("дитині 4 роки, 15 кг, 6 місяців"), set())   # the child, not a strength
+        self.assertEqual(doses.numbers("сироп 4 %"), {"4"})
 
     def test_one_leaflet_needs_no_question(self):
         kept, ask = doses.choose([chunk(COUGH)], "koľko Sinecodu pre dieťa 15 kg")

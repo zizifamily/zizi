@@ -152,6 +152,15 @@ class GradeScaleTest(unittest.TestCase):
         self.assertIn("priemer 13,5 ÷ 2 = 6,75", _counted(["7,5", "6"], "NL"))
         self.assertIn("6 je najlepšia", scale("PL")[2])
 
+    def test_ukrainian_marks_go_up_to_twelve(self):
+        from zizi_core.school import _counted, scale
+        self.assertEqual(scale("UA")[:2], (1, 12))
+        self.assertIn("12 je najlepšia", scale("UA")[2])
+        ukrainian = _counted(["12", "10", "11 (Тематична)", "н"], "UA")
+        self.assertIn("3 známky – 1× 12, 1× 11, 1× 10", ukrainian)
+        self.assertIn("priemer 33 ÷ 3 = 11,00", ukrainian)
+        self.assertNotIn("12", _counted(["12"], "SK"))   # off the Slovak scale
+
     def test_italian_marks_count_their_half_plus_and_minus(self):
         from zizi_core.school import _counted
         italian = _counted(["8+", "7½", "6-", "7½ (orale)", "G"], "IT")

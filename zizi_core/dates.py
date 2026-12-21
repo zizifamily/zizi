@@ -112,6 +112,16 @@ def easter(year: int) -> date:
     return date(year, month, day + 1)
 
 
+def orthodox_easter(year: int) -> date:
+    """Orthodox Easter Sunday (Julian computus, Meeus), as a Gregorian date (1900–2099: +13 days).
+    Ukraine keeps it after moving Christmas to 25 December in 2023."""
+    a, b, c = year % 4, year % 7, year % 19
+    d = (19 * c + 15) % 30
+    e = (2 * a + 4 * b - d + 34) % 7
+    month, day = divmod(d + e + 114, 31)
+    return date(year, month, day + 1) + timedelta(days=13)
+
+
 def _add_months(d: date, months: int) -> date:
     year, month = divmod(d.month - 1 + months, 12)
     year, month = d.year + year, month + 1

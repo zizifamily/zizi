@@ -65,6 +65,26 @@ class CountryTest(unittest.TestCase):
         self.assertIn("ANVISA", country.medicine_line(self.conn, "pt"))
         self.assertIn("Brazília", " ".join(country.preparedness_lines(self.conn)))
 
+    def test_ukraine_has_no_invented_poison_line_and_names_air_raid_alerts(self):
+        self.set("UA")
+        line = country.poison_line(self.conn)
+        self.assertIn("103", line)
+        self.assertIn("nevymýšľaj", line)
+        warning = country.warning_line(self.conn)
+        for word in ("Повітряна тривога", "Дія", "dvoch stien", "úkrytu"):
+            self.assertIn(word, warning)
+        self.assertIn("drlz.com.ua", country.medicine_line(self.conn, "uk"))
+
+    def test_a_ukrainian_family_living_in_slovakia_gets_slovak_facts(self):
+        from zizi_core import emergency, locale
+        locale.set_family(self.conn, "uk")
+        self.assertEqual(emergency.country(self.conn), "UA")    # no country chosen: by the language
+        self.set("SK")
+        self.assertEqual(emergency.country(self.conn), "SK")    # the chosen country wins
+        self.assertIn("02/5477 4166", country.poison_line(self.conn))
+        self.assertEqual(emergency.ambulance(self.conn), "155 alebo 112")
+        self.assertIsNone(country.medicine_line(self.conn, "uk"))
+
     def test_a_country_without_checked_facts_gets_none(self):
         self.set("FR")
         self.assertIsNone(country.poison_line(self.conn))
@@ -87,6 +107,10 @@ class LanguagesTest(unittest.TestCase):
         self.assertEqual(locale.answer_in("pt"), "Always answer in Brazilian Portuguese, whatever language the "
                                                   "context is in.")
         self.assertEqual({emergency._BY_LANG[lang] for lang in ("nl", "it", "pt")}, {"NL", "IT", "BR"})
+        self.assertEqual(locale.LANGS["uk"]["name"], "Українська")
+        self.assertEqual(locale.answer_in("uk"), "Always answer in Ukrainian, whatever language the context is in.")
+        self.assertEqual(dict(locale.VOICE_CHOICES["uk"])["uk_UA-mykyta-high"], "m")
+        self.assertEqual(emergency._BY_LANG["uk"], "UA")
 
 
 if __name__ == "__main__":

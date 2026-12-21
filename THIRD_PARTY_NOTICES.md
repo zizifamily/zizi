@@ -44,6 +44,7 @@ own source onto the family's Mac, under that part's own licence.
 | Piper voice sk_SK-lili-medium | model MIT; dataset CC0 | https://huggingface.co/rhasspy/piper-voices |
 | Piper voice cs_CZ-jirka-medium | model MIT; dataset CC0 | https://huggingface.co/rhasspy/piper-voices |
 | Piper voice en_US-lessac-medium | model MIT; dataset Blizzard 2013 Lessac licence (non-commercial research) | https://huggingface.co/rhasspy/piper-voices |
+| WeSpeaker ResNet34 VoxCeleb (speaker check, ONNX, 26 MB) | WeSpeaker Apache-2.0; pretrained VoxCeleb model CC BY 4.0 | WeSpeaker, ONNX export from the k2-fsa/sherpa-onnx `speaker-recongition-models` release |
 
 The English voice's training data is licensed for non-commercial use. Families use Zizi
 privately; anyone redistributing Zizi commercially should choose another English voice.

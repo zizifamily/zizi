@@ -457,6 +457,40 @@ _MIGRATIONS.append("""
     CREATE INDEX member_contacts_member ON member_contacts(member_id);
 """)
 
+_MIGRATIONS.append("""
+    -- Speaker check on parents' phones (zizi_core/speaker.py). A parent's voice fingerprint:
+    -- the mean of a few recordings' speaker embeddings (float32), never the recordings. Opt-in:
+    -- no row, no check. Removing the member removes it.
+    CREATE TABLE voiceprints (
+        member_id   INTEGER PRIMARY KEY REFERENCES members(id) ON DELETE CASCADE,
+        embedding   BLOB NOT NULL,
+        samples     INTEGER NOT NULL,
+        model       TEXT NOT NULL,
+        created_at  TEXT NOT NULL,
+        updated_at  TEXT NOT NULL
+    );
+    -- Each decision on a voice turn, for tuning the threshold: the score, never the audio.
+    CREATE TABLE speaker_checks (
+        id          INTEGER PRIMARY KEY,
+        member_id   INTEGER NOT NULL REFERENCES members(id) ON DELETE CASCADE,
+        device_id   TEXT,
+        verdict     TEXT NOT NULL CHECK (verdict IN ('match', 'mismatch', 'unclear')),
+        score       REAL,
+        seconds     REAL,
+        threshold   REAL NOT NULL,
+        created_at  TEXT NOT NULL
+    );
+    CREATE INDEX speaker_checks_member ON speaker_checks(member_id, id);
+    -- App conversations that run with child rights because the voice did not match the
+    -- parent the device belongs to; every turn of such a conversation stays restricted.
+    CREATE TABLE restricted_sessions (
+        session_id  TEXT PRIMARY KEY,
+        member_id   INTEGER REFERENCES members(id) ON DELETE CASCADE,
+        reason      TEXT NOT NULL,
+        created_at  TEXT NOT NULL
+    );
+""")
+
 def connect(path: Path | str = DEFAULT_DB_PATH) -> sqlite3.Connection:
     """Open (creating and migrating if needed) the Zizi database."""
     if str(path) != ":memory:":

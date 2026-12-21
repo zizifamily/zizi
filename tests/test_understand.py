@@ -58,6 +58,22 @@ class RoutingTest(unittest.TestCase):
                          "Tom plays the piano")
         self.assertEqual(understand.excerpt("Zapamätaj si…", "Tom má klavír", "sk", ask), "Tom má klavír")
 
+    def test_a_ukrainian_question_in_slovakia_reaches_the_slovak_leaflet(self):
+        from zizi_core import documents, leaflets
+        conn = _conn()
+        settings.put(conn, {holidays.COUNTRY: "SK"})
+        leaflet = next(f for f in leaflets.slovak_leaflets() if "nurofen-deti-2" in f)
+        documents.add_document(conn, "Nurofen pre deti Jahoda (ibuprofén 20 mg/ml, suspenzia)", "ŠÚKL", leaflet,
+                               [(2, None, "Dávkovanie: deti 4 – 6 rokov 7,5 ml trikrát denne.")], "health")
+        ask = Recorder("Koľko nurofenu pre deti môžem dať dieťaťu, má 4 roky?")
+        question = "Скільки нурофену для дітей можна дати дитині 4 роки?"
+        routed = understand.routing_text(question, "uk", ask)
+        self.assertEqual(routed, ask.answer)
+        self.assertIn("slovenčiny", ask.calls[0][0])
+        [found] = documents.search(conn, routed, category="health")
+        self.assertEqual(found.file, leaflet)
+        self.assertTrue(leaflets.shown(found, "uk", emergency.country(conn)))
+
     def test_an_answer_instead_of_a_translation_is_ignored(self):
         ask = Recorder("Dobrý deň! " * 50)
         self.assertEqual(understand.routing_text("Hi", "en", ask), "Hi")
@@ -105,6 +121,18 @@ class CountryTest(unittest.TestCase):
                 self.assertEqual(weather.home(conn)[0], capital)
         self.assertNotIn("112", emergency.line(conn))   # Brazil has no 112
         self.assertIn("193", " ".join(emergency.urgent(conn, "hori kuchyna")))
+
+    def test_ukraine_by_language_with_its_own_numbers(self):
+        conn = _conn()
+        locale.set_family(conn, "uk")
+        self.assertEqual(emergency.country(conn), "UA")
+        self.assertEqual(emergency.ambulance(conn), "103 alebo 112")
+        self.assertIn("102 polícia", emergency.line(conn))
+        self.assertEqual(weather.home(conn)[0], "Kyiv")
+        self.assertIn("101 alebo 112", " ".join(emergency.urgent(conn, "hori kuchyna")))
+        self.assertIn("104 (plynová pohotovosť)", " ".join(emergency.urgent(conn, "citit plyn v kuchyni")))
+        settings.put(conn, {holidays.COUNTRY: "SK"})       # a Ukrainian family living in Slovakia
+        self.assertNotIn("104", " ".join(emergency.urgent(conn, "citit plyn v kuchyni")))
 
     def test_progress_lines_in_the_members_language(self):
         self.assertEqual(progress.label(progress.THINKING, "en"), "Thinking…")

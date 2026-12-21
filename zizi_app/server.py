@@ -24,13 +24,14 @@ from aiohttp import web
 from zizi_core import DEFAULT_DB_PATH, ZiziError
 from zizi_core import (connect as _db_connect, credentials, family_calendar, heating, heating_schedule, holidays, llm,
                        school, settings, timetable)
-from zizi_core import backup, locale, understand
+from zizi_core import backup, locale, speaker, understand
 from zizi_core.devices import APP_SOURCE, CODE_TTL, create_pairing_code, pair_device, revoke_device
 from zizi_core.paths import DATA
 import zizi_hass
 import zizi_leaflets
 
-from . import chats, family_address, hermes, own_claude, home_api, home_teach, local, progress, push, settings_api, setup_api, tls, updates, vision
+from . import (chats, family_address, hermes, own_claude, home_api, home_teach, local, progress, push, settings_api,
+               setup_api, speaker_api, tls, updates, vision)
 from .common import COOKIE, body as _json, db as _db, device as _device, error as _error
 from .voice import Voice, VoiceError, speakable
 
@@ -151,13 +152,22 @@ async def chat(request: web.Request) -> web.StreamResponse:
         return _error(400, "Správa je prázdna alebo pridlhá.")
     images = _photos(body)
     session_id = str(body.get("session_id") or "")
+    voice = bool(body.get("voice"))
     conn = _db(request)
     try:
         mine = chats.owns(conn, session_id, who, public_id) if session_id else False
         if mine is None:   # a conversation from before the app kept history: this device's own only
             mine = hermes.owns_session(public_id, session_id)
-        if not mine:
+        # Speaker check: a spoken or dictated turn whose voice is not the parent's runs with
+        # child rights, in a conversation of its own that stays restricted; a parent's turn
+        # never continues a restricted one.
+        verdict = speaker_api.turn_verdict(request.app, conn, who, public_id, text, voice)
+        restricted = verdict in (speaker.MISMATCH, speaker.UNCLEAR)
+        if not mine or speaker.restricted(conn, session_id) != restricted:
             session_id = hermes.new_session_id(public_id)
+        if restricted:
+            speaker.restrict(conn, session_id, who.member_id, verdict)
+        acting = speaker_api.acting(conn, who, verdict)
         shown = text if not images else f"({len(images)} {'fotka' if len(images) == 1 else 'fotky'}) {text}"
         chats.record(conn, session_id, who, public_id, "me", shown)
     finally:
@@ -199,7 +209,7 @@ async def chat(request: web.Request) -> web.StreamResponse:
 
     pinger = asyncio.create_task(keep_alive())
     work = asyncio.create_task(_answer(request, who, public_id, session_id, text, images, send, remember, response,
-                                       voice=bool(body.get("voice"))))
+                                       voice=voice, acting=acting))
     work.add_done_callback(lambda _: pinger.cancel())
     # Kept until done: a cancelled request (the phone went away) must not cancel the answer.
     request.app["answers"].add(work)
@@ -211,13 +221,17 @@ async def chat(request: web.Request) -> web.StreamResponse:
         raise
 
 
-async def _answer(request, who, public_id, session_id, text, images, send, remember, response, voice=False):
+async def _answer(request, who, public_id, session_id, text, images, send, remember, response, voice=False,
+                  acting=None):
     await send("session", session_id)
     conn = _db(request)
     try:
         lang = locale.member_lang(conn, who.member_id)
     finally:
         conn.close()
+    if acting is not None and acting != who:
+        await send("restricted", True)   # the app says this answer is a child's
+        who = acting
     # Zizi's own checks read Slovak: a Czech or English message is read through its translation.
     routed = await asyncio.to_thread(understand.routing_text, text, lang)
     if not images:
@@ -467,7 +481,7 @@ def _keep_for_diagnosis(folder: Path, conn, audio: bytes, content_type: str, tex
 
 
 async def transcribe(request: web.Request) -> web.Response:
-    _, who = _device(request)
+    public_id, who = _device(request)
     audio = await request.read()
     if not audio:
         return _error(400, "Nahrávka je prázdna.")
@@ -477,10 +491,21 @@ async def transcribe(request: web.Request) -> web.Response:
         lang = locale.member_lang(conn, who.member_id)
     finally:
         conn.close()
+    # The speaker check runs beside recognition; it never fails the turn (speaker_api).
+    checked = asyncio.create_task(asyncio.to_thread(
+        speaker_api.check, request.app, lambda: _db(request), who, public_id, audio))
     try:
         text = await asyncio.to_thread(request.app["voice"].transcribe, audio, names, lang)
     except VoiceError as exc:
+        await asyncio.gather(checked, return_exceptions=True)
         return _error(400, str(exc))
+    try:
+        verdict = await checked
+    except Exception as exc:
+        log.warning("speaker check failed: %s", type(exc).__name__)
+        verdict = speaker.UNCLEAR
+    if text:
+        speaker_api.heard(request.app, public_id, text, verdict)
     conn = _db(request)
     try:
         _keep_for_diagnosis(request.app["voice_debug"], conn, audio, request.content_type, text, who)
@@ -506,7 +531,7 @@ async def speak(request: web.Request) -> web.Response:
     if engine == "chatterbox" and lang == "sk":
         # The trial voice runs as its own service (zizi_tts); Lili reads whatever it cannot.
         try:
-            async with request.app["http"].post(CHATTERBOX_URL, json={"text": speakable(text)},
+            async with request.app["http"].post(CHATTERBOX_URL, json={"text": speakable(text, lang)},
                                                 timeout=aiohttp.ClientTimeout(total=CHATTERBOX_SECONDS)) as resp:
                 if resp.status == 200:
                     return web.Response(body=await resp.read(), content_type="audio/wav")
@@ -612,7 +637,7 @@ async def _edupage_every_half_hour() -> None:
 
 
 async def _school_accounts_every_half_hour() -> None:
-    """Bakaláři, Librus, WebUntis, KRÉTA, iPasen, Adservio, Roble, DidUP, ClasseViva, Somtoday, Magister, Parro: the schools' news like EduPage's; a failed account waits for the next run."""
+    """Bakaláři, Librus, WebUntis, KRÉTA, iPasen, Adservio, Roble, DidUP, ClasseViva, Somtoday, Magister, Parro, NZ.UA: the schools' news like EduPage's; a failed account waits for the next run."""
     from .settings_api import _school_systems
     while True:
         for name, (module, sync) in _school_systems().items():
@@ -773,7 +798,7 @@ async def _on_cleanup(app: web.Application) -> None:
 def make_app(api_key: str, voice: Voice, db_path: Path | str = DEFAULT_DB_PATH,
              hermes_url: str = hermes.API_URL, ollama_url: str = vision.OLLAMA_CHAT,
              uploads: Path = UPLOADS, sync_edupage: bool = False,
-             credentials_path: Path = credentials.CREDENTIALS_PATH) -> web.Application:
+             credentials_path: Path = credentials.CREDENTIALS_PATH, speaker_model=None) -> web.Application:
     app = web.Application(middlewares=[_guard], client_max_size=MAX_AUDIO_BYTES)
     app["api_key"], app["voice"], app["pair_failures"] = api_key, voice, deque()
     app["db_path"], app["hermes_url"], app["ollama_url"], app["uploads"] = db_path, hermes_url, ollama_url, uploads
@@ -798,6 +823,7 @@ def make_app(api_key: str, voice: Voice, db_path: Path | str = DEFAULT_DB_PATH,
     app.router.add_post("/api/transcribe", transcribe)
     app.router.add_post("/api/speak", speak)
     settings_api.register(app)
+    speaker_api.register(app, speaker_model)
     setup_api.register(app)
     home_api.register(app)
     push.register(app)

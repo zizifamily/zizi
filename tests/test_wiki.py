@@ -40,6 +40,7 @@ class WikiTest(unittest.TestCase):
         self.assertEqual(wiki.search_terms("Wie was Annie M.G. Schmidt?", "nl"), "Annie M G Schmidt")
         self.assertEqual(wiki.search_terms("Quem foi Santos Dumont?", "pt"), "Santos Dumont")
         self.assertEqual(wiki.search_terms("Chi era Leonardo da Vinci?", "it"), "Leonardo da Vinci")
+        self.assertEqual(wiki.search_terms("Хто був Тарас Шевченко?", "uk"), "Тарас Шевченко")
 
     def test_article_intros_with_links_go_into_the_context(self):
         get = self.answer({"sk": [page("Čierna diera", "Čierna diera je oblasť   časopriestoru."),

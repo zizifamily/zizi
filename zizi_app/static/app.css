@@ -439,6 +439,8 @@ button { cursor: pointer; border: 0; }
 .cmd { margin: 0 0 8px; padding: 8px 10px; border-radius: 8px; background: var(--soft, rgba(127,127,127,.12)); font-size: 13px; white-space: pre-wrap; user-select: all; }
 .sheet .row.lang select { width: auto; flex: 0 1 auto; }
 #s-claude h3 { font-size: 15px; margin: 14px 0 6px; }
+details > h3 { font-size: 15px; margin: 18px 0 6px; }
+.speaker-sentence { font-size: 18px; line-height: 1.4; margin: 8px 0 12px; }
 
 /* Sharing an own-Claude change with the community */
 .share label { display: block; margin: 8px 0; }

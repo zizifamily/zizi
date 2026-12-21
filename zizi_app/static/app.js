@@ -594,6 +594,9 @@ async function ask(text, { spoken = false, onText = null, voice = false } = {}) 
             pending = pending.slice(cut);
           }
         }
+      } else if (event === "restricted") {
+        // The voice was not this device's parent: Zizi answers as to a child.
+        out.before(el("p", { className: "hint", textContent: t("speaker.restrictedTurn") }));
       } else if (event === "timetable") {
         timetableNotice(data);
       } else if (event === "error") {
@@ -1417,7 +1420,8 @@ function renderDevices(devices) {
 // Schools with a login per child (Bakaláři, Librus, …): the same section for each. A platform that
 // asks for a second code (SMS, e-mail) gets it once: the field appears, the same login is sent again.
 const SCHOOL_SYSTEMS = { bakalari: "Bakaláři", librus: "Librus", webuntis: "WebUntis", kreta: "KRÉTA", ipasen: "iPasen",
-  adservio: "Adservio", roble: "Roble", didup: "DidUP", classeviva: "ClasseViva", somtoday: "Somtoday", magister: "Magister", parro: "Parro" };
+  adservio: "Adservio", roble: "Roble", didup: "DidUP", classeviva: "ClasseViva", somtoday: "Somtoday", magister: "Magister", parro: "Parro",
+  nzua: "NZ.UA" };
 const schoolPending = {};
 
 function schoolCodeShown(system, shown) {
@@ -1726,6 +1730,7 @@ async function loadSettings() {
   loadHass();
   $("s-voice").value = data.voice;
   renderVoices(data.voices);
+  loadSpeaker();
   renderNotify(data.notify, data.push_devices, data.members);
   $("s-web-from").value = data.web.from_age;
   $("s-web-pages").value = data.web.pages_from_age;
@@ -1785,6 +1790,142 @@ function renderVoices(voices) {
     return el("div", { className: "voice-row" }, el("span", {}, v.name), select, listen);
   }));
 }
+
+/* ---------- Speaker check: the parent's voice fingerprint, made from a few read sentences ---------- */
+
+const SPEAKER_SENTENCES = ["speaker.sentMorning", "speaker.sentCalendar", "speaker.sentHeating",
+  "speaker.sentSchool", "speaker.sentStory"];
+const SPEAKER_ERRORS = { too_short: "speaker.errTooShort", unclear: "speaker.errUnclear", empty: "speaker.errUnclear",
+  inconsistent: "speaker.errInconsistent", few: "speaker.errFew", failed: "speaker.errFailed",
+  model_missing: "speaker.modelMissing" };
+const SPEAKER_VERDICTS = { match: "speaker.match", mismatch: "speaker.mismatch", unclear: "speaker.unclear" };
+const SPEAKER_MAX_MS = 12000;
+
+const enrollment = { step: 0, total: 0, stream: null, media: null, timer: null };
+
+async function speakerError(res) {
+  try {
+    const code = (await res.json()).code;
+    return SPEAKER_ERRORS[code] ? t(SPEAKER_ERRORS[code]) : t("speaker.errFailed");
+  } catch { return t("speaker.errFailed"); }
+}
+
+function renderSpeaker(s) {
+  const enrolling = !$("s-speaker-enroll").hidden;
+  $("s-speaker-state").textContent = s.downloading ? t("speaker.downloading") : !s.available ? t("speaker.modelMissing")
+    : s.enrolled ? t("speaker.on", { count: s.enrolled.samples, date: when(s.enrolled.updated_at) })
+    : t("speaker.off");
+  const recent = (s.recent || []).map((r) => `${t(SPEAKER_VERDICTS[r.verdict])}${r.score != null ? ` ${r.score.toFixed(2)}` : ""}`);
+  $("s-speaker-recent").textContent = s.enrolled && recent.length ? t("speaker.recent", { list: recent.join(" · ") }) : "";
+  $("s-speaker-actions").hidden = enrolling;
+  $("s-speaker-record").hidden = !s.available;
+  $("s-speaker-record").textContent = t(s.enrolled ? "speaker.again" : "speaker.record");
+  $("s-speaker-delete").hidden = !s.enrolled;
+  $("s-speaker-download").hidden = s.available || s.downloading;
+  enrollment.total = s.sentences || SPEAKER_SENTENCES.length;
+}
+
+async function loadSpeaker() {
+  const res = await api("/api/settings/speaker").catch(() => null);
+  if (res?.ok) renderSpeaker(await res.json());
+}
+
+function showEnrollStep() {
+  $("s-speaker-step").textContent = t("speaker.read", { n: enrollment.step + 1, total: enrollment.total });
+  $("s-speaker-sentence").textContent = t(SPEAKER_SENTENCES[enrollment.step % SPEAKER_SENTENCES.length]);
+  $("s-speaker-rec").textContent = t("speaker.start");
+}
+
+function stopEnrollMic() {
+  clearTimeout(enrollment.timer);
+  enrollment.stream?.getTracks().forEach((tr) => tr.stop());
+  enrollment.stream = null;
+}
+
+function endEnrollment() {
+  try { enrollment.media?.state === "recording" && enrollment.media.stop(); } catch { /* already stopped */ }
+  enrollment.media = null;
+  stopEnrollMic();
+  $("s-speaker-enroll").hidden = true;
+  $("s-speaker-actions").hidden = false;
+}
+
+$("s-speaker-record").addEventListener("click", () => {
+  enrollment.step = 0;
+  $("s-speaker-enroll").hidden = false;
+  $("s-speaker-actions").hidden = true;
+  $("settings-status").textContent = "";
+  showEnrollStep();
+});
+
+$("s-speaker-cancel").addEventListener("click", () => { endEnrollment(); loadSpeaker(); });
+
+$("s-speaker-rec").addEventListener("click", async () => {
+  if (enrollment.media) { enrollment.media.stop(); return; }   // "Done" for this sentence
+  if (!window.isSecureContext || !navigator.mediaDevices) { $("settings-status").textContent = t("dictation.needsHttps"); return; }
+  try {
+    enrollment.stream = await navigator.mediaDevices.getUserMedia(
+      { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });   // as in a voice turn
+  } catch {
+    $("settings-status").textContent = t("dictation.noMic");
+    return;
+  }
+  const type = ["audio/webm;codecs=opus", "audio/mp4", "audio/webm"].find((ty) => MediaRecorder.isTypeSupported(ty));
+  const media = new MediaRecorder(enrollment.stream, type ? { mimeType: type } : {});
+  const chunks = [];
+  media.ondataavailable = (e) => e.data.size && chunks.push(e.data);
+  const done = new Promise((resolve) => { media.onstop = () => resolve(new Blob(chunks, { type: media.mimeType })); });
+  media.start();
+  enrollment.media = media;
+  enrollment.timer = setTimeout(() => media.state === "recording" && media.stop(), SPEAKER_MAX_MS);
+  $("s-speaker-rec").textContent = t("speaker.stop");
+  $("settings-status").textContent = t("speaker.recording");
+  const blob = await done;
+  stopEnrollMic();
+  if (enrollment.media !== media) return;   // cancelled
+  enrollment.media = null;
+  $("settings-status").textContent = t("speaker.processing");
+  // The recording goes to this Mac only, which keeps its fingerprint and throws the sound away.
+  const first = enrollment.step === 0 ? "?first=1" : "";
+  const res = await api(`/api/settings/speaker/sample${first}`, { body: blob, type: blob.type }).catch(() => null);
+  if (!res?.ok) {
+    $("settings-status").textContent = res ? await speakerError(res) : t("speaker.errFailed");
+    showEnrollStep();
+    return;
+  }
+  enrollment.step += 1;
+  if (enrollment.step < enrollment.total) {
+    $("settings-status").textContent = "";
+    showEnrollStep();
+    return;
+  }
+  $("settings-status").textContent = t("speaker.saving");
+  const saved = await api("/api/settings/speaker/finish", { json: {} }).catch(() => null);
+  endEnrollment();
+  $("settings-status").textContent = saved?.ok ? t("speaker.saved") : saved ? await speakerError(saved) : t("speaker.errFailed");
+  await loadSpeaker();
+});
+
+$("s-speaker-download").addEventListener("click", async () => {
+  const res = await api("/api/settings/speaker/download", { json: {} });
+  if (!res.ok) { $("settings-status").textContent = await errorText(res); return; }
+  renderSpeaker(await res.json());
+  for (let i = 0; i < 60; i += 1) {   // a minute or two on a home connection
+    await sleep(3000);
+    const now = await api("/api/settings/speaker").catch(() => null);
+    if (!now?.ok) return;
+    const st = await now.json();
+    renderSpeaker(st);
+    if (!st.downloading) return;
+  }
+});
+
+$("s-speaker-delete").addEventListener("click", async () => {
+  if (!confirm(t("speaker.deleteConfirm"))) return;
+  const res = await api("/api/settings/speaker/delete", { json: {} });
+  $("settings-status").textContent = res.ok ? t("speaker.deleted") : await errorText(res);
+  await loadSpeaker();
+});
 
 /* ---------- The family's own Claude: changes to Zizi made with Claude Code, applied by a parent ---------- */
 

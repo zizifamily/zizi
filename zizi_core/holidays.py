@@ -17,7 +17,7 @@ import urllib.request
 from datetime import date, timedelta
 
 from . import settings
-from .dates import easter
+from .dates import easter, orthodox_easter
 from .db import now
 from .family import _DAYS, _MONTHS
 
@@ -44,12 +44,16 @@ def _name(names: list[dict]) -> str:
 
 
 def countries(get=_get) -> list[dict]:
-    return sorted(({"code": c["isoCode"], "name": _name(c["name"])} for c in get("Countries", languageIsoCode=LANGUAGE)),
-                  key=lambda c: c["name"])
+    found = {c["isoCode"]: _name(c["name"]) for c in get("Countries", languageIsoCode=LANGUAGE)}
+    for code, name in _OWN_NAMES.items():    # countries the source does not have: computed here
+        found.setdefault(code, name)
+    return sorted(({"code": code, "name": name} for code, name in found.items()), key=lambda c: c["name"])
 
 
 def regions(country: str, get=_get) -> list[dict]:
     """The country's regions (kraje, Länder…), where holidays can differ; [] when they do not."""
+    if country in _OWN_NAMES:
+        return []
     found = get("Subdivisions", countryIsoCode=country, languageIsoCode=LANGUAGE)
     return sorted(({"code": s["code"], "name": _name(s["name"])} for s in found), key=lambda r: r["name"])
 
@@ -62,16 +66,35 @@ _BRAZIL = ((1, 1, "Nový rok"), (4, 21, "Tiradentes"), (5, 1, "Sviatok práce"),
            (11, 20, "Deň Zumbiho a čiernej uvedomelosti"), (12, 25, "Vianoce"))
 _BRAZIL_EASTER = ((-48, -47, "Karneval"), (-2, -2, "Veľký piatok"), (60, 60, "Božie telo"))
 
+# Ukraine: not in OpenHolidays. The holidays of the Labour Code (art. 73, as amended in 2023:
+# Christmas on 25 December, Statehood Day 15 July, Defenders' Day 1 October) and the two
+# non-working days, Easter and Trinity, still by the Orthodox (Julian) Easter. While martial law
+# lasts (since 24 February 2022, law No. 2136-IX art. 6) art. 73 does not apply: they are ordinary
+# working and school days. School holidays are set by each school, so none.
+_UKRAINE = ((1, 1, "Nový rok"), (3, 8, "Medzinárodný deň žien"), (5, 1, "Sviatok práce"),
+            (5, 8, "Deň pamiatky a víťazstva nad nacizmom"), (6, 28, "Deň ústavy"),
+            (7, 15, "Deň ukrajinskej štátnosti"), (8, 24, "Deň nezávislosti"),
+            (10, 1, "Deň obrancov a obrankýň Ukrajiny"), (12, 25, "Vianoce"))
+_UKRAINE_EASTER = ((0, 0, "Veľká noc (pravoslávna)"), (49, 49, "Trojica"))
+# country: (fixed days, days after its Easter, that Easter)
+_COMPUTED = {"BR": (_BRAZIL, _BRAZIL_EASTER, easter), "UA": (_UKRAINE, _UKRAINE_EASTER, orthodox_easter)}
+# The countries the source does not list at all (Settings offers them by this name).
+_OWN_NAMES = {"UA": "Ukrajina"}
+# Where the public holidays are not days off now: said with them, and the timetable keeps school.
+NOT_DAYS_OFF = {"UA": "počas vojnového stavu (od 24. februára 2022) nie sú štátne sviatky na Ukrajine dňami "
+                      "voľna: práca aj škola idú ako v bežný deň; voľno je, len ak pripadnú na víkend"}
 
-def _brazil(first: date, last: date) -> list[dict]:
+
+def _computed(country: str, first: date, last: date) -> list[dict]:
+    fixed, after_easter, sunday_of = _COMPUTED[country]
     out = []
     for year in range(first.year, last.year + 1):
-        days = [(date(year, month, day), date(year, month, day), name) for month, day, name in _BRAZIL]
-        sunday = easter(year)
-        days += [(sunday + timedelta(days=a), sunday + timedelta(days=b), name) for a, b, name in _BRAZIL_EASTER]
+        days = [(date(year, month, day), date(year, month, day), name) for month, day, name in fixed]
+        sunday = sunday_of(year)
+        days += [(sunday + timedelta(days=a), sunday + timedelta(days=b), name) for a, b, name in after_easter]
         for start, end, name in sorted(days):
             if first <= end and start <= last:
-                out.append({"key": f"{SOURCE}BR-{start.isoformat()}", "title": name, "kind": "other",
+                out.append({"key": f"{SOURCE}{country}-{start.isoformat()}", "title": name, "kind": "other",
                             "start_date": start.isoformat(), "end_date": end.isoformat() if end != start else None})
     return out
 
@@ -79,8 +102,8 @@ def _brazil(first: date, last: date) -> list[dict]:
 def fetch(country: str, region: str, first: date, last: date, get=_get) -> list[dict]:
     """{"key", "title", "kind", "start_date", "end_date"} of the school and public holidays that
     apply in the region (or the whole country), between *first* and *last*."""
-    if country == "BR":
-        return _brazil(first, last)
+    if country in _COMPUTED:
+        return _computed(country, first, last)
     out = []
     for path, kind in (("SchoolHolidays", "vacation"), ("PublicHolidays", "other")):
         for h in get(path, countryIsoCode=country, languageIsoCode=LANGUAGE, subdivisionCode=region,
@@ -143,9 +166,14 @@ def _rows(conn: sqlite3.Connection, first: date, last: date) -> list:
                         "ORDER BY start_date", (SOURCE + "%", last.isoformat(), first.isoformat())).fetchall()
 
 
+def _working(conn: sqlite3.Connection) -> str | None:
+    """Why the country's public holidays are working days now (Ukraine under martial law), or None."""
+    return NOT_DAYS_OFF.get((settings.get(conn, COUNTRY) or "").upper())
+
+
 def off_on(conn: sqlite3.Connection, day: date) -> str | None:
     """The holiday on *day* ("Vianočné prázdniny"), or None."""
-    found = _rows(conn, day, day)
+    found = [r for r in _rows(conn, day, day) if r["kind"] == "vacation" or not _working(conn)]
     return found[0]["title"] if found else None
 
 
@@ -158,6 +186,9 @@ def lines(conn: sqlite3.Connection, today: date) -> list[str]:
         parts.append(f"{row['title']}: {when}" + (" (práve teraz)" if start <= today <= end else ""))
     if not parts:
         return []
+    working = _working(conn)
+    if working:
+        return [f"Štátne sviatky ({working}): " + "; ".join(parts) + "."]
     return ["Prázdniny a sviatky (školy sú zatvorené, rodičia často majú voľno): " + "; ".join(parts) + "."]
 
 

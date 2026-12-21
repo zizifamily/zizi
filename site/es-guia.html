@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="nl" href="https://zizifamily.com/nl/handleiding">
 <link rel="alternate" hreflang="pt" href="https://zizifamily.com/pt/guia">
 <link rel="alternate" hreflang="it" href="https://zizifamily.com/it/guida">
+<link rel="alternate" hreflang="uk" href="https://zizifamily.com/uk/posibnyk">
 <link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/guide">
 <style>
   :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
@@ -51,7 +52,7 @@
 </style>
 </head>
 <body>
-<header><a class="home" href="/es"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es" aria-current="page">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a></nav></header>
+<header><a class="home" href="/es"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es" aria-current="page">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
 <nav class="toc"><b>Contenido</b><a href="#instalacia">Instalación</a><a href="#zaciatok">Primeros pasos</a><a href="#homescreen">Pantalla de inicio</a><a href="#pouzivanie">Uso diario</a><a href="#pamat">Recordar</a><a href="#trener">Entrenador</a><a href="#nastavenia">Ajustes</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Tu propio Claude</a><a href="#upravy">Cambiar Zizi</a><a href="#komunita">Comunidad</a><a href="#pomoc">Ayuda</a></nav>
 <main>
@@ -98,7 +99,7 @@ al menos 60 GB de espacio libre (más si quieres la Wikipedia con imágenes), ma
 
 
 <h2 id="pouzivanie">Uso diario</h2>
-<p>Hablas con Zizi como con una persona, por escrito o de viva voz. Entiende eslovaco, checo, inglés, alemán, polaco, húngaro, rumano, español, neerlandés, portugués e italiano, y responde a cada miembro de la familia en su idioma.</p>
+<p>Hablas con Zizi como con una persona, por escrito o de viva voz. Entiende eslovaco, checo, inglés, alemán, polaco, húngaro, rumano, español, neerlandés, portugués, italiano y ucraniano, y responde a cada miembro de la familia en su idioma.</p>
 <ul>
   <li><span class="say">¿Qué deberes tiene Lucía para mañana?</span> – novedades del colegio y el horario de tu sistema escolar</li>
   <li><span class="say">¿Qué tiempo hará mañana?</span> – el tiempo de tu localidad</li>
@@ -137,14 +138,15 @@ al menos 60 GB de espacio libre (más si quieres la Wikipedia con imágenes), ma
 <ul>
   <li><b>Familia</b> – miembros, apodos, fechas de nacimiento, el idioma de cada uno, contactos, conversación por voz.</li>
   <li><b>Dispositivos</b> – móviles y ordenadores vinculados; desvincula los que ya no uses.</li>
-  <li><b>Colegio</b> – EduPage, Bakaláři (Chequia), Librus (Polonia), WebUntis (Alemania, Austria), KRÉTA (Hungría) o, en beta, iPasen (Andalucía), Roble / Raíces (Comunidad de Madrid), Adservio (Rumanía), ClasseViva y Argo DidUP (Italia) o Magister, Somtoday y Parro (Países Bajos): añade el acceso; en todos salvo EduPage, uno por hijo. Zizi lee entonces novedades, deberes y notas cada media hora, solo en modo lectura. Beta significa que se ha hecho a partir de cómo funcionan las apps oficiales, pero aún no se ha probado con una cuenta real; Zizi no marca nada como leído y no envía nada.</li>
+  <li><b>Plataformas escolares</b> – cada una tiene en Ajustes su propio apartado, con su nombre: EduPage, Bakaláři (Chequia), Librus (Polonia), WebUntis (Alemania, Austria), KRÉTA (Hungría) o, en beta, iPasen (Andalucía), Roble / Raíces (Comunidad de Madrid), Adservio (Rumanía), ClasseViva y Argo DidUP (Italia), Magister, Somtoday y Parro (Países Bajos) o Нові знання / NZ.UA (Ucrania; el usuario y la contraseña del tutor, no a través de Diia). Añade el acceso; en todas salvo EduPage, uno por hijo. Algunas envían un código de un solo uso por SMS o correo electrónico la primera vez que inicias sesión, y lo introduces en Zizi. Zizi lee entonces novedades, deberes y notas cada media hora, solo en modo lectura, y calcula la media de las notas en la escala del propio país. Beta significa que se ha hecho a partir de cómo funcionan las apps oficiales, pero aún no se ha probado con una cuenta real; Zizi no marca nada como leído y no envía nada.</li>
   <li><b>Acceso desde fuera</b> – Zizi fuera de casa, sin ninguna app adicional. La conexión va cifrada hasta tu Mac.</li>
-  <li><b>Vacaciones escolares y festivos</b> – país y región. El país también determina qué teléfonos de emergencia, centro de toxicología y alertas da Zizi.</li>
+  <li><b>Vacaciones escolares y festivos</b> – país y región. El país también determina qué teléfonos de emergencia, centro de toxicología y alertas da Zizi, y qué prospectos oficiales de medicamentos lee (los de los productos que se venden en ese país).</li>
   <li><b>Copia de seguridad</b> – una carpeta en un disco externo; cada noche se guarda allí toda la memoria familiar. Lo mejor es un disco cifrado.</li>
   <li><b>Calefacción con Home Assistant</b> – mira más abajo.</li>
   <li><b>Casa</b> – la localidad para el tiempo.</li>
   <li><b>Avisos</b> – cuándo envía Zizi un aviso al móvil (cada uno los activa con la campana del panel lateral).</li>
   <li><b>Voz</b> – la voz con la que responde Zizi, una para cada idioma que habla la familia (de mujer o de hombre, donde las hay); <i>Escuchar</i> te la deja oír antes.</li>
+  <li><b>Comprobación de la voz del padre o la madre</b> (en el apartado Voz) – el padre o la madre toca <i>Grabar huella</i> en su propio móvil y lee cinco frases cortas. Si después habla otra persona en ese móvil, Zizi responde como al niño con los ajustes más estrictos. También vale para el dictado; los mensajes escritos no se comprueban. Una respuesta muy corta como «Sí.» no se puede comprobar, di una frase entera. Las grabaciones se descartan al momento; la huella se queda solo en tu Mac y se puede borrar.</li>
   <li><b>Los niños e internet</b> – a partir de qué edad pueden buscar los niños y abrir páginas completas.</li>
   <li><b>Conocimientos</b> – la Wikipedia sin conexión y las colecciones. Añade la Wikipedia en cualquier idioma (con imágenes, sin ellas o solo las introducciones) o quita una; se descarga en segundo plano. Zizi busca primero en el idioma de quien pregunta y después en inglés.</li>
   <li><b>Tu propio Claude</b> – cambiar Zizi, mira más abajo.</li>

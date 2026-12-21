@@ -16,6 +16,7 @@
 <link rel="alternate" hreflang="nl" href="https://zizifamily.com/nl/handleiding">
 <link rel="alternate" hreflang="pt" href="https://zizifamily.com/pt/guia">
 <link rel="alternate" hreflang="it" href="https://zizifamily.com/it/guida">
+<link rel="alternate" hreflang="uk" href="https://zizifamily.com/uk/posibnyk">
 <link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/guide">
 <style>
   :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
@@ -51,7 +52,7 @@
 </style>
 </head>
 <body>
-<header><a class="home" href="/hu"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu" aria-current="page">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a></nav></header>
+<header><a class="home" href="/hu"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu" aria-current="page">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
 <nav class="toc"><b>Tartalom</b><a href="#instalacia">Telepítés</a><a href="#zaciatok">Első lépések</a><a href="#homescreen">Kezdőképernyő</a><a href="#pouzivanie">Mindennapi használat</a><a href="#pamat">Emlékezés</a><a href="#trener">Tréner</a><a href="#nastavenia">Beállítások</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Saját Claude</a><a href="#upravy">Zizi módosítása</a><a href="#komunita">Közösség</a><a href="#pomoc">Segítség</a></nav>
 <main>
@@ -98,7 +99,7 @@ legalább 60 GB szabad hellyel (a képes Wikipédiához többel), macOS 15 vagy 
 
 
 <h2 id="pouzivanie">Mindennapi használat</h2>
-<p>Zizivel úgy beszélhet, mint egy emberrel, írásban vagy hangosan. Ért szlovákul, csehül, angolul, németül, lengyelül, magyarul, románul, spanyolul, hollandul, portugálul és olaszul, és minden családtagnak a saját nyelvén válaszol.</p>
+<p>Zizivel úgy beszélhet, mint egy emberrel, írásban vagy hangosan. Ért szlovákul, csehül, angolul, németül, lengyelül, magyarul, románul, spanyolul, hollandul, portugálul, olaszul és ukránul, és minden családtagnak a saját nyelvén válaszol.</p>
 <ul>
   <li><span class="say">Mi a házi feladata holnapra Hannának?</span> – iskolai hírek és az órarend az iskolai rendszerből</li>
   <li><span class="say">Milyen idő lesz holnap?</span> – az időjárás az Ön településén</li>
@@ -137,14 +138,15 @@ legalább 60 GB szabad hellyel (a képes Wikipédiához többel), macOS 15 vagy 
 <ul>
   <li><b>Család</b> – családtagok, becenevek, születési dátumok, az egyes tagok nyelve, elérhetőségek, hangos beszélgetés.</li>
   <li><b>Eszközök</b> – a párosított telefonok és számítógépek; amelyiket már nem használja, azt leválaszthatja.</li>
-  <li><b>Iskola</b> – EduPage, Bakaláři (Csehország), Librus (Lengyelország), WebUntis (Németország, Ausztria), KRÉTA (Magyarország) vagy bétában Magister, Somtoday és Parro (Hollandia), ClasseViva és Argo DidUP (Olaszország), iPasen és Roble / Raíces (Spanyolország) vagy Adservio (Románia): adja meg a belépési adatokat, az EduPage kivételével gyerekenként külön. Zizi ezután félóránként beolvassa a híreket, a házi feladatokat és a jegyeket, csak olvasási joggal. A béta azt jelenti, hogy a kapcsolat a hivatalos alkalmazások működése alapján készült, de valódi fiókkal még nem próbáltuk ki; Zizi semmit nem jelöl olvasottnak, és semmit nem küld el.</li>
+  <li><b>Iskolai rendszerek</b> – mindegyiknek saját, a nevét viselő része van a Beállításokban: EduPage, Bakaláři (Csehország), Librus (Lengyelország), WebUntis (Németország, Ausztria), KRÉTA (Magyarország) vagy bétában Magister, Somtoday és Parro (Hollandia), ClasseViva és Argo DidUP (Olaszország), iPasen és Roble / Raíces (Spanyolország), Adservio (Románia) vagy Нові знання / NZ.UA (Ukrajna; az osztályfőnöktől kapott név és jelszó, nem a Diián át). Adja meg a belépési adatokat, az EduPage kivételével gyerekenként külön; egyes rendszerek az első belépéskor egyszer használatos kódot küldenek SMS-ben vagy e-mailben, ezt a Ziziben kell megadni. Zizi ezután félóránként beolvassa a híreket, a házi feladatokat és a jegyeket, csak olvasási joggal, a jegyek átlagát pedig az adott ország saját skáláján számolja. A béta azt jelenti, hogy a kapcsolat a hivatalos alkalmazások működése alapján készült, de valódi fiókkal még nem próbáltuk ki; Zizi semmit nem jelöl olvasottnak, és semmit nem küld el.</li>
   <li><b>Hozzáférés kívülről</b> – Zizi otthonon kívül, külön alkalmazás nélkül. A kapcsolat egészen az Ön Macjéig titkosított.</li>
-  <li><b>Szünetek és ünnepek</b> – ország és régió. Az ország határozza meg azt is, milyen segélyhívó számokat, toxikológiai szolgálatot és figyelmeztetéseket ad meg Zizi.</li>
+  <li><b>Szünetek és ünnepek</b> – ország és régió. Az ország határozza meg azt is, milyen segélyhívó számokat, toxikológiai szolgálatot és figyelmeztetéseket ad meg Zizi, valamint azt, hogy mely hivatalos betegtájékoztatókat olvassa (az abban az országban forgalmazott készítményekéit).</li>
   <li><b>Biztonsági mentés</b> – egy mappa külső lemezen; a teljes családi memória minden éjjel oda mentődik. A legjobb egy titkosított lemez.</li>
   <li><b>Fűtés a Home Assistanton keresztül</b> – lásd lent.</li>
   <li><b>Otthon</b> – a település az időjáráshoz.</li>
   <li><b>Értesítések</b> – mikor küld Zizi értesítést a telefonra (mindenki maga kapcsolja be őket az oldalsáv csengő ikonjával).</li>
   <li><b>Hangvezérlés</b> – a hang, amellyel Zizi válaszol, a család minden nyelvéhez külön (női vagy férfi, ahol van ilyen); a <i>Meghallgatás</i> gombbal előbb belehallgathat.</li>
+  <li><b>Szülői hang ellenőrzése</b> (a Hangvezérlés részben) – a szülő a saját telefonján az <i>Ujjlenyomat felvétele</i> gombra koppint, és felolvas öt rövid mondatot. Ha ezután valaki más beszél a telefonjába, Zizi úgy válaszol, mint a legszigorúbban beállított gyereknek. Ez a diktálásra is vonatkozik; az írott üzeneteket nem ellenőrzi. Egy nagyon rövid válasz, például „Igen.” nem ellenőrizhető, mondjon egy egész mondatot. A felvételeket Zizi azonnal eldobja, az ujjlenyomat csak az Ön Macjén marad, és törölhető.</li>
   <li><b>Gyerekek és az internet</b> – hány éves kortól kereshetnek a gyerekek, és nyithatnak meg teljes weboldalakat.</li>
   <li><b>Tudás</b> – az offline Wikipédia és a gyűjtemények. Bármilyen nyelvű Wikipédiát hozzáadhat (képekkel, képek nélkül vagy csak a bevezetőkkel), vagy eltávolíthat; a háttérben töltődik le. Zizi először a kérdező nyelvén keres, aztán angolul.</li>
   <li><b>Saját Claude</b> – Zizi módosítása, lásd lent.</li>

@@ -430,6 +430,7 @@ def _school_systems() -> dict:
     import zizi_kreta
     import zizi_librus
     import zizi_magister
+    import zizi_nzua
     import zizi_parro
     import zizi_roble
     import zizi_somtoday
@@ -443,7 +444,8 @@ def _school_systems() -> dict:
             "classeviva": (zizi_classeviva, zizi_classeviva.sync),
             "somtoday": (zizi_somtoday, zizi_somtoday.sync),
             "magister": (zizi_magister, zizi_magister.sync),
-            "parro": (zizi_parro, zizi_parro.sync)}
+            "parro": (zizi_parro, zizi_parro.sync),
+            "nzua": (zizi_nzua, zizi_nzua.sync)}
 
 
 def _school_accounts_state(conn) -> dict:
@@ -761,6 +763,7 @@ VOICE_SAMPLES = {
     "nl": "Hoi, ik ben Zizi. Zo klink ik als we samen praten.",
     "pt": "Oi, eu sou a Zizi. É assim que eu vou soar quando a gente conversar.",
     "it": "Ciao, sono Zizi. Questa è la mia voce quando parliamo insieme.",
+    "uk": "Привіт, я Зізі. Ось так я звучатиму, коли ми розмовлятимемо.",
 }
 
 

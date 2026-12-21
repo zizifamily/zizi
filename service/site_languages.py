@@ -16,9 +16,9 @@ ORIGIN = "https://zizifamily.com"
 
 # language: (label, (address, file) of the main page, the guide, the privacy page)
 LANGUAGES = {
-    "sk": ("SK", ("/", "index.html"), ("/navod", "navod.html"), ("/sukromie", "sukromie.html")),
+    "sk": ("SK", ("/sk", "index.html"), ("/navod", "navod.html"), ("/sukromie", "sukromie.html")),
     "cs": ("CZ", ("/cs", "cs.html"), ("/cs/navod", "cs-navod.html"), ("/cs/soukromi", "cs-soukromi.html")),
-    "en": ("EN", ("/en", "en.html"), ("/en/guide", "en-guide.html"), ("/en/privacy", "en-privacy.html")),
+    "en": ("EN", ("/", "en.html"), ("/en/guide", "en-guide.html"), ("/en/privacy", "en-privacy.html")),
     "de": ("DE", ("/de", "de.html"), ("/de/anleitung", "de-anleitung.html"), ("/de/datenschutz", "de-datenschutz.html")),
     "pl": ("PL", ("/pl", "pl.html"), ("/pl/poradnik", "pl-poradnik.html"), ("/pl/prywatnosc", "pl-prywatnosc.html")),
     "hu": ("HU", ("/hu", "hu.html"), ("/hu/utmutato", "hu-utmutato.html"), ("/hu/adatvedelem", "hu-adatvedelem.html")),
@@ -27,8 +27,13 @@ LANGUAGES = {
     "nl": ("NL", ("/nl", "nl.html"), ("/nl/handleiding", "nl-handleiding.html"), ("/nl/privacy", "nl-privacy.html")),
     "pt": ("PT", ("/pt", "pt.html"), ("/pt/guia", "pt-guia.html"), ("/pt/privacidade", "pt-privacidade.html")),
     "it": ("IT", ("/it", "it.html"), ("/it/guida", "it-guida.html"), ("/it/privacy", "it-privacy.html")),
+    # the label is the country, as CZ for Czech: "UK" would read as the United Kingdom
+    "uk": ("UA",("/uk", "uk.html"), ("/uk/posibnyk", "uk-posibnyk.html"),
+           ("/uk/konfidentsiinist", "uk-konfidentsiinist.html")),
 }
 KINDS = ("main", "guide", "privacy")
+# Older addresses that still work: English was at /en before it became the default at /.
+ALIASES = {"/en": "en.html"}
 
 _ALTERNATES_RE = re.compile(r'(?:<link rel="alternate" hreflang="[^"]+" href="[^"]+">\n)+')
 _SWITCH_RE = re.compile(r'<(span|details) class="langs">.*?</\1>', re.S)
@@ -56,7 +61,8 @@ LANGS_CSS = """  .langs { position: relative; font-size: 14px; color: var(--mute
 """
 NAMES = {"sk": "Slovenčina", "cs": "Čeština", "en": "English", "de": "Deutsch", "pl": "Polski", "hu": "Magyar",
          "ro": "Română", "es": "Español",
-         "nl": "Nederlands", "pt": "Português (Brasil)", "it": "Italiano"}
+         "nl": "Nederlands", "pt": "Português (Brasil)", "it": "Italiano",
+         "uk": "Українська"}
 
 
 def pages() -> dict[str, str]:
@@ -67,6 +73,8 @@ def pages() -> dict[str, str]:
             found[address] = "/" + file
             if address != "/":
                 found[address + "/"] = "/" + file
+    for address, file in ALIASES.items():
+        found[address] = found[address + "/"] = "/" + file
     return found
 
 
@@ -77,7 +85,7 @@ def alternates(kind: int) -> str:
 
 
 def switcher(lang: str, kind: int) -> str:
-    """The main pages: a small menu (eleven languages do not fit in the header next to the links)."""
+    """The main pages: a small menu (twelve languages do not fit in the header next to the links)."""
     items = " ".join(f"<b>{NAMES[code]}</b>" if code == lang else
                      f'<a href="{entry[kind + 1][0]}" lang="{code}" hreflang="{code}">{NAMES[code]}</a>'
                      for code, entry in LANGUAGES.items())

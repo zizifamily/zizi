@@ -28,6 +28,9 @@ _POISON = {
           "Verona 800 011 858, Florencia Careggi 055 794 7819, Rím Gemelli 06 305 4343, Rím Umberto I "
           "06 4997 8000, Rím Bambino Gesù (deti) 06 6859 3726, Neapol Cardarelli 081 545 3333, Foggia 800 183 459",
     "BR": "Disque-Intoxicação 0800 722 6001 (zadarmo, prepojí na najbližšie CIATox)",
+    # Ukraine has no public toxicology line around the clock; the Ministry of Health says: call 103.
+    "UA": "verejná nonstop toxikologická linka na Ukrajine nie je, volať záchranku 103 (dispečer poradí "
+          "prvú pomoc); iné číslo nevymýšľaj",
 }
 # Germany: the Giftnotruf of the federal state (Bundesland, as Settings → holidays names it).
 _GIFTNOTRUF = {
@@ -61,6 +64,11 @@ _WARNINGS = {
     "BR": "Výstrahy civilnej ochrany (Defesa Civil) chodia na mobil (Defesa Civil Alerta); SMS výstrahy pre "
           "svoje PSČ si rodina zapne, keď pošle svoje CEP na číslo 40199. Pri sirénach a výstrahe ísť podľa "
           "pokynov Defesa Civil na bezpečné miesto, pri povodni či zosuve pôdy hneď preč z ohrozeného miesta.",
+    "UA": "Letecký poplach (Повітряна тривога) ohlasujú sirény a na mobile oficiálna aplikácia „Повітряна "
+          "тривога“ (Povitriana tryvoha) pre zvolenú oblasť. Pri poplachu hneď ísť do úkrytu; najbližší úkryt "
+          "ukáže aplikácia Дія (Dija, služba „Укриття“). Kde úkryt nie je, platí pravidlo dvoch stien: miestnosť "
+          "oddelená od ulice dvoma stenami (chodba, kúpeľňa), ďaleko od okien. Zostať tam až do odvolania "
+          "poplachu (відбій тривоги) a sledovať oficiálne správy.",
 }
 
 # Where the official leaflet of a medicine sold in the country is (the package leaflet first).
@@ -71,6 +79,7 @@ _MEDICINES = {
     "NL": "bijsluiter; CBG Geneesmiddeleninformatiebank (geneesmiddeleninformatiebank.nl)",
     "IT": "foglietto illustrativo; AIFA Banca Dati Farmaci (medicinali.aifa.gov.it)",
     "BR": "bula do paciente; ANVISA Bulário Eletrônico (consultas.anvisa.gov.br)",
+    "UA": "інструкція для медичного застосування; Державний реєстр лікарських засобів України (drlz.com.ua)",
 }
 
 

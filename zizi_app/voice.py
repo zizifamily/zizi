@@ -93,6 +93,21 @@ class VoiceError(Exception):
     """Speech could not be processed; the message is safe to show the user."""
 
 
+def decode(audio: bytes, ffmpeg: str | None = None) -> np.ndarray:
+    """16 kHz mono samples (-1…1) of a recording in any format the browser produces
+    (webm/opus, mp4/aac, wav), at most MAX_SECONDS."""
+    ffmpeg = ffmpeg or shutil.which("ffmpeg")
+    if not ffmpeg:
+        raise VoiceError("Na Mac mini chýba ffmpeg, hlas zatiaľ nefunguje.")
+    result = subprocess.run(
+        [ffmpeg, "-nostdin", "-loglevel", "error", "-i", "pipe:0", "-t", str(MAX_SECONDS),
+         "-f", "s16le", "-ac", "1", "-ar", str(RATE), "pipe:1"],
+        input=audio, capture_output=True, timeout=30)
+    if result.returncode != 0:
+        raise VoiceError("Nahrávke som nerozumela, skús to prosím znova.")
+    return np.frombuffer(result.stdout, np.int16).astype(np.float32) / 32768
+
+
 class Voice:
     def __init__(self) -> None:
         # MLX and ONNX each want one caller at a time; a family produces little parallel speech.
@@ -109,15 +124,7 @@ class Voice:
         """Text of a recording in any format the browser produces (webm/opus, mp4/aac, wav).
         *names* (the family's) are given to Whisper as a hint: they spell names right and
         keep it from looping on short sentences."""
-        if not self._ffmpeg:
-            raise VoiceError("Na Mac mini chýba ffmpeg, hlas zatiaľ nefunguje.")
-        result = subprocess.run(
-            [self._ffmpeg, "-nostdin", "-loglevel", "error", "-i", "pipe:0", "-t", str(MAX_SECONDS),
-             "-f", "s16le", "-ac", "1", "-ar", str(RATE), "pipe:1"],
-            input=audio, capture_output=True, timeout=30)
-        if result.returncode != 0:
-            raise VoiceError("Nahrávke som nerozumela, skús to prosím znova.")
-        pcm = np.frombuffer(result.stdout, np.int16).astype(np.float32) / 32768
+        pcm = decode(audio, self._ffmpeg)
         if len(pcm) < MIN_SECONDS * RATE:
             return ""
         return self.transcribe_pcm(pcm, names, lang)
@@ -135,7 +142,7 @@ class Voice:
 
     def speak(self, text: str, lang: str = DEFAULT, voice: str | None = None) -> bytes:
         """WAV audio of *text* in *voice*, else the language's default voice (Lili in Slovak)."""
-        text = speakable(text)
+        text = speakable(text, lang)
         buf = io.BytesIO()
         path = VOICE_PATH if lang == DEFAULT and not voice else ensure_voice(lang, voice)
         name = path.name.removesuffix(".onnx")
@@ -148,7 +155,52 @@ class Voice:
         return buf.getvalue()
 
 
-def speakable(text: str) -> str:
+# Piper reads "14.01." as two numbers and "°C" as letters: say them in words.
+_MONTHS = {
+    "sk": "januára februára marca apríla mája júna júla augusta septembra októbra novembra decembra",
+    "cs": "ledna února března dubna května června července srpna září října listopadu prosince",
+    "pl": "stycznia lutego marca kwietnia maja czerwca lipca sierpnia września października listopada grudnia",
+    "hu": "január február március április május június július augusztus szeptember október november december",
+    "de": "Januar Februar März April Mai Juni Juli August September Oktober November Dezember",
+    "en": "January February March April May June July August September October November December",
+    "ro": "ianuarie februarie martie aprilie mai iunie iulie august septembrie octombrie noiembrie decembrie",
+    "es": "enero febrero marzo abril mayo junio julio agosto septiembre octubre noviembre diciembre",
+    "nl": "januari februari maart april mei juni juli augustus september oktober november december",
+    "pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro",
+    "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
+    "uk": "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня",
+}
+_DEGREES = {"sk": "stupňov", "cs": "stupňů", "pl": "stopni", "hu": "fok", "de": "Grad", "en": "degrees",
+            "ro": "grade", "es": "grados", "nl": "graden", "pt": "graus", "it": "gradi", "uk": "градусів"}
+_DATE_RE = re.compile(r"(?<![\d.])(\d{1,2})\.\s?(\d{1,2})\.(?:\s?(\d{4})\b)?(?![\d.])")
+_DEGREES_RE = re.compile(r"\s?°\s?C\b")
+
+
+def _date(match: re.Match, lang: str) -> str:
+    day, month, year = int(match[1]), int(match[2]), match[3]
+    if not (1 <= day <= 31 and 1 <= month <= 12):
+        return match[0]
+    name = _MONTHS[lang].split()[month - 1]
+    if lang == "hu":
+        said = f"{name} {day}."
+        return f"{year}. {said}" if year else said
+    said = {"sk": f"{day}. {name}", "cs": f"{day}. {name}", "de": f"{day}. {name}",
+            "es": f"{day} de {name}", "pt": f"{day} de {name}"}.get(lang, f"{day} {name}")
+    if year:
+        said += f" de {year}" if lang in ("es", "pt") else f" {year}"
+    return said
+
+
+def spoken_numbers(text: str, lang: str) -> str:
+    """Dates and temperatures as a voice says them in *lang* ("14.01." → "14. januára")."""
+    if lang not in _MONTHS:
+        return text
+    text = _DATE_RE.sub(lambda m: _date(m, lang), text)
+    return _DEGREES_RE.sub(f" {_DEGREES[lang]}", text)
+
+
+def speakable(text: str, lang: str = "") -> str:
+    text = spoken_numbers(text, lang) if lang else text
     text = _PATH_RE.sub(" ", _LINK_RE.sub(r"\1", text))
     text = _BULLET_RE.sub("", text)
     text = _EMOJI_RE.sub("", _MARKUP_RE.sub("", text))

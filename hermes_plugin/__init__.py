@@ -45,6 +45,7 @@ import zizi_core.policy  # noqa: E402
 import zizi_core.locale  # noqa: E402
 import zizi_core.school  # noqa: E402
 import zizi_core.self_help  # noqa: E402
+import zizi_core.speaker  # noqa: E402
 import zizi_core.timetable  # noqa: E402
 import zizi_core.understand  # noqa: E402
 import zizi_core.weather  # noqa: E402
@@ -416,6 +417,8 @@ def _guard_tools(tool_name: str = "", session_id: str = "", **_) -> dict | None:
         conn = zizi_core.connect()
         try:
             who = zizi_core.resolve(conn, *speaker) if speaker else None
+            # A conversation the speaker check restricted runs with child rights.
+            who = zizi_core.speaker.effective(conn, who, session_id, date.today())
             level = zizi_core.policy.web_access(conn, who, date.today())
         finally:
             conn.close()
@@ -489,7 +492,7 @@ class ZiziMemoryProvider(MemoryProvider):
         _MUST_ASK.pop(self._session_id, None)
         _UNSURE.discard(self._session_id)
         _LEAFLET_NUMBERS.pop(self._session_id, None)
-        if not self._writable:
+        if not self._writable or self._restricted(conn=None):
             return
         if zizi_core.is_bare_remember(message):
             self._turn_note = self._remember_what_was_said(message)
@@ -657,7 +660,19 @@ class ZiziMemoryProvider(MemoryProvider):
         return _SNAPSHOTS[self._session_id]
 
     def _identity(self, conn) -> zizi_core.Identity | None:
-        return zizi_core.resolve(conn, self._source, self._external_id)
+        # In a conversation the speaker check restricted (a voice that is not the parent's on
+        # the parent's phone), the most restricted child of the family instead.
+        return zizi_core.speaker.effective(conn, zizi_core.resolve(conn, self._source, self._external_id),
+                                           self._session_id, date.today())
+
+    def _restricted(self, conn=None) -> bool:
+        own = conn is None
+        conn = conn or zizi_core.connect()
+        try:
+            return zizi_core.speaker.restricted(conn, self._session_id)
+        finally:
+            if own:
+                conn.close()
 
     def prefetch(self, query: str, *, session_id: str = "") -> str:
         conn = zizi_core.connect()
@@ -688,6 +703,7 @@ class ZiziMemoryProvider(MemoryProvider):
                        if role == "user" and text.strip() not in (query.strip(), self._original.strip())]
             lines += zizi_core.self_help.lines(query, who, earlier)
             lines += zizi_core.policy.child_guidance(conn, who, date.today())
+            lines += zizi_core.speaker.lines(conn, self._session_id)
             if self._turn_note:
                 lines.append(self._turn_note)
             lines += zizi_core.family.preferences(conn, who)
@@ -762,6 +778,8 @@ class ZiziMemoryProvider(MemoryProvider):
                 raise zizi_core.ZiziError("Neviem, kto hovorí, preto nemám prístup k rodinnej pamäti.")
             if tool_name in _WRITE_TOOLS and not self._writable:
                 raise zizi_core.ZiziError("V tomto režime (cron/subagent) sa do pamäte nezapisuje.")
+            if (tool_name in _WRITE_TOOLS or tool_name == "zizi_calendar_add") and self._restricted(conn):
+                raise zizi_core.ZiziError("Hlas sa nezhoduje s rodičom tohto telefónu: nič nezapisujem ani nemením.")
             if tool_name == "zizi_calendar_add" and not self._calendar_allowed():
                 raise zizi_core.ZiziError("Nezapísané: najprv sa opýtaj „Mám to zapísať do kalendára?“ a zapíš až po áno.")
             result = _dispatch(conn, who, tool_name, args)

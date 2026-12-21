@@ -18,17 +18,19 @@ from .documents import Chunk, _DOSE_RE, _WEIGHT_RE
 _FORMS = {
     "liquid": ("sirup", "suspenz", "roztok", "kvapk", "saft", "sirop", "syrop", "zawies", "szirup", "szuszpenz",
                "oldat", "jarabe", "solucion", "suspension", "solution", "drop", "tropf", "krop", "csepp",
-               "picatur", "gota", "sus"),
-    "suppository": ("capik", "zapf", "czop", "kup", "vegbelkup", "supozit", "supposit", "suposit", "supp"),
-    "tablet": ("tablet", "tbl", "kapsul", "kapsel", "granul", "comprim", "tabl", "capsul", "pastil", "drazs"),
-    "gel": ("gel", "krem", "mast", "salbe", "creme", "masc", "kenoc", "unguent", "crema", "pomad", "emulgel"),
-    "spray": ("sprej", "spray", "aerosol", "aerodisp"),
+               "picatur", "gota", "sus", "сироп", "суспенз", "розчин", "крапл"),
+    "suppository": ("capik", "zapf", "czop", "kup", "vegbelkup", "supozit", "supposit", "suposit", "supp", "свічк", "супозит"),
+    "tablet": ("tablet", "tbl", "kapsul", "kapsel", "granul", "comprim", "tabl", "capsul", "pastil", "drazs", "таблет", "капсул",
+               "гранул", "пастил", "льодяник"),
+    "gel": ("gel", "krem", "mast", "salbe", "creme", "masc", "kenoc", "unguent", "crema", "pomad", "emulgel", "гель", "крем",
+            "маз", "емульгел"),
+    "spray": ("sprej", "spray", "aerosol", "aerodisp", "спрей", "аерозол"),
 }
 _SUBSTANCE_RE = re.compile(r"\(([^\d,()]+)")
 _NUMBER_RE = re.compile(r"(\d+(?:[.,]\d+)?)\s*(%|mg|ml|g\b)?")
 # Numbers about the child, not the medicine: "15 kg", "3 roky", "2 Jahre", "6 months".
 _ABOUT_CHILD_RE = re.compile(r"\d+(?:[.,]\d+)?\s*(?:kg|kil|rok|rok[ay]|rokov|mesia|tyzd|jahr|monat|lat|mies|ev|ho|an|"
-                             r"lun|ano|mes|year|month|week|r\b|m\b)", re.I)
+                             r"lun|ano|mes|year|month|week|r\b|m\b|кг|кіл|рок|рік|міс|тиж)", re.I)
 _WORD_RE = re.compile(r"\w+", re.UNICODE)
 
 
@@ -111,7 +113,8 @@ def ask_line(products: list[str]) -> str:
 
 # A reply that names an amount: "7,5 ml", "60 mg", "1 čapík", "2 Zäpfchen", "½ tablety".
 _DOSE_ANSWER_RE = re.compile(r"(?:\d+(?:[.,]\d+)?|½|pol)\s*(?:x\s*)?(?:ml\b|mg\b|g\b|capik|zapf|czop|kup|supoz|suppos|"
-                             r"tablet|tabl|kaps|kvapk|tropf|krop|csepp|gota|drop|odmerk|lyzic|lyzick)", re.I)
+                             r"tablet|tabl|kaps|kvapk|tropf|krop|csepp|gota|drop|odmerk|lyzic|lyzick|мл\b|мг\b|свічк|"
+                             r"таблет|капс|крапл|мірн|ложк)", re.I)
 
 
 def gives_dose(reply: str) -> bool:

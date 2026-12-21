@@ -40,3 +40,25 @@ class SelfHelpTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class NewSectionsTest(unittest.TestCase):
+    def picked(self, question):
+        with mock.patch.object(self_help, "address", lambda: None):
+            return " ".join(self_help.lines(question)[1:])
+
+    def test_school_systems_language_and_voice_check_are_explained(self):
+        self.assertIn("Magister", self.picked("Ako pripojím Zizi k Magisteru?"))
+        self.assertIn("Jazyk rodiny", self.picked("Ako zmeniť jazyk Zizi na taliančinu?"))
+        self.assertIn("ukrajinsky", self.picked("Ako zmeniť jazyk Zizi na ukrajinčinu?"))
+        self.assertIn("Nahrať odtlačok", self.picked("Zizi, ako zapnem kontrolu hlasu?"))
+        self.assertIn("Нові знання", self.picked("Zizi, ako pripojím NZ.UA?"))
+        self.assertIn("NZ.UA", self.picked("Zizi, як підключити щоденник «Нові знання»?"))
+        self.assertIn("Мрія", self.picked("Zizi, як підключити школу з Нових знань?"))
+
+    def test_ordinary_questions_are_not_taken_for_questions_about_zizi(self):
+        for question in ("Zizi, aké úlohy má dnes Evka?", "Zizi, čo bolo dnes v škole?",
+                         "Zizi, prelož to do angličtiny", "Zizi, mám problém s kotlom",
+                         "Zizi, aká je najväčšia krajina?"):
+            self.assertEqual(self.picked(question), "", question)
+
