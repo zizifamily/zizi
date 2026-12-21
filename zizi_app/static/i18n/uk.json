@@ -141,6 +141,12 @@
   "pairing.note.other": "На новому пристрої відкрий Zizi і введи цей код. Він дійсний {count} хвилини і лише один раз.",
 
   "settings.title": "Налаштування",
+  "settingsGroup.family": "Родина і пристрої",
+  "settingsGroup.school": "Школа",
+  "settingsGroup.home": "Дім",
+  "settingsGroup.voice": "Голос і знання",
+  "settingsGroup.system": "Система і безпека",
+  "settingsGroup.otherSchools": "Шкільні системи інших країн",
   "settings.family": "Родина",
   "settings.family.nick": "Як кличуть {name}",
   "settings.family.born": "Дата народження {name}",

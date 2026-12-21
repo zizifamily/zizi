@@ -22,8 +22,8 @@ from pathlib import Path
 import aiohttp
 from aiohttp import web
 
-from zizi_core import (ZiziError, backup, contacts, credentials, holidays, llm, locale, notify, policy, school_accounts,
-                       settings, weather)
+from zizi_core import (ZiziError, backup, contacts, credentials, emergency, holidays, llm, locale, notify, policy,
+                       school_accounts, settings, weather)
 from zizi_core.devices import revoke_device
 from zizi_core.paths import DATA
 
@@ -123,6 +123,7 @@ async def overview(request: web.Request) -> web.Response:
                          "count": conn.execute("SELECT count(*) FROM calendar_events WHERE source LIKE ? "
                                                "AND deleted_at IS NULL", (holidays.SOURCE + "%",)).fetchone()[0]}
         backup_state = await asyncio.to_thread(_backup_state, backup.config(conn))
+        country = emergency.country(conn)   # chosen for the holidays, else from the family's language
         school_accounts_state = _school_accounts_state(conn)
         rules = [{"rule": r, "label": label, "time": notify.rule_time(conn, r)}
                  for r, (_, _, label) in notify.RULES.items()]
@@ -142,6 +143,7 @@ async def overview(request: web.Request) -> web.Response:
         "holidays": holiday_state,
         "backup": backup_state,
         "school_accounts": school_accounts_state,
+        "country": country,
         "access": {"address": tls.domain(), "zizifamily": family_address.family() is not None,
                    **family_address.STATE},
         "knowledge": await asyncio.to_thread(_knowledge),

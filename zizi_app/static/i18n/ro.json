@@ -139,6 +139,12 @@
   "pairing.note.other": "Pe dispozitivul nou deschide Zizi și introdu acest cod. E valabil {count} de minute și o singură dată.",
 
   "settings.title": "Setări",
+  "settingsGroup.family": "Familie și dispozitive",
+  "settingsGroup.school": "Școală",
+  "settingsGroup.home": "Acasă",
+  "settingsGroup.voice": "Voce și cunoștințe",
+  "settingsGroup.system": "Sistem și securitate",
+  "settingsGroup.otherSchools": "Sistemele școlare ale altor țări",
   "settings.family": "Familia",
   "settings.family.nick": "Porecla pentru {name}",
   "settings.family.born": "Data nașterii pentru {name}",

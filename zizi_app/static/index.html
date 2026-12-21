@@ -354,6 +354,9 @@
 
         <div id="s-address" class="address-card"></div>
 
+        <section class="s-group" id="s-group-family">
+        <h3 class="s-group-title" data-i18n="settingsGroup.family">Rodina a zariadenia</h3>
+
         <details open><summary data-i18n="settings.family">Rodina</summary><div id="s-family" class="rows"></div></details>
 
         <details><summary data-i18n="settings.devices">Zariadenia</summary>
@@ -361,7 +364,27 @@
           <button id="add-device" type="button" class="chip" data-i18n="pairing.title"><svg class="icon"><use href="#i-plus"/></svg> Pridať zariadenie</button>
         </details>
 
-        <details><summary>EduPage</summary>
+        <details><summary data-i18n="settings.web">Deti a internet</summary>
+          <p class="hint" data-i18n="web.hint">Mladšie deti nevyhľadávajú na internete vôbec, staršie len cez výsledky vyhľadávania
+            (bez otvárania celých stránok). Rodičia majú celý web.</p>
+          <label data-i18n="web.searchFrom">Vyhľadávanie od veku<input id="s-web-from" type="number" min="0" max="18"></label>
+          <label data-i18n="web.pagesFrom">Celé stránky od veku<input id="s-web-pages" type="number" min="0" max="18"></label>
+          <div class="sheet-actions left"><button id="s-web-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        </details>
+
+        <details><summary data-i18n="settings.notify">Oznámenia</summary>
+          <p class="hint" data-i18n="notify.hint">Zizi pošle upozornenie na mobil každému, kto si ich zapol (zvonček dole v bočnom paneli).
+            Prázdny čas pravidlo vypne.</p>
+          <div id="s-notify" class="rows"></div>
+          <p id="s-notify-devices" class="hint"></p>
+          <div class="sheet-actions left"><button id="s-notify-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        </details>
+        </section>
+
+        <section class="s-group" id="s-group-school">
+        <h3 class="s-group-title" data-i18n="settingsGroup.school">Škola</h3>
+
+        <details data-country="*" data-system="edupage"><summary>EduPage</summary>
           <p id="s-edupage-disclaimer" class="hint warn"></p>
           <p id="s-edupage-state" class="hint"></p>
           <div id="s-edupage-links" class="rows"></div>
@@ -375,7 +398,7 @@
           </div>
         </details>
 
-        <details><summary>Bakaláři</summary>
+        <details data-country="CZ" data-system="bakalari"><summary>Bakaláři</summary>
           <p class="hint warn" data-i18n="bakalari.disclaimer"></p>
           <p id="s-bakalari-state" class="hint"></p>
           <div id="s-bakalari-accounts" class="rows"></div>
@@ -390,7 +413,7 @@
           </div>
         </details>
 
-        <details><summary>Librus</summary>
+        <details data-country="PL" data-system="librus"><summary>Librus</summary>
           <p class="hint warn" data-i18n="librus.disclaimer"></p>
           <p id="s-librus-state" class="hint"></p>
           <div id="s-librus-accounts" class="rows"></div>
@@ -404,7 +427,7 @@
           </div>
         </details>
 
-        <details><summary>WebUntis</summary>
+        <details data-country="DE AT CH" data-system="webuntis"><summary>WebUntis</summary>
           <p class="hint warn" data-i18n="webuntis.disclaimer"></p>
           <p id="s-webuntis-state" class="hint"></p>
           <div id="s-webuntis-accounts" class="rows"></div>
@@ -419,7 +442,7 @@
           </div>
         </details>
 
-        <details><summary>KRÉTA</summary>
+        <details data-country="HU" data-system="kreta"><summary>KRÉTA</summary>
           <p class="hint warn" data-i18n="kreta.disclaimer"></p>
           <p id="s-kreta-state" class="hint"></p>
           <div id="s-kreta-accounts" class="rows"></div>
@@ -434,7 +457,7 @@
           </div>
         </details>
 
-        <details><summary>iPasen (Andalucía) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="ES" data-system="ipasen"><summary>iPasen (Andalucía) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="ipasen.disclaimer"></p>
           <p id="s-ipasen-state" class="hint"></p>
           <div id="s-ipasen-accounts" class="rows"></div>
@@ -449,7 +472,7 @@
           </div>
         </details>
 
-        <details><summary>Adservio (România) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="RO" data-system="adservio"><summary>Adservio (România) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="adservio.disclaimer"></p>
           <p id="s-adservio-state" class="hint"></p>
           <div id="s-adservio-accounts" class="rows"></div>
@@ -464,7 +487,7 @@
           </div>
         </details>
 
-        <details><summary>Roble / Raíces (Madrid) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="ES" data-system="roble"><summary>Roble / Raíces (Madrid) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="roble.disclaimer"></p>
           <p id="s-roble-state" class="hint"></p>
           <div id="s-roble-accounts" class="rows"></div>
@@ -479,7 +502,7 @@
           </div>
         </details>
 
-        <details><summary>DidUP Famiglia (Argo, Italia) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="IT" data-system="didup"><summary>DidUP Famiglia (Argo, Italia) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="didup.disclaimer"></p>
           <p id="s-didup-state" class="hint"></p>
           <div id="s-didup-accounts" class="rows"></div>
@@ -494,7 +517,7 @@
           </div>
         </details>
 
-        <details><summary>ClasseViva (Spaggiari, Italia) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="IT" data-system="classeviva"><summary>ClasseViva (Spaggiari, Italia) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="classeviva.disclaimer"></p>
           <p id="s-classeviva-state" class="hint"></p>
           <div id="s-classeviva-accounts" class="rows"></div>
@@ -508,7 +531,7 @@
           </div>
         </details>
 
-        <details><summary>Somtoday (Nederland) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="NL" data-system="somtoday"><summary>Somtoday (Nederland) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="somtoday.disclaimer"></p>
           <p id="s-somtoday-state" class="hint"></p>
           <div id="s-somtoday-accounts" class="rows"></div>
@@ -523,7 +546,7 @@
           </div>
         </details>
 
-        <details><summary>Magister (Nederland) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="NL" data-system="magister"><summary>Magister (Nederland) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="magister.disclaimer"></p>
           <p id="s-magister-state" class="hint"></p>
           <div id="s-magister-accounts" class="rows"></div>
@@ -538,7 +561,7 @@
           </div>
         </details>
 
-        <details><summary>Parro (Nederland) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="NL" data-system="parro"><summary>Parro (Nederland) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="parro.disclaimer"></p>
           <p id="s-parro-state" class="hint"></p>
           <div id="s-parro-accounts" class="rows"></div>
@@ -552,7 +575,7 @@
           </div>
         </details>
 
-        <details><summary>Нові знання / NZ.UA (Україна) <span class="beta" data-i18n="school.beta">beta</span></summary>
+        <details data-country="UA" data-system="nzua"><summary>Нові знання / NZ.UA (Україна) <span class="beta" data-i18n="school.beta">beta</span></summary>
           <p class="hint warn" data-i18n="nzua.disclaimer"></p>
           <p id="s-nzua-state" class="hint"></p>
           <div id="s-nzua-accounts" class="rows"></div>
@@ -566,9 +589,17 @@
           </div>
         </details>
 
-        <details><summary data-i18n="settings.access">Prístup zvonku</summary>
-          <p id="s-access" class="hint"></p>
-          <div id="s-access-rows" class="rows"></div>
+        <details id="s-school-more"><summary data-i18n="settingsGroup.otherSchools">Školské systémy iných krajín</summary>
+          <div id="s-school-more-list"></div>
+        </details>
+        </section>
+
+        <section class="s-group" id="s-group-home">
+        <h3 class="s-group-title" data-i18n="settingsGroup.home">Domácnosť</h3>
+
+        <details><summary data-i18n="settings.home">Domov</summary>
+          <label data-i18n="home.place">Obec alebo mesto pre počasie<input id="s-home"></label>
+          <div class="sheet-actions left"><button id="s-home-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
         </details>
 
         <details><summary data-i18n="settings.holidays">Prázdniny a sviatky</summary>
@@ -578,18 +609,6 @@
           <label id="s-hol-region-label" hidden data-i18n="holidays.region">Kraj (prázdniny sa môžu líšiť)<select id="s-hol-region"></select></label>
           <p id="s-hol-state" class="hint"></p>
           <div class="sheet-actions left"><button id="s-hol-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
-        </details>
-
-        <details><summary data-i18n="settings.backup">Záloha</summary>
-          <p class="hint" data-i18n="backup.hint">Každú noc Zizi skopíruje rodinnú databázu, heslá, certifikáty, školské súbory,
-            dokumenty a rozhovory do priečinka na externom disku. Najlepší je šifrovaný disk: záloha obsahuje heslá.</p>
-          <label data-i18n="backup.target">Priečinok na zálohy<input id="s-backup-target" list="s-backup-disks" placeholder="/Volumes/Disk/Zizi"></label>
-          <datalist id="s-backup-disks"></datalist>
-          <label data-i18n="backup.keep">Koľko záloh nechať<input id="s-backup-keep" type="number" min="1" max="365"></label>
-          <label data-i18n="backup.hour">O koľkej (hodina)<input id="s-backup-hour" type="number" min="0" max="23"></label>
-          <p id="s-backup-state" class="hint"></p>
-          <div class="sheet-actions left"><button id="s-backup-save" type="button" class="primary" data-i18n="common.save">Uložiť</button>
-            <button id="s-backup-now" type="button" data-i18n="backup.now">Zálohovať teraz</button></div>
         </details>
 
         <details id="s-hass-box"><summary data-i18n="settings.hass">Kúrenie cez Home Assistant</summary>
@@ -602,19 +621,10 @@
           <p id="s-hass-state" class="hint"></p>
           <div class="sheet-actions left"><button id="s-hass-save" type="button" class="primary" hidden data-i18n="common.save">Uložiť</button></div>
         </details>
+        </section>
 
-        <details><summary data-i18n="settings.home">Domov</summary>
-          <label data-i18n="home.place">Obec alebo mesto pre počasie<input id="s-home"></label>
-          <div class="sheet-actions left"><button id="s-home-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
-        </details>
-
-        <details><summary data-i18n="settings.notify">Oznámenia</summary>
-          <p class="hint" data-i18n="notify.hint">Zizi pošle upozornenie na mobil každému, kto si ich zapol (zvonček dole v bočnom paneli).
-            Prázdny čas pravidlo vypne.</p>
-          <div id="s-notify" class="rows"></div>
-          <p id="s-notify-devices" class="hint"></p>
-          <div class="sheet-actions left"><button id="s-notify-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
-        </details>
+        <section class="s-group" id="s-group-voice">
+        <h3 class="s-group-title" data-i18n="settingsGroup.voice">Hlas a znalosti</h3>
 
         <details><summary data-i18n="settings.voice">Hlasové ovládanie</summary>
           <label data-i18n="voiceSettings.how">Ako sa so Zizi rozprávaš
@@ -646,17 +656,33 @@
           </div>
         </details>
 
-        <details><summary data-i18n="settings.web">Deti a internet</summary>
-          <p class="hint" data-i18n="web.hint">Mladšie deti nevyhľadávajú na internete vôbec, staršie len cez výsledky vyhľadávania
-            (bez otvárania celých stránok). Rodičia majú celý web.</p>
-          <label data-i18n="web.searchFrom">Vyhľadávanie od veku<input id="s-web-from" type="number" min="0" max="18"></label>
-          <label data-i18n="web.pagesFrom">Celé stránky od veku<input id="s-web-pages" type="number" min="0" max="18"></label>
-          <div class="sheet-actions left"><button id="s-web-save" type="button" class="primary" data-i18n="common.save">Uložiť</button></div>
+        <details><summary data-i18n="settings.knowledge">Znalosti</summary><div id="s-knowledge" class="rows"></div></details>
+        </section>
+
+        <section class="s-group" id="s-group-system">
+        <h3 class="s-group-title" data-i18n="settingsGroup.system">Systém a zabezpečenie</h3>
+
+        <details><summary data-i18n="settings.access">Prístup zvonku</summary>
+          <p id="s-access" class="hint"></p>
+          <div id="s-access-rows" class="rows"></div>
         </details>
 
-        <details><summary data-i18n="settings.knowledge">Znalosti</summary><div id="s-knowledge" class="rows"></div></details>
+        <details><summary data-i18n="settings.backup">Záloha</summary>
+          <p class="hint" data-i18n="backup.hint">Každú noc Zizi skopíruje rodinnú databázu, heslá, certifikáty, školské súbory,
+            dokumenty a rozhovory do priečinka na externom disku. Najlepší je šifrovaný disk: záloha obsahuje heslá.</p>
+          <label data-i18n="backup.target">Priečinok na zálohy<input id="s-backup-target" list="s-backup-disks" placeholder="/Volumes/Disk/Zizi"></label>
+          <datalist id="s-backup-disks"></datalist>
+          <label data-i18n="backup.keep">Koľko záloh nechať<input id="s-backup-keep" type="number" min="1" max="365"></label>
+          <label data-i18n="backup.hour">O koľkej (hodina)<input id="s-backup-hour" type="number" min="0" max="23"></label>
+          <p id="s-backup-state" class="hint"></p>
+          <div class="sheet-actions left"><button id="s-backup-save" type="button" class="primary" data-i18n="common.save">Uložiť</button>
+            <button id="s-backup-now" type="button" data-i18n="backup.now">Zálohovať teraz</button></div>
+        </details>
+
         <details id="s-claude-box"><summary data-i18n="settings.claude">Vlastný Claude</summary><div id="s-claude" class="rows"></div></details>
+
         <details><summary data-i18n="settings.system">Systém</summary><div id="s-system" class="rows"></div></details>
+        </section>
       </form>
     </dialog>
 

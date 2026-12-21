@@ -137,6 +137,12 @@
   "pairing.note.other": "Sul nuovo dispositivo apri Zizi e inserisci questo codice. Vale {count} minuti e una sola volta.",
 
   "settings.title": "Impostazioni",
+  "settingsGroup.family": "Famiglia e dispositivi",
+  "settingsGroup.school": "Scuola",
+  "settingsGroup.home": "Casa",
+  "settingsGroup.voice": "Voce e conoscenze",
+  "settingsGroup.system": "Sistema e sicurezza",
+  "settingsGroup.otherSchools": "Registri elettronici di altri paesi",
   "settings.family": "Famiglia",
   "settings.family.nick": "Soprannome di {name}",
   "settings.family.born": "Data di nascita di {name}",

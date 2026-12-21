@@ -1533,6 +1533,24 @@ for (const system of Object.keys(SCHOOL_SYSTEMS)) {
   });
 }
 
+// The family's own country's school systems, EduPage (used in many countries) and any already
+// connected stay in sight; the other countries' wait under one "other countries" section.
+function placeSchools(country, edupage, accounts) {
+  const group = $("s-group-school");
+  const more = $("s-school-more");
+  const list = $("s-school-more-list");
+  let hidden = 0;
+  for (const box of group.querySelectorAll("details[data-system]")) {
+    const system = box.dataset.system;
+    const connected = system === "edupage" ? edupage.password_set : Boolean(accounts[system]?.accounts.length);
+    const countries = box.dataset.country.split(" ");
+    const own = !country || countries.includes("*") || countries.includes(country) || connected;
+    if (own) more.before(box);
+    else { list.append(box); hidden += 1; }
+  }
+  more.hidden = !hidden;
+}
+
 function renderEdupage(e) {
   $("s-edupage-disclaimer").textContent = e.disclaimer;
   $("s-edupage-state").textContent = e.password_set
@@ -1777,6 +1795,7 @@ async function loadSettings() {
   renderDevices(data.devices);
   renderEdupage(data.edupage);
   for (const [system, state] of Object.entries(data.school_accounts)) renderSchoolAccounts(system, state, data.members);
+  placeSchools(data.country, data.edupage, data.school_accounts);
   $("s-home").value = data.home;
   renderAccess(data.access);
   renderAddress(data.access);

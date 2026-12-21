@@ -137,6 +137,12 @@
   "pairing.note.other": "Az új eszközön nyisd meg Zizit, és írd be ezt a kódot. {count} percig érvényes, és csak egyszer használható.",
 
   "settings.title": "Beállítások",
+  "settingsGroup.family": "Család és eszközök",
+  "settingsGroup.school": "Iskola",
+  "settingsGroup.home": "Otthon",
+  "settingsGroup.voice": "Hang és tudás",
+  "settingsGroup.system": "Rendszer és biztonság",
+  "settingsGroup.otherSchools": "Más országok iskolai rendszerei",
   "settings.family": "Család",
   "settings.family.nick": "Becenév – {name}",
   "settings.family.born": "Születési dátum – {name}",

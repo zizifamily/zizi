@@ -137,6 +137,12 @@
   "pairing.note.other": "Open Zizi op het nieuwe apparaat en vul deze code in. Hij is {count} minuten geldig en maar één keer te gebruiken.",
 
   "settings.title": "Instellingen",
+  "settingsGroup.family": "Gezin en apparaten",
+  "settingsGroup.school": "School",
+  "settingsGroup.home": "Thuis",
+  "settingsGroup.voice": "Stem en kennis",
+  "settingsGroup.system": "Systeem en beveiliging",
+  "settingsGroup.otherSchools": "Schoolsystemen van andere landen",
   "settings.family": "Gezin",
   "settings.family.nick": "Bijnaam van {name}",
   "settings.family.born": "Geboortedatum van {name}",

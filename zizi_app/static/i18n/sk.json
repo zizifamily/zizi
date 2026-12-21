@@ -139,6 +139,12 @@
   "pairing.note.other": "Na novom zariadení otvor Zizi a zadaj tento kód. Platí {count} minút a iba raz.",
 
   "settings.title": "Nastavenia",
+  "settingsGroup.family": "Rodina a zariadenia",
+  "settingsGroup.school": "Škola",
+  "settingsGroup.home": "Domácnosť",
+  "settingsGroup.voice": "Hlas a znalosti",
+  "settingsGroup.system": "Systém a zabezpečenie",
+  "settingsGroup.otherSchools": "Školské systémy iných krajín",
   "settings.family": "Rodina",
   "settings.family.nick": "Prezývka {name}",
   "settings.family.born": "Dátum narodenia {name}",

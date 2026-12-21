@@ -489,3 +489,9 @@ details > h3 { font-size: 15px; margin: 18px 0 6px; }
 /* Settings → knowledge: add a Wikipedia language */
 .wiki-add { display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center; }
 @media (max-width: 520px) { .wiki-add { grid-template-columns: 1fr 1fr; } .wiki-add > select:first-child { grid-column: 1 / -1; } }
+
+/* Settings in groups: a title above each, a little air between them. */
+.s-group { margin: 18px 0 6px; }
+.s-group-title { margin: 0 2px 6px; font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase;
+  color: var(--muted); }
+#s-school-more > div > details { margin-left: 4px; }

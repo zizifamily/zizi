@@ -137,6 +137,12 @@
   "pairing.note.other": "On the new device open Zizi and enter this code. It is valid for {count} minutes and only once.",
 
   "settings.title": "Settings",
+  "settingsGroup.family": "Family and devices",
+  "settingsGroup.school": "School",
+  "settingsGroup.home": "Home",
+  "settingsGroup.voice": "Voice and knowledge",
+  "settingsGroup.system": "System and security",
+  "settingsGroup.otherSchools": "School systems of other countries",
   "settings.family": "Family",
   "settings.family.nick": "Nickname for {name}",
   "settings.family.born": "Date of birth of {name}",
