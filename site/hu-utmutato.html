@@ -54,7 +54,7 @@
 <body>
 <header><a class="home" href="/hu"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu" aria-current="page">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
-<nav class="toc"><b>Tartalom</b><a href="#instalacia">Telepítés</a><a href="#zaciatok">Első lépések</a><a href="#homescreen">Kezdőképernyő</a><a href="#pouzivanie">Mindennapi használat</a><a href="#pamat">Emlékezés</a><a href="#trener">Tréner</a><a href="#nastavenia">Beállítások</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Saját Claude</a><a href="#upravy">Zizi módosítása</a><a href="#komunita">Közösség</a><a href="#pomoc">Segítség</a></nav>
+<nav class="toc"><b>Tartalom</b><a href="#instalacia">Telepítés</a><a href="#zaciatok">Első lépések</a><a href="#homescreen">Kezdőképernyő</a><a href="#pouzivanie">Mindennapi használat</a><a href="#pamat">Emlékezés</a><a href="#trener">Tréner</a><a href="#nastavenia">Beállítások</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Saját Claude</a><a href="#upravy">Zizi módosítása</a><a href="#komunita">Közösség</a><a href="#pomoc">Segítség</a><a href="#odinstalovanie">Eltávolítás</a></nav>
 <main>
 <h1>Felhasználói útmutató</h1>
 <p class="lead">Minden Ziziről egy helyen: telepítés, mindennapi használat, saját változtatások és megosztás a közösséggel.</p>
@@ -200,6 +200,15 @@ legalább 60 GB szabad hellyel (a képes Wikipédiához többel), macOS 15 vagy 
   <li>A Beállítások → Rendszer alatt látja, hogy minden rész fut-e (Hermes, Ollama, Wikipédia).</li>
   <li>Zizi nem válaszol? Ellenőrizze, hogy a Mac be van-e kapcsolva, és van-e internet. Áramszünet után a bekapcsolt FileVaulttal rendelkező Macet előbb fel kell oldani.</li>
   <li>Kérdezzen a <a href="/discord">Discordon</a>, vagy írjon a <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a> címre.</li>
+</ul>
+
+<h2 id="odinstalovanie">Eltávolítás</h2>
+<p>Nyissa meg a <b>Terminált</b>, illessze be ezt a sort, és nyomja meg az Entert:</p>
+<pre>curl -fsSL https://zizifamily.com/uninstall.sh | bash</pre>
+<ul>
+  <li>Először megkérdezi, biztosan eltávolítja-e a Zizit, és egyszer kéri a Mac rendszergazdai jelszavát. Ezután leállítja és törli a Zizit, a Hermest és az Ollamát.</li>
+  <li>A család adatait (adatbázis, fényképek, jelszavak és a letöltött Wikipédia) alapértelmezés szerint nem törli, hanem áthelyezi a saját mappájában egy <code>Zizi-data-…</code> nevű mappába. Ha ezeket is törölni szeretné, válaszoljon igennel.</li>
+  <li>Ha a Hermest vagy az Ollamát Zizi nélkül is használja, a róluk szóló kérdésekre válaszoljon nemmel, és megmaradnak.</li>
 </ul>
 <p class="updated">Frissítve: 2026. december 21. · <a href="/hu/adatvedelem">Adatvédelem</a></p>
 </main>

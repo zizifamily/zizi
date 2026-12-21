@@ -71,8 +71,8 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname === "/discord") return Response.redirect("%s", 302);
-    if (url.pathname === "/install.sh")
-      return Response.redirect("https://raw.githubusercontent.com/zizifamily/zizi/main/install.sh", 302);
+    if (url.pathname === "/install.sh" || url.pathname === "/uninstall.sh")
+      return Response.redirect("https://raw.githubusercontent.com/zizifamily/zizi/main" + url.pathname, 302);
     const path = %s[url.pathname] || url.pathname;
     const file = FILES[path];
     if (!file) return Response.redirect("https://zizifamily.com/", 302);

@@ -54,7 +54,7 @@
 <body>
 <header><a class="home" href="/nl"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl" aria-current="page">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
-<nav class="toc"><b>Inhoud</b><a href="#instalacia">Installeren</a><a href="#zaciatok">Eerste stappen</a><a href="#homescreen">Beginscherm</a><a href="#pouzivanie">Dagelijks gebruik</a><a href="#pamat">Onthouden</a><a href="#trener">Trainer</a><a href="#nastavenia">Instellingen</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Eigen Claude</a><a href="#upravy">Zizi aanpassen</a><a href="#komunita">Community</a><a href="#pomoc">Hulp</a></nav>
+<nav class="toc"><b>Inhoud</b><a href="#instalacia">Installeren</a><a href="#zaciatok">Eerste stappen</a><a href="#homescreen">Beginscherm</a><a href="#pouzivanie">Dagelijks gebruik</a><a href="#pamat">Onthouden</a><a href="#trener">Trainer</a><a href="#nastavenia">Instellingen</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Eigen Claude</a><a href="#upravy">Zizi aanpassen</a><a href="#komunita">Community</a><a href="#pomoc">Hulp</a><a href="#odinstalovanie">Verwijderen</a></nav>
 <main>
 <h1>Handleiding</h1>
 <p class="lead">Alles over Zizi op één plek: installeren, dagelijks gebruik, je eigen aanpassingen en delen met de community.</p>
@@ -200,6 +200,15 @@ minstens 60 GB vrije ruimte (meer voor Wikipedia met afbeeldingen), macOS 15 of 
   <li>Instellingen → Systeem laat zien of alle onderdelen draaien (Hermes, Ollama, Wikipedia).</li>
   <li>Antwoordt Zizi niet? Controleer of de Mac aan staat en online is. Na een stroomstoring moet een Mac met FileVault eerst worden ontgrendeld.</li>
   <li>Vraag het op <a href="/discord">Discord</a> of schrijf naar <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+
+<h2 id="odinstalovanie">Verwijderen</h2>
+<p>Open <b>Terminal</b>, plak deze regel en druk op Enter:</p>
+<pre>curl -fsSL https://zizifamily.com/uninstall.sh | bash</pre>
+<ul>
+  <li>Eerst vraagt het of u Zizi echt wilt verwijderen en één keer om het beheerderswachtwoord van de Mac. Daarna stopt en verwijdert het Zizi, Hermes en Ollama.</li>
+  <li>De gegevens van het gezin (database, foto's, wachtwoorden en de gedownloade Wikipedia) verwijdert het standaard niet: het verplaatst ze naar een map <code>Zizi-data-…</code> in uw thuismap. Wilt u die ook verwijderen, antwoord dan ja.</li>
+  <li>Gebruikt u Hermes of Ollama ook zonder Zizi, antwoord dan nee op de vragen daarover en ze blijven staan.</li>
 </ul>
 <p class="updated">Bijgewerkt op 21 december 2026 · <a href="/nl/privacy">Privacy</a></p>
 </main>

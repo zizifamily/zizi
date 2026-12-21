@@ -85,6 +85,13 @@ SECTIONS: list[tuple[tuple[str, ...], str]] = [
      "telefón pýta najviac raz pri otvorení Zizi; v Safari na iPhone sa dá povoliť natrvalo cez aA → Nastavenia "
      "webovej stránky → Mikrofón → Povoliť. Aby dieťa na rodičovom telefóne "
      "nedostalo rodičovské práva, rodič si môže zapnúť kontrolu hlasu (Nastavenia → Hlasové ovládanie)."),
+    (("odinstal", "uninstall", "odstranit zizi", "zmazat zizi", "vymazat zizi", "zmazat z mac",
+      "odstranit z mac", "vymazat z mac"),
+     "Odinštalovanie: na Macu otvoriť Terminál a spustiť curl -fsSL https://zizifamily.com/uninstall.sh | bash. "
+     "Najprv sa opýta, či naozaj, potom raz na heslo správcu Macu. Zastaví a zmaže Zizi, Hermes a Ollamu; "
+     "rodinné údaje (aj stiahnutú Wikipédiu) predvolene nezmaže, ale presunie do priečinka Zizi-data-… v domovskom "
+     "priečinku. Kto Hermes alebo Ollamu používa aj bez Zizi, na otázky o nich odpovie nie. Postup je aj v návode "
+     "na zizifamily.com."),
     (("mimo domu", "zvonku", "vonku", "na cestach", "mobilnych dat"),
      "Mimo domu: Nastavenia → Prístup zvonku; spojenie je šifrované až po Mac."),
     (("dieta", "deti", "internet", "obmedz"),
@@ -126,9 +133,15 @@ def lines(text: str, who: Identity | None = None, earlier: list[str] | None = No
     found = address()
     picked = [section.replace("{address}", f" ({found})" if found else "")
               for words, section in SECTIONS if any(w in plain for w in words)]
-    head = ("Návod na Zizi (otázka je o tejto aplikácii; odpovedaj IBA podľa týchto riadkov, nič si nedomýšľaj "
-            f"– žiadne obchody s aplikáciami, účty, porty, príkazy v termináli, hermes ani profily; "
-            f"všetko sa robí v appke Zizi; podrobnosti sú na {GUIDE}):")
+    if any(s.startswith("Odinštalovanie:") for s in picked):
+        # Uninstalling is the one thing done outside the app: exactly the command below, nothing else.
+        head = ("Návod na Zizi (otázka je o tejto aplikácii; odpovedaj IBA podľa týchto riadkov, nič si nedomýšľaj "
+                "– jediný príkaz v termináli je ten na odinštalovanie nižšie, presne tak, ako je napísaný; žiadne "
+                f"iné príkazy, porty ani profily; podrobnosti sú na {GUIDE}):")
+    else:
+        head = ("Návod na Zizi (otázka je o tejto aplikácii; odpovedaj IBA podľa týchto riadkov, nič si nedomýšľaj "
+                f"– žiadne obchody s aplikáciami, účty, porty, príkazy v termináli, hermes ani profily; "
+                f"všetko sa robí v appke Zizi; podrobnosti sú na {GUIDE}):")
     if who is not None and who.role != "parent":
         picked.append("Hovorí dieťa: nastavenia a nové zariadenia robí rodič, nech ho poprosí.")
     return [head, *picked[:4]]

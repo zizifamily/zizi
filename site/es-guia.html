@@ -54,7 +54,7 @@
 <body>
 <header><a class="home" href="/es"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es" aria-current="page">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
-<nav class="toc"><b>Contenido</b><a href="#instalacia">Instalación</a><a href="#zaciatok">Primeros pasos</a><a href="#homescreen">Pantalla de inicio</a><a href="#pouzivanie">Uso diario</a><a href="#pamat">Recordar</a><a href="#trener">Entrenador</a><a href="#nastavenia">Ajustes</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Tu propio Claude</a><a href="#upravy">Cambiar Zizi</a><a href="#komunita">Comunidad</a><a href="#pomoc">Ayuda</a></nav>
+<nav class="toc"><b>Contenido</b><a href="#instalacia">Instalación</a><a href="#zaciatok">Primeros pasos</a><a href="#homescreen">Pantalla de inicio</a><a href="#pouzivanie">Uso diario</a><a href="#pamat">Recordar</a><a href="#trener">Entrenador</a><a href="#nastavenia">Ajustes</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Tu propio Claude</a><a href="#upravy">Cambiar Zizi</a><a href="#komunita">Comunidad</a><a href="#pomoc">Ayuda</a><a href="#odinstalovanie">Desinstalar</a></nav>
 <main>
 <h1>Guía de uso</h1>
 <p class="lead">Todo sobre Zizi en un solo lugar: la instalación, el uso diario, tus propios cambios y cómo compartirlos con la comunidad.</p>
@@ -200,6 +200,15 @@ al menos 60 GB de espacio libre (más si quieres la Wikipedia con imágenes), ma
   <li>Ajustes → Sistema muestra si todas las partes están en marcha (Hermes, Ollama, Wikipedia).</li>
   <li>¿Zizi no responde? Comprueba que el Mac está encendido y conectado a internet. Tras un corte de luz, un Mac con FileVault activado tiene que desbloquearse primero.</li>
   <li>Pregunta en <a href="/discord">Discord</a> o escribe a <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+
+<h2 id="odinstalovanie">Desinstalar</h2>
+<p>Abre <b>Terminal</b>, pega esta línea y pulsa Intro:</p>
+<pre>curl -fsSL https://zizifamily.com/uninstall.sh | bash</pre>
+<ul>
+  <li>Primero te pregunta si de verdad quieres desinstalar Zizi y te pide una vez la contraseña de administrador del Mac. Después detiene y borra Zizi, Hermes y Ollama.</li>
+  <li>Los datos de la familia (base de datos, fotos, contraseñas y la Wikipedia descargada) no los borra por defecto: los mueve a una carpeta <code>Zizi-data-…</code> en tu carpeta de inicio. Si quieres borrarlos también, responde que sí.</li>
+  <li>Si usas Hermes u Ollama también sin Zizi, responde que no a las preguntas sobre ellos y se quedan.</li>
 </ul>
 <p class="updated">Actualizado el 21 de diciembre de 2026 · <a href="/es/privacidad">Privacidad</a></p>
 </main>

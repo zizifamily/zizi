@@ -31,6 +31,14 @@ class SelfHelpTest(unittest.TestCase):
             self.assertIn("Pridať zariadenie", text, again)
             self.assertIn("hermes", text, again)   # the header forbids terminal and hermes advice
 
+    def test_uninstalling_gets_the_one_command(self):
+        for question in ("Ako odinštalujem Zizi?", "Ako môžem Zizi úplne zmazať z Macu?"):
+            found = self_help.lines(question)
+            text = " ".join(found)
+            self.assertIn("curl -fsSL https://zizifamily.com/uninstall.sh | bash", text, question)
+            self.assertIn("Zizi-data-", text, question)
+            self.assertNotIn("žiadne obchody", found[0], question)   # the header allows this one command
+
     def test_a_new_topic_after_a_zizi_question_gets_nothing(self):
         earlier = ["Ako mám Filipovi dať Zizi na telefón?"]
         self.assertEqual(self_help.lines("Aké bude zajtra počasie v meste, kam ideme na výlet s celou rodinou a babkou?",

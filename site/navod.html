@@ -54,7 +54,7 @@
 <body>
 <header><a class="home" href="/sk"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk" aria-current="page">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
-<nav class="toc"><b>Obsah</b><a href="#instalacia">Inštalácia</a><a href="#zaciatok">Prvé kroky</a><a href="#plocha">Zizi na ploche</a><a href="#pouzivanie">Každodenné používanie</a><a href="#pamat">Zapamätaj si</a><a href="#trener">Tréner</a><a href="#nastavenia">Nastavenia</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Vlastný Claude</a><a href="#upravy">Úpravy Zizi</a><a href="#komunita">Komunita</a><a href="#pomoc">Pomoc</a></nav>
+<nav class="toc"><b>Obsah</b><a href="#instalacia">Inštalácia</a><a href="#zaciatok">Prvé kroky</a><a href="#plocha">Zizi na ploche</a><a href="#pouzivanie">Každodenné používanie</a><a href="#pamat">Zapamätaj si</a><a href="#trener">Tréner</a><a href="#nastavenia">Nastavenia</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Vlastný Claude</a><a href="#upravy">Úpravy Zizi</a><a href="#komunita">Komunita</a><a href="#pomoc">Pomoc</a><a href="#odinstalovanie">Odinštalovanie</a></nav>
 <main>
 <h1>Návod na používanie</h1>
 <p class="lead">Všetko podstatné o Zizi na jednom mieste: od inštalácie cez každodenné používanie až po vlastné úpravy a zdieľanie s komunitou.</p>
@@ -200,6 +200,15 @@ aspoň 60 GB voľného miesta (viac pre Wikipédiu s obrázkami), macOS 15 alebo
   <li>Nastavenia → Systém ukáže, či bežia všetky časti (Hermes, Ollama, Wikipédia).</li>
   <li>Zizi neodpovedá? Skontrolujte, či je Mac zapnutý a na sieti. Po výpadku prúdu treba Mac so zapnutým FileVault najprv odomknúť.</li>
   <li>Spýtajte sa na <a href="/discord">Discorde</a> alebo napíšte na <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+
+<h2 id="odinstalovanie">Odinštalovanie</h2>
+<p>Otvorte <b>Terminál</b>, vložte tento riadok a stlačte Enter:</p>
+<pre>curl -fsSL https://zizifamily.com/uninstall.sh | bash</pre>
+<ul>
+  <li>Najprv sa opýta, či naozaj chcete Zizi odinštalovať, a raz si vypýta heslo správcu Macu. Potom zastaví a zmaže Zizi, Hermes aj Ollamu.</li>
+  <li>Rodinné údaje (databázu, fotky, heslá aj stiahnutú Wikipédiu) predvolene nezmaže. Presunie ich do priečinka <code>Zizi-data-…</code> vo vašom domovskom priečinku. Ak ich chcete zmazať tiež, odpovedzte áno.</li>
+  <li>Ak Hermes alebo Ollamu používate aj bez Zizi, na otázky o nich odpovedzte nie a ostanú vám.</li>
 </ul>
 <p class="updated">Aktualizované 21. 12. 2026 · <a href="/sukromie">Súkromie</a></p>
 </main>

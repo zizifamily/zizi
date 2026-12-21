@@ -54,7 +54,7 @@
 <body>
 <header><a class="home" href="/ro"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro" aria-current="page">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
-<nav class="toc"><b>Cuprins</b><a href="#instalacia">Instalare</a><a href="#zaciatok">Primii pași</a><a href="#homescreen">Ecranul principal</a><a href="#pouzivanie">Folosirea zilnică</a><a href="#pamat">Memoria</a><a href="#trener">Antrenor</a><a href="#nastavenia">Setări</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Propriul Claude</a><a href="#upravy">Modificarea lui Zizi</a><a href="#komunita">Comunitate</a><a href="#pomoc">Ajutor</a></nav>
+<nav class="toc"><b>Cuprins</b><a href="#instalacia">Instalare</a><a href="#zaciatok">Primii pași</a><a href="#homescreen">Ecranul principal</a><a href="#pouzivanie">Folosirea zilnică</a><a href="#pamat">Memoria</a><a href="#trener">Antrenor</a><a href="#nastavenia">Setări</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Propriul Claude</a><a href="#upravy">Modificarea lui Zizi</a><a href="#komunita">Comunitate</a><a href="#pomoc">Ajutor</a><a href="#odinstalovanie">Dezinstalare</a></nav>
 <main>
 <h1>Ghid de utilizare</h1>
 <p class="lead">Totul despre Zizi într-un singur loc: instalarea, folosirea zilnică, propriile modificări și împărtășirea cu comunitatea.</p>
@@ -200,6 +200,15 @@ cel puțin 60 GB de spațiu liber (mai mult pentru Wikipedia cu imagini), macOS 
   <li>Setări → Sistem arată dacă rulează toate componentele (Hermes, Ollama, Wikipedia).</li>
   <li>Zizi nu răspunde? Verificați dacă Mac-ul e pornit și conectat la internet. După o pană de curent, un Mac cu FileVault pornit trebuie mai întâi deblocat.</li>
   <li>Întrebați pe <a href="/discord">Discord</a> sau scrieți la <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+
+<h2 id="odinstalovanie">Dezinstalare</h2>
+<p>Deschideți <b>Terminal</b>, lipiți acest rând și apăsați Enter:</p>
+<pre>curl -fsSL https://zizifamily.com/uninstall.sh | bash</pre>
+<ul>
+  <li>Mai întâi vă întreabă dacă sigur vreți să dezinstalați Zizi și vă cere o dată parola de administrator a Mac-ului. Apoi oprește și șterge Zizi, Hermes și Ollama.</li>
+  <li>Datele familiei (baza de date, fotografii, parole și Wikipedia descărcată) nu le șterge implicit, ci le mută într-un dosar <code>Zizi-data-…</code> din dosarul dvs. personal. Dacă vreți să le ștergeți și pe ele, răspundeți da.</li>
+  <li>Dacă folosiți Hermes sau Ollama și fără Zizi, răspundeți nu la întrebările despre ele și rămân.</li>
 </ul>
 <p class="updated">Actualizat pe 21 decembrie 2026 · <a href="/ro/confidentialitate">Confidențialitate</a></p>
 </main>

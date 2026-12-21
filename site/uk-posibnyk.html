@@ -54,7 +54,7 @@
 <body>
 <header><a class="home" href="/uk"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk" aria-current="page">UA</a></nav></header>
 <div class="page">
-<nav class="toc"><b>Зміст</b><a href="#instalacia">Встановлення</a><a href="#zaciatok">Перші кроки</a><a href="#homescreen">Головний екран</a><a href="#pouzivanie">Щодня</a><a href="#pamat">Запам’ятай</a><a href="#trener">Тренер</a><a href="#nastavenia">Налаштування</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Власний Claude</a><a href="#upravy">Зміни в Zizi</a><a href="#komunita">Спільнота</a><a href="#pomoc">Допомога</a></nav>
+<nav class="toc"><b>Зміст</b><a href="#instalacia">Встановлення</a><a href="#zaciatok">Перші кроки</a><a href="#homescreen">Головний екран</a><a href="#pouzivanie">Щодня</a><a href="#pamat">Запам’ятай</a><a href="#trener">Тренер</a><a href="#nastavenia">Налаштування</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Власний Claude</a><a href="#upravy">Зміни в Zizi</a><a href="#komunita">Спільнота</a><a href="#pomoc">Допомога</a><a href="#odinstalovanie">Видалення</a></nav>
 <main>
 <h1>Посібник користувача</h1>
 <p class="lead">Усе про Zizi в одному місці: встановлення, щоденне користування, власні зміни та обмін зі спільнотою.</p>
@@ -200,6 +200,15 @@
   <li>Налаштування → Система показує, чи працюють усі частини (Hermes, Ollama, Вікіпедія).</li>
   <li>Zizi не відповідає? Перевірте, чи Mac увімкнений і в мережі. Після вимкнення світла Mac з увімкненим FileVault треба спершу розблокувати.</li>
   <li>Запитайте в <a href="/discord">Discord</a> або напишіть на <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+
+<h2 id="odinstalovanie">Видалення</h2>
+<p>Відкрийте <b>Terminal</b>, вставте цей рядок і натисніть Enter:</p>
+<pre>curl -fsSL https://zizifamily.com/uninstall.sh | bash</pre>
+<ul>
+  <li>Спершу воно запитає, чи справді ви хочете видалити Zizi, і один раз попросить пароль адміністратора Mac. Потім зупинить і видалить Zizi, Hermes та Ollama.</li>
+  <li>Дані родини (базу даних, фото, паролі та завантажену Вікіпедію) типово не видаляє, а переносить до теки <code>Zizi-data-…</code> у вашій домашній теці. Якщо хочете видалити й їх, дайте відповідь «так».</li>
+  <li>Якщо ви користуєтеся Hermes або Ollama і без Zizi, на запитання про них дайте відповідь «ні», і вони залишаться.</li>
 </ul>
 <p class="updated">Оновлено 21 грудня 2026 · <a href="/uk/konfidentsiinist">Конфіденційність</a></p>
 </main>

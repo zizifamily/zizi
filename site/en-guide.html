@@ -54,7 +54,7 @@
 <body>
 <header><a class="home" href="/en"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en" aria-current="page">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
 <div class="page">
-<nav class="toc"><b>Contents</b><a href="#instalacia">Installing</a><a href="#zaciatok">First steps</a><a href="#homescreen">Home screen</a><a href="#pouzivanie">Everyday use</a><a href="#pamat">Remember</a><a href="#trener">Trainer</a><a href="#nastavenia">Settings</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Own Claude</a><a href="#upravy">Changing Zizi</a><a href="#komunita">Community</a><a href="#pomoc">Help</a></nav>
+<nav class="toc"><b>Contents</b><a href="#instalacia">Installing</a><a href="#zaciatok">First steps</a><a href="#homescreen">Home screen</a><a href="#pouzivanie">Everyday use</a><a href="#pamat">Remember</a><a href="#trener">Trainer</a><a href="#nastavenia">Settings</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Own Claude</a><a href="#upravy">Changing Zizi</a><a href="#komunita">Community</a><a href="#pomoc">Help</a><a href="#odinstalovanie">Uninstalling</a></nav>
 <main>
 <h1>User guide</h1>
 <p class="lead">Everything about Zizi in one place: installing, everyday use, your own changes and sharing with the community.</p>
@@ -200,6 +200,15 @@ at least 60 GB of free space (more for Wikipedia with pictures), macOS 15 or new
   <li>Settings → System shows whether all parts are running (Hermes, Ollama, Wikipedia).</li>
   <li>Zizi not answering? Check that the Mac is on and online. After a power cut, a Mac with FileVault on must be unlocked first.</li>
   <li>Ask on <a href="/discord">Discord</a> or write to <a href="mailto:hello@zizifamily.com">hello@zizifamily.com</a>.</li>
+</ul>
+
+<h2 id="odinstalovanie">Uninstalling</h2>
+<p>Open <b>Terminal</b>, paste this line and press Enter:</p>
+<pre>curl -fsSL https://zizifamily.com/uninstall.sh | bash</pre>
+<ul>
+  <li>It first asks whether you really want to uninstall Zizi, then asks once for the Mac's administrator password. It stops and deletes Zizi, Hermes and Ollama.</li>
+  <li>By default it does not delete the family's data (database, photos, passwords and the downloaded Wikipedia). It moves it to a <code>Zizi-data-…</code> folder in your home folder. If you want that deleted too, answer yes.</li>
+  <li>If you use Hermes or Ollama without Zizi too, answer no to the questions about them and they stay.</li>
 </ul>
 <p class="updated">Updated 21 December 2026 · <a href="/en/privacy">Privacy</a></p>
 </main>
