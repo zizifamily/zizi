@@ -92,6 +92,10 @@ SECTIONS: list[tuple[tuple[str, ...], str]] = [
      "rodinné údaje (aj stiahnutú Wikipédiu) predvolene nezmaže, ale presunie do priečinka Zizi-data-… v domovskom "
      "priečinku. Kto Hermes alebo Ollamu používa aj bez Zizi, na otázky o nich odpovie nie. Postup je aj v návode "
      "na zizifamily.com."),
+    (("stary rozhovor", "starsi rozhovor", "predchadzajuci rozhovor", "stare spravy", "historia", "historiu",
+      "novy rozhovor", "novy chat", "zmizol rozhovor", "zmizla konverzacia"),
+     "Rozhovory: pri otvorení Zizi (aj po návrate po viac ako 10 minútach) sa začne nový rozhovor. Staršie rozhovory "
+     "sú v bočnom paneli (ikona vľavo hore), ťuknutím sa otvoria a dá sa v nich pokračovať."),
     (("mimo domu", "zvonku", "vonku", "na cestach", "mobilnych dat"),
      "Mimo domu: Nastavenia → Prístup zvonku; spojenie je šifrované až po Mac."),
     (("dieta", "deti", "internet", "obmedz"),

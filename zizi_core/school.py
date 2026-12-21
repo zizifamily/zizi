@@ -61,11 +61,16 @@ _INTO_LANGUAGE_RE = re.compile(r"\b(?:do|po)\s+(?:anglic|anglick|nemc|nemeck|spa
                                r"rus|madars|polst|polsk|cest|cesk)\w*")
 
 
+def _says(plain_text: str, stems: tuple[str, ...]) -> bool:
+    """A word that starts with one of the stems: "trojka" is a mark, "prístroje" is not."""
+    return re.search(r"\b(?:" + "|".join(map(re.escape, stems)) + ")", plain_text) is not None
+
+
 def is_school_news_question(plain_text: str) -> bool:
     plain_text = _NOT_SCHOOL_RE.sub(" ", plain_text)
     if _TRANSLATE_RE.search(plain_text):
         plain_text = _INTO_LANGUAGE_RE.sub(" ", plain_text)
-    return any(trigger in plain_text for trigger in _TRIGGERS)
+    return _says(plain_text, _TRIGGERS)
 
 
 def link_child(conn: sqlite3.Connection, school: str, student_id: str, first_name: str,
@@ -383,7 +388,7 @@ def lines(conn: sqlite3.Connection, who: Identity, plain_text: str, today: date 
     """Context lines about the asked child (or every child the speaker may see)."""
     today = today or date.today()
     out = []
-    about_marks = any(trigger in plain_text for trigger in _GRADE_TRIGGERS)
+    about_marks = _says(plain_text, _GRADE_TRIGGERS)
     asked = _homework_days(conn, plain_text, today)
     since, until, period = _grade_period(plain_text, today)
     country = emergency.country(conn) or "SK"
@@ -420,7 +425,7 @@ def lines(conn: sqlite3.Connection, who: Identity, plain_text: str, today: date 
     ids = [c["id"] for c in asked_members(conn, who, plain_text)]
     parent = who.role == "parent" and who.assurance == "high"
     out += message_lines(conn, ids, parent, today)
-    if any(trigger in plain_text for trigger in _ATTACHMENT_TRIGGERS):
+    if _says(plain_text, _ATTACHMENT_TRIGGERS):
         out += _attachment_lines(conn, ids, parent, plain_text, today)
     if out:
         out.append("Údaje zo školy sú z EduPage (neoficiálne prepojenie).")

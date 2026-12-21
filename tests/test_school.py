@@ -121,6 +121,15 @@ class SchoolNewsTest(unittest.TestCase):
         for question in ("kolko jednotiek dostala kamilka", "co ma jurko zajtra z dejepisu", "aky ma priemer"):
             self.assertTrue(is_school_news_question(question), question)
 
+    def test_a_school_word_inside_another_word_is_not_school(self):
+        from zizi_core.timetable import is_school_question
+        # "prístroje" holds "troj" (a mark), "protest" holds "test".
+        for q in ("kde mame hasiace pristroje?", "kde je nastroj na odvzdusnenie?", "bol tam protest"):
+            self.assertFalse(is_school_news_question(q), q)
+            self.assertFalse(is_school_question(q), q)
+        for q in ("dostala trojku?", "ma zajtra test?", "co ma na hodine?"):
+            self.assertTrue(is_school_news_question(q) or is_school_question(q), q)
+
 
 class ParentalControlIsNotSchoolTest(unittest.TestCase):
     def test_a_phones_parental_control_is_not_a_school_question(self):

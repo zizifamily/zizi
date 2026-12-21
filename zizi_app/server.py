@@ -261,6 +261,7 @@ async def _answer(request, who, public_id, session_id, text, images, send, remem
             return response
     asked = text + (f"\n\n(Poznámka aplikácie: {'; '.join(notes)}. Neponúkaj, že ho uložíš.)" if notes else "")
     answer = []
+    repeats = hermes.Repeats()
     switched = request.app.get("last_voice") not in (None, voice) and llm.voice_model() == llm.main_model()
     request.app["last_voice"] = voice
     shown = asyncio.create_task(_show_steps(request, routed, len(images), send, switched, lang))
@@ -268,7 +269,12 @@ async def _answer(request, who, public_id, session_id, text, images, send, remem
         async for kind, value in hermes.chat(request.app["http"], request.app["hermes_url"],
                                              request.app["api_key"], public_id, session_id, asked, images,
                                              voice=voice, lang=lang):
+            if kind == "tool":
+                repeats.tool()
             if kind == "text":
+                value = repeats.text(value)
+                if not value:
+                    continue
                 answer.append(value)
             shown.cancel()   # a tool of its own or the first words: Zizi says what she does now
             await send(kind, value)

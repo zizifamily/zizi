@@ -407,8 +407,11 @@ button { cursor: pointer; border: 0; }
 .he-photo button { position: absolute; top: 6px; right: 6px; width: 28px; height: 28px; border-radius: 50%;
   display: grid; place-items: center; background: var(--ink); color: var(--bg); }
 .he-photo button .icon { width: 15px; height: 15px; }
-.msg .home-photos { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
-.msg .home-photos img { width: 150px; height: 112px; object-fit: cover; border-radius: 10px; margin: 0; }
+/* Two photos a row, however short the answer above them. */
+.msg:has(.home-photos) { width: 85%; }
+.msg .home-photos { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: 6px; margin-top: 8px; }
+.msg .home-photos img { width: 100%; max-width: none; max-height: none; aspect-ratio: 4 / 3; height: auto; object-fit: cover;
+  border-radius: 10px; margin: 0; }
 .trainer-intro { margin: 0 2px 10px; }
 
 /* Notifications */

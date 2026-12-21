@@ -41,7 +41,8 @@ _TRIGGERS = ("rozvrh", "hodin", "task", "skol", "ucebnic", "zosit", "predmet", "
 
 def is_school_question(plain_text: str) -> bool:
     """*plain_text* lower-cased without diacritics."""
-    return any(trigger in plain_text for trigger in _TRIGGERS)
+    # Only at a word's start, so a school word inside another word ("prístroje") does not count.
+    return re.search(r"\b(?:" + "|".join(map(re.escape, _TRIGGERS)) + ")", plain_text) is not None
 
 
 def validate(data: dict) -> dict:

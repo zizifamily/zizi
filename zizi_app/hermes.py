@@ -28,6 +28,41 @@ VOICE_SYSTEM = ("Práve sa s človekom rozprávaš hlasom: tvoju odpoveď počuj
 VOICE_MODEL = "zizi-voice"
 
 
+def _words(text: str) -> str:
+    return " ".join(text.split())
+
+
+class Repeats:
+    """The model sometimes answers, then uses a tool (zizi_find) and writes the same answer again;
+    the family should see and hear it once. Text after a tool that repeats the text before it is
+    held back; only what is new is let through."""
+
+    def __init__(self) -> None:
+        self.before = ""       # the text written before the last tool
+        self.current = ""      # the text written since
+        self.held = ""         # deltas held back while they repeat `before`
+
+    def tool(self) -> None:
+        if self.current.strip():
+            self.before, self.current, self.held = self.current, "", ""
+
+    def text(self, delta: str) -> str:
+        """What of `delta` to pass on."""
+        self.current += delta
+        if not self.before:
+            return delta
+        before, now = _words(self.before), _words(self.current)
+        if before.startswith(now):
+            self.held += delta          # still the same words: wait and see
+            return ""
+        self.before, held, self.held = "", self.held, ""
+        if now.startswith(before):      # all of it again, then something new: only the new part
+            extra = now[len(before):].strip()
+            space = " " if self.current[-1:].isspace() else ""   # the next delta goes on after it
+            return f"\n\n{extra}{space}" if extra else ""
+        return held + delta             # a different answer: show it whole
+
+
 class HermesError(Exception):
     """Hermes did not answer; the message is safe to show the user."""
 

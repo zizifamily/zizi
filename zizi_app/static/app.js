@@ -246,9 +246,20 @@ async function showApp(me) {
   if (!wide()) setSidebar(false);
   await adoptLocalHistory();
   await loadChats();
-  if (state.sessionId && state.chats.some((c) => c.id === state.sessionId)) await openChat(state.sessionId);
-  else startNewChat();
+  // Opening Zizi starts a new conversation; the earlier ones wait in the sidebar.
+  startNewChat();
 }
+
+// Coming back to Zizi after a while (a phone keeps the page alive in the background) is
+// opening her again: a new conversation, unless she is still answering or talking.
+const NEW_CHAT_AFTER_MS = 10 * 60 * 1000;
+let hiddenSince = 0;
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) { hiddenSince = Date.now(); return; }
+  const away = hiddenSince && Date.now() - hiddenSince > NEW_CHAT_AFTER_MS;
+  hiddenSince = 0;
+  if (away && !$("app").hidden && !state.busy && !voice.active && state.history.length) startNewChat();
+});
 
 function saveHistory() {
   if (!state.readonly) store.set("zizi.session", state.sessionId);
@@ -427,7 +438,8 @@ const HOME_PHOTO_RE = /(?:\b(?:fotky?|fotografie)\s*:\s*)?\/dom\/foto\/(\d+)[,;]
 
 function setText(node, text) {
   const photos = [...text.matchAll(HOME_PHOTO_RE)].map((m) => m[1]);
-  if (photos.length) text = text.replace(HOME_PHOTO_RE, "").replace(/[ \t]+\n/g, "\n").trimEnd();
+  // The links' own lines go too: one per photo left a tall empty gap in the bubble.
+  if (photos.length) text = text.replace(HOME_PHOTO_RE, "").replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trimEnd();
   const parts = [];
   let last = 0;
   for (const m of text.matchAll(DOWNLOAD_RE)) {

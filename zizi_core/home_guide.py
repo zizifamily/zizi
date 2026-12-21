@@ -224,6 +224,8 @@ def lines(conn: sqlite3.Connection, who: Identity, text: str) -> list[str]:
                     "dome si nič nevymýšľaj. Na záver ponúkni, že ťa to môžu naučiť v časti Tréner alebo fotkou "
                     "v chate („toto je…“).", emergency.line(conn)]
         return []
-    return (["Tréner (čo ťa naučili rodičia – ber ako fakt, odpovedz presne podľa toho a na koniec odpovede pridaj "
-             "odkazy na fotky presne v tvare /dom/foto/číslo, appka ich ukáže):"]
+    return (["Tréner (čo ťa naučili rodičia – ber ako fakt a odpovedz PRÁVE podľa toho, nie podľa všeobecných "
+             "znalostí: povedz, kde to presne je, a vysvetli popis a postup vlastnými slovami, krok po kroku; "
+             "nič nevynechaj a nič nepridávaj. Toto stačí: zizi_find ani iné nástroje už nevolaj. Na koniec odpovede pridaj odkazy na fotky presne v tvare "
+             "/dom/foto/číslo, appka ich ukáže):"]
             + [_line(i) for i in found] + [emergency.line(conn)])

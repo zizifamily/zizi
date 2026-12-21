@@ -698,6 +698,8 @@ class ZiziMemoryProvider(MemoryProvider):
             lines += zizi_core.family_calendar.lines(conn, query, date.today())
             lines += zizi_core.holidays.lines(conn, date.today())
             lines += zizi_core.home_guide.lines(conn, who, query)
+            # What the family taught Zizi answers first: Wikipedia and the web only when it knows nothing.
+            home_known = bool(zizi_core.home_guide.relevant(conn, who, query))
             # The current message may or may not be stored yet: leave it out either way.
             earlier = [text for role, text in _recent_talk(self._session_id, limit=6)
                        if role == "user" and text.strip() not in (query.strip(), self._original.strip())]
@@ -711,6 +713,8 @@ class ZiziMemoryProvider(MemoryProvider):
             lines += zizi_core.family.records(conn, who, query)
             plain = query.lower().translate(_DEACCENT)
             topics = zizi_core.knowledge.topics(plain)
+            # A health question still gets its medical sources beside the family's first-aid kit.
+            home_first = home_known and "health" not in topics
             looked_up = False
             health_query = query
             if (earlier and zizi_core.doses.names_form(f"{query} {asked}")
@@ -731,7 +735,8 @@ class ZiziMemoryProvider(MemoryProvider):
                     lines += zizi_core.wiki.lookup(query, asked=asked, lang=lang,
                                                    to_english=lambda sk: zizi_core.understand.in_lang(sk, "en"))
                     looked_up = True
-            lines += _collection_lines(query, topics)
+            if not home_first:
+                lines += _collection_lines(query, topics)
             if zizi_core.timetable.is_school_question(plain):
                 lines += zizi_core.timetable.day_lines(conn, who, plain, datetime.now())
             if zizi_core.school.is_school_news_question(plain):
@@ -749,7 +754,7 @@ class ZiziMemoryProvider(MemoryProvider):
             if zizi_core.weather.is_weather_question(plain) and "health" not in topics:
                 # A town named in the question ("v Žiline") gets its own forecast instead of home's.
                 lines += _weather_lines(conn, lambda: zizi_core.weather.place_in(query))
-            elif (not looked_up and zizi_core.policy.web_access(conn, who, date.today()) != zizi_core.policy.WEB_NONE
+            elif (not looked_up and not home_first and zizi_core.policy.web_access(conn, who, date.today()) != zizi_core.policy.WEB_NONE
                   and zizi_core.wiki.is_world_question(query, _family_names(conn))):
                 found = zizi_core.wiki.lookup(query, asked=asked, lang=lang,
                                               to_english=lambda sk: zizi_core.understand.in_lang(sk, "en"))
