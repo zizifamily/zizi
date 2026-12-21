@@ -81,7 +81,9 @@ SECTIONS: list[tuple[tuple[str, ...], str]] = [
     (("aktualiz", "nova verzi", "update"), "Aktualizácie: Nastavenia → Systém ukáže novú verziu; tlačidlo Aktualizovať ju najprv otestuje."),
     (("hlas", "mikrofon", "rozhovor"),
      "Hlas: tlačidlo s vlnkami vedľa poľa na písanie spustí hlasový rozhovor; rodič ho členovi zapína v Nastaveniach → "
-     "Rodina. Mikrofón prehliadač povolí len cez zabezpečenú adresu (https). Aby dieťa na rodičovom telefóne "
+     "Rodina. Mikrofón prehliadač povolí len cez zabezpečenú adresu (https). O povolenie mikrofónu sa "
+     "telefón pýta najviac raz pri otvorení Zizi; v Safari na iPhone sa dá povoliť natrvalo cez aA → Nastavenia "
+     "webovej stránky → Mikrofón → Povoliť. Aby dieťa na rodičovom telefóne "
      "nedostalo rodičovské práva, rodič si môže zapnúť kontrolu hlasu (Nastavenia → Hlasové ovládanie)."),
     (("mimo domu", "zvonku", "vonku", "na cestach", "mobilnych dat"),
      "Mimo domu: Nastavenia → Prístup zvonku; spojenie je šifrované až po Mac."),

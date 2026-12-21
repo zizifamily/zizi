@@ -783,6 +783,50 @@ const speaker = {
   },
 };
 
+/* ---------- One microphone for the whole visit ---------- */
+
+// Phones (iPhones above all) ask for the microphone again whenever the page opens it anew, so
+// the voice turns, dictation and the voice fingerprint share one stream. Between recordings its
+// track is switched off (no sound reaches the page); a few quiet minutes or leaving the app
+// closes it for good.
+const MIC_KEEP_MS = 5 * 60 * 1000;
+
+const mic = {
+  stream: null,
+  timer: null,
+  inUse: 0,
+
+  async open() {
+    clearTimeout(this.timer);
+    const live = this.stream?.getAudioTracks().some((tr) => tr.readyState === "live");
+    if (!live) {
+      this.stream = await navigator.mediaDevices.getUserMedia(
+        { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });   // iOS gain pumping garbled speech
+    }
+    this.stream.getAudioTracks().forEach((tr) => { tr.enabled = true; });
+    this.inUse += 1;
+    return this.stream;
+  },
+
+  release() {
+    this.inUse = Math.max(0, this.inUse - 1);
+    if (this.inUse || !this.stream) return;
+    this.stream.getAudioTracks().forEach((tr) => { tr.enabled = false; });
+    clearTimeout(this.timer);
+    this.timer = setTimeout(() => this.close(), MIC_KEEP_MS);
+  },
+
+  close() {
+    clearTimeout(this.timer);
+    if (this.inUse) return;
+    this.stream?.getTracks().forEach((tr) => tr.stop());
+    this.stream = null;
+  },
+};
+
+document.addEventListener("visibilitychange", () => { if (document.hidden) mic.close(); });
+window.addEventListener("pagehide", () => mic.close());
+
 /* ---------- Voice conversation, like ChatGPT's: listen, answer aloud, listen again ---------- */
 
 const VAD = {
@@ -846,8 +890,7 @@ const voice = {
     $("voice").hidden = false;
     this.show("loading", t("voice.preparing"), "");
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia(
-        { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });   // iOS gain pumping garbled speech
+      this.stream = await mic.open();
     } catch {
       this.show("loading", t("voice.noMic"), t("voice.noMicHint"));
       this.active = false;
@@ -874,7 +917,7 @@ const voice = {
     this.active = false;
     clearInterval(this.timer);
     try { this.media?.state === "recording" && this.media.stop(); } catch { /* already stopped */ }
-    this.stream?.getTracks().forEach((t) => t.stop());
+    if (this.stream) mic.release();
     this.stream = null;
     state.abort?.abort();
     speaker.stop();
@@ -1014,8 +1057,7 @@ const dictation = {
     speaker.unlock();
     speaker.stop();
     try {
-      this.stream = await navigator.mediaDevices.getUserMedia(
-        { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });
+      this.stream = await mic.open();
     } catch {
       setStatus(t("dictation.noMic"));
       return;
@@ -1050,7 +1092,7 @@ const dictation = {
     clearInterval(this.timer);
     media.stop();
     const blob = await media.done;
-    this.stream?.getTracks().forEach((t) => t.stop());
+    if (this.stream) mic.release();
     this.stream = null;
     this.set("busy", t("dictation.transcribing"));
     const res = await api("/api/transcribe", { body: blob, type: blob.type }).catch(() => null);
@@ -1838,7 +1880,7 @@ function showEnrollStep() {
 
 function stopEnrollMic() {
   clearTimeout(enrollment.timer);
-  enrollment.stream?.getTracks().forEach((tr) => tr.stop());
+  if (enrollment.stream) mic.release();
   enrollment.stream = null;
 }
 
@@ -1864,8 +1906,7 @@ $("s-speaker-rec").addEventListener("click", async () => {
   if (enrollment.media) { enrollment.media.stop(); return; }   // "Done" for this sentence
   if (!window.isSecureContext || !navigator.mediaDevices) { $("settings-status").textContent = t("dictation.needsHttps"); return; }
   try {
-    enrollment.stream = await navigator.mediaDevices.getUserMedia(
-      { audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: false } });   // as in a voice turn
+    enrollment.stream = await mic.open();   // the same microphone as a voice turn
   } catch {
     $("settings-status").textContent = t("dictation.noMic");
     return;
