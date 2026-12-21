@@ -4,6 +4,7 @@ import os
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 from zizi_app import progress
 from zizi_core import add_member, connect, llm
@@ -13,6 +14,10 @@ class StepsTest(unittest.TestCase):
     def setUp(self):
         self.db = connect(os.path.join(tempfile.mkdtemp(), "zizi.db"))
         add_member(self.db, "Kamilka", "child")
+        # The model's reading of the question, without Ollama: school only where it really is.
+        reading = mock.patch("zizi_core.topic.about_school", lambda text, earlier="": "úlohy" in text)
+        reading.start()
+        self.addCleanup(reading.stop)
 
     def test_each_source_is_named_and_thinking_comes_last(self):
         self.assertEqual(progress.steps(self.db, "Aké úlohy má Kamilka na zajtra?")[-1], progress.THINKING)
@@ -21,6 +26,9 @@ class StepsTest(unittest.TestCase):
         self.assertIn("Zisťujem počasie…", progress.steps(self.db, "Bude zajtra pršať?"))
         self.assertIn("Pozerám do kalendára…", progress.steps(self.db, "Čo máme v kalendári tento týždeň?"))
         self.assertEqual(progress.steps(self.db, "Ahoj", photos=1), ["Prezerám fotku…", progress.THINKING])
+
+    def test_a_school_word_the_model_reads_otherwise_names_no_edupage(self):
+        self.assertNotIn("Pozerám do EduPage…", progress.steps(self.db, "Odpovedz po anglicky"))
 
 
 class VoiceModelTest(unittest.TestCase):

@@ -16,7 +16,7 @@ from datetime import date, datetime, timedelta
 from . import dates, emergency, holidays
 from .identity import Identity
 from .memory import _DEACCENT, stems
-from .timetable import _DAY_NAMES, asked_members, visible_members
+from .timetable import _DAY_NAMES, asked_members, says, visible_members
 
 GRADE_DAYS = 21
 AHEAD_DAYS = 7
@@ -29,13 +29,15 @@ ATTACHMENTS = 2
 ATTACHMENT_CHARS = 2500
 DOWNLOAD_PATH = "/priloha/"     # served by the app to devices allowed to see the item
 
-# Grade words by stem: "jednotk" would miss "jednotiek". Subjects: "čo má z dejepisu?".
-_TRIGGERS = ("znamk", "znamok", "uloh", "pisomk", "pisom", "test", "skusa", "edupage", "ucitel", "skol", "trieda",
-             "triede", "rodicovsk", "oznam", "jednot", "dvoj", "troj", "stvor", "patk", "patiek", "priemer",
-             "priloh", "prezentac", "pptx", "docx", "pdf",
-             "matemat", "dejepis", "chemi", "biolog", "fyzik", "geograf", "anglick", "anglictin", "slovencin",
-             "spaniel", "nemcin", "informatik", "telesn", "telocvik", "hudobn", "vytvarn", "etick", "nabozen",
-             "obciansk", "technik")
+# School news words, matched at a word's start. Only a first sieve: many are everyday words too
+# ("priemerná teplota", "trojuholník", "test na covid", "úloha štátu"), so whether the question is
+# really about school the model decides from its meaning (zizi_core.topic).
+_TRIGGERS = ("znamk", "znamok", "pisomk", "pisom", "edupage", "ucitel", r"skol(?!en)", "triede", "triedn", "trieda",
+             "rodicovsk", "vysvedc", "prospech", "uloh", "test", "skusk", "skusa", "oznam", "jednot", "dvoj", "troj",
+             "stvor", "patk", "patiek", "priemer", "priloh", "prezentac", "pptx", "docx", "pdf",
+             "matemat", "matik", "dejepis", "chemi", "biolog", "fyzik", "geograf", "informatik", "telocvik", "telesn",
+             "vytvarn", "hudobn", "etick", "nabozen", "obciansk", "technik", "prvouk", "vlastived", "priroded",
+             "anglick", "anglictin", "nemcin", "nemeck", "spaniel", "slovencin", "francuzstin", "rustin")
 # Marks only for a question about marks: a homework question got ~600 tokens of every subject's marks.
 _GRADE_TRIGGERS = ("znamk", "znamok", "jednot", "dvoj", "troj", "stvor", "patk", "patiek", "priemer", "hodnot",
                    "dostal", "prospech", "dari", "vysvedc")
@@ -63,14 +65,19 @@ _INTO_LANGUAGE_RE = re.compile(r"\b(?:do|po)\s+(?:anglic|anglick|nemc|nemeck|spa
 
 def _says(plain_text: str, stems: tuple[str, ...]) -> bool:
     """A word that starts with one of the stems: "trojka" is a mark, "prístroje" is not."""
-    return re.search(r"\b(?:" + "|".join(map(re.escape, stems)) + ")", plain_text) is not None
+    return says(plain_text, map(re.escape, stems))
+
+
+# "Odpovedz po anglicky", "napíš to po nemecky": the language to answer in, never the subject.
+_IN_LANGUAGE_RE = re.compile(r"\bpo\s+(?:anglic|nemec|spaniel|slovens|francuz|talians|rus|madars|pols|ces|ukrajin)\w*")
 
 
 def is_school_news_question(plain_text: str) -> bool:
-    plain_text = _NOT_SCHOOL_RE.sub(" ", plain_text)
+    """*plain_text* lower-cased without diacritics: worth asking the model whether it is about school."""
+    plain_text = _IN_LANGUAGE_RE.sub(" ", _NOT_SCHOOL_RE.sub(" ", plain_text))
     if _TRANSLATE_RE.search(plain_text):
         plain_text = _INTO_LANGUAGE_RE.sub(" ", plain_text)
-    return _says(plain_text, _TRIGGERS)
+    return says(plain_text, _TRIGGERS)   # regular expressions: "skol(?!en)"
 
 
 def link_child(conn: sqlite3.Connection, school: str, student_id: str, first_name: str,

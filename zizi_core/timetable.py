@@ -34,15 +34,21 @@ SUBJECTS = {
     "CHE": "chémia", "BIO": "biológia", "DEJ": "dejepis", "GEG": "geografia", "OBN": "občianska náuka",
     "SEE": "svet práce", "VUM": "výchova umením", "TRH": "triednická hodina", "KLA": "klasická literatúra",
 }
-# Words that make a message about school lessons.
-_TRIGGERS = ("rozvrh", "hodin", "task", "skol", "ucebnic", "zosit", "predmet", "zbalit", "zbalim", "vyucovan",
-             "telocvik", "tsv", "matik")
+# Words about school lessons, matched at a word's start ("prístroje" holds no school word; "školenie"
+# is work). Only a first sieve: whether the question is really about school the model decides
+# (zizi_core.topic), since "Kde je taška?" or "Koľko hodín?" need not be.
+_TRIGGERS = ("rozvrh", r"skol(?!en)", "ucebnic", "zosit", "vyucovan", "telocvik", "tsv", "matik",
+             "hodin", "task", "predmet", "zbalit", "zbalim")
+
+
+def says(plain_text: str, stems) -> bool:
+    """A word of *plain_text* starts with one of the stems (regular expressions)."""
+    return re.search(r"\b(?:" + "|".join(stems) + ")", plain_text) is not None
 
 
 def is_school_question(plain_text: str) -> bool:
     """*plain_text* lower-cased without diacritics."""
-    # Only at a word's start, so a school word inside another word ("prístroje") does not count.
-    return re.search(r"\b(?:" + "|".join(map(re.escape, _TRIGGERS)) + ")", plain_text) is not None
+    return says(plain_text, _TRIGGERS)
 
 
 def validate(data: dict) -> dict:

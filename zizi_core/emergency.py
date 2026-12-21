@@ -94,8 +94,9 @@ def is_fire(plain: str) -> bool:
     return bool(_FIRE_RE.search(plain) or (_FLAME_RE.search(plain) and not _CALM_RE.search(plain)))
 
 
-def urgent(conn: sqlite3.Connection, plain: str) -> list[str]:
-    """Context put FIRST when someone reports a fire or a gas leak right now."""
+def urgent(conn: sqlite3.Connection, plain: str, lang: str | None = None) -> list[str]:
+    """Context put FIRST when someone reports a fire or a gas leak right now; the steps are Slovak,
+    the answer is in the speaker's language *lang*."""
     fire, gas = is_fire(plain), bool(_GAS_RE.search(plain))
     if not (fire or gas):
         return []
@@ -111,4 +112,12 @@ def urgent(conn: sqlite3.Connection, plain: str) -> list[str]:
         steps = ("1) Nezapínaj ani nevypínaj svetlá a spotrebiče, nepoužívaj oheň ani zvonček. 2) Otvor okná a dvere. "
                  "3) Ak to ide bezpečne, zatvor hlavný uzáver plynu (miesto podľa Trénera nižšie). 4) Všetci von. "
                  f"5) Volaj zvonku {_GAS.get(country(conn)) or _fire_numbers(conn)}.")
-    return [rule, steps, "Na konci jednou vetou: „Si v bezpečí? Napíš mi, čo sa deje.“"]
+    photos = "Pod kroky daj odkazy na fotky z Trénera presne v tvare /dom/foto/číslo (appka ich ukáže)."
+    if lang and lang != locale.DEFAULT and lang in locale.LANGS:
+        # Copied word for word, the Slovak steps reached an English speaker in Slovak.
+        language = locale.LANGS[lang]["english"]
+        rule += f" Odpovedz CELÉ v jazyku {language}, nie po slovensky – kroky prelož:"
+        end = f"Na konci jednou vetou v jazyku {language}: Si v bezpečí? Napíš mi, čo sa deje."
+    else:
+        end = "Na konci jednou vetou: „Si v bezpečí? Napíš mi, čo sa deje.“"
+    return [rule, steps, photos, end]

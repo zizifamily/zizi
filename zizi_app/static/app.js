@@ -434,7 +434,8 @@ function showReadAloud() {
 const DOWNLOAD_RE = /\[([^\]\n]+)\]\((\/pr[ií]loha\/\d+)\)|(\/pr[ií]loha\/\d+)/g;
 
 // "/dom/foto/12" in an answer: a photo from the house guide, shown under the text.
-const HOME_PHOTO_RE = /(?:\b(?:fotky?|fotografie)\s*:\s*)?\/dom\/foto\/(\d+)[,;]?/gi;
+// Their label in any language ("Fotky:", "Photos:", "Фото:") goes with them: one word and a colon.
+const HOME_PHOTO_RE = /(?:(?<![\p{L}\p{N}])\p{L}{2,20}\s*:\s*)?\/dom\/foto\/(\d+)[,;]?/giu;
 
 function setText(node, text) {
   const photos = [...text.matchAll(HOME_PHOTO_RE)].map((m) => m[1]);

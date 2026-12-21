@@ -42,6 +42,7 @@ import zizi_core.leaflets  # noqa: E402
 import zizi_core.llm  # noqa: E402
 import zizi_core.memory  # noqa: E402
 import zizi_core.policy  # noqa: E402
+import zizi_core.topic  # noqa: E402
 import zizi_core.locale  # noqa: E402
 import zizi_core.school  # noqa: E402
 import zizi_core.self_help  # noqa: E402
@@ -370,6 +371,9 @@ def _checked(response_text: str, session_id: str) -> str | None:
     return None
 
 
+# This turn's school verdict per session (Zizi.prefetch), for the rules that follow it.
+_SCHOOL_TURN: dict[str, bool] = {}
+
 _ANSWERED_AT_HOME = ("Na otázky o škole, rozvrhu a kalendári odpovedaj z riadkov v kontexte (EduPage, Rozvrh, "
                      "Kalendár) a z rodinnej pamäte, ktorá je tam celá. Nič ďalšie nehľadaj.")
 
@@ -378,7 +382,7 @@ def _answered_at_home(session_id: str) -> bool:
     """School, timetable and calendar questions: everything is already in the context."""
     plain = _TURN_TEXT.get(session_id, "").lower().translate(_DEACCENT)
     # Not the timetable's own trigger words: "hodin" is in "otváracie hodiny" too.
-    return bool(plain) and (zizi_core.school.is_school_news_question(plain)
+    return bool(plain) and (_SCHOOL_TURN.get(session_id, False)
                             or zizi_core.family_calendar.is_calendar_question(plain)
                             or any(word in plain for word in ("rozvrh", "vyucovan")))
 
@@ -487,6 +491,7 @@ class ZiziMemoryProvider(MemoryProvider):
         message = zizi_core.understand.routing_text(message, self._lang)
         self._turn_message = message
         _TURN_TEXT[self._session_id] = message
+        _SCHOOL_TURN.pop(self._session_id, None)   # decided anew in prefetch
         _WROTE.discard(self._session_id)
         _WROTE_CALENDAR.discard(self._session_id)
         _MUST_ASK.pop(self._session_id, None)
@@ -690,7 +695,7 @@ class ZiziMemoryProvider(MemoryProvider):
             asked, lang = query, zizi_core.locale.member_lang(conn, who.member_id)
             query = zizi_core.understand.routing_text(query, lang)
             self._last_count = len(facts)
-            urgent = zizi_core.emergency.urgent(conn, query.lower().translate(_DEACCENT))
+            urgent = zizi_core.emergency.urgent(conn, query.lower().translate(_DEACCENT), lang)
             lines = [*urgent, zizi_core.family.now_line(datetime.now()), *zizi_core.dates.lines(query, date.today()),
                      f"Hovorí: {who.label}.", zizi_core.family.roster(conn, date.today()),
                      *zizi_core.family.named_lines(conn, query)]
@@ -737,10 +742,11 @@ class ZiziMemoryProvider(MemoryProvider):
                     looked_up = True
             if not home_first:
                 lines += _collection_lines(query, topics)
-            if zizi_core.timetable.is_school_question(plain):
-                lines += zizi_core.timetable.day_lines(conn, who, plain, datetime.now())
-            if zizi_core.school.is_school_news_question(plain):
-                lines += zizi_core.school.lines(conn, who, plain)
+            if self._about_school(asked, earlier, lang, plain):
+                if zizi_core.timetable.is_school_question(plain):
+                    lines += zizi_core.timetable.day_lines(conn, who, plain, datetime.now())
+                if zizi_core.school.is_school_news_question(plain) or not zizi_core.timetable.is_school_question(plain):
+                    lines += zizi_core.school.lines(conn, who, plain)
             if "health" not in topics and zizi_core.heating.is_heating_question(plain, zizi_core.heating.names()):
                 lines += zizi_core.heating.lines(who, plain)
             if zizi_core.documents.is_preparedness_question(plain):
@@ -771,6 +777,20 @@ class ZiziMemoryProvider(MemoryProvider):
             return "\n".join(lines)
         finally:
             conn.close()
+
+    def _about_school(self, asked: str, earlier: list[str], lang: str | None, plain: str) -> bool:
+        """School lines only for a message about school, as the model reads it with the one before:
+        a school word ("troj" in "prístroje", "po anglicky", "priemerná teplota") only asks."""
+        before = earlier[-1] if earlier else ""
+        sieve = f"{plain} {zizi_core.understand.routing_text(before, lang).lower().translate(_DEACCENT)}"
+        if not (zizi_core.school.is_school_news_question(sieve) or zizi_core.timetable.is_school_question(sieve)):
+            _SCHOOL_TURN.pop(self._session_id, None)
+            return False
+        verdict = zizi_core.topic.about_school(asked, before)
+        if verdict is None:   # the model did not answer: the words of this message decide
+            verdict = zizi_core.school.is_school_news_question(plain) or zizi_core.timetable.is_school_question(plain)
+        _SCHOOL_TURN[self._session_id] = verdict
+        return verdict
 
     def get_tool_schemas(self) -> list[dict[str, Any]]:
         return _TOOLS

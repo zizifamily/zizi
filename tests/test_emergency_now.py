@@ -32,5 +32,13 @@ class EmergencyNowTest(unittest.TestCase):
         self.assertIn("v garáži pri dverách", text)
 
 
+    def test_a_speaker_of_another_language_gets_the_steps_in_it_with_the_photos(self):
+        text = " ".join(emergency.urgent(self.conn, "fire", "en"))
+        self.assertIn("v jazyku English", text)
+        self.assertIn("/dom/foto/", text)
+        self.assertNotIn("„Si v bezpečí", text)          # no Slovak sentence to copy word for word
+        self.assertNotIn("English", " ".join(emergency.urgent(self.conn, "hori", "sk")))
+
+
 if __name__ == "__main__":
     unittest.main()

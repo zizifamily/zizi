@@ -15,11 +15,17 @@ import hermes_plugin  # noqa: E402
 class GuardTest(unittest.TestCase):
     def test_school_questions_do_not_search_the_web(self):
         hermes_plugin._TURN_TEXT["s1"] = "Aké úlohy má Kamilka na zajtra?"
+        hermes_plugin._SCHOOL_TURN["s1"] = True   # the model read it as school (Zizi.prefetch)
         blocked = hermes_plugin._guard_tools("web_search", "s1")
         self.assertEqual(blocked["action"], "block")
         self.assertIn("EduPage", blocked["message"])
         self.assertEqual(hermes_plugin._guard_tools("zizi_find", "s1")["action"], "block")   # memory is all there
         self.assertIsNone(hermes_plugin._guard_tools("zizi_remember", "s1"))
+
+    def test_a_school_word_the_model_read_otherwise_does_not_block(self):
+        hermes_plugin._TURN_TEXT["s4"] = "Odpovedz po anglicky"
+        hermes_plugin._SCHOOL_TURN["s4"] = False
+        self.assertFalse(hermes_plugin._answered_at_home("s4"))
 
     def test_health_questions_stay_with_the_vetted_sources(self):
         hermes_plugin._TURN_TEXT["s3"] = "Mám horúčku 38,5, čo mám robiť?"

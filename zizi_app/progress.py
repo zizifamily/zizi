@@ -10,7 +10,8 @@ from __future__ import annotations
 
 import sqlite3
 
-from zizi_core import documents, family_calendar, heating, knowledge, school, self_help, timetable, weather, wiki
+from zizi_core import (documents, family_calendar, heating, knowledge, school, self_help, timetable, topic, weather,
+                       wiki)
 from zizi_core.memory import _DEACCENT
 
 THINKING = "Premýšľam…"
@@ -56,10 +57,13 @@ def _steps(conn: sqlite3.Connection, text: str, photos: int) -> list[str]:
         out.append("Prezerám fotku…" if photos == 1 else "Prezerám fotky…")
     if self_help.is_question(plain):
         out.append("Pozerám do návodu…")
-    if school.is_school_news_question(plain):
-        out.append("Pozerám do EduPage…")
-    if timetable.is_school_question(plain):
-        out.append("Pozerám rozvrh…")
+    news, lessons = school.is_school_news_question(plain), timetable.is_school_question(plain)
+    # A school word is only a hint: "Odpovedz po anglicky" is not about school, as the plugin finds too.
+    if (news or lessons) and topic.about_school(text) is not False:
+        if news:
+            out.append("Pozerám do EduPage…")
+        if lessons:
+            out.append("Pozerám rozvrh…")
     if family_calendar.is_calendar_question(plain):
         out.append("Pozerám do kalendára…")
     if health:

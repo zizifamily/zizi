@@ -34,7 +34,8 @@ MIN_SECONDS = 0.4
 _LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]+\)")
 _MARKUP_RE = re.compile(r"[*_#`>|~]+")
 # Photo and attachment links the app shows as pictures or buttons: never read them aloud.
-_PATH_RE = re.compile(r"(?:\b(?:fotky?|fotografie|príloha)\s*:\s*)?/(?:dom/foto|priloha)/\d+[,;]?\s*", re.IGNORECASE)
+# Their label in any language ("Fotky:", "Photos:", "Фото:") goes with them: one word and a colon.
+_PATH_RE = re.compile(r"(?:\b[^\W\d_]{2,20}\s*:\s*)?/(?:dom/foto|pr[ií]loha)/\d+[,;]?\s*", re.IGNORECASE)
 _BULLET_RE = re.compile(r"^\s*(?:[-•]|\d+\.)\s+", re.MULTILINE)
 _EMOJI_RE = re.compile("[\U0001F000-\U0001FAFF☀-➿️]")
 _SENTENCE_RE = re.compile(r"(?<=[.!?…“\"])\s+")
