@@ -22,7 +22,8 @@ from pathlib import Path
 import aiohttp
 from aiohttp import web
 
-from zizi_core import ZiziError, backup, contacts, credentials, holidays, llm, locale, notify, policy, settings, weather
+from zizi_core import (ZiziError, backup, contacts, credentials, holidays, llm, locale, notify, policy, school_accounts,
+                       settings, weather)
 from zizi_core.devices import revoke_device
 from zizi_core.paths import DATA
 
@@ -420,13 +421,29 @@ async def revoke(request: web.Request) -> web.Response:
 
 def _school_systems() -> dict:
     """Schools with a login per child: the module of each (add, remove, accounts, STATUS, sync)."""
+    import zizi_adservio
     import zizi_bakalari
     import zizi_bakalari.sync
+    import zizi_classeviva
+    import zizi_didup
+    import zizi_ipasen
     import zizi_kreta
     import zizi_librus
+    import zizi_magister
+    import zizi_parro
+    import zizi_roble
+    import zizi_somtoday
     import zizi_webuntis
     return {"bakalari": (zizi_bakalari, zizi_bakalari.sync.sync), "librus": (zizi_librus, zizi_librus.sync),
-            "webuntis": (zizi_webuntis, zizi_webuntis.sync), "kreta": (zizi_kreta, zizi_kreta.sync)}
+            "webuntis": (zizi_webuntis, zizi_webuntis.sync), "kreta": (zizi_kreta, zizi_kreta.sync),
+            "ipasen": (zizi_ipasen, zizi_ipasen.sync),
+            "adservio": (zizi_adservio, zizi_adservio.sync),
+            "roble": (zizi_roble, zizi_roble.sync),
+            "didup": (zizi_didup, zizi_didup.sync),
+            "classeviva": (zizi_classeviva, zizi_classeviva.sync),
+            "somtoday": (zizi_somtoday, zizi_somtoday.sync),
+            "magister": (zizi_magister, zizi_magister.sync),
+            "parro": (zizi_parro, zizi_parro.sync)}
 
 
 def _school_accounts_state(conn) -> dict:
@@ -452,8 +469,11 @@ async def school_account_add(request: web.Request) -> web.Response:
     data = await body(request)
     fields = {"username": str(data.get("username") or ""), "password": str(data.get("password") or ""),
               "member_id": int(data.get("member_id") or 0)}
-    if request.match_info["system"] in ("bakalari", "webuntis", "kreta"):   # the school's address; Librus has one for all
+    if request.match_info["system"] in ("bakalari", "webuntis", "kreta", "didup", "somtoday", "magister"):   # the school's address; Librus has one for all
         fields["url"] = str(data.get("url") or "")
+    if getattr(module, "SECOND_CODE", False):   # a code from SMS or e-mail, asked once; then the device is remembered
+        fields["code"] = str(data.get("code") or "").strip()
+        fields["pending"] = str(data.get("pending") or "")
 
     def add() -> None:   # the login waits on the school's server: its own thread, its own connection
         conn = db(request)
@@ -463,7 +483,9 @@ async def school_account_add(request: web.Request) -> web.Response:
             conn.close()
     try:
         await asyncio.to_thread(add)
-    except module.SetupError as exc:
+    except school_accounts.CodeNeeded as exc:
+        return web.json_response({"ok": False, "code_needed": True, "pending": exc.pending, "message": str(exc)})
+    except (module.SetupError, school_accounts.AccountError) as exc:
         return error(400, str(exc))
     return web.json_response({"ok": True})
 
@@ -736,6 +758,9 @@ VOICE_SAMPLES = {
     "en": "Hi, I'm Zizi. This is how I will sound when we talk.",
     "ro": "Bună, eu sunt Zizi. Așa voi suna când vorbim împreună.",
     "es": "Hola, soy Zizi. Así sonaré cuando hablemos.",
+    "nl": "Hoi, ik ben Zizi. Zo klink ik als we samen praten.",
+    "pt": "Oi, eu sou a Zizi. É assim que eu vou soar quando a gente conversar.",
+    "it": "Ciao, sono Zizi. Questa è la mia voce quando parliamo insieme.",
 }
 
 

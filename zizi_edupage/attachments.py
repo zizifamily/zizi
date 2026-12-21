@@ -96,3 +96,34 @@ def fetch(conn, edupage, subdomain: str, event_id: str, files: list[tuple[str, s
         school.add_attachment(conn, subdomain, event_id, name, path, text)
         added += 1
     return added
+
+
+def keep(conn, school_id: str, event_id: str, files: list[tuple[str, str]], download,
+         errors: tuple = (Exception,)) -> int:
+    """fetch() for the other school systems: *download(where)* gives a file's bytes and raises one
+    of *errors* when it cannot (the file is then tried again on the next run). The name is reduced
+    to its last part, so a name from a school's server cannot write outside FILES_DIR."""
+    added = 0
+    for where, name in files:
+        name = Path(str(name or "").replace("\\", "/")).name.strip(" .") or "príloha"
+        if school.has_attachment(conn, school_id, event_id, name):
+            continue
+        try:
+            data = download(where)
+        except errors as exc:
+            log.warning("attachment %s of %s/%s not downloaded: %s", name, school_id, event_id, exc)
+            continue
+        path, text = "", ""
+        if len(data) <= MAX_BYTES:
+            target = FILES_DIR / school_id.replace(":", "_") / str(event_id).replace(":", "_") / name
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+            path = str(target)
+            if name.lower().endswith(READABLE):
+                try:
+                    text = text_of(name, data)
+                except Exception as exc:   # a broken or unusual file: keep it without text
+                    log.warning("attachment %s of %s/%s not readable: %s", name, school_id, event_id, exc)
+        school.add_attachment(conn, school_id, event_id, name, path, text)
+        added += 1
+    return added

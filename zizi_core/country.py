@@ -21,6 +21,13 @@ _POISON = {
     "HU": "Egészségügyi Toxikológiai Tájékoztató Szolgálat (ETTSZ), zelená linka 06 80 20 11 99",
     "RO": "TOXAPEL (Spitalul Grigore Alexandrescu, București), 021 210 6282 alebo 021 210 6183",
     "PL": "regionálne toxikologické centrum (číslo nevymýšľaj); pri ťažkostiach 112 alebo 999",
+    # The Nationaal Vergiftigingen Informatie Centrum answers doctors and pharmacists only.
+    "NL": "volať svojho praktického lekára (huisarts), mimo ordinačných hodín huisartsenpost; Nationaal "
+          "Vergiftigingen Informatie Centrum (NVIC) radí len lekárom a lekárnikom, jeho číslo nedávaj",
+    "IT": "Centri Antiveleni (CAV), nonstop: Miláno Niguarda 02 6610 1029, Pavia 0382 24444, Bergamo 800 883 300, "
+          "Verona 800 011 858, Florencia Careggi 055 794 7819, Rím Gemelli 06 305 4343, Rím Umberto I "
+          "06 4997 8000, Rím Bambino Gesù (deti) 06 6859 3726, Neapol Cardarelli 081 545 3333, Foggia 800 183 459",
+    "BR": "Disque-Intoxicação 0800 722 6001 (zadarmo, prepojí na najbližšie CIATox)",
 }
 # Germany: the Giftnotruf of the federal state (Bundesland, as Settings → holidays names it).
 _GIFTNOTRUF = {
@@ -48,6 +55,12 @@ _WARNINGS = {
     "ES": "Výstrahy chodia na mobil (ES-Alert). Pri sirénach ísť dovnútra a sledovať rádio a televíziu.",
     "HU": "Výstrahy chodia na mobil ako SMS od MOHU (odosielateľ 1840). Pri sirénach ísť dovnútra a sledovať "
           "rádio a televíziu.",
+    "NL": "Výstrahy chodia na mobil (NL-Alert). Pri sirénach ísť dovnútra, zavrieť okná a dvere a sledovať rádio "
+          "a televíziu.",
+    "IT": "Výstrahy chodia na mobil (IT-alert). Pri sirénach ísť dovnútra a sledovať rádio a televíziu.",
+    "BR": "Výstrahy civilnej ochrany (Defesa Civil) chodia na mobil (Defesa Civil Alerta); SMS výstrahy pre "
+          "svoje PSČ si rodina zapne, keď pošle svoje CEP na číslo 40199. Pri sirénach a výstrahe ísť podľa "
+          "pokynov Defesa Civil na bezpečné miesto, pri povodni či zosuve pôdy hneď preč z ohrozeného miesta.",
 }
 
 # Where the official leaflet of a medicine sold in the country is (the package leaflet first).
@@ -55,6 +68,9 @@ _MEDICINES = {
     "CZ": "SÚKL (sukl.cz)", "DE": "Packungsbeilage; BfArM (bfarm.de)", "AT": "Gebrauchsinformation; BASG (basg.gv.at)",
     "PL": "ulotka; Rejestr Produktów Leczniczych (rejestrymedyczne.ezdrowie.gov.pl)",
     "RO": "prospect; ANMDMR (anm.ro)", "ES": "prospecto; CIMA (cima.aemps.es)", "HU": "betegtájékoztató; OGYÉI (ogyei.gov.hu)",
+    "NL": "bijsluiter; CBG Geneesmiddeleninformatiebank (geneesmiddeleninformatiebank.nl)",
+    "IT": "foglietto illustrativo; AIFA Banca Dati Farmaci (medicinali.aifa.gov.it)",
+    "BR": "bula do paciente; ANVISA Bulário Eletrônico (consultas.anvisa.gov.br)",
 }
 
 

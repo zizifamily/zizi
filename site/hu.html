@@ -14,6 +14,9 @@
 <link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu">
 <link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro">
 <link rel="alternate" hreflang="es" href="https://zizifamily.com/es">
+<link rel="alternate" hreflang="nl" href="https://zizifamily.com/nl">
+<link rel="alternate" hreflang="pt" href="https://zizifamily.com/pt">
+<link rel="alternate" hreflang="it" href="https://zizifamily.com/it">
 <link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en">
 <meta property="og:title" content="Zizi – ingyenes, offline családi tudásasszisztens">
 <meta property="og:description" content="Könnyebb, biztonságosabb és összetartóbb családi élet, a magánszféra megőrzésével.">
@@ -55,6 +58,10 @@
   .langs a, .langs b { text-decoration: none; padding: 2px 4px; white-space: nowrap; }
   .langs b { color: var(--ink); }
   .langs a:hover { color: var(--ink); }
+  /* the header stays one line in every language: links that do not fit wrap to a hidden second line */
+  nav.links { flex-wrap: wrap; justify-content: flex-end; min-width: 0; height: 1.5em; line-height: 1.5em; overflow: hidden; }
+  header.top .brand, header.top .langs, header.top .btn { flex-shrink: 0; }
+  header.top .btn { white-space: nowrap; }
   @media (max-width: 900px) { .langs { margin-left: auto; } }
   nav.links a { white-space: nowrap; }
   @media (max-width: 1320px) { nav.links a[href="#claude"], nav.links a[href="#komunita"] { display: none; } }
@@ -76,7 +83,7 @@
   .hero .lead { font-size: 20px; color: var(--muted); max-width: 34em; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; }
+  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; text-wrap: balance; }
 
   /* phone mock */
   .phone { justify-self: center; width: 330px; border-radius: 44px; padding: 14px; background: var(--deep);
@@ -172,6 +179,7 @@
   .layers { display: grid; gap: 10px; }
   .layer { display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); gap: 10px; }
   .layer .node { text-align: center; }
+  .node, .need div { hyphens: auto; overflow-wrap: anywhere; }
   .node.core { background: var(--deep); color: #f3ebe3; border-color: var(--deep); }
   .node.core small { color: #cbbcae; }
   .down { text-align: center; color: var(--accent); font-size: 18px; line-height: 1; }
@@ -228,7 +236,7 @@
       <a href="#komunita">Közösség</a>
       <a href="#otazky">GYIK</a>
     </nav>
-    <details class="langs"><summary>🌐 HU</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <a href="/cs" lang="cs" hreflang="cs">Čeština</a> <a href="/en" lang="en" hreflang="en">English</a> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <b>Magyar</b> <a href="/ro" lang="ro" hreflang="ro">Română</a> <a href="/es" lang="es" hreflang="es">Español</a></div></details>
+    <details class="langs"><summary>🌐 HU</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <a href="/cs" lang="cs" hreflang="cs">Čeština</a> <a href="/en" lang="en" hreflang="en">English</a> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <b>Magyar</b> <a href="/ro" lang="ro" hreflang="ro">Română</a> <a href="/es" lang="es" hreflang="es">Español</a> <a href="/nl" lang="nl" hreflang="nl">Nederlands</a> <a href="/pt" lang="pt" hreflang="pt">Português (Brasil)</a> <a href="/it" lang="it" hreflang="it">Italiano</a></div></details>
     <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Támogatás ♥</a>
   </div>
 </header>
@@ -249,8 +257,8 @@
       <div class="pills">
         <span class="pill">🔒 Minden otthon marad</span>
         <span class="pill">🎁 Teljesen ingyenes</span>
-        <span class="pill">🗣️ 8 nyelv</span>
-        <span class="pill">🌍 SK · CZ · DE · AT · PL · HU · RO · ES</span>
+        <span class="pill">🗣️ 11 nyelv</span>
+        <span class="pill">🌍 SK · CZ · DE · AT · PL · HU · RO · ES · NL · IT · BR</span>
         <span class="pill">🌡️ Home Assistant</span>
         <span class="pill">👨‍👩‍👧‍👦 Szülőknek és gyerekeknek</span>
       </div>
@@ -324,7 +332,7 @@
       <div class="card"><div class="ico">🆘</div><h3>Amikor igazán számít</h3><p>Vészhelyzeti útmutató: áram- és vízkimaradás, árvíz, tűz, menedék, kiürítés, 72 órás készlet, családi terv és elsősegély. Az Ön országának segélyhívó számaival, és azzal, mit jelentenek a szirénák.</p></div>
       <div class="card"><div class="ico">🩺</div><h3>Egészség</h3><p>Válaszok megbízható orvosi forrásokból, a forrás linkjével. És mindig világosan megmondja, mikor kell orvost hívni vagy az Ön országának segélyhívó számát; mérgezés esetén megadja az ország toxikológiai információs szolgálatát.</p></div>
       <div class="card"><div class="ico">📚</div><h3>Wikipédia, offline is</h3><p>A Wikipédia bármelyik nyelvén a több mint 300 közül, annyin, amennyi a lemezre fér, otthon tárolva. Zizi először a kérdező nyelvén keres, aztán angolul. A gyerekek bármiről kérdezhetnek, akkor is, ha elmegy az internet.</p></div>
-      <div class="card"><div class="ico">🗣️</div><h3>Hall és beszél</h3><p>Diktálás és hangos beszélgetés szlovákul, csehül, angolul, németül, lengyelül, magyarul, románul és spanyolul, választható hangokkal (női vagy férfi, ahol van ilyen). Minden családtagnak lehet saját nyelve.</p></div>
+      <div class="card"><div class="ico">🗣️</div><h3>Hall és beszél</h3><p>Diktálás és hangos beszélgetés szlovákul, csehül, angolul, németül, lengyelül, magyarul, románul, spanyolul, hollandul, portugálul és olaszul, választható hangokkal (női vagy férfi, ahol van ilyen). Minden családtagnak lehet saját nyelve.</p></div>
       <div class="card"><div class="ico">🧒</div><h3>Biztonságos a gyerekeknek</h3><p>A szülők döntik el, hány éves kortól kereshet a gyerek az interneten. A gyerek személyes dolgait a szülők látják, a testvérei nem.</p></div>
       <div class="card"><div class="ico">🔔</div><h3>Időben szól</h3><p>Értesítések a telefonon: holnapi dolgozat, új jegy, egy óra múlva kezdődő különóra.</p></div>
     </div>
@@ -335,7 +343,7 @@
   <div class="wrap">
     <div class="center">
       <div class="eyebrow">Az Ön országa</div>
-      <h2>Otthon nyolc nyelven és nyolc országban</h2>
+      <h2>Otthon tizenegy nyelven és tizenegy országban</h2>
       <p class="muted">Zizi beállításakor válassza ki a nyelvét és az országát. Zizi ezután az Ön országának iskolai rendszerét, segélyhívó számait, toxikológiai szolgálatát,
         figyelmeztetéseit és ünnepnapjait használja. Minden családtag a saját nyelvén beszélhet, a Wikipédia pedig bármilyen nyelvű lehet.</p>
     </div>
@@ -348,9 +356,12 @@
       <div class="card"><div class="ico">🇵🇱</div><h3>Lengyelország</h3><p>lengyel · iskola: Librus · 112, mentők 999, tűzoltóság 998, rendőrség 997 · regionális toxikológiai központok · Alert RCB SMS-ek · betegtájékoztatók: Rejestr Produktów Leczniczych</p></div>
       <div class="card"><div class="ico">🇷🇴</div><h3>Románia</h3><p>román · iskola: EduPage, ahol az iskola használja · 112 · toxikológiai központ: TOXAPEL 021 210 6282 · RO-ALERT · betegtájékoztatók: ANMDMR</p></div>
       <div class="card"><div class="ico">🇪🇸</div><h3>Spanyolország</h3><p>spanyol · iskola: EduPage, ahol az iskola használja · 112 · Servicio de Información Toxicológica 91 562 04 20 · ES-Alert · betegtájékoztatók: CIMA (AEMPS)</p></div>
+      <div class="card"><div class="ico">🇳🇱</div><h3>Hollandia</h3><p>holland, holland nyelvű Wikipédia · iskola: Magister, Somtoday (hamarosan) · 112, rendőrség (nem sürgős) 0900-8844 · mérgezésnél: háziorvos vagy huisartsenpost, illetve 112 (az NVIC csak szakembereknek szól) · NL-Alert · betegtájékoztatók: CBG Geneesmiddeleninformatiebank</p></div>
+      <div class="card"><div class="ico">🇮🇹</div><h3>Olaszország</h3><p>olasz, olasz nyelvű Wikipédia · iskola: registro elettronico ClasseViva (Spaggiari), Argo (hamarosan) · 112, mentők 118, tűzoltóság 115, rendőrség 113 · Centri Antiveleni · IT-alert · betegtájékoztatók: AIFA Banca Dati Farmaci</p></div>
+      <div class="card"><div class="ico">🇧🇷</div><h3>Brazília</h3><p>portugál, portugál nyelvű Wikipédia · iskola: államonként és iskolánként eltér, a támogatáson dolgozunk · rendőrség 190, mentők (SAMU) 192, tűzoltóság 193 · Disque-Intoxicação 0800 722 6001 · Defesa Civil SMS-riasztások (az irányítószámot, CEP, a 40199-re) · betegtájékoztatók: ANVISA Bulário Eletrônico</p></div>
       <div class="card"><div class="ico">🌍</div><h3>Mindenhol</h3><p>Ünnepnapok (és iskolai szünetek, ahol közzéteszik őket) a naptárban, időjárás az Ön településére, Wikipédia az Ön nyelvén. A Bakaláři, a Librus, a WebUntis és a KRÉTA kapcsolat új és nem hivatalos; írja meg nekünk, hogyan működik Önöknél.</p></div>
     </div>
-    <p class="muted center" style="margin-top:22px">Zizi vészhelyzeti kézikönyve mind a nyolc nyelven elérhető. A fordítások egyetlen ország sajátos adatait sem tartalmazzák; az Ön országának számait, szirénáit és riasztásait Zizi teszi hozzá. A betegtájékoztatók az Ön országának hivatalos gyógyszer-adatbázisából származnak: ugyanahhoz a gyógyszerhez, vagy az azonos hatóanyagú helyi megfelelőjéhez.</p>
+    <p class="muted center" style="margin-top:22px">Zizi vészhelyzeti kézikönyve mind a tizenegy nyelven elérhető. A fordítások egyetlen ország sajátos adatait sem tartalmazzák; az Ön országának számait, szirénáit és riasztásait Zizi teszi hozzá. A betegtájékoztatók az Ön országának hivatalos gyógyszer-adatbázisából származnak: ugyanahhoz a gyógyszerhez, vagy az azonos hatóanyagú helyi megfelelőjéhez.</p>
   </div>
 </section>
 
@@ -365,7 +376,7 @@
     <div class="band">
       <div><strong>100 %</strong>az adataiból otthon marad</div>
       <div><strong>€0</strong>nincs előfizetés, nincs hirdetés</div>
-      <div><strong>8</strong>nyelv, szóban és írásban</div>
+      <div><strong>11</strong>nyelv, szóban és írásban</div>
       <div><strong>24/7</strong>internet nélkül is</div>
     </div>
   </div>
@@ -524,7 +535,7 @@
     <details><summary>Tényleg ingyenes Zizi?</summary><p>Igen. Zizi és minden frissítése ingyenes. Csak a saját Macjéért és az áramért fizet. Ha szeretné, önkéntes hozzájárulással támogathat minket.</p></details>
     <details><summary>Kell hozzá internet?</summary><p>A mindennapi használathoz nem: a modell, a Wikipédia, az útmutatók és a naptár mind otthon vannak. Internet az iskolai rendszerhez, az időjáráshoz, a telefonos értesítésekhez és az otthonon kívüli eléréshez kell.</p></details>
     <details><summary>Fut Zizi Windowson vagy Linuxon?</summary><p>Zizi egyelőre Apple chipes Macekre készült. Más rendszereket is vizsgálunk.</p></details>
-    <details><summary>Milyen országokat és nyelveket ismer Zizi?</summary><p>Beszél és ért szlovákul, csehül, angolul, németül, lengyelül, magyarul, románul és spanyolul, és minden családtag kiválaszthatja a saját nyelvét. Szlovákiában, Csehországban, Németországban, Ausztriában, Lengyelországban, Magyarországon, Romániában és Spanyolországban ismeri a segélyhívó számokat, a toxikológiai szolgálatot, a figyelmeztetéseket és az ünnepnapokat (lásd: <a href="#krajiny">Az Ön országa</a>). A Wikipédia bármilyen nyelvű lehet.</p></details>
+    <details><summary>Milyen országokat és nyelveket ismer Zizi?</summary><p>Beszél és ért szlovákul, csehül, angolul, németül, lengyelül, magyarul, románul, spanyolul, hollandul, portugálul és olaszul, és minden családtag kiválaszthatja a saját nyelvét. Szlovákiában, Csehországban, Németországban, Ausztriában, Lengyelországban, Magyarországon, Romániában, Spanyolországban, Hollandiában, Olaszországban és Brazíliában ismeri a segélyhívó számokat, a toxikológiai szolgálatot, a figyelmeztetéseket és az ünnepnapokat (lásd: <a href="#krajiny">Az Ön országa</a>). A Wikipédia bármilyen nyelvű lehet.</p></details>
     <details><summary>Az iskolánk nincs bekötve. Így is megéri Zizi?</summary><p>Feltétlenül. A naptár, az otthoni kézikönyv, a vészhelyzeti útmutató, az egészség, a Wikipédia és a hang mind működik iskolai rendszer nélkül is. A papíros órarendet le lehet fotózni.</p></details>
     <details><summary>Biztonságos a gyerekeknek?</summary><p>A gyerekeknek saját fiókjuk van, a szülők által beállított korlátokkal: internetes keresés életkor szerint, és nincs hozzáférésük a szülői beállításokhoz. Bármilyen komoly ügyben Zizi mindig azt mondja a gyerekeknek, hogy forduljanak egy szülőhöz, vagy hívják a segélyhívó számot.</p></details>
     <details><summary>Ki láthatja a beszélgetéseinket?</summary><p>Senki a családján kívül. Minden az Ön Macjén fut. Még mi sem férünk hozzá az adataihoz.</p></details>

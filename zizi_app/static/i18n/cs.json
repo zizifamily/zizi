@@ -494,5 +494,35 @@
   "wiki.started": "Stahování začalo. Velká Wikipedie se stahuje i hodiny, Zizi mezitím normálně funguje.",
   "kreta.disclaimer": "Napojení na KRÉTU je neoficiální: Zizi se přihlašuje stejně jako mobilní aplikace KRÉTA Ellenőrző, jak to popisuje komunita, ne službou firmy eKRÉTA. Pokud to změní, může přestat fungovat. Zizi z KRÉTY jen čte, nic neoznačí jako viděné a nic neposílá.",
   "kreta.hint": "Přihlášení do KRÉTY patří jednomu dítěti – přidejte ho pro každé dítě. Kód školy (například klik012345001) je v adrese školy v KRÉTĚ: klik012345001.e-kreta.hu.",
-  "kreta.url": "Kód školy v KRÉTĚ nebo její adresa"
+  "kreta.url": "Kód školy v KRÉTĚ nebo její adresa",
+
+  "school.beta": "beta",
+  "school.code": "Kód z SMS nebo e-mailu",
+  "school.codeNeeded": "{system} chce ještě kód, který vám právě poslal{where}. Zadejte ho do pole níže a klikněte znovu na Přidat a ověřit. Potom si toto zařízení zapamatuje.",
+  "ipasen.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Napojení na iPasen je neoficiální: Zizi používá stejná volání jako mobilní aplikace iPasen, jak je popisuje komunita, ne službu Junta de Andalucía. Pokud je změní, může přestat fungovat. Zizi z iPasen jen čte, nic neoznačuje jako přečtené a nic neposílá.",
+  "ipasen.hint": "Přihlášení rodiče do iPasen může vidět více dětí: přidejte ho pro každé dítě, Zizi ho pozná podle jména. Při prvním přidání pošle iPasen kód přes SMS nebo e-mail. Synchronizují se známky, písemky, události a zprávy s přílohami.",
+
+  "adservio.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Napojení na Adservio je neoficiální: Zizi používá stejná volání jako web Adservio, jak je vidět v komunitním projektu, ne službu firmy Adservio. Pokud je změní, může přestat fungovat. Zizi z Adservio jen čte, nic neoznačuje jako viděné a nic neposílá.",
+  "adservio.hint": "Přihlášení rodiče do Adservio může vidět více dětí: přidejte ho pro každé dítě, Zizi ho pozná podle jména. Pokud Adservio chce kód, přijde přes SMS, e-mail nebo ověřovací aplikaci. Synchronizují se známky, domácí úkoly a upozornění od učitelů.",
+
+  "roble.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Napojení na Roble je neoficiální: Zizi čte stejné stránky, jaké rodič vidí na webu Raíces, jak je popisuje komunita, ne službu Comunidad de Madrid. Pokud je změní, může přestat fungovat. Zizi z Roble jen čte a nic neposílá.",
+  "roble.hint": "Přihlášení rodiče do Roble může vidět více dětí: přidejte ho pro každé dítě, Zizi ho pozná podle jména. Pokud Raíces chce kód, Zizi si pak drží přihlášení; když ho Raíces ukončí, je třeba účet přidat znovu s novým kódem. Synchronizují se hodnocené aktivity, ohlášené zkoušky, známky a poznámky učitelů.",
+
+  "didup.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Napojení na DidUP je neoficiální: Zizi používá stejná volání jako webová verze didUP Famiglia, jak je popisuje komunita, ne službu firmy Argo. Pokud je změní, může přestat fungovat. Zizi z DidUP jen čte: nic nepotvrzuje jako viděné, nic nerezervuje a nic neposílá.",
+  "didup.hint": "Přihlášení rodiče do DidUP vidí všechny děti: přidejte ho pro každé dítě, Zizi ho pozná podle jména. Kód školy je stejný jako v aplikaci didUP Famiglia. Synchronizují se známky, absence, domácí úkoly, připomínky učitelů, nástěnka s přílohami, poznámky a rezervované konzultace.",
+  "didup.url": "Kód školy v Argo",
+
+  "classeviva.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Napojení na ClasseViva je neoficiální: Zizi používá stejná volání jako mobilní aplikace ClasseViva, jak je popisuje komunita, ne službu firmy Spaggiari. Pokud je změní, může přestat fungovat. Zizi z ClasseViva jen čte: oznámení neotevírá (to by je označilo jako přečtená) a nic neposílá.",
+  "classeviva.hint": "Přihlášení rodiče do ClasseViva může vidět více dětí: přidejte ho pro každé dítě, Zizi ho pozná podle jména. Synchronizují se známky, agenda (domácí úkoly, písemky, události), absence a nástěnka; přílohy oznámení se stáhnou, až si je v ClasseViva jednou otevřete.",
+
+  "somtoday.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Napojení na Somtoday je neoficiální: Zizi používá stejná volání jako aplikace Somtoday, jak je popisuje komunita, ne službu firmy Topicus. Pokud je změní, může přestat fungovat. Zizi ze Somtoday jen čte: nic neoznačuje jako hotové ani přečtené a nic neposílá.",
+  "somtoday.hint": "Přihlášení rodiče do Somtoday může vidět více dětí: přidejte ho pro každé dítě, Zizi ho pozná podle jména. Školu napište, jak ji ukazuje Somtoday (u stejných názvů i s městem). Pokud se škola přihlašuje jen přes jinou službu (Microsoft, Entree), Zizi to řekne a školu vynechá. Synchronizují se známky, domácí úkoly, písemky, akce, absence a zprávy s přílohami.",
+  "somtoday.url": "Škola: název, případně i město",
+
+  "magister.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Propojení s Magistrem je neoficiální: Zizi používá stejná volání jako aplikace Magister, jak je popisuje komunita, ne službu firmy Iddink. Když je změní, může přestat fungovat. Zizi z Magistru jen čte: nic neoznačuje jako přečtené a nic neposílá.",
+  "magister.hint": "Přihlášení rodiče do Magistru vidí všechny jeho děti: přidejte ho pro každé dítě, Zizi ho pozná podle jména. Pokud se škola přihlašuje přes jinou službu (Entree, Microsoft) nebo s druhým kódem, Zizi to řekne a školu vynechá. Synchronizují se známky, domácí úkoly, písemky, absence a zprávy; text a přílohy zprávy až poté, co jste ji v Magistru přečetli.",
+  "magister.url": "Adresa školy v Magistru",
+
+  "parro.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Propojení s Parrem je neoficiální: Zizi používá stejná volání jako webová aplikace Parro, jak je popisuje komunita, ne službu firmy Topicus. Když je změní, může přestat fungovat. Zizi z Parra jen čte: nic neoznačuje jako přečtené a nic neposílá.",
+  "parro.hint": "Přihlaste se e-mailem a heslem, kterými se přihlašujete do Parra; jedno přihlášení přidejte pro každé dítě, Zizi ho pozná podle jména. Synchronizují se oznámení a kalendář skupin dítěte s přílohami (bez fotek a chatů). ParnasSys po několika chybných heslech účet zamkne, proto když Parro heslo odmítne, Zizi se přestane přihlašovat a počká, až účet přidáte znovu."
 }

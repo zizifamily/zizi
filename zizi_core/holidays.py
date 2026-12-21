@@ -17,6 +17,7 @@ import urllib.request
 from datetime import date, timedelta
 
 from . import settings
+from .dates import easter
 from .db import now
 from .family import _DAYS, _MONTHS
 
@@ -53,9 +54,33 @@ def regions(country: str, get=_get) -> list[dict]:
     return sorted(({"code": s["code"], "name": _name(s["name"])} for s in found), key=lambda r: r["name"])
 
 
+# Brazil: OpenHolidays has no data, so its national holidays are computed here (school holidays
+# differ by state and school, so none). Carnival and Corpus Christi are optional days off
+# (ponto facultativo) that nearly everyone takes; the rest are national holidays by law.
+_BRAZIL = ((1, 1, "Nový rok"), (4, 21, "Tiradentes"), (5, 1, "Sviatok práce"), (9, 7, "Deň nezávislosti"),
+           (10, 12, "Panna Mária Aparecida"), (11, 2, "Pamiatka zosnulých"), (11, 15, "Vyhlásenie republiky"),
+           (11, 20, "Deň Zumbiho a čiernej uvedomelosti"), (12, 25, "Vianoce"))
+_BRAZIL_EASTER = ((-48, -47, "Karneval"), (-2, -2, "Veľký piatok"), (60, 60, "Božie telo"))
+
+
+def _brazil(first: date, last: date) -> list[dict]:
+    out = []
+    for year in range(first.year, last.year + 1):
+        days = [(date(year, month, day), date(year, month, day), name) for month, day, name in _BRAZIL]
+        sunday = easter(year)
+        days += [(sunday + timedelta(days=a), sunday + timedelta(days=b), name) for a, b, name in _BRAZIL_EASTER]
+        for start, end, name in sorted(days):
+            if first <= end and start <= last:
+                out.append({"key": f"{SOURCE}BR-{start.isoformat()}", "title": name, "kind": "other",
+                            "start_date": start.isoformat(), "end_date": end.isoformat() if end != start else None})
+    return out
+
+
 def fetch(country: str, region: str, first: date, last: date, get=_get) -> list[dict]:
     """{"key", "title", "kind", "start_date", "end_date"} of the school and public holidays that
     apply in the region (or the whole country), between *first* and *last*."""
+    if country == "BR":
+        return _brazil(first, last)
     out = []
     for path, kind in (("SchoolHolidays", "vacation"), ("PublicHolidays", "other")):
         for h in get(path, countryIsoCode=country, languageIsoCode=LANGUAGE, subdivisionCode=region,

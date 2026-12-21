@@ -484,5 +484,35 @@
   "wiki.started": "Der Download hat begonnen. Eine große Wikipedia braucht Stunden; Zizi funktioniert inzwischen normal.",
   "kreta.disclaimer": "Die KRÉTA-Anbindung ist inoffiziell: Zizi meldet sich so an wie die mobile App KRÉTA Ellenőrző, wie es die Community beschreibt, nicht über einen Dienst der Firma eKRÉTA. Ändern sie das, kann es aufhören zu funktionieren. Zizi liest nur, markiert nichts als gesehen und sendet nichts.",
   "kreta.hint": "Eine KRÉTA-Anmeldung gehört zu einem Kind – fügen Sie für jedes Kind eine hinzu. Der Schulcode (z. B. klik012345001) steht in der KRÉTA-Adresse der Schule: klik012345001.e-kreta.hu.",
-  "kreta.url": "KRÉTA-Code oder -Adresse der Schule"
+  "kreta.url": "KRÉTA-Code oder -Adresse der Schule",
+
+  "school.beta": "Beta",
+  "school.code": "Code aus der SMS oder E-Mail",
+  "school.codeNeeded": "{system} möchte einen Code, den es Ihnen gerade geschickt hat{where}. Geben Sie ihn unten ein und klicken Sie erneut auf Hinzufügen und prüfen. Danach merkt es sich dieses Gerät.",
+  "ipasen.disclaimer": "Beta: noch nicht mit einem echten Konto ausprobiert. Die iPasen-Anbindung ist inoffiziell: Zizi nutzt dieselben Aufrufe wie die mobile App iPasen, wie die Community sie beschreibt, keinen Dienst der Junta de Andalucía. Ändert sie diese, kann es aufhören zu funktionieren. Zizi liest nur, markiert nichts als gelesen und sendet nichts.",
+  "ipasen.hint": "Eine iPasen-Anmeldung der Eltern kann mehrere Kinder sehen: Fügen Sie sie für jedes Kind hinzu, Zizi erkennt das Kind am Namen. Beim ersten Mal schickt iPasen einen Code per SMS oder E-Mail. Synchronisiert werden Noten, Prüfungen, Termine und Nachrichten mit Anhängen.",
+
+  "adservio.disclaimer": "Beta: noch nicht mit einem echten Konto ausprobiert. Die Adservio-Anbindung ist inoffiziell: Zizi nutzt dieselben Aufrufe wie die Adservio-Website, wie in einem Community-Projekt zu sehen, keinen Dienst der Firma Adservio. Ändert sie diese, kann es aufhören zu funktionieren. Zizi liest nur, markiert nichts als gesehen und sendet nichts.",
+  "adservio.hint": "Eine Adservio-Anmeldung der Eltern kann mehrere Kinder sehen: Fügen Sie sie für jedes Kind hinzu, Zizi erkennt das Kind am Namen. Will Adservio einen Code, kommt er per SMS, E-Mail oder Authenticator-App. Synchronisiert werden Noten, Hausaufgaben und Verwarnungen der Lehrer.",
+
+  "roble.disclaimer": "Beta: noch nicht mit einem echten Konto ausprobiert. Die Roble-Anbindung ist inoffiziell: Zizi liest dieselben Seiten, die Eltern auf der Raíces-Website sehen, wie die Community sie beschreibt, keinen Dienst der Comunidad de Madrid. Ändert sie diese, kann es aufhören zu funktionieren. Zizi liest nur und sendet nichts.",
+  "roble.hint": "Eine Roble-Anmeldung der Eltern kann mehrere Kinder sehen: Fügen Sie sie für jedes Kind hinzu, Zizi erkennt das Kind am Namen. Will Raíces einen Code, hält Zizi danach die Anmeldung; beendet Raíces sie, fügen Sie das Konto mit einem neuen Code erneut hinzu. Synchronisiert werden bewertete Aufgaben, angekündigte Prüfungen, Noten und Bemerkungen der Lehrer.",
+
+  "didup.disclaimer": "Beta: noch nicht mit einem echten Konto ausprobiert. Die DidUP-Anbindung ist inoffiziell: Zizi nutzt dieselben Aufrufe wie die Webversion von didUP Famiglia, wie die Community sie beschreibt, keinen Dienst der Firma Argo. Ändert sie diese, kann es aufhören zu funktionieren. Zizi liest nur: Es bestätigt nichts als gesehen, bucht nichts und sendet nichts.",
+  "didup.hint": "Eine DidUP-Anmeldung der Eltern sieht alle Kinder: Fügen Sie sie für jedes Kind hinzu, Zizi erkennt das Kind am Namen. Der Schulcode ist derselbe wie in der App didUP Famiglia. Synchronisiert werden Noten, Fehlzeiten, Hausaufgaben, Erinnerungen der Lehrer, das Schwarze Brett mit Anhängen, Vermerke und gebuchte Sprechstunden.",
+  "didup.url": "Schulcode bei Argo",
+
+  "classeviva.disclaimer": "Beta: noch nicht mit einem echten Konto ausprobiert. Die ClasseViva-Anbindung ist inoffiziell: Zizi nutzt dieselben Aufrufe wie die ClasseViva-App, wie die Community sie beschreibt, keinen Dienst der Firma Spaggiari. Ändert sie diese, kann es aufhören zu funktionieren. Zizi liest nur: Es öffnet keine Mitteilungen (das würde sie als gelesen markieren) und sendet nichts.",
+  "classeviva.hint": "Eine ClasseViva-Anmeldung der Eltern kann mehrere Kinder sehen: Fügen Sie sie für jedes Kind hinzu, Zizi erkennt das Kind am Namen. Synchronisiert werden Noten, die Agenda (Hausaufgaben, Prüfungen, Termine), Fehlzeiten und das Schwarze Brett; die Anhänge einer Mitteilung werden geladen, sobald Sie sie einmal in ClasseViva geöffnet haben.",
+
+  "somtoday.disclaimer": "Beta: noch nicht mit einem echten Konto ausprobiert. Die Somtoday-Anbindung ist inoffiziell: Zizi nutzt dieselben Aufrufe wie die Somtoday-App, wie die Community sie beschreibt, keinen Dienst der Firma Topicus. Ändert sie diese, kann es aufhören zu funktionieren. Zizi liest nur: Es markiert nichts als erledigt oder gelesen und sendet nichts.",
+  "somtoday.hint": "Eine Somtoday-Anmeldung der Eltern kann mehrere Kinder sehen: Fügen Sie sie für jedes Kind hinzu, Zizi erkennt das Kind am Namen. Schreiben Sie die Schule so, wie Somtoday sie zeigt (bei gleichen Namen mit Ort). Meldet sich die Schule nur über einen anderen Dienst an (Microsoft, Entree), sagt Zizi das und lässt sie aus. Synchronisiert werden Noten, Hausaufgaben, Prüfungen, Veranstaltungen, Fehlzeiten und Nachrichten mit Anhängen.",
+  "somtoday.url": "Schule: Name, bei Bedarf mit Ort",
+
+  "magister.disclaimer": "Beta: noch nicht mit einem echten Konto getestet. Die Verbindung zu Magister ist inoffiziell: Zizi nutzt dieselben Aufrufe wie die Magister-App, wie die Community sie beschreibt, keinen Dienst der Firma Iddink. Ändern sie diese, kann sie aufhören zu funktionieren. Zizi liest aus Magister nur: Es markiert nichts als gelesen und sendet nichts.",
+  "magister.hint": "Die Anmeldung eines Elternteils bei Magister sieht alle seine Kinder: Fügen Sie sie für jedes Kind hinzu, Zizi unterscheidet sie am Namen. Meldet sich die Schule über einen anderen Dienst (Entree, Microsoft) oder mit einem zweiten Code an, sagt Zizi das und lässt sie aus. Synchronisiert werden Noten, Hausaufgaben, Tests, Fehlzeiten und Nachrichten; Text und Anhänge einer Nachricht erst, nachdem Sie sie in Magister gelesen haben.",
+  "magister.url": "Magister-Adresse der Schule",
+
+  "parro.disclaimer": "Beta: noch nicht mit einem echten Konto getestet. Die Verbindung zu Parro ist inoffiziell: Zizi nutzt dieselben Aufrufe wie die Parro-Web-App, wie die Community sie beschreibt, keinen Dienst der Firma Topicus. Ändern sie diese, kann sie aufhören zu funktionieren. Zizi liest aus Parro nur: Es markiert nichts als gelesen und sendet nichts.",
+  "parro.hint": "Melden Sie sich mit der E-Mail-Adresse und dem Passwort an, die Sie für Parro verwenden; fügen Sie die Anmeldung für jedes Kind hinzu, Zizi unterscheidet sie am Namen. Synchronisiert werden die Mitteilungen und der Kalender der Gruppen des Kindes mit Anhängen (ohne Fotos und Chats). ParnasSys sperrt ein Konto nach einigen falschen Passwörtern; lehnt Parro das Passwort ab, meldet sich Zizi nicht mehr an und wartet, bis Sie das Konto erneut hinzufügen."
 }

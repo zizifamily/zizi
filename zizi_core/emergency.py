@@ -26,12 +26,18 @@ _NUMBERS = {
     "RO": ("Rumunsko", "112 (záchranka, hasiči, polícia)", "112"),
     "ES": ("Španielsko", "112 (záchranka, hasiči, polícia)", "112"),
     "HU": ("Maďarsko", "112 tiesňová linka, 104 záchranka, 105 hasiči, 107 polícia", "104 alebo 112"),
+    "NL": ("Holandsko", "112 (záchranka, hasiči, polícia), 0900 8844 polícia (nie naliehavá)", "112"),
+    "IT": ("Taliansko", "112 tiesňová linka, 118 záchranka, 115 hasiči, 113 polícia", "118 alebo 112"),
+    # Brazil has no 112: each service its own number.
+    "BR": ("Brazília", "192 záchranka (SAMU), 193 hasiči (Bombeiros), 190 polícia, 199 civilná ochrana "
+                       "(Defesa Civil)", "192 (SAMU)"),
 }
 # Where the fire brigade has its own number; elsewhere the general one.
 _FIRE = {"SK": "150 alebo 112", "CZ": "150 alebo 112", "PL": "998 alebo 112", "AT": "122 alebo 112",
-         "HU": "105 alebo 112"}
+         "HU": "105 alebo 112", "IT": "115 alebo 112", "BR": "193"}
 _GENERIC = ("", "112 tiesňová linka (platí v celej Európe)", "112")
-_BY_LANG = {"sk": "SK", "cs": "CZ", "de": "DE", "pl": "PL", "ro": "RO", "es": "ES", "hu": "HU"}
+_BY_LANG = {"sk": "SK", "cs": "CZ", "de": "DE", "pl": "PL", "ro": "RO", "es": "ES", "hu": "HU", "nl": "NL",
+            "it": "IT", "pt": "BR"}
 
 
 def country(conn: sqlite3.Connection) -> str:

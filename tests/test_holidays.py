@@ -89,6 +89,20 @@ class HolidaysTest(unittest.TestCase):
         self.assertEqual(text, "Vianočné prázdniny začínajú o týždeň: streda 23. decembra až štvrtok 7. januára.")
         self.assertEqual(notify.compose(self.db, "holidays", date(2026, 12, 17)), [])
 
+    def test_brazils_national_holidays_are_computed_without_the_source(self):
+        settings.put(self.db, {holidays.COUNTRY: "BR", holidays.REGION: ""})
+        holidays.sync(self.db, TODAY, self.source)
+        self.assertEqual(self.source.asked, [])            # the source has nothing for Brazil
+        entries = dict((d, t) for t, d in self.entries())
+        self.assertEqual(entries["2026-12-25"], "Vianoce")
+        self.assertEqual(entries["2027-02-08"], "Karneval")          # Monday and Tuesday before Ash Wednesday
+        self.assertEqual(holidays.off_on(self.db, date(2027, 2, 9)), "Karneval")
+        self.assertEqual(entries["2027-03-26"], "Veľký piatok")      # Easter 2027 is 28 March
+        self.assertEqual(entries["2027-05-27"], "Božie telo")
+        self.assertEqual(entries["2027-11-20"], "Deň Zumbiho a čiernej uvedomelosti")
+        self.assertNotIn("2026-11-20", entries)                      # before this month: not added
+        self.assertNotIn("vacation", [r[0] for r in self.db.execute("SELECT kind FROM calendar_events")])
+
 
 if __name__ == "__main__":
     unittest.main()

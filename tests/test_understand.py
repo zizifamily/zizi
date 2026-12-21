@@ -92,6 +92,20 @@ class CountryTest(unittest.TestCase):
         settings.put(conn, {holidays.COUNTRY: "US"})
         self.assertIn("911", emergency.line(conn))
 
+    def test_netherlands_italy_and_brazil_by_country_or_language(self):
+        conn = _conn()
+        for lang, code, ambulance, number, capital in (
+                ("nl", "NL", "112", "0900 8844", "Amsterdam"), ("it", "IT", "118 alebo 112", "115 hasiči", "Roma"),
+                ("pt", "BR", "192 (SAMU)", "193 hasiči", "Brasília")):
+            with self.subTest(lang=lang):
+                locale.set_family(conn, lang)
+                self.assertEqual(emergency.country(conn), code)
+                self.assertEqual(emergency.ambulance(conn), ambulance)
+                self.assertIn(number, emergency.line(conn))
+                self.assertEqual(weather.home(conn)[0], capital)
+        self.assertNotIn("112", emergency.line(conn))   # Brazil has no 112
+        self.assertIn("193", " ".join(emergency.urgent(conn, "hori kuchyna")))
+
     def test_progress_lines_in_the_members_language(self):
         self.assertEqual(progress.label(progress.THINKING, "en"), "Thinking…")
         self.assertEqual(progress.label(progress.THINKING, "cs"), "Přemýšlím…")

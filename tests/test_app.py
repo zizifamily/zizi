@@ -614,6 +614,31 @@ class AppTest(unittest.IsolatedAsyncioTestCase):
         self.assertNotIn("tajne-heslo", text)
         self.assertEqual(json.loads(text)["school_accounts"]["bakalari"]["accounts"][0]["school"], "ZŠ Vymyslená")
 
+    async def test_a_school_asking_for_a_second_code_gets_it_once_from_a_parent(self):
+        from unittest import mock
+        from tests.test_ipasen import FakeSeneca
+        self.client.session.cookie_jar.clear()
+        await self.pair("Dieta")
+        dieta = self.db.execute("SELECT id FROM members WHERE name = 'Dieta'").fetchone()[0]
+        login = {"username": "madre.ejemplo", "password": "secreto-1", "member_id": dieta}
+        resp = await self.client.post("/api/settings/school/ipasen", json=login, headers=H)
+        self.assertEqual(resp.status, 403)   # a child never adds school logins
+        self.client.session.cookie_jar.clear()
+        await self.pair("Otec")
+        with mock.patch("urllib.request.urlopen", FakeSeneca(sons=[{"fullname": "Dieta Ejemplo", "enrollment": 501}])):
+            asked = await (await self.client.post("/api/settings/school/ipasen", json=login, headers=H)).json()
+            self.assertTrue(asked["code_needed"])
+            self.assertEqual(asked["message"], "6** *** *12")
+            wrong = await self.client.post("/api/settings/school/ipasen", headers=H,
+                                           json={**login, "code": "111111", "pending": asked["pending"]})
+            good = await self.client.post("/api/settings/school/ipasen", headers=H,
+                                          json={**login, "code": "123456", "pending": asked["pending"]})
+        self.assertEqual((wrong.status, good.status), (400, 200))
+        text = await (await self.client.get("/api/settings")).text()
+        self.assertNotIn("secreto-1", text)
+        self.assertNotIn("DEVICE-1", text)
+        self.assertEqual(len(json.loads(text)["school_accounts"]["ipasen"]["accounts"]), 1)
+
     async def test_parent_adds_changes_and_archives_a_contact(self):
         self.client.session.cookie_jar.clear()
         await self.pair("Otec")

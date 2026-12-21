@@ -13,7 +13,7 @@ import re
 import sqlite3
 from datetime import date, datetime, timedelta
 
-from . import dates, holidays
+from . import dates, emergency, holidays
 from .identity import Identity
 from .memory import _DEACCENT, stems
 from .timetable import _DAY_NAMES, asked_members, visible_members
@@ -155,21 +155,61 @@ def _grade(text: str) -> tuple[str, str]:
     return subject.strip(), value or "?"
 
 
-_MARK_RE = re.compile(r"([1-5])(?:\s*\(.*\))?")
+_MARK_RE = re.compile(r"(\d{1,2}(?:[.,]\d{1,2})?)(½|\+|-)?(?:\s*\(.*\))?")
+# Italian marks are written with a half, a plus or a minus ("7½", "8+", "6-"), counted as 7.5, 8.25
+# and 5.75. Elsewhere a sign means something else (a Czech "1-" is worse than 1), so it is not counted.
+_SIGNED_MARKS = {"IT"}
+_SIGNS = {"½": 0.5, "+": 0.25, "-": -0.25}
 _MARK_NAMES = {"1": "jednotka", "2": "dvojka", "3": "trojka", "4": "štvorka", "5": "päťka"}
+# Each country's marks: (lowest, highest, how to read them). Slovak "päťka" is the worst mark, a
+# Hungarian 5 the best, a Spanish 5 just a pass: the model is told, and the Slovak names are used
+# only where they mean what they mean in Slovakia.
+_SCALES = {
+    "SK": (1, 5, "1 je najlepšia, 5 najhoršia"), "CZ": (1, 5, "1 je najlepšia, 5 najhoršia"),
+    "DE": (1, 6, "1 je najlepšia (sehr gut), 6 najhoršia; 5 a 6 znamenajú neprospel"),
+    "AT": (1, 5, "1 je najlepšia (Sehr gut), 5 najhoršia (Nicht genügend)"),
+    "PL": (1, 6, "6 je najlepšia (celujący), 1 najhoršia (niedostateczny)"),
+    "HU": (1, 5, "5 je najlepšia (jeles), 1 najhoršia (elégtelen)"),
+    "ES": (0, 10, "10 je najlepšia, 0 najhoršia; od 5 prospel"),
+    "RO": (1, 10, "10 je najlepšia, 1 najhoršia; od 5 prospel"),
+    "IT": (1, 10, "10 je najlepšia; od 6 prospel"),
+    "NL": (1, 10, "10 je najlepšia, 1 najhoršia; od 5,5 prospel; býva aj s desatinami"),
+    "BR": (0, 10, "10 je najlepšia, 0 najhoršia; hranica prospechu závisí od školy (často 5 alebo 6)"),
+}
+_SLOVAK_SCALE = _SCALES["SK"]
 
 
-def _counted(values: list[str]) -> str:
+def scale(country: str) -> tuple[int, int, str]:
+    return _SCALES.get(country, _SLOVAK_SCALE)
+
+
+def _counted(values: list[str], country: str = "SK") -> str:
     """" [spočítané: 4× jednotka, 2× dvojka; priemer 1,33 zo 6 známok]": the model miscounts and
     misaverages, so it gets both done. Points and deleted grades ("–") are not marks."""
-    marks = [m.group(1) for v in values if (m := _MARK_RE.fullmatch(v))]
+    low, high, _ = scale(country)
+    value: dict[str, float] = {}   # a mark as written ("8+", "7.5") -> what it counts for
+    marks = []
+    for v in values:
+        found = _MARK_RE.fullmatch(v)
+        if not found or (found.group(2) and country not in _SIGNED_MARKS):
+            continue
+        mark = found.group(1).replace(",", ".") + (found.group(2) or "")
+        number = min(float(found.group(1).replace(",", ".")) + _SIGNS.get(found.group(2) or "", 0), high)
+        if low <= number <= high:
+            value[mark] = number
+            marks.append(mark)
     if not marks:
         return ""
-    counts = ", ".join(f"{marks.count(k)}× {name}" for k, name in _MARK_NAMES.items() if k in marks)
-    total = sum(map(int, marks))
+    if scale(country) is _SLOVAK_SCALE or country == "CZ":
+        names = _MARK_NAMES
+    else:   # "3× 10, 1× 7": a Hungarian 5 is not a "päťka"
+        names = {m: m.replace(".", ",") for m in sorted(set(marks), key=value.get, reverse=True)}
+    counts = ", ".join(f"{marks.count(k)}× {name}" for k, name in names.items() if k in marks)
+    total = sum(value[m] for m in marks)
     average = f"{total / len(marks):.2f}".replace(".", ",")
+    shown = f"{total:g}".replace(".", ",")
     return (f" [spočítané: {len(marks)} {'známka' if len(marks) == 1 else 'známky' if len(marks) <= 4 else 'známok'} – "
-            f"{counts}; priemer {total} ÷ {len(marks)} = {average}]")
+            f"{counts}; priemer {shown} ÷ {len(marks)} = {average}]")
 
 
 _UNIT_DAYS = {"d": 1, "t": 7, "m": 30}
@@ -345,6 +385,7 @@ def lines(conn: sqlite3.Connection, who: Identity, plain_text: str, today: date 
     about_marks = any(trigger in plain_text for trigger in _GRADE_TRIGGERS)
     asked = _homework_days(conn, plain_text, today)
     since, until, period = _grade_period(plain_text, today)
+    country = emergency.country(conn) or "SK"
     for child in asked_members(conn, who, plain_text):
         grades = about_marks and conn.execute(
             "SELECT ts, text FROM school_events WHERE member_id = ? AND kind = 'grade' AND ts >= ? AND ts < ? "
@@ -355,8 +396,8 @@ def lines(conn: sqlite3.Connection, who: Identity, plain_text: str, today: date 
                 subject, value = _grade(g["text"])
                 by_subject.setdefault(subject, []).append((value, _day(g["ts"])))
             out.append(f"Známky {child['who']} {period}, od najnovšej: " + "; ".join(
-                f"{s}: {', '.join(f'{value} ({day})' for value, day in v)}{_counted([value for value, _ in v])}"
-                for s, v in by_subject.items()) + ".")
+                f"{s}: {', '.join(f'{value} ({day})' for value, day in v)}{_counted([value for value, _ in v], country)}"
+                for s, v in by_subject.items()) + f". Stupnica známok: {scale(country)[2]}.")
         elif about_marks:
             out.append(f"Známky {child['who']} {period}: žiadne (v EduPage nie je nová známka).")
         ahead = conn.execute(

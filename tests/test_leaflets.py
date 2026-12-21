@@ -133,6 +133,7 @@ class CountryListsTest(unittest.TestCase):
 
     def test_every_country_list_follows_the_slovak_one(self):
         slovak = [i["item"] for i in json.loads((zizi_leaflets.CONTENT / "sk.json").read_text(encoding="utf-8"))]
+        self.assertLessEqual({"NL", "IT", "BR"}, set(zizi_leaflets.countries()))
         for cc in zizi_leaflets.countries():
             items = json.loads((zizi_leaflets.CONTENT / f"{cc.lower()}.json").read_text(encoding="utf-8"))
             with self.subTest(cc=cc):

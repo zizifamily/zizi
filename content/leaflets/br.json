@@ -1,0 +1,467 @@
+[
+  {
+    "item": "epar-esomeprazol-nexium-control-20.pdf",
+    "product": "Ésio 20 mg e 40 mg, comprimido revestido de liberação retardada",
+    "substance": "esomeprazol magnésico",
+    "same": false,
+    "otc": false,
+    "url": "https://healthcheck.eurofarma.com.br/produtos/bulas/patient/pt/bula-esio-comprimido.pdf",
+    "format": "pdf",
+    "publisher": "Eurofarma Laboratórios S.A. (eurofarma.com.br)",
+    "note": "Nexium Control is not sold in Brazil; esomeprazole is prescription-only there. The leaflet also covers 40 mg."
+  },
+  {
+    "item": "epar-pantoprazol-controloc-control-20.pdf",
+    "product": "PantoCal 20 mg, comprimido revestido de liberação retardada",
+    "substance": "pantoprazol sódico sesqui-hidratado",
+    "same": false,
+    "otc": false,
+    "url": "https://healthcheck.eurofarma.com.br/produtos/bulas/patient/pt/bula-pantocal-comprimido.pdf",
+    "format": "pdf",
+    "publisher": "Eurofarma Laboratórios S.A. (eurofarma.com.br)",
+    "note": "Pantoprazole 20 mg is prescription-only in Brazil."
+  },
+  {
+    "item": "pil-acetylcystein-acc-20-roztok-deti.pdf",
+    "product": "Fluimucil 20 mg/mL xarope (pediátrico, acima de 2 anos)",
+    "substance": "acetilcisteína",
+    "same": false,
+    "otc": true,
+    "url": "https://fluimucil.com.br/wp-content/uploads/2025/11/Fluimucil-Bula-Xaropes.pdf",
+    "format": "pdf",
+    "publisher": "Zambon Laboratórios Farmacêuticos Ltda. (fluimucil.com.br)",
+    "note": "leaflet covers both the 20 mg/mL paediatric and 40 mg/mL adult syrups"
+  },
+  {
+    "item": "pil-acetylcystein-acc-long-600.pdf",
+    "product": "Fluimucil 600 mg comprimido efervescente (acetilcisteína)",
+    "substance": "acetilcisteína",
+    "same": false,
+    "otc": true,
+    "url": "https://fluimucil.com.br/wp-content/uploads/2025/11/Fluimucil-Bula-Comprimido-Efervescente.pdf",
+    "format": "pdf",
+    "publisher": "Zambon Laboratórios Farmacêuticos Ltda. (fluimucil.com.br)",
+    "note": "Brazilian equivalent: acetylcysteine 600 mg effervescent tablet; leaflet also covers 200 mg"
+  },
+  {
+    "item": "pil-aciklovir-herpesin-krem.pdf",
+    "product": "aciclovir creme dermatológico 50 mg/g (Medicamento Genérico)",
+    "substance": "aciclovir",
+    "same": false,
+    "otc": false,
+    "url": "https://sm.far.br/assets/pdfs/bula_183260160_1149549254_1.pdf",
+    "format": "pdf",
+    "publisher": "Sanofi Medley Farmacêutica Ltda. (sm.far.br, Sanofi's leaflet site linked from medley.com.br)",
+    "note": "Brazilian generic equivalent, same strength and form; ends 'VENDA SOB PRESCRIÇÃO' (aciclovir cream is prescription-only in Brazil)"
+  },
+  {
+    "item": "pil-aciklovir-zovirax-krem.pdf",
+    "product": "aciclovir creme dermatológico 50 mg/g (Medicamento Genérico)",
+    "substance": "aciclovir",
+    "same": false,
+    "otc": false,
+    "url": "https://sm.far.br/assets/pdfs/bula_183260160_1149549254_1.pdf",
+    "format": "pdf",
+    "publisher": "Sanofi Medley Farmacêutica Ltda. (sm.far.br, Sanofi's leaflet site linked from medley.com.br)",
+    "note": "Zovirax creme is sold in Brazil, but GSK's A-Z list (br.gsk.com) has only the professional bula and zovirax.com.br is a parked domain; generic equivalent with the same strength used instead"
+  },
+  {
+    "item": "pil-ambroxol-ambrobene-30-tbl.pdf",
+    "product": "Ambroxmel xarope adulto 30 mg/5 mL (cloridrato de ambroxol)",
+    "substance": "cloridrato de ambroxol",
+    "same": false,
+    "otc": true,
+    "url": "https://bula.cimedremedios.com.br/009/001/006/006/100012/100012-B.pdf",
+    "format": "pdf",
+    "publisher": "Cimed Indústria S.A. (bula.cimedremedios.com.br)",
+    "note": "No official 30 mg tablet leaflet reachable; adult syrup with the same 30 mg per 5 mL dose. Different form."
+  },
+  {
+    "item": "pil-ambroxol-mucosolvan-junior-sirup.pdf",
+    "product": "Ambroxmel xarope pediátrico 15 mg/5 mL (cloridrato de ambroxol)",
+    "substance": "cloridrato de ambroxol",
+    "same": false,
+    "otc": true,
+    "url": "https://bula.cimedremedios.com.br/009/001/006/006/100012/100012-B.pdf",
+    "format": "pdf",
+    "publisher": "Cimed Indústria S.A. (bula.cimedremedios.com.br)",
+    "note": "Same strength (15 mg/5 mL = 3 mg/mL). Leaflet covers adult and pediatric syrup; use under 2 years only on prescription."
+  },
+  {
+    "item": "pil-antacidum-gaviscon-duo-efekt.pdf",
+    "missing": "No official PDF patient leaflet reachable for an alginate + bicarbonate + calcium carbonate product in Brazil"
+  },
+  {
+    "item": "pil-antacidum-maalox-tbl.pdf",
+    "missing": "No Brazilian aluminium/magnesium hydroxide chewable tablet with an official leaflet reachable"
+  },
+  {
+    "item": "pil-antacidum-rennie.pdf",
+    "missing": "Rennie is not marketed in Brazil; the closest leaflet found is image-only and could not be verified"
+  },
+  {
+    "item": "pil-benzydamin-cetylpyridinium-septolete-extra-sprej.pdf",
+    "product": "Ciflogex colutório spray 1,5 mg/mL (cloridrato de benzidamina)",
+    "substance": "cloridrato de benzidamina",
+    "same": false,
+    "otc": true,
+    "url": "https://bula.cimedremedios.com.br/009/001/006/006/100062/100062-B.pdf",
+    "format": "pdf",
+    "publisher": "Cimed Indústria S.A. (bula.cimedremedios.com.br)",
+    "note": "No benzydamine + cetylpyridinium combination found in Brazil; this is benzydamine 1.5 mg/mL alone."
+  },
+  {
+    "item": "pil-benzydamin-tantum-verde-pastilky.pdf",
+    "product": "Ciflogex pastilha 3,0 mg (cloridrato de benzidamina)",
+    "substance": "cloridrato de benzidamina",
+    "same": false,
+    "otc": true,
+    "url": "https://bula.cimedremedios.com.br/009/001/006/006/100064/100064-B.pdf",
+    "format": "pdf",
+    "publisher": "Cimed Indústria S.A. (bula.cimedremedios.com.br)",
+    "note": "Same substance, strength and form."
+  },
+  {
+    "item": "pil-benzydamin-tantum-verde-roztok.pdf",
+    "product": "Ciflogex colutório spray 1,5 mg/mL (cloridrato de benzidamina)",
+    "substance": "cloridrato de benzidamina",
+    "same": false,
+    "otc": true,
+    "url": "https://bula.cimedremedios.com.br/009/001/006/006/100062/100062-B.pdf",
+    "format": "pdf",
+    "publisher": "Cimed Indústria S.A. (bula.cimedremedios.com.br)",
+    "note": "Same concentration (0.15%) but an oral spray, not a gargle solution."
+  },
+  {
+    "item": "pil-bilastin-omarit-ocne-kvapky.pdf",
+    "missing": "bilastine eye drops are not marketed in Brazil"
+  },
+  {
+    "item": "pil-bilastin-stada-20.pdf",
+    "missing": "bilastine 20 mg tablets exist in Brazil, but every holder's site blocks plain GET; leaflets only on pharmacy mirrors"
+  },
+  {
+    "item": "pil-butamirat-guaifenezin-stoptussin-kvapky.pdf",
+    "missing": "butamirate + guaifenesin is not marketed in Brazil"
+  },
+  {
+    "item": "pil-butamirat-sinecod-sirup.pdf",
+    "missing": "butamirate is not marketed in Brazil"
+  },
+  {
+    "item": "pil-cetirizin-zyrtec-10.pdf",
+    "missing": "Zyrtec 10 mg is sold in Brazil, but the holder's site offers only professional leaflets; no generic maker with a reachable patient leaflet found"
+  },
+  {
+    "item": "pil-desloratadin-dasseltino-5.pdf",
+    "product": "Desalex 5 mg comprimido revestido",
+    "substance": "desloratadina",
+    "same": false,
+    "otc": true,
+    "url": "https://www.organon.com/brazil/wp-content/uploads/sites/33/2023/06/desalex_bula_paciente.pdf",
+    "format": "pdf",
+    "publisher": "Organon Farmacêutica Ltda. (organon.com/brazil)",
+    "note": "reference product"
+  },
+  {
+    "item": "pil-dexpantenol-panthenol-spray.pdf",
+    "missing": "No dexpanthenol skin spray registered as a medicine found; Bepantol Derma spray (Bayer) is a cosmetic and bepantol.com.br / bayer.com.br block plain GET"
+  },
+  {
+    "item": "pil-dexpantenol-recreol-krem.pdf",
+    "missing": "No reachable official patient bula for a dexpanthenol 50 mg/g cream: Bepantol (Bayer) sites return 403, Prati-Donaduzzi's leaflet site times out, other brands only on pharmacy or aggregator mirrors"
+  },
+  {
+    "item": "pil-dextrometorfan-robitussin-antitussicum.pdf",
+    "missing": "dextromethorphan syrup is sold in Brazil, but its leaflet is only on ANVISA or pharmacy mirrors"
+  },
+  {
+    "item": "pil-dextrometorfan-robitussin-junior.pdf",
+    "missing": "no pediatric single-substance dextromethorphan syrup with a manufacturer-hosted leaflet found in Brazil"
+  },
+  {
+    "item": "pil-diklofenak-voltaren-emulgel.pdf",
+    "product": "diclofenaco dietilamônio gel creme 10 mg/g (Medicamento Genérico)",
+    "substance": "diclofenaco dietilamônio",
+    "same": false,
+    "otc": true,
+    "url": "https://sm.far.br/assets/pdfs/bula_183260142_1153077256_1.pdf",
+    "format": "pdf",
+    "publisher": "Sanofi Medley Farmacêutica Ltda. (sm.far.br, Sanofi's leaflet site linked from medley.com.br)",
+    "note": "Generic of Voltaren/Cataflam Emulgel (10 mg/g diclofenac sodium equivalent); for ages 14 and over"
+  },
+  {
+    "item": "pil-dimetinden-fenistil-gel.pdf",
+    "missing": "Dimetindene gel (Fenistil) not found marketed in Brazil"
+  },
+  {
+    "item": "pil-diosmektit-smecta.pdf",
+    "missing": "Diosmectite (Smecta) does not appear to be registered or marketed in Brazil"
+  },
+  {
+    "item": "pil-guaifenezin-robitussin-expectorans.pdf",
+    "product": "Frenotosse xarope 13,33 mg/mL (guaifenesina)",
+    "substance": "guaifenesina",
+    "same": false,
+    "otc": true,
+    "url": "https://bula.cimedremedios.com.br/009/001/006/006/100118/100118-B.pdf",
+    "format": "pdf",
+    "publisher": "Cimed Indústria S.A. (bula.cimedremedios.com.br)",
+    "note": "Same substance and form but lower strength (13.33 mg/mL vs 20 mg/mL); for adults and children over 2."
+  },
+  {
+    "item": "pil-hydrokortizon-hydrocortison-leciva-mast.pdf",
+    "product": "Cortigen® (acetato de hidrocortisona) creme dermatológico 10 mg/g",
+    "substance": "acetato de hidrocortisona",
+    "same": false,
+    "otc": true,
+    "url": "https://www.uniaoquimica.com.br/wp-content/uploads/2020/01/CORTIGEN_bula.pdf",
+    "format": "pdf",
+    "publisher": "União Química Farmacêutica Nacional S.A. (uniaoquimica.com.br)",
+    "note": "Cream, not ointment; same 1% strength"
+  },
+  {
+    "item": "pil-hylak-forte-kvapky.pdf",
+    "missing": "Hylak forte is not marketed in Brazil; no equivalent product with an official leaflet found"
+  },
+  {
+    "item": "pil-ibuprofen-dolgit-gel.pdf",
+    "missing": "No topical ibuprofen gel found registered in Brazil (only oral forms)"
+  },
+  {
+    "item": "pil-ibuprofen-ibalgin-400-tbl.pdf",
+    "product": "Advil 400 mg, cápsulas moles",
+    "substance": "ibuprofeno",
+    "same": false,
+    "otc": true,
+    "url": "https://haleon.info/pt-br/advil/br_pt_advil_advil-soft-capsules_v26.pdf",
+    "format": "pdf",
+    "publisher": "Haleon (haleon.info)",
+    "note": "Same strength; soft capsule instead of tablet."
+  },
+  {
+    "item": "pil-ibuprofen-nurofen-deti-2-sus.pdf",
+    "missing": "No official Brazilian 20 mg/mL ibuprofen oral suspension leaflet reachable; Brazil mostly sells 50 and 100 mg/mL drops, which are not equivalent for dosing"
+  },
+  {
+    "item": "pil-ibuprofen-nurofen-deti-4-sus.pdf",
+    "missing": "No official Brazilian 40 mg/mL ibuprofen oral suspension found; children's ibuprofen there is mainly 50 and 100 mg/mL drops, a different dosing scheme"
+  },
+  {
+    "item": "pil-ibuprofen-nurofen-deti-60-capiky.pdf",
+    "missing": "Ibuprofen suppositories are not marketed in Brazil"
+  },
+  {
+    "item": "pil-ketotifen-zaditen-ocne-kvapky.pdf",
+    "missing": "Zaditen eye drops are sold in Brazil, but no official patient leaflet is reachable outside the ANVISA bulário"
+  },
+  {
+    "item": "pil-klotrimazol-canesten-krem.pdf",
+    "product": "clotrimazol creme dermatológico 10 mg/g (Medicamento Genérico)",
+    "substance": "clotrimazol",
+    "same": false,
+    "otc": true,
+    "url": "https://sm.far.br/assets/pdfs/bula_183260172_4541007201.pdf",
+    "format": "pdf",
+    "publisher": "Sanofi Medley Farmacêutica Ltda. (sm.far.br, Sanofi's leaflet site linked from medley.com.br)",
+    "note": "Generic of Canesten (named in its history table)"
+  },
+  {
+    "item": "pil-kyselina-acetylsalicylova-aspirin-500.pdf",
+    "missing": "No official 500 mg aspirin patient leaflet reachable"
+  },
+  {
+    "item": "pil-laktuloza-lactecon.pdf",
+    "product": "Duphalac xarope 667 mg/mL",
+    "substance": "lactulose",
+    "same": false,
+    "otc": true,
+    "url": "https://dam.abbott.com/pt-br/documents/pdfs/nossas-bulas/D/BU-18-Duphalac-bula-paciente.pdf",
+    "format": "pdf",
+    "publisher": "Abbott Laboratórios do Brasil Ltda. (dam.abbott.com, linked from abbottbrasil.com.br)",
+    "note": "Brazilian reference lactulose oral solution, same 667 mg/mL concentration."
+  },
+  {
+    "item": "pil-loperamid-imodium-2.pdf",
+    "product": "Imosec 2 mg comprimidos",
+    "substance": "cloridrato de loperamida",
+    "same": false,
+    "otc": false,
+    "url": "https://innovativemedicine.jnj.com/brasil/download/imosec-pub-vp.pdf",
+    "format": "pdf",
+    "publisher": "Johnson & Johnson (innovativemedicine.jnj.com/brasil)",
+    "note": "Brazilian brand of Imodium; tablets instead of capsules; leaflet approved by ANVISA 14/07/2023, product now sold by Kenvue"
+  },
+  {
+    "item": "pil-loratadin-claritine-10.txt",
+    "product": "Loratamed 10 mg comprimido (loratadina)",
+    "substance": "loratadina",
+    "same": false,
+    "otc": true,
+    "url": "https://bula.cimedremedios.com.br/009/001/001/006/100157/100157-B.pdf",
+    "format": "pdf",
+    "publisher": "Cimed Indústria S.A. (bula.cimedremedios.com.br)",
+    "note": "Same substance, strength and form."
+  },
+  {
+    "item": "pil-magnezium-magne-b6-tbl.pdf",
+    "missing": "No Brazilian magnesium lactate + pyridoxine medicine found"
+  },
+  {
+    "item": "pil-magnezium-magnerot-500.pdf",
+    "missing": "Magnesium orotate (Magnerot) is not marketed in Brazil"
+  },
+  {
+    "item": "pil-melatonin-vitabalans-3.pdf",
+    "missing": "No 3 mg melatonin medicine in Brazil; melatonin is sold there only as a food supplement"
+  },
+  {
+    "item": "pil-moxastin-kinedryl.pdf",
+    "missing": "Moxastine/caffeine is not marketed in Brazil; motion-sickness products there use other substances, e.g. dimenhydrinate"
+  },
+  {
+    "item": "pil-oxymetazolin-afrin-005.txt",
+    "missing": "Afrin 12 Horas Adulto 0.5 mg/mL is sold in Brazil, but the makers' sites block plain GET; leaflet only on pharmacy mirrors"
+  },
+  {
+    "item": "pil-oxymetazolin-nasivin-soft-001-dojcata.pdf",
+    "missing": "no oxymetazoline 0.01% infant drops in Brazil (lowest is Afrin Pediátrico 0.025%, from age 2)"
+  },
+  {
+    "item": "pil-oxymetazolin-nasivin-soft-0025-deti.pdf",
+    "missing": "Afrin Pediátrico 0.25 mg/mL is sold in Brazil, but the holder's site blocks plain GET; leaflet only on pharmacy mirrors"
+  },
+  {
+    "item": "pil-paracetamol-kofein-panadol-extra.pdf",
+    "product": "Tylenol DC 500 mg + 65 mg comprimido revestido",
+    "substance": "paracetamol, cafeína",
+    "same": false,
+    "otc": true,
+    "url": "https://assets.ctfassets.net/g574hlexgjps/5HzHf4AgYv1Za8JaYfr0Zl/27b801664b3c504baee1b934d082bc07/593587_ePIL_Approved_Artwork_Original_file.pdf",
+    "format": "pdf",
+    "publisher": "Kenvue Ltda. (tylenol.com.br)",
+    "note": "same strengths as Panadol Extra"
+  },
+  {
+    "item": "pil-paracetamol-panadol-baby-125-capiky.pdf",
+    "missing": "Paracetamol suppositories are not marketed in Brazil; paracetamol for children there is oral only"
+  },
+  {
+    "item": "pil-paracetamol-panadol-sus-deti.pdf",
+    "product": "Tylenol Criança 32 mg/mL suspensão oral",
+    "substance": "paracetamol",
+    "same": false,
+    "otc": true,
+    "url": "https://assets.ctfassets.net/g574hlexgjps/5vtDJKEjskMJgQeq9qDCS5/65c99dc10fc1ffbe0256cf8b2d23940e/593589_ePIL_Approved_Artwork_Original_file.pdf",
+    "format": "pdf",
+    "publisher": "Kenvue Ltda. (tylenol.com.br)",
+    "note": "different strength: 32 mg/mL instead of 24 mg/mL; dose volumes differ"
+  },
+  {
+    "item": "pil-paracetamol-paralen-100-capiky.pdf",
+    "missing": "Paracetamol suppositories are not marketed in Brazil; paracetamol for children there is oral only"
+  },
+  {
+    "item": "pil-paracetamol-paralen-125-tbl-deti.pdf",
+    "missing": "No 125 mg children's paracetamol tablet in Brazil; children's forms there are drops or oral suspension"
+  },
+  {
+    "item": "pil-paracetamol-paralen-500-tbl.pdf",
+    "product": "Tylenol 500 mg comprimido revestido",
+    "substance": "paracetamol",
+    "same": false,
+    "otc": true,
+    "url": "https://assets.ctfassets.net/g574hlexgjps/6fOqHJM8PvnmZPGdJH3Z7Z/59811a273217e5a799358d3193c691ff/593446_ePIL_Approved_Artwork_Original_file.pdf",
+    "format": "pdf",
+    "publisher": "Kenvue Ltda. (tylenol.com.br)",
+    "note": "leaflet also covers Tylenol 750 mg"
+  },
+  {
+    "item": "pil-paracetamol-paralen-sus-deti.pdf",
+    "product": "Tylenol Criança 32 mg/mL suspensão oral",
+    "substance": "paracetamol",
+    "same": false,
+    "otc": true,
+    "url": "https://assets.ctfassets.net/g574hlexgjps/5vtDJKEjskMJgQeq9qDCS5/65c99dc10fc1ffbe0256cf8b2d23940e/593589_ePIL_Approved_Artwork_Original_file.pdf",
+    "format": "pdf",
+    "publisher": "Kenvue Ltda. (tylenol.com.br)",
+    "note": "different strength: 32 mg/mL instead of 24 mg/mL; dose volumes differ"
+  },
+  {
+    "item": "pil-saccharomyces-enterol-250.pdf",
+    "product": "Floratil AT 250 mg, cápsulas",
+    "substance": "Saccharomyces boulardii CNCM I-745",
+    "same": false,
+    "otc": true,
+    "url": "https://www.floratil.com.br/wp-content/uploads/2025/06/Floratil_AT_Capsulas_250mg.pdf",
+    "format": "pdf",
+    "publisher": "Farmoquímica S/A (floratil.com.br)",
+    "note": "Same strain, strength and form as Enterol 250 mg capsules."
+  },
+  {
+    "item": "pil-septofort-2-pastilky.pdf",
+    "missing": "domiphen bromide lozenges (Septofort) are not marketed in Brazil"
+  },
+  {
+    "item": "pil-simetikon-espumisan-40.pdf",
+    "missing": "No official 40 mg simethicone patient leaflet reachable"
+  },
+  {
+    "item": "pil-simetikon-sab-simplex-deti.pdf",
+    "missing": "No official simethicone drops/suspension patient leaflet reachable"
+  },
+  {
+    "item": "pil-sulfadiazin-strieborny-dermazin.pdf",
+    "product": "sulfadiazina de prata creme 10 mg/g (Medicamento Genérico)",
+    "substance": "sulfadiazina de prata",
+    "same": false,
+    "otc": false,
+    "url": "https://www.uniaoquimica.com.br/wp-content/uploads/2020/01/BU-SULFADIAZINA-DE-PRATA-CREME-BULA.pdf",
+    "format": "pdf",
+    "publisher": "União Química Farmacêutica Nacional S.A. (uniaoquimica.com.br)",
+    "note": "Same as Dermazine 1%; prescription-only with retained prescription; 2-page print layout, so the extracted text may be out of order"
+  },
+  {
+    "item": "pil-umele-slzy-vidisic-gel.txt",
+    "missing": "Vidisic gel is sold in Brazil, but no official patient leaflet is reachable outside the ANVISA bulário"
+  },
+  {
+    "item": "pil-xylometazolin-olynth-005-deti.pdf",
+    "missing": "xylometazoline nasal spray is not marketed in Brazil (oxymetazoline and naphazoline are used instead)"
+  },
+  {
+    "item": "pil-xylometazolin-olynth-01.pdf",
+    "missing": "xylometazoline nasal spray is not marketed in Brazil (oxymetazoline and naphazoline are used instead)"
+  },
+  {
+    "item": "pil-dexpantenol-recreol-mast.pdf",
+    "missing": "Bepantol pomada (Bayer): bayer.com.br and bepantol.com.br return 403; generic 50 mg/g ointments only on pharmacy or aggregator mirrors"
+  },
+  {
+    "item": "ifu-dimetikon-nyda-express.pdf",
+    "missing": "NYDA not sold in Brazil; Brazilian dimeticone lice products are Class I medical devices without reachable official instructions"
+  },
+  {
+    "item": "ifu-dimetikon-nyda-plus.pdf",
+    "missing": "Same as NYDA express: no official Brazilian dimeticone lice instructions reachable on a maker's site"
+  },
+  {
+    "item": "ifu-paranit-radikalny-sprej.html",
+    "missing": "Paranit not sold in Brazil; no Brazilian dimeticone lice spray with official instructions found"
+  },
+  {
+    "item": "ifu-paranit-radikalny-sampon.html",
+    "missing": "Paranit not sold in Brazil; no Brazilian dimeticone lice shampoo with official instructions found"
+  },
+  {
+    "item": "ifu-ors-hipp-ors-200-jablko.pdf",
+    "product": "Pedialyte 60 Zinco, solução oral pronta para beber, sabor maçã (500 mL)",
+    "substance": "cloreto de sódio + citrato de sódio + cloreto de potássio + glicose + gliconato de zinco",
+    "same": false,
+    "otc": true,
+    "url": "https://www.abbottbrasil.com.br/content/dam/corp/abbott/pt-br/documents/pdfs/nossas-bulas/p/Pedialyte%2060%20Zinco.pdf",
+    "format": "pdf",
+    "publisher": "Abbott Laboratórios do Brasil Ltda. (abbottbrasil.com.br)",
+    "note": "Registered ready-to-drink oral rehydration solution, apple flavour; it also contains zinc, unlike HiPP ORS 200."
+  }
+]

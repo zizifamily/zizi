@@ -612,7 +612,7 @@ async def _edupage_every_half_hour() -> None:
 
 
 async def _school_accounts_every_half_hour() -> None:
-    """Bakaláři, Librus, WebUntis, KRÉTA: the schools' news like EduPage's; a failed account waits for the next run."""
+    """Bakaláři, Librus, WebUntis, KRÉTA, iPasen, Adservio, Roble, DidUP, ClasseViva, Somtoday, Magister, Parro: the schools' news like EduPage's; a failed account waits for the next run."""
     from .settings_api import _school_systems
     while True:
         for name, (module, sync) in _school_systems().items():

@@ -49,6 +49,13 @@ _SKIP_BY_LANG = {lang: frozenset(words.split()) for lang, words in {
     "ro": "a al ale si sau este sunt era cine ce cand unde de ce cum care cat cati din in la cu pe pentru un o "
           "spune explica te rog zizi și când cât câți spune explică",
     "hu": "a az egy es vagy van volt ki mi mikor hol miert hogyan melyik mennyi mondd el kerlek zizi",
+    "nl": "de het een en of is zijn was waren wie wat wanneer waar waarom hoe welke welk hoeveel in op aan te "
+          "voor met door er ik je me mij vertel uitleggen leg uit alsjeblieft zizi",
+    "pt": "o a os as um uma e ou e sao era foi quem que quando onde por porque como qual quais quanto quantos de "
+          "em no na nos nas para com se me diga explique explica fala favor zizi",
+    "it": "il lo la i gli le un uno una e o ed e sono era erano chi che cosa quando dove perche come quale quali "
+          "quanto quanti di del della dei delle in nel nella a al alla con per su mi dimmi spiega spiegami favore "
+          "zizi",
 }.items()}
 _ASKING = frozenset("kto co kedy kde preco ako kolko aky aka ake akeho akej ktory ktora ktore vysvetli povedz zisti vies".split())
 # Messages about the household itself are answered from family memory, never from Wikipedia.

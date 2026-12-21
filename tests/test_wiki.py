@@ -37,6 +37,9 @@ class WikiTest(unittest.TestCase):
 
     def test_question_words_are_left_out_of_the_search(self):
         self.assertEqual(wiki.search_terms("Kto bol Milan Rastislav Štefánik?"), "Milan Rastislav Štefánik")
+        self.assertEqual(wiki.search_terms("Wie was Annie M.G. Schmidt?", "nl"), "Annie M G Schmidt")
+        self.assertEqual(wiki.search_terms("Quem foi Santos Dumont?", "pt"), "Santos Dumont")
+        self.assertEqual(wiki.search_terms("Chi era Leonardo da Vinci?", "it"), "Leonardo da Vinci")
 
     def test_article_intros_with_links_go_into_the_context(self):
         get = self.answer({"sk": [page("Čierna diera", "Čierna diera je oblasť   časopriestoru."),

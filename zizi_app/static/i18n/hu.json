@@ -484,5 +484,35 @@
   "wiki.started": "A letöltés elindult. Egy nagy Wikipédia órákig is tarthat; Zizi közben normálisan működik.",
   "kreta.disclaimer": "A KRÉTA-kapcsolat nem hivatalos: Zizi úgy jelentkezik be, mint a KRÉTA Ellenőrző mobilalkalmazás, ahogy a közösség leírja, nem az eKRÉTA cég szolgáltatásán keresztül. Ha ezt megváltoztatják, leállhat. Zizi csak olvas a KRÉTÁ-ból, semmit nem jelöl megtekintettnek, és semmit nem küld.",
   "kreta.hint": "Egy KRÉTA-bejelentkezés egy gyerekhez tartozik – minden gyereknek adjon hozzá egyet. Az intézmény azonosítója (például klik012345001) az iskola KRÉTA-címében van: klik012345001.e-kreta.hu.",
-  "kreta.url": "Az iskola KRÉTA-azonosítója vagy címe"
+  "kreta.url": "Az iskola KRÉTA-azonosítója vagy címe",
+
+  "school.beta": "béta",
+  "school.code": "Az SMS-ben vagy e-mailben kapott kód",
+  "school.codeNeeded": "A(z) {system} kódot kér, amelyet most küldött Önnek{where}. Írja be az alábbi mezőbe, és kattintson újra a Hozzáadás és ellenőrzés gombra. Ezután megjegyzi ezt az eszközt.",
+  "ipasen.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. Az iPasen-kapcsolat nem hivatalos: Zizi ugyanazokat a hívásokat használja, mint az iPasen mobilalkalmazás, ahogy a közösség leírja, nem a Junta de Andalucía szolgáltatását. Ha ezeket megváltoztatják, leállhat. Zizi csak olvas, semmit sem jelöl olvasottnak és semmit sem küld.",
+  "ipasen.hint": "A szülő iPasen-belépése több gyereket is láthat: adja hozzá minden gyerekhez, Zizi név alapján ismeri fel őket. Első alkalommal az iPasen kódot küld SMS-ben vagy e-mailben. Szinkronizálódnak a jegyek, dolgozatok, események és az üzenetek a mellékletekkel.",
+
+  "adservio.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. Az Adservio-kapcsolat nem hivatalos: Zizi ugyanazokat a hívásokat használja, mint az Adservio weboldala, ahogy egy közösségi projektben látható, nem az Adservio cég szolgáltatását. Ha ezeket megváltoztatják, leállhat. Zizi csak olvas, semmit sem jelöl látottnak és semmit sem küld.",
+  "adservio.hint": "A szülő Adservio-belépése több gyereket is láthat: adja hozzá minden gyerekhez, Zizi név alapján ismeri fel őket. Ha az Adservio kódot kér, az SMS-ben, e-mailben vagy hitelesítő alkalmazásban érkezik. Szinkronizálódnak a jegyek, a házi feladatok és a tanárok figyelmeztetései.",
+
+  "roble.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. A Roble-kapcsolat nem hivatalos: Zizi ugyanazokat az oldalakat olvassa, amelyeket a szülő a Raíces weboldalán lát, ahogy a közösség leírja, nem a Comunidad de Madrid szolgáltatását. Ha ezeket megváltoztatják, leállhat. Zizi csak olvas és semmit sem küld.",
+  "roble.hint": "A szülő Roble-belépése több gyereket is láthat: adja hozzá minden gyerekhez, Zizi név alapján ismeri fel őket. Ha a Raíces kódot kér, Zizi utána fenntartja a belépést; ha a Raíces lezárja, adja hozzá újra a fiókot egy új kóddal. Szinkronizálódnak az értékelt feladatok, a bejelentett vizsgák, a jegyek és a tanárok megjegyzései.",
+
+  "didup.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. A DidUP-kapcsolat nem hivatalos: Zizi ugyanazokat a hívásokat használja, mint a didUP Famiglia webes változata, ahogy a közösség leírja, nem az Argo cég szolgáltatását. Ha ezeket megváltoztatják, leállhat. Zizi csak olvas: semmit sem igazol látottként, semmit sem foglal le és semmit sem küld.",
+  "didup.hint": "A szülő DidUP-belépése minden gyereket lát: adja hozzá minden gyerekhez, Zizi név alapján ismeri fel őket. Az iskola kódja ugyanaz, mint a didUP Famiglia alkalmazásban. Szinkronizálódnak a jegyek, a hiányzások, a házi feladatok, a tanárok emlékeztetői, a hirdetőtábla a mellékletekkel, a beírások és a lefoglalt fogadóórák.",
+  "didup.url": "Az iskola Argo-kódja",
+
+  "classeviva.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. A ClasseViva-kapcsolat nem hivatalos: Zizi ugyanazokat a hívásokat használja, mint a ClasseViva mobilalkalmazás, ahogy a közösség leírja, nem a Spaggiari cég szolgáltatását. Ha ezeket megváltoztatják, leállhat. Zizi csak olvas: nem nyitja meg a közleményeket (az olvasottnak jelölné őket) és semmit sem küld.",
+  "classeviva.hint": "A szülő ClasseViva-belépése több gyereket is láthat: adja hozzá minden gyerekhez, Zizi név alapján ismeri fel őket. Szinkronizálódnak a jegyek, a napló (házi feladatok, dolgozatok, események), a hiányzások és a hirdetőtábla; egy közlemény mellékletei akkor töltődnek le, ha egyszer megnyitotta a ClasseVivában.",
+
+  "somtoday.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. A Somtoday-kapcsolat nem hivatalos: Zizi ugyanazokat a hívásokat használja, mint a Somtoday alkalmazás, ahogy a közösség leírja, nem a Topicus cég szolgáltatását. Ha ezeket megváltoztatják, leállhat. Zizi csak olvas: semmit sem jelöl késznek vagy olvasottnak és semmit sem küld.",
+  "somtoday.hint": "A szülő Somtoday-belépése több gyereket is láthat: adja hozzá minden gyerekhez, Zizi név alapján ismeri fel őket. Az iskolát úgy írja be, ahogy a Somtoday mutatja (azonos neveknél a várossal együtt). Ha az iskola csak más szolgáltatáson át léptet be (Microsoft, Entree), Zizi ezt jelzi és kihagyja. Szinkronizálódnak a jegyek, a házi feladatok, a dolgozatok, a programok, a hiányzások és az üzenetek a mellékletekkel.",
+  "somtoday.url": "Iskola: név, szükség esetén a várossal",
+
+  "magister.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. A Magister-kapcsolat nem hivatalos: Zizi ugyanazokat a hívásokat használja, mint a Magister alkalmazás, ahogy a közösség leírja, nem az Iddink cég szolgáltatását. Ha megváltoztatják, leállhat. Zizi a Magisterből csak olvas: semmit nem jelöl olvasottnak, és semmit nem küld.",
+  "magister.hint": "A szülő Magister-belépése az összes gyerekét látja: adja hozzá minden gyerekhez, Zizi név alapján különbözteti meg őket. Ha az iskola más szolgáltatáson (Entree, Microsoft) vagy második kóddal léptet be, Zizi ezt jelzi és kihagyja. Szinkronizálódnak a jegyek, házi feladatok, dolgozatok, hiányzások és üzenetek; az üzenet szövege és mellékletei csak azután, hogy elolvasta a Magisterben.",
+  "magister.url": "Az iskola Magister-címe",
+
+  "parro.disclaimer": "Béta: valódi fiókkal még nem próbáltuk ki. A Parro-kapcsolat nem hivatalos: Zizi ugyanazokat a hívásokat használja, mint a Parro webes alkalmazása, ahogy a közösség leírja, nem a Topicus cég szolgáltatását. Ha megváltoztatják, leállhat. Zizi a Parróból csak olvas: semmit nem jelöl olvasottnak, és semmit nem küld.",
+  "parro.hint": "Lépjen be azzal az e-mail-címmel és jelszóval, amelyet a Parróhoz használ; adja hozzá minden gyerekhez, Zizi név alapján különbözteti meg őket. A gyerek csoportjainak közleményei és naptára szinkronizálódik a mellékletekkel (fotók és csevegések nélkül). A ParnasSys néhány hibás jelszó után zárolja a fiókot, ezért ha a Parro elutasítja a jelszót, Zizi abbahagyja a belépést, és megvárja, amíg újra hozzáadja a fiókot."
 }

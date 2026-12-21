@@ -14,6 +14,9 @@
 <link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu">
 <link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro">
 <link rel="alternate" hreflang="es" href="https://zizifamily.com/es">
+<link rel="alternate" hreflang="nl" href="https://zizifamily.com/nl">
+<link rel="alternate" hreflang="pt" href="https://zizifamily.com/pt">
+<link rel="alternate" hreflang="it" href="https://zizifamily.com/it">
 <link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en">
 <meta property="og:title" content="Zizi – free, offline family knowledge assistant">
 <meta property="og:description" content="Rodinný život jednodušší, bezpečnější a víc propojený. A přitom soukromý.">
@@ -55,6 +58,10 @@
   .langs a, .langs b { text-decoration: none; padding: 2px 4px; white-space: nowrap; }
   .langs b { color: var(--ink); }
   .langs a:hover { color: var(--ink); }
+  /* the header stays one line in every language: links that do not fit wrap to a hidden second line */
+  nav.links { flex-wrap: wrap; justify-content: flex-end; min-width: 0; height: 1.5em; line-height: 1.5em; overflow: hidden; }
+  header.top .brand, header.top .langs, header.top .btn { flex-shrink: 0; }
+  header.top .btn { white-space: nowrap; }
   @media (max-width: 900px) { .langs { margin-left: auto; } }
   nav.links a { white-space: nowrap; }
   @media (max-width: 1320px) { nav.links a[href="#claude"], nav.links a[href="#komunita"] { display: none; } }
@@ -76,7 +83,7 @@
   .hero .lead { font-size: 20px; color: var(--muted); max-width: 34em; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; }
+  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; text-wrap: balance; }
 
   /* phone mock */
   .phone { justify-self: center; width: 330px; border-radius: 44px; padding: 14px; background: var(--deep);
@@ -172,6 +179,7 @@
   .layers { display: grid; gap: 10px; }
   .layer { display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); gap: 10px; }
   .layer .node { text-align: center; }
+  .node, .need div { hyphens: auto; overflow-wrap: anywhere; }
   .node.core { background: var(--deep); color: #f3ebe3; border-color: var(--deep); }
   .node.core small { color: #cbbcae; }
   .down { text-align: center; color: var(--accent); font-size: 18px; line-height: 1; }
@@ -228,7 +236,7 @@
       <a href="#komunita">Komunita</a>
       <a href="#otazky">Otázky</a>
     </nav>
-    <details class="langs"><summary>🌐 CZ</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <b>Čeština</b> <a href="/en" lang="en" hreflang="en">English</a> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <a href="/hu" lang="hu" hreflang="hu">Magyar</a> <a href="/ro" lang="ro" hreflang="ro">Română</a> <a href="/es" lang="es" hreflang="es">Español</a></div></details>
+    <details class="langs"><summary>🌐 CZ</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <b>Čeština</b> <a href="/en" lang="en" hreflang="en">English</a> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <a href="/hu" lang="hu" hreflang="hu">Magyar</a> <a href="/ro" lang="ro" hreflang="ro">Română</a> <a href="/es" lang="es" hreflang="es">Español</a> <a href="/nl" lang="nl" hreflang="nl">Nederlands</a> <a href="/pt" lang="pt" hreflang="pt">Português (Brasil)</a> <a href="/it" lang="it" hreflang="it">Italiano</a></div></details>
     <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Podpořit ♥</a>
   </div>
 </header>
@@ -249,8 +257,8 @@
       <div class="pills">
         <span class="pill">🔒 Všechno u vás doma</span>
         <span class="pill">🎁 Úplně zdarma</span>
-        <span class="pill">🗣️ 8 jazyků</span>
-        <span class="pill">🌍 CZ · SK · DE · AT · PL · HU · RO · ES</span>
+        <span class="pill">🗣️ 11 jazyků</span>
+        <span class="pill">🌍 CZ · SK · DE · AT · PL · HU · RO · ES · NL · IT · BR</span>
         <span class="pill">🌡️ Home Assistant</span>
         <span class="pill">👨‍👩‍👧‍👦 Pro rodiče i děti</span>
       </div>
@@ -324,7 +332,7 @@
       <div class="card"><div class="ico">🆘</div><h3>Když jde o hodně</h3><p>Krizová příručka: výpadek proudu a vody, povodeň, požár, ukrytí, evakuace, zásoby na 72 hodin, rodinný plán a první pomoc. S tísňovými čísly vaší země a s tím, co znamenají její sirény.</p></div>
       <div class="card"><div class="ico">🩺</div><h3>Zdraví</h3><p>Odpovědi z ověřených zdravotnických zdrojů, s odkazem, odkud pocházejí. A vždy jasně řekne, kdy je potřeba volat lékaře nebo tísňové číslo vaší země; při otravě uvede toxikologické středisko vaší země.</p></div>
       <div class="card"><div class="ico">📚</div><h3>Wikipedie i offline</h3><p>Wikipedie v kterémkoli z více než 300 jazyků, tolik, kolik se vejde na disk, uložená doma. Zizi hledá nejdřív v jazyce toho, kdo se ptá, potom v anglické. Děti se mohou ptát na cokoli, i když vypadne internet.</p></div>
-      <div class="card"><div class="ico">🗣️</div><h3>Mluví a poslouchá</h3><p>Diktování i hlasový rozhovor česky, slovensky, anglicky, německy, polsky, maďarsky, rumunsky a španělsky, s výběrem hlasu (ženský nebo mužský, kde existuje). Každý člen rodiny může mít svůj jazyk.</p></div>
+      <div class="card"><div class="ico">🗣️</div><h3>Mluví a poslouchá</h3><p>Diktování i hlasový rozhovor česky, slovensky, anglicky, německy, polsky, maďarsky, rumunsky, španělsky, nizozemsky, portugalsky a italsky, s výběrem hlasu (ženský nebo mužský, kde existuje). Každý člen rodiny může mít svůj jazyk.</p></div>
       <div class="card"><div class="ico">🧒</div><h3>Bezpečná pro děti</h3><p>Rodiče určí, od kolika let smí dítě hledat na internetu. Soukromé věci dítěte vidí rodiče, sourozenci ne.</p></div>
       <div class="card"><div class="ico">🔔</div><h3>Upozorní včas</h3><p>Připomínky do telefonu: zítřejší písemka, nová známka, kroužek, který začíná za hodinu.</p></div>
     </div>
@@ -335,7 +343,7 @@
   <div class="wrap">
     <div class="center">
       <div class="eyebrow">Vaše země</div>
-      <h2>Doma v osmi jazycích a osmi zemích</h2>
+      <h2>Doma v jedenácti jazycích a jedenácti zemích</h2>
       <p class="muted">Při založení Zizi vyberete jazyk a zemi. Zizi pak používá školní systém, tísňová čísla, toxikologické středisko,
         varování a svátky vaší země. Každý člen rodiny může mluvit svým jazykem a Wikipedie může být v jakémkoli jazyce.</p>
     </div>
@@ -348,9 +356,12 @@
       <div class="card"><div class="ico">🇭🇺</div><h3>Maďarsko</h3><p>maďarština · škola: KRÉTA · 112, záchranka 104, hasiči 105, policie 107 · toxikologická linka ETTSZ 06 80 20 11 99 · varování MOHU · letáky k lékům: OGYÉI</p></div>
       <div class="card"><div class="ico">🇷🇴</div><h3>Rumunsko</h3><p>rumunština · škola: EduPage, pokud ji škola používá · 112 · toxikologické centrum TOXAPEL 021 210 6282 · RO-ALERT · letáky k lékům: ANMDMR</p></div>
       <div class="card"><div class="ico">🇪🇸</div><h3>Španělsko</h3><p>španělština · škola: EduPage, pokud ji škola používá · 112 · Servicio de Información Toxicológica 91 562 04 20 · ES-Alert · letáky k lékům: CIMA (AEMPS)</p></div>
+      <div class="card"><div class="ico">🇳🇱</div><h3>Nizozemsko</h3><p>nizozemština, nizozemská Wikipedie · škola: Magister, Somtoday (připravujeme) · 112, policie (nenaléhavé) 0900-8844 · při otravě: praktický lékař nebo huisartsenpost, případně 112 (NVIC je jen pro zdravotníky) · NL-Alert · příbalové letáky: CBG Geneesmiddeleninformatiebank</p></div>
+      <div class="card"><div class="ico">🇮🇹</div><h3>Itálie</h3><p>italština, italská Wikipedie · škola: registro elettronico ClasseViva (Spaggiari), Argo (připravujeme) · 112, záchranka 118, hasiči 115, policie 113 · Centri Antiveleni · IT-alert · příbalové letáky: AIFA Banca Dati Farmaci</p></div>
+      <div class="card"><div class="ico">🇧🇷</div><h3>Brazílie</h3><p>portugalština, portugalská Wikipedie · škola: liší se podle státu i školy, podporu přidáváme · policie 190, záchranka SAMU 192, hasiči 193 · Disque-Intoxicação 0800 722 6001 · varování Defesa Civil přes SMS (PSČ, CEP, na 40199) · příbalové letáky: ANVISA Bulário Eletrônico</p></div>
       <div class="card"><div class="ico">🌍</div><h3>Všude</h3><p>Svátky (a školní prázdniny, kde jsou zveřejněné) v kalendáři, počasí pro vaše město, Wikipedie ve vašem jazyce. Napojení na Bakaláře, Librus, WebUntis a KRÉTU jsou nová a neoficiální; napište nám, jak vám fungují.</p></div>
     </div>
-    <p class="muted center" style="margin-top:22px">Krizová příručka Zizi je v osmi jazycích. Překlady neobsahují údaje žádné konkrétní země, čísla, sirény a varování vaší země doplní Zizi. Příbalové letáky jsou z oficiálního registru léčiv vaší země: k témuž léku, nebo k jeho tamní náhradě se stejnou účinnou látkou.</p>
+    <p class="muted center" style="margin-top:22px">Krizová příručka Zizi je v jedenácti jazycích. Překlady neobsahují údaje žádné konkrétní země, čísla, sirény a varování vaší země doplní Zizi. Příbalové letáky jsou z oficiálního registru léčiv vaší země: k témuž léku, nebo k jeho tamní náhradě se stejnou účinnou látkou.</p>
   </div>
 </section>
 
@@ -365,7 +376,7 @@
     <div class="band">
       <div><strong>100 %</strong>vašich dat zůstává doma</div>
       <div><strong>0 €</strong>žádné předplatné ani reklamy</div>
-      <div><strong>8</strong>jazyků pro mluvení i psaní</div>
+      <div><strong>11</strong>jazyků pro mluvení i psaní</div>
       <div><strong>24/7</strong>i bez internetu</div>
     </div>
   </div>
@@ -524,7 +535,7 @@
     <details><summary>Je Zizi opravdu zdarma?</summary><p>Ano. Zizi i její aktualizace jsou zdarma. Platíte jen za vlastní Mac a elektřinu. Pokud chcete, můžete nás podpořit dobrovolným příspěvkem.</p></details>
     <details><summary>Potřebuji internet?</summary><p>Pro běžný provoz ne: model, Wikipedie, příručky i kalendář jsou doma. Internet je potřeba pro školní systém, počasí, upozornění do telefonu a přístup mimo domov.</p></details>
     <details><summary>Funguje Zizi i na Windows nebo Linuxu?</summary><p>Zatím je Zizi připravená pro Mac s čipem Apple. Na ostatní systémy se díváme.</p></details>
-    <details><summary>Jaké země a jazyky Zizi zná?</summary><p>Mluví a rozumí česky, slovensky, anglicky, německy, polsky, maďarsky, rumunsky a španělsky; každý člen rodiny si může vybrat svůj jazyk. Pro Česko, Slovensko, Německo, Rakousko, Polsko, Maďarsko, Rumunsko a Španělsko zná tísňová čísla, toxikologické středisko, varování a svátky (viz <a href="#krajiny">Vaše země</a>). Wikipedie může být v jakémkoli jazyce.</p></details>
+    <details><summary>Jaké země a jazyky Zizi zná?</summary><p>Mluví a rozumí česky, slovensky, anglicky, německy, polsky, maďarsky, rumunsky, španělsky, nizozemsky, portugalsky a italsky; každý člen rodiny si může vybrat svůj jazyk. Pro Česko, Slovensko, Německo, Rakousko, Polsko, Maďarsko, Rumunsko, Španělsko, Nizozemsko, Itálii a Brazílii zná tísňová čísla, toxikologické středisko, varování a svátky (viz <a href="#krajiny">Vaše země</a>). Wikipedie může být v jakémkoli jazyce.</p></details>
     <details><summary>Naše škola není napojená. Vyplatí se Zizi i tak?</summary><p>Určitě. Kalendář, domácnost, krizová příručka, zdraví, Wikipedie i hlas fungují i bez školního systému. Papírový rozvrh stačí vyfotit.</p></details>
     <details><summary>Je to bezpečné pro děti?</summary><p>Děti mají vlastní účty s omezeními, která nastaví rodiče: hledání na internetu podle věku, žádná rodičovská nastavení. Zizi dětem u vážných věcí vždy doporučí obrátit se na rodiče nebo zavolat tísňové číslo.</p></details>
     <details><summary>Kdo vidí naše rozhovory?</summary><p>Nikdo mimo vaši rodinu. Všechno běží na vašem Macu. Ani my k vašim datům nemáme přístup.</p></details>

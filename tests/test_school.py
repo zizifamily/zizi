@@ -138,3 +138,26 @@ class TranslationIsNotSchoolTest(unittest.TestCase):
             self.assertFalse(is_school_news_question(q), q)
         for q in ("ake ma ulohy do anglictiny?", "co dostala z anglictiny?", "preloz mi ulohu z anglictiny"):
             self.assertTrue(is_school_news_question(q), q)
+
+
+class GradeScaleTest(unittest.TestCase):
+    def test_marks_are_counted_on_the_familys_scale(self):
+        from zizi_core.school import _counted, scale
+        self.assertIn("2× jednotka", _counted(["1", "1", "3"], "SK"))
+        hungarian = _counted(["5", "5", "4"], "HU")
+        self.assertIn("2× 5", hungarian)
+        self.assertNotIn("päťka", hungarian)
+        self.assertIn("5 je najlepšia", scale("HU")[2])
+        self.assertIn("1× 10", _counted(["10", "7"], "ES"))
+        self.assertIn("priemer 13,5 ÷ 2 = 6,75", _counted(["7,5", "6"], "NL"))
+        self.assertIn("6 je najlepšia", scale("PL")[2])
+
+    def test_italian_marks_count_their_half_plus_and_minus(self):
+        from zizi_core.school import _counted
+        italian = _counted(["8+", "7½", "6-", "7½ (orale)", "G"], "IT")
+        self.assertIn("4 známky – 1× 8+, 2× 7½, 1× 6-", italian)
+        self.assertIn("priemer 29 ÷ 4 = 7,25", italian)   # 8.25 + 7.5 + 7.5 + 5.75
+        self.assertIn("1× 10", _counted(["10+"], "IT"))   # no higher than the scale
+        self.assertNotIn("známky", _counted(["1-", "2+"], "CZ"))   # a Czech 1- is not a quarter less
+        self.assertIn("1 známka", _counted(["4+", "5"], "PL"))   # nor is a Polish 4+ counted
+        self.assertIn("priemer 7,8 ÷ 1 = 7,80", _counted(["7,8"], "NL"))

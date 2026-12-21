@@ -484,5 +484,35 @@
   "wiki.started": "The download has started. A large Wikipedia can take hours; Zizi works normally meanwhile.",
   "kreta.disclaimer": "The KRÉTA connection is unofficial: Zizi signs in the way the KRÉTA Ellenőrző mobile app does, as the community describes it, not through a service of the eKRÉTA company. If they change it, it may stop working. Zizi only reads from KRÉTA, marks nothing as seen and sends nothing.",
   "kreta.hint": "A KRÉTA sign-in belongs to one child – add one for each child. The school code (for example klik012345001) is in the school's KRÉTA address: klik012345001.e-kreta.hu.",
-  "kreta.url": "School's KRÉTA code or address"
+  "kreta.url": "School's KRÉTA code or address",
+
+  "school.beta": "beta",
+  "school.code": "Code from the SMS or e-mail",
+  "school.codeNeeded": "{system} wants a code it has just sent you{where}. Type it in the field below and click Add and check again. After that it remembers this device.",
+  "ipasen.disclaimer": "Beta: not yet tried with a real account. The iPasen connection is unofficial: Zizi uses the same calls as the iPasen mobile app, as the community describes them, not a service of the Junta de Andalucía. If they change them, it may stop working. Zizi only reads from iPasen, marks nothing as read and sends nothing.",
+  "ipasen.hint": "A parent's iPasen sign-in can see several children: add it for each child, Zizi tells them apart by name. The first time, iPasen sends a code by SMS or e-mail. Grades, exams, events and messages with attachments are synced.",
+
+  "adservio.disclaimer": "Beta: not yet tried with a real account. The Adservio connection is unofficial: Zizi uses the same calls as the Adservio website, as seen in a community project, not a service of the Adservio company. If they change them, it may stop working. Zizi only reads from Adservio, marks nothing as seen and sends nothing.",
+  "adservio.hint": "A parent's Adservio sign-in can see several children: add it for each child, Zizi tells them apart by name. If Adservio asks for a code, it comes by SMS, e-mail or an authenticator app. Grades, homework and teachers' warnings are synced.",
+
+  "roble.disclaimer": "Beta: not yet tried with a real account. The Roble connection is unofficial: Zizi reads the same pages a parent sees on the Raíces website, as the community describes them, not a service of the Comunidad de Madrid. If they change them, it may stop working. Zizi only reads from Roble and sends nothing.",
+  "roble.hint": "A parent's Roble sign-in can see several children: add it for each child, Zizi tells them apart by name. If Raíces asks for a code, Zizi then keeps the sign-in; when Raíces ends it, add the account again with a new code. Graded activities, announced exams, marks and teachers' observations are synced.",
+
+  "didup.disclaimer": "Beta: not yet tried with a real account. The DidUP connection is unofficial: Zizi uses the same calls as the didUP Famiglia web version, as the community describes them, not a service of the Argo company. If they change them, it may stop working. Zizi only reads from DidUP: it confirms nothing as seen, books nothing and sends nothing.",
+  "didup.hint": "A parent's DidUP sign-in sees all the children: add it for each child, Zizi tells them apart by name. The school code is the same as in the didUP Famiglia app. Grades, absences, homework, teachers' reminders, the notice board with attachments, notes and booked parent-teacher meetings are synced.",
+  "didup.url": "School code in Argo",
+
+  "classeviva.disclaimer": "Beta: not yet tried with a real account. The ClasseViva connection is unofficial: Zizi uses the same calls as the ClasseViva mobile app, as the community describes them, not a service of the Spaggiari company. If they change them, it may stop working. Zizi only reads from ClasseViva: it does not open notices (that would mark them as read) and sends nothing.",
+  "classeviva.hint": "A parent's ClasseViva sign-in can see several children: add it for each child, Zizi tells them apart by name. Grades, the agenda (homework, tests, events), absences and the notice board are synced; a notice's attachments are downloaded once you have opened it in ClasseViva.",
+
+  "somtoday.disclaimer": "Beta: not yet tried with a real account. The Somtoday connection is unofficial: Zizi uses the same calls as the Somtoday app, as the community describes them, not a service of the Topicus company. If they change them, it may stop working. Zizi only reads from Somtoday: it marks nothing as done or read and sends nothing.",
+  "somtoday.hint": "A parent's Somtoday sign-in can see several children: add it for each child, Zizi tells them apart by name. Write the school as Somtoday shows it (with the town if names repeat). If the school signs in only through another service (Microsoft, Entree), Zizi says so and skips it. Grades, homework, tests, activities, absences and messages with attachments are synced.",
+  "somtoday.url": "School: name, and the town if needed",
+
+  "magister.disclaimer": "Beta: not yet tried with a real account. The Magister connection is unofficial: Zizi uses the same calls as the Magister app, as the community describes them, not a service of the Iddink company. If they change them, it may stop working. Zizi only reads from Magister: it marks nothing as read and sends nothing.",
+  "magister.hint": "A parent's Magister sign-in sees all their children: add it for each child, Zizi tells them apart by name. If the school signs in through another service (Entree, Microsoft) or with a second code, Zizi says so and skips it. Grades, homework, tests, absences and messages are synced; a message's text and attachments only once you have read it in Magister.",
+  "magister.url": "School's Magister address",
+
+  "parro.disclaimer": "Beta: not yet tried with a real account. The Parro connection is unofficial: Zizi uses the same calls as the Parro web app, as the community describes them, not a service of the Topicus company. If they change them, it may stop working. Zizi only reads from Parro: it marks nothing as read and sends nothing.",
+  "parro.hint": "Sign in with the e-mail and password you use for Parro; add the login for each child, Zizi tells them apart by name. The announcements and calendar of the child's groups are synced with their attachments (no photos, no chats). ParnasSys locks an account after a few wrong passwords, so if Parro refuses the password, Zizi stops signing in and waits until you add the account again."
 }

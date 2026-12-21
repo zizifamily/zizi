@@ -1,0 +1,620 @@
+[
+ {
+  "item": "epar-esomeprazol-nexium-control-20.pdf",
+  "product": "Nexium Control 20 mg compresse gastroresistenti",
+  "substance": "esomeprazolo",
+  "same": true,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/it/documents/product-information/nexium-control-epar-product-information_it.pdf",
+  "format": "pdf",
+  "publisher": "Agenzia europea per i medicinali (EMA)",
+  "note": "centrally authorised; EMA product information (leaflet is Annex IIIB, after the SmPC)"
+ },
+ {
+  "item": "epar-pantoprazol-controloc-control-20.pdf",
+  "product": "Controloc Control 20 mg compresse gastroresistenti",
+  "substance": "pantoprazolo",
+  "same": true,
+  "otc": true,
+  "url": "https://www.ema.europa.eu/it/documents/product-information/controloc-control-epar-product-information_it.pdf",
+  "format": "pdf",
+  "publisher": "Agenzia europea per i medicinali (EMA)",
+  "note": "EMA product information in Italian (the leaflet is Annex IIIB); the same Takeda pantoprazole 20 mg is also sold in Italy as SOMAC Control"
+ },
+ {
+  "item": "pil-acetylcystein-acc-20-roztok-deti.pdf",
+  "product": "Fluimucil Mucolitico 100 mg/5 ml sciroppo",
+  "substance": "acetilcisteina",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/7158/farmaci/034936/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "ACC 20 mg/ml is authorised in Italy but not marketed; Fluimucil Mucolitico syrup has the same strength (20 mg/ml); the leaflet covers several Fluimucil Mucolitico forms"
+ },
+ {
+  "item": "pil-acetylcystein-acc-long-600.pdf",
+  "product": "Fluimucil Mucolitico 600 mg granulato per soluzione orale",
+  "substance": "acetilcisteina",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/7158/farmaci/034936/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "granules to dissolve instead of instant powder; the leaflet covers several Fluimucil Mucolitico forms"
+ },
+ {
+  "item": "pil-aciklovir-herpesin-krem.pdf",
+  "product": "Aciclovir Almus Pharma 5 % crema",
+  "substance": "aciclovir",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/2812/farmaci/040607/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Herpesin not sold in Italy; the only aciclovir 5 % cream classed OTC (others are SOP or prescription)"
+ },
+ {
+  "item": "pil-aciklovir-zovirax-krem.pdf",
+  "product": "Aciclovir Almus Pharma 5 % crema",
+  "substance": "aciclovir",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/2812/farmaci/040607/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Zovirax cream not in the Italian registry; generic aciclovir 5 % cream sold without prescription"
+ },
+ {
+  "item": "pil-ambroxol-ambrobene-30-tbl.pdf",
+  "product": "Ambroxolo ABC 30 mg compresse",
+  "substance": "ambroxolo cloridrato",
+  "same": false,
+  "otc": false,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1737/farmaci/025105/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "ambroxol 30 mg tablets are prescription-only (RR) in Italy; non-prescription ambroxol comes as syrup (e.g. Mucosolvan 3 mg/ml)"
+ },
+ {
+  "item": "pil-ambroxol-mucosolvan-junior-sirup.pdf",
+  "product": "Mucosolvan 15 mg/5 ml sciroppo",
+  "substance": "ambroxolo cloridrato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/2372/farmaci/024428/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "same strength (3 mg/ml) as Mucosolvan Junior; the leaflet may cover other Mucosolvan forms"
+ },
+ {
+  "item": "pil-antacidum-gaviscon-duo-efekt.pdf",
+  "product": "Gaviscon Bruciore e Indigestione sospensione orale",
+  "substance": "sodio alginato, sodio bicarbonato, calcio carbonato",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3510/farmaci/041545/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Italian name of Gaviscon Double Action (same three ingredients)"
+ },
+ {
+  "item": "pil-antacidum-maalox-tbl.pdf",
+  "product": "Maalox 400 mg/400 mg compresse masticabili",
+  "substance": "magnesio idrossido, alluminio ossido idrato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/2372/farmaci/020702/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "the leaflet covers several Maalox forms"
+ },
+ {
+  "item": "pil-antacidum-rennie.pdf",
+  "missing": "Rennie (calcium carbonate 680 mg + magnesium carbonate 80 mg chewable) is not authorised in Italy and no medicine with the same combination was found in the AIFA registry"
+ },
+ {
+  "item": "pil-benzydamin-cetylpyridinium-septolete-extra-sprej.pdf",
+  "product": "Septafar 1,5 mg/ml + 5 mg/ml spray per mucosa orale",
+  "substance": "benzidamina cloridrato, cetilpiridinio cloruro",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1896/farmaci/043452/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "same KRKA spray sold in Italy as Septafar"
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-pastilky.pdf",
+  "product": "Tantum Verde P 3 mg pastiglie",
+  "substance": "benzidamina cloridrato",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/028494/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Italian Tantum Verde 3 mg lozenges (eucalyptus flavour instead of mint)"
+ },
+ {
+  "item": "pil-benzydamin-tantum-verde-roztok.pdf",
+  "product": "Tantum Verde 0,15 % collutorio",
+  "substance": "benzidamina cloridrato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/022088/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "the leaflet may also cover the Tantum Verde mouth spray"
+ },
+ {
+  "item": "pil-bilastin-omarit-ocne-kvapky.pdf",
+  "product": "Robilas 6 mg/ml collirio, soluzione",
+  "substance": "bilastina",
+  "same": false,
+  "otc": false,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/734/farmaci/041045/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "bilastine eye drops are prescription-only (RR) in Italy; the leaflet may cover other Robilas forms"
+ },
+ {
+  "item": "pil-bilastin-stada-20.pdf",
+  "product": "Bilastina EG 20 mg compresse",
+  "substance": "bilastina",
+  "same": false,
+  "otc": false,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1561/farmaci/049530/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "EG is STADA's Italian company; bilastine is prescription-only (RR) in Italy"
+ },
+ {
+  "item": "pil-butamirat-guaifenezin-stoptussin-kvapky.pdf",
+  "missing": "no butamirate + guaifenesin combination is authorised in Italy (butamirate alone: Sinecod Tosse Sedativo)"
+ },
+ {
+  "item": "pil-butamirat-sinecod-sirup.pdf",
+  "product": "Sinecod Tosse Sedativo 3 mg/10 g sciroppo",
+  "substance": "butamirato citrato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1136/farmaci/021483/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "the leaflet may also cover the drops"
+ },
+ {
+  "item": "pil-cetirizin-zyrtec-10.pdf",
+  "product": "Zirtec 10 mg compresse rivestite con film",
+  "substance": "cetirizina dicloridrato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/176/farmaci/026894/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "sold in Italy as Zirtec; small packs without prescription (SOP), larger packs prescription-only"
+ },
+ {
+  "item": "pil-desloratadin-dasseltino-5.pdf",
+  "product": "Dasselta 5 mg compresse rivestite con film",
+  "substance": "desloratadina",
+  "same": false,
+  "otc": false,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1896/farmaci/041725/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "KRKA desloratadine sold in Italy as Dasselta; prescription-only (RR) in Italy"
+ },
+ {
+  "item": "pil-dexpantenol-panthenol-spray.pdf",
+  "missing": "no dexpanthenol skin medicine authorised in Italy (dexpanthenol sprays and creams there are cosmetics or medical devices)"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-krem.pdf",
+  "missing": "no dexpanthenol skin medicine authorised in Italy (dexpanthenol creams there are cosmetics or medical devices)"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-antitussicum.pdf",
+  "product": "Bronchenolo Tosse 1,54 mg/ml sciroppo",
+  "substance": "destrometorfano bromidrato",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/2709/farmaci/019771/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Robitussin not sold in Italy; dextromethorphan syrup of about the same strength (1.54 vs 1.5 mg/ml)"
+ },
+ {
+  "item": "pil-dextrometorfan-robitussin-junior.pdf",
+  "product": "Bronchenolo Tosse 1,54 mg/ml sciroppo",
+  "substance": "destrometorfano bromidrato",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/2709/farmaci/019771/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "no children's dextromethorphan syrup (0.75 mg/ml) in Italy; this syrup is twice as strong, follow its own age limits and doses"
+ },
+ {
+  "item": "pil-diklofenak-voltaren-emulgel.pdf",
+  "product": "Voltaren Emulgel 1 % gel",
+  "substance": "diclofenac dietilammonio",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/114/farmaci/034548/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "the leaflet may also cover the 2 % gel"
+ },
+ {
+  "item": "pil-dimetinden-fenistil-gel.pdf",
+  "product": "Fenistil 0,1 % gel",
+  "substance": "dimetindene maleato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1136/farmaci/020124/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)"
+ },
+ {
+  "item": "pil-diosmektit-smecta.pdf",
+  "product": "Diosmectal 3 g polvere per sospensione orale",
+  "substance": "diosmectite",
+  "same": false,
+  "otc": false,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3153/farmaci/028852/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Italian name of Smecta (same maker); prescription-only (RR) in Italy"
+ },
+ {
+  "item": "pil-guaifenezin-robitussin-expectorans.pdf",
+  "product": "Actigrip Tosse Mucolitico 20 mg/ml soluzione orale",
+  "substance": "guaifenesina",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/6015/farmaci/041772/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Robitussin not sold in Italy; guaifenesin oral solution of the same strength (100 mg/5 ml)"
+ },
+ {
+  "item": "pil-hydrokortizon-hydrocortison-leciva-mast.pdf",
+  "product": "Lenirit 0,5 % crema",
+  "substance": "idrocortisone acetato",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1561/farmaci/025869/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "no 1 % hydrocortisone ointment without prescription in Italy; 0.5 % cream instead (weaker, different form)"
+ },
+ {
+  "item": "pil-hylak-forte-kvapky.pdf",
+  "missing": "Hylak forte is not authorised as a medicine in Italy and no medicine with the same composition was found"
+ },
+ {
+  "item": "pil-ibuprofen-dolgit-gel.pdf",
+  "product": "Lasonil Antidolore 10 % gel",
+  "substance": "ibuprofene sale di lisina",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/22/farmaci/042154/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "no 5 % ibuprofen gel in Italy; ibuprofen lysine 10 % gel instead (different strength)"
+ },
+ {
+  "item": "pil-ibuprofen-ibalgin-400-tbl.pdf",
+  "product": "Ibuprofene Zentiva Italia 400 mg compresse rivestite con film",
+  "substance": "ibuprofene",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/8043/farmaci/042324/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Ibalgin not sold in Italy; Zentiva ibuprofen 400 mg tablets"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-2-sus.pdf",
+  "product": "Nurofen Febbre e Dolore 100 mg/5 ml sospensione orale",
+  "substance": "ibuprofene",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3510/farmaci/034102/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Italian name of Nurofen for children 20 mg/ml; the leaflet may also cover the 200 mg/5 ml suspension"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-4-sus.pdf",
+  "product": "Nurofen Febbre e Dolore 200 mg/5 ml sospensione orale",
+  "substance": "ibuprofene",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3510/farmaci/034102/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Italian name of Nurofen for children 40 mg/ml; the leaflet may also cover the 100 mg/5 ml suspension"
+ },
+ {
+  "item": "pil-ibuprofen-nurofen-deti-60-capiky.pdf",
+  "missing": "no ibuprofen suppositories authorised in Italy"
+ },
+ {
+  "item": "pil-ketotifen-zaditen-ocne-kvapky.pdf",
+  "product": "Zaditen Oftabak 0,25 mg/ml collirio, soluzione",
+  "substance": "ketotifene fumarato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1321/farmaci/040504/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Italian Zaditen eye drops are the preservative-free Oftabak bottle"
+ },
+ {
+  "item": "pil-klotrimazol-canesten-krem.pdf",
+  "product": "Canesten 1 % crema",
+  "substance": "clotrimazolo",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/22/farmaci/022760/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "the leaflet may also cover the powder and spray"
+ },
+ {
+  "item": "pil-kyselina-acetylsalicylova-aspirin-500.pdf",
+  "product": "Aspirina 500 mg compresse",
+  "substance": "acido acetilsalicilico",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/22/farmaci/004763/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "the leaflet may cover several Aspirina forms"
+ },
+ {
+  "item": "pil-laktuloza-lactecon.pdf",
+  "product": "Duphalac 66,7 g/100 ml sciroppo",
+  "substance": "lattulosio",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/6874/farmaci/022512/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Lactecon not sold in Italy; lactulose syrup of about the same strength"
+ },
+ {
+  "item": "pil-loperamid-imodium-2.pdf",
+  "product": "Imodium 2 mg capsule rigide",
+  "substance": "loperamide cloridrato",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/6015/farmaci/023673/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "the leaflet may cover other Imodium forms"
+ },
+ {
+  "item": "pil-loratadin-claritine-10.txt",
+  "product": "Clarityn 10 mg compresse",
+  "substance": "loratadina",
+  "same": true,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/22/farmaci/027075/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "sold in Italy as Clarityn; small packs without prescription (SOP), larger packs prescription-only"
+ },
+ {
+  "item": "pil-magnezium-magne-b6-tbl.pdf",
+  "missing": "Magne B6 is not a medicine in Italy (magnesium with vitamin B6 is sold as a food supplement)"
+ },
+ {
+  "item": "pil-magnezium-magnerot-500.pdf",
+  "missing": "no magnesium orotate medicine authorised in Italy"
+ },
+ {
+  "item": "pil-melatonin-vitabalans-3.pdf",
+  "product": "Melatonina Noxarem 3 mg compresse",
+  "substance": "melatonina",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/3337/farmaci/049103/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Vitabalans melatonin not sold in Italy; melatonin 3 mg tablets authorised as a medicine (most melatonin in Italy is a supplement)"
+ },
+ {
+  "item": "pil-moxastin-kinedryl.pdf",
+  "missing": "moxastine (Kinedryl) is not authorised in Italy; travel sickness medicines there contain dimenhydrinate (e.g. Xamamina)"
+ },
+ {
+  "item": "pil-oxymetazolin-afrin-005.txt",
+  "product": "Froben Raffreddore 0,05 % spray nasale, soluzione",
+  "substance": "ossimetazolina cloridrato",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/6874/farmaci/037899/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Afrin not sold in Italy; oxymetazoline 0.05 % nasal spray"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-001-dojcata.pdf",
+  "missing": "no oxymetazoline 0.01 % nose drops for babies authorised in Italy"
+ },
+ {
+  "item": "pil-oxymetazolin-nasivin-soft-0025-deti.pdf",
+  "missing": "no oxymetazoline 0.025 % children's nasal spray authorised in Italy"
+ },
+ {
+  "item": "pil-paracetamol-kofein-panadol-extra.pdf",
+  "missing": "no paracetamol 500 mg + caffeine 65 mg tablets in Italy (Tachicaf 1000 mg + 130 mg granules is prescription-only)"
+ },
+ {
+  "item": "pil-paracetamol-panadol-baby-125-capiky.pdf",
+  "product": "Tachipirina 125 mg supposte",
+  "substance": "paracetamolo",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/012745/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Italy's best-known paracetamol; one long leaflet for all Tachipirina forms, see the suppository section"
+ },
+ {
+  "item": "pil-paracetamol-panadol-sus-deti.pdf",
+  "product": "Tachipirina 120 mg/5 ml sciroppo",
+  "substance": "paracetamolo",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/012745/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "same strength (24 mg/ml); one long leaflet for all Tachipirina forms, see the syrup section"
+ },
+ {
+  "item": "pil-paracetamol-paralen-100-capiky.pdf",
+  "product": "Tachipirina 125 mg supposte",
+  "substance": "paracetamolo",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/012745/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "no 100 mg paracetamol suppository in Italy (Tachipirina has 62.5 and 125 mg for small children); one long leaflet for all Tachipirina forms"
+ },
+ {
+  "item": "pil-paracetamol-paralen-125-tbl-deti.pdf",
+  "product": "Tachipirina Flashtab 125 mg compresse dispersibili",
+  "substance": "paracetamolo",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/034329/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "dispersible tablets instead of plain tablets; the leaflet covers all Flashtab strengths"
+ },
+ {
+  "item": "pil-paracetamol-paralen-500-tbl.pdf",
+  "product": "Tachipirina 500 mg compresse",
+  "substance": "paracetamolo",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/012745/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "one long leaflet for all Tachipirina forms, see the 500 mg tablet section"
+ },
+ {
+  "item": "pil-paracetamol-paralen-sus-deti.pdf",
+  "product": "Tachipirina 120 mg/5 ml sciroppo",
+  "substance": "paracetamolo",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/219/farmaci/012745/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "same strength (24 mg/ml); one long leaflet for all Tachipirina forms, see the syrup section"
+ },
+ {
+  "item": "pil-saccharomyces-enterol-250.pdf",
+  "product": "Codex 5 miliardi (250 mg) capsule rigide",
+  "substance": "Saccharomyces boulardii",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/988/farmaci/029032/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Biocodex's Enterol is sold in Italy as Codex"
+ },
+ {
+  "item": "pil-septofort-2-pastilky.pdf",
+  "missing": "domiphen bromide lozenges (Septofort) are not authorised in Italy"
+ },
+ {
+  "item": "pil-simetikon-espumisan-40.pdf",
+  "product": "Mylicongas 40 mg compresse masticabili",
+  "substance": "dimeticone attivato (simeticone)",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/6015/farmaci/038140/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Espumisan not sold in Italy; chewable tablets instead of capsules"
+ },
+ {
+  "item": "pil-simetikon-sab-simplex-deti.pdf",
+  "product": "Simeticone IBI Bambini 66,6 mg/ml gocce orali, sospensione",
+  "substance": "simeticone (dimeticone attivato)",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/555/farmaci/037754/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "SAB simplex not sold in Italy; simethicone oral drops"
+ },
+ {
+  "item": "pil-sulfadiazin-strieborny-dermazin.pdf",
+  "product": "Sofargen 1 % crema",
+  "substance": "sulfadiazina argentica",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/4375/farmaci/025561/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Dermazin not sold in Italy; silver sulfadiazine 1 % cream, sold without prescription (SOP)"
+ },
+ {
+  "item": "pil-umele-slzy-vidisic-gel.txt",
+  "product": "Lipovisc 2 mg/g gel oftalmico",
+  "substance": "carbomer",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1499/farmaci/036498/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Vidisic not sold in Italy; Bausch & Lomb carbomer 2 mg/g eye gel"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-005-deti.pdf",
+  "missing": "no xylometazoline 0.05 % children's nasal spray authorised in Italy (only 0.1 %)"
+ },
+ {
+  "item": "pil-xylometazolin-olynth-01.pdf",
+  "product": "RinaAdvance 1 mg/ml spray nasale, soluzione",
+  "substance": "xilometazolina cloridrato",
+  "same": false,
+  "otc": true,
+  "url": "https://api.aifa.gov.it/aifa-bdf-eif-be/1.0.0/organizzazione/1136/farmaci/015598/stampati?ts=FI",
+  "format": "pdf",
+  "publisher": "AIFA – Banca Dati Farmaci (Agenzia Italiana del Farmaco)",
+  "note": "Olynth not sold in Italy; xylometazoline 0.1 % nasal spray"
+ },
+ {
+  "item": "pil-dexpantenol-recreol-mast.pdf",
+  "missing": "no dexpanthenol skin medicine authorised in Italy (dexpanthenol ointments there are cosmetics or medical devices)"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-express.pdf",
+  "missing": "NYDA is not sold in Italy and no Italian instructions for use were found online"
+ },
+ {
+  "item": "ifu-dimetikon-nyda-plus.pdf",
+  "missing": "NYDA is not sold in Italy and no Italian instructions for use were found online"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sprej.html",
+  "missing": "Paranit is sold in Italy as Paranix, but the Italian product pages of the official site (paranix.eu/it/...) return a server error (HTTP 500) to a plain GET"
+ },
+ {
+  "item": "ifu-paranit-radikalny-sampon.html",
+  "missing": "Paranit is sold in Italy as Paranix, but the Italian product pages of the official site (paranix.eu/it/...) return a server error (HTTP 500) to a plain GET"
+ },
+ {
+  "item": "ifu-ors-hipp-ors-200-jablko.pdf",
+  "missing": "HiPP ORS is not sold in Italy (no ORS page on hipp.it) and no oral rehydration solution is authorised as a medicine in the AIFA registry (Italian ORS products are foods for special medical purposes)"
+ }
+]

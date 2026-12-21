@@ -1414,8 +1414,20 @@ function renderDevices(devices) {
   }));
 }
 
-// Schools with a login per child (Bakaláři, Librus): the same section for each.
-const SCHOOL_SYSTEMS = { bakalari: "Bakaláři", librus: "Librus", webuntis: "WebUntis", kreta: "KRÉTA" };
+// Schools with a login per child (Bakaláři, Librus, …): the same section for each. A platform that
+// asks for a second code (SMS, e-mail) gets it once: the field appears, the same login is sent again.
+const SCHOOL_SYSTEMS = { bakalari: "Bakaláři", librus: "Librus", webuntis: "WebUntis", kreta: "KRÉTA", ipasen: "iPasen",
+  adservio: "Adservio", roble: "Roble", didup: "DidUP", classeviva: "ClasseViva", somtoday: "Somtoday", magister: "Magister", parro: "Parro" };
+const schoolPending = {};
+
+function schoolCodeShown(system, shown) {
+  const code = $(`s-${system}-code`);
+  if (!code) return;
+  code.closest("label").hidden = !shown;
+  code.value = "";
+  if (shown) code.focus();
+  else delete schoolPending[system];
+}
 
 function renderSchoolAccounts(system, b, members) {
   $(`s-${system}-state`).textContent = b.accounts.length
@@ -1434,12 +1446,26 @@ function renderSchoolAccounts(system, b, members) {
   $(`s-${system}-child`).replaceChildren(...members.filter((m) => m.role === "child")
     .map((m) => new Option(m.display_name || m.name, m.id)));
   $(`s-${system}-pass`).value = "";
+  schoolCodeShown(system, false);
 }
 
 for (const system of Object.keys(SCHOOL_SYSTEMS)) {
-  $(`s-${system}-add`).addEventListener("click", () => settingsCall(`/api/settings/school/${system}`, {
-    url: $(`s-${system}-url`)?.value, username: $(`s-${system}-user`).value, password: $(`s-${system}-pass`).value,
-    member_id: Number($(`s-${system}-child`).value) }, t("bakalari.added", { system: SCHOOL_SYSTEMS[system] })));
+  $(`s-${system}-add`).addEventListener("click", async () => {
+    $("settings-status").textContent = t("common.saving");
+    const res = await api(`/api/settings/school/${system}`, { json: {
+      url: $(`s-${system}-url`)?.value, username: $(`s-${system}-user`).value, password: $(`s-${system}-pass`).value,
+      member_id: Number($(`s-${system}-child`).value), code: $(`s-${system}-code`)?.value, pending: schoolPending[system] } });
+    if (!res.ok) { $("settings-status").textContent = await errorText(res); return; }
+    const data = await res.json();
+    if (data.code_needed) {
+      schoolCodeShown(system, true);
+      schoolPending[system] = data.pending;
+      $("settings-status").textContent = t("school.codeNeeded", { system: SCHOOL_SYSTEMS[system], where: data.message ? ` (${data.message})` : "" });
+      return;
+    }
+    $("settings-status").textContent = t("bakalari.added", { system: SCHOOL_SYSTEMS[system] });
+    await loadSettings();
+  });
   $(`s-${system}-sync`).addEventListener("click", async () => {
     $("settings-status").textContent = t("bakalari.syncing", { system: SCHOOL_SYSTEMS[system] });
     const res = await api(`/api/settings/school/${system}/sync`, { json: {} });

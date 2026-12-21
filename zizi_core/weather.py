@@ -25,7 +25,8 @@ _CAPITALS = {"SK": DEFAULT_HOME, "CZ": ("Praha", 50.0755, 14.4378), "GB": ("Lond
              "IE": ("Dublin", 53.3498, -6.2603), "US": ("Washington", 38.9072, -77.0369),
              "AT": ("Wien", 48.2082, 16.3738), "DE": ("Berlin", 52.52, 13.405), "PL": ("Warszawa", 52.2297, 21.0122),
              "HU": ("Budapest", 47.4979, 19.0402), "RO": ("București", 44.4268, 26.1025),
-             "ES": ("Madrid", 40.4168, -3.7038)}
+             "ES": ("Madrid", 40.4168, -3.7038), "NL": ("Amsterdam", 52.3676, 4.9041),
+             "IT": ("Roma", 41.9028, 12.4964), "BR": ("Brasília", -15.7939, -47.8828)}
 CACHE_SECONDS = 15 * 60
 TIMEOUT = 5
 

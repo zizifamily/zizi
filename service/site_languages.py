@@ -24,6 +24,9 @@ LANGUAGES = {
     "hu": ("HU", ("/hu", "hu.html"), ("/hu/utmutato", "hu-utmutato.html"), ("/hu/adatvedelem", "hu-adatvedelem.html")),
     "ro": ("RO", ("/ro", "ro.html"), ("/ro/ghid", "ro-ghid.html"), ("/ro/confidentialitate", "ro-confidentialitate.html")),
     "es": ("ES", ("/es", "es.html"), ("/es/guia", "es-guia.html"), ("/es/privacidad", "es-privacidad.html")),
+    "nl": ("NL", ("/nl", "nl.html"), ("/nl/handleiding", "nl-handleiding.html"), ("/nl/privacy", "nl-privacy.html")),
+    "pt": ("PT", ("/pt", "pt.html"), ("/pt/guia", "pt-guia.html"), ("/pt/privacidade", "pt-privacidade.html")),
+    "it": ("IT", ("/it", "it.html"), ("/it/guida", "it-guida.html"), ("/it/privacy", "it-privacy.html")),
 }
 KINDS = ("main", "guide", "privacy")
 
@@ -42,13 +45,18 @@ LANGS_CSS = """  .langs { position: relative; font-size: 14px; color: var(--mute
   .langs a, .langs b { text-decoration: none; padding: 2px 4px; white-space: nowrap; }
   .langs b { color: var(--ink); }
   .langs a:hover { color: var(--ink); }
+  /* the header stays one line in every language: links that do not fit wrap to a hidden second line */
+  nav.links { flex-wrap: wrap; justify-content: flex-end; min-width: 0; height: 1.5em; line-height: 1.5em; overflow: hidden; }
+  header.top .brand, header.top .langs, header.top .btn { flex-shrink: 0; }
+  header.top .btn { white-space: nowrap; }
   @media (max-width: 900px) { .langs { margin-left: auto; } }
   nav.links a { white-space: nowrap; }
   @media (max-width: 1320px) { nav.links a[href="#claude"], nav.links a[href="#komunita"] { display: none; } }
   @media (max-width: 1120px) { nav.links a[href="#architektura"], nav.links a[href="#otazky"] { display: none; } }
 """
 NAMES = {"sk": "Slovenčina", "cs": "Čeština", "en": "English", "de": "Deutsch", "pl": "Polski", "hu": "Magyar",
-         "ro": "Română", "es": "Español"}
+         "ro": "Română", "es": "Español",
+         "nl": "Nederlands", "pt": "Português (Brasil)", "it": "Italiano"}
 
 
 def pages() -> dict[str, str]:
@@ -69,7 +77,7 @@ def alternates(kind: int) -> str:
 
 
 def switcher(lang: str, kind: int) -> str:
-    """The main pages: a small menu (eight languages do not fit in the header next to the links)."""
+    """The main pages: a small menu (eleven languages do not fit in the header next to the links)."""
     items = " ".join(f"<b>{NAMES[code]}</b>" if code == lang else
                      f'<a href="{entry[kind + 1][0]}" lang="{code}" hreflang="{code}">{NAMES[code]}</a>'
                      for code, entry in LANGUAGES.items())

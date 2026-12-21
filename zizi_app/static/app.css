@@ -184,6 +184,8 @@ button { cursor: pointer; border: 0; }
 .sheet details { min-width: 0; }
 .sheet select { padding: 10px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg); font-size: 17px; }
 .hint { margin: 0 0 8px; color: var(--muted); font-size: 14px; }
+.beta { margin-left: 6px; padding: 1px 7px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted);
+  font-size: 12px; font-weight: 500; }
 .table-wrap { overflow-x: auto; }
 .preview table { border-collapse: collapse; font-size: 14px; }
 .preview th, .preview td { border: 1px solid var(--line); padding: 2px; }

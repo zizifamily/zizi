@@ -21,13 +21,18 @@ LANGS: dict[str, dict[str, str]] = {
     "en": {"name": "English", "english": "English", "voice": "en_US-lessac-medium"},
     "ro": {"name": "Română", "english": "Romanian", "voice": "ro_RO-mihai-medium"},
     "es": {"name": "Español", "english": "Spanish", "voice": "es_ES-davefx-medium"},
+    "nl": {"name": "Nederlands", "english": "Dutch", "voice": "nl_NL-pim-medium"},
+    "pt": {"name": "Português (Brasil)", "english": "Brazilian Portuguese", "voice": "pt_BR-faber-medium"},
+    "it": {"name": "Italiano", "english": "Italian", "voice": "it_IT-paola-medium"},
 }
 DEFAULT = "sk"
 FAMILY_KEY = "locale.family"
 
 # Other Piper voices a parent may pick per language (the first is the default above):
 # single-speaker voices of medium or high quality from the Piper voices collection.
-# f/m: a woman's or a man's voice; the locale shows the accent (es_AR: Argentina).
+# f/m: a woman's or a man's voice; the locale shows the accent (es_AR: Argentina, nl_BE: Flanders).
+# Piper has no Dutch woman's voice from the Netherlands, no Brazilian woman's voice and no
+# Italian man's voice of medium quality yet.
 VOICE_CHOICES: dict[str, tuple[tuple[str, str], ...]] = {
     "sk": (("sk_SK-lili-medium", "f"),),
     "cs": (("cs_CZ-jirka-medium", "m"), ("cs_CZ-kasandra-medium", "f")),
@@ -38,6 +43,11 @@ VOICE_CHOICES: dict[str, tuple[tuple[str, str], ...]] = {
            ("en_GB-alba-medium", "f"), ("en_GB-alan-medium", "m"), ("en_GB-cori-medium", "f")),
     "ro": (("ro_RO-mihai-medium", "m"),),
     "es": (("es_ES-davefx-medium", "m"), ("es_AR-daniela-high", "f"), ("es_MX-claude-high", "m")),
+    "nl": (("nl_NL-pim-medium", "m"), ("nl_NL-ronnie-medium", "m"), ("nl_NL-alex-medium", "m"),
+           ("nl_BE-nathalie-medium", "f")),
+    "pt": (("pt_BR-faber-medium", "m"), ("pt_BR-cadu-medium", "m"), ("pt_BR-jeff-medium", "m"),
+           ("pt_BR-edresson-medium", "m")),
+    "it": (("it_IT-paola-medium", "f"), ("it_IT-serena-medium", "f"), ("it_IT-serena-high", "f")),
 }
 
 

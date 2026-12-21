@@ -14,6 +14,9 @@
 <link rel="alternate" hreflang="hu" href="https://zizifamily.com/hu">
 <link rel="alternate" hreflang="ro" href="https://zizifamily.com/ro">
 <link rel="alternate" hreflang="es" href="https://zizifamily.com/es">
+<link rel="alternate" hreflang="nl" href="https://zizifamily.com/nl">
+<link rel="alternate" hreflang="pt" href="https://zizifamily.com/pt">
+<link rel="alternate" hreflang="it" href="https://zizifamily.com/it">
 <link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en">
 <meta property="og:title" content="Zizi – asistente familiar gratuita y sin conexión">
 <meta property="og:description" content="Una vida familiar más fácil, más segura y más unida, sin renunciar a tu privacidad.">
@@ -55,6 +58,10 @@
   .langs a, .langs b { text-decoration: none; padding: 2px 4px; white-space: nowrap; }
   .langs b { color: var(--ink); }
   .langs a:hover { color: var(--ink); }
+  /* the header stays one line in every language: links that do not fit wrap to a hidden second line */
+  nav.links { flex-wrap: wrap; justify-content: flex-end; min-width: 0; height: 1.5em; line-height: 1.5em; overflow: hidden; }
+  header.top .brand, header.top .langs, header.top .btn { flex-shrink: 0; }
+  header.top .btn { white-space: nowrap; }
   @media (max-width: 900px) { .langs { margin-left: auto; } }
   nav.links a { white-space: nowrap; }
   @media (max-width: 1320px) { nav.links a[href="#claude"], nav.links a[href="#komunita"] { display: none; } }
@@ -76,7 +83,7 @@
   .hero .lead { font-size: 20px; color: var(--muted); max-width: 34em; }
   .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
   .pills { display: flex; flex-wrap: wrap; gap: 8px; }
-  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; }
+  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; text-wrap: balance; }
 
   /* phone mock */
   .phone { justify-self: center; width: 330px; border-radius: 44px; padding: 14px; background: var(--deep);
@@ -172,6 +179,7 @@
   .layers { display: grid; gap: 10px; }
   .layer { display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); gap: 10px; }
   .layer .node { text-align: center; }
+  .node, .need div { hyphens: auto; overflow-wrap: anywhere; }
   .node.core { background: var(--deep); color: #f3ebe3; border-color: var(--deep); }
   .node.core small { color: #cbbcae; }
   .down { text-align: center; color: var(--accent); font-size: 18px; line-height: 1; }
@@ -228,7 +236,7 @@
       <a href="#komunita">Comunidad</a>
       <a href="#otazky">Preguntas</a>
     </nav>
-    <details class="langs"><summary>🌐 ES</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <a href="/cs" lang="cs" hreflang="cs">Čeština</a> <a href="/en" lang="en" hreflang="en">English</a> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <a href="/hu" lang="hu" hreflang="hu">Magyar</a> <a href="/ro" lang="ro" hreflang="ro">Română</a> <b>Español</b></div></details>
+    <details class="langs"><summary>🌐 ES</summary><div><a href="/" lang="sk" hreflang="sk">Slovenčina</a> <a href="/cs" lang="cs" hreflang="cs">Čeština</a> <a href="/en" lang="en" hreflang="en">English</a> <a href="/de" lang="de" hreflang="de">Deutsch</a> <a href="/pl" lang="pl" hreflang="pl">Polski</a> <a href="/hu" lang="hu" hreflang="hu">Magyar</a> <a href="/ro" lang="ro" hreflang="ro">Română</a> <b>Español</b> <a href="/nl" lang="nl" hreflang="nl">Nederlands</a> <a href="/pt" lang="pt" hreflang="pt">Português (Brasil)</a> <a href="/it" lang="it" hreflang="it">Italiano</a></div></details>
     <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Apóyanos ♥</a>
   </div>
 </header>
@@ -249,8 +257,8 @@
       <div class="pills">
         <span class="pill">🔒 Todo se queda en casa</span>
         <span class="pill">🎁 Totalmente gratis</span>
-        <span class="pill">🗣️ 8 idiomas</span>
-        <span class="pill">🌍 SK · CZ · DE · AT · PL · HU · RO · ES</span>
+        <span class="pill">🗣️ 11 idiomas</span>
+        <span class="pill">🌍 SK · CZ · DE · AT · PL · HU · RO · ES · NL · IT · BR</span>
         <span class="pill">🌡️ Home Assistant</span>
         <span class="pill">👨‍👩‍👧‍👦 Para padres e hijos</span>
       </div>
@@ -324,7 +332,7 @@
       <div class="card"><div class="ico">🆘</div><h3>Cuando de verdad importa</h3><p>Una guía de emergencias: cortes de luz y de agua, inundaciones, incendios, refugio, evacuación, provisiones para 72 horas, un plan familiar y primeros auxilios. Con los teléfonos de emergencia de tu país y lo que significan sus sirenas.</p></div>
       <div class="card"><div class="ico">🩺</div><h3>Salud</h3><p>Respuestas de fuentes médicas fiables, con un enlace a su origen. Y siempre dice con claridad cuándo hay que llamar al médico o al número de emergencias de tu país; en caso de intoxicación te da el centro de toxicología de tu país.</p></div>
       <div class="card"><div class="ico">📚</div><h3>Wikipedia, incluso sin conexión</h3><p>La Wikipedia en cualquiera de sus más de 300 idiomas, tantos como quepan en tu disco, guardada en casa. Zizi busca primero en el idioma de quien pregunta y después en inglés. Los niños pueden preguntar de todo, incluso cuando se cae internet.</p></div>
-      <div class="card"><div class="ico">🗣️</div><h3>Escucha y habla</h3><p>Dictado y conversación por voz en eslovaco, checo, inglés, alemán, polaco, húngaro, rumano y español, con varias voces a elegir (de mujer o de hombre, donde las hay). Cada miembro de la familia puede tener su propio idioma.</p></div>
+      <div class="card"><div class="ico">🗣️</div><h3>Escucha y habla</h3><p>Dictado y conversación por voz en eslovaco, checo, inglés, alemán, polaco, húngaro, rumano, español, neerlandés, portugués e italiano, con varias voces a elegir (de mujer o de hombre, donde las hay). Cada miembro de la familia puede tener su propio idioma.</p></div>
       <div class="card"><div class="ico">🧒</div><h3>Segura para los niños</h3><p>Los padres deciden a partir de qué edad un niño puede buscar en internet. Las cosas privadas de un hijo las ven los padres, pero no sus hermanos.</p></div>
       <div class="card"><div class="ico">🔔</div><h3>Te avisa a tiempo</h3><p>Avisos en el móvil: el examen de mañana, una nota nueva, una extraescolar que empieza dentro de una hora.</p></div>
     </div>
@@ -335,7 +343,7 @@
   <div class="wrap">
     <div class="center">
       <div class="eyebrow">Tu país</div>
-      <h2>Como en casa en ocho idiomas y ocho países</h2>
+      <h2>Como en casa en once idiomas y once países</h2>
       <p class="muted">Al configurar Zizi eliges tu idioma y tu país. A partir de ahí usa el sistema escolar de tu país, sus teléfonos de emergencia, el centro de toxicología,
         las alertas y los festivos. Cada miembro de la familia puede hablar en su propio idioma, y la Wikipedia puede estar en cualquier idioma.</p>
     </div>
@@ -348,9 +356,12 @@
       <div class="card"><div class="ico">🇵🇱</div><h3>Polonia</h3><p>Polaco · colegio: Librus · 112, ambulancia 999, bomberos 998, policía 997 · centros de toxicología regionales · SMS de Alert RCB · prospectos: Rejestr Produktów Leczniczych</p></div>
       <div class="card"><div class="ico">🇭🇺</div><h3>Hungría</h3><p>Húngaro · colegio: KRÉTA · 112, ambulancia 104, bomberos 105, policía 107 · información toxicológica ETTSZ 06 80 20 11 99 · alertas MOHU · prospectos: OGYÉI</p></div>
       <div class="card"><div class="ico">🇷🇴</div><h3>Rumanía</h3><p>Rumano · colegio: EduPage donde el centro lo usa · 112 · centro de toxicología TOXAPEL 021 210 6282 · RO-ALERT · prospectos: ANMDMR</p></div>
+      <div class="card"><div class="ico">🇳🇱</div><h3>Países Bajos</h3><p>Neerlandés, Wikipedia en neerlandés · colegio: Magister, Somtoday (próximamente) · 112, policía (no urgente) 0900-8844 · intoxicaciones: médico de cabecera o huisartsenpost, o el 112 (el NVIC es solo para profesionales) · NL-Alert · prospectos: CBG Geneesmiddeleninformatiebank</p></div>
+      <div class="card"><div class="ico">🇮🇹</div><h3>Italia</h3><p>Italiano, Wikipedia en italiano · colegio: registro elettronico ClasseViva (Spaggiari), Argo (próximamente) · 112, ambulancia 118, bomberos 115, policía 113 · Centri Antiveleni · IT-alert · prospectos: AIFA Banca Dati Farmaci</p></div>
+      <div class="card"><div class="ico">🇧🇷</div><h3>Brasil</h3><p>Portugués, Wikipedia en portugués · colegio: depende del estado y del centro; estamos añadiendo el soporte · policía 190, ambulancia SAMU 192, bomberos 193 · Disque-Intoxicação 0800 722 6001 · alertas de Defesa Civil por SMS (envía tu CEP al 40199) · prospectos: ANVISA Bulário Eletrônico</p></div>
       <div class="card"><div class="ico">🌍</div><h3>En todas partes</h3><p>Festivos (y vacaciones escolares donde se publican) en el calendario, el tiempo de tu localidad y la Wikipedia en tu idioma. Las conexiones con Bakaláři, Librus, WebUntis y KRÉTA son nuevas y no oficiales; cuéntanos qué tal te funcionan.</p></div>
     </div>
-    <p class="muted center" style="margin-top:22px">La guía de crisis de Zizi está en los ocho idiomas. Las traducciones no llevan datos de ningún país concreto; Zizi añade los números, sirenas y alertas de tu país. Los prospectos vienen del registro oficial de medicamentos de tu país: del mismo medicamento o del equivalente local con el mismo principio activo.</p>
+    <p class="muted center" style="margin-top:22px">La guía de crisis de Zizi está en los once idiomas. Las traducciones no llevan datos de ningún país concreto; Zizi añade los números, sirenas y alertas de tu país. Los prospectos vienen del registro oficial de medicamentos de tu país: del mismo medicamento o del equivalente local con el mismo principio activo.</p>
   </div>
 </section>
 
@@ -365,7 +376,7 @@
     <div class="band">
       <div><strong>100 %</strong>de tus datos se queda en casa</div>
       <div><strong>0 €</strong>sin suscripciones ni anuncios</div>
-      <div><strong>8</strong>idiomas, hablados y escritos</div>
+      <div><strong>11</strong>idiomas, hablados y escritos</div>
       <div><strong>24/7</strong>incluso sin internet</div>
     </div>
   </div>
@@ -524,7 +535,7 @@
     <details><summary>¿De verdad Zizi es gratis?</summary><p>Sí. Zizi y todas sus actualizaciones son gratis. Solo pagas tu propio Mac y la electricidad. Si quieres, puedes apoyarnos con una aportación voluntaria.</p></details>
     <details><summary>¿Necesito internet?</summary><p>Para el día a día, no: el modelo, la Wikipedia, las guías y el calendario están en casa. Internet hace falta para el sistema escolar, el tiempo, los avisos en el móvil y el acceso desde fuera de casa.</p></details>
     <details><summary>¿Zizi funciona en Windows o Linux?</summary><p>Por ahora, Zizi está hecha para Mac con chip de Apple. Estamos estudiando otros sistemas.</p></details>
-    <details><summary>¿Qué países e idiomas conoce Zizi?</summary><p>Habla y escucha en eslovaco, checo, inglés, alemán, polaco, húngaro, rumano y español, y cada miembro de la familia puede elegir el suyo. En Eslovaquia, Chequia, Alemania, Austria, Polonia, Hungría, Rumanía y España conoce los teléfonos de emergencia, el centro de toxicología, las alertas y los festivos (consulta <a href="#krajiny">Tu país</a>). La Wikipedia puede estar en cualquier idioma.</p></details>
+    <details><summary>¿Qué países e idiomas conoce Zizi?</summary><p>Habla y escucha en eslovaco, checo, inglés, alemán, polaco, húngaro, rumano, español, neerlandés, portugués e italiano, y cada miembro de la familia puede elegir el suyo. En Eslovaquia, Chequia, Alemania, Austria, Polonia, Hungría, Rumanía, España, los Países Bajos, Italia y Brasil conoce los teléfonos de emergencia, el centro de toxicología, las alertas y los festivos (consulta <a href="#krajiny">Tu país</a>). La Wikipedia puede estar en cualquier idioma.</p></details>
     <details><summary>Nuestro colegio no está conectado. ¿Merece la pena Zizi igualmente?</summary><p>Por supuesto. El calendario, el manual de la casa, la guía de emergencias, la salud, la Wikipedia y la voz funcionan sin sistema escolar. Un horario en papel se puede fotografiar.</p></details>
     <details><summary>¿Es segura para los niños?</summary><p>Los niños tienen sus propias cuentas con límites que ponen los padres: búsqueda en internet según la edad y sin acceso a los ajustes de los padres. Ante cualquier cosa seria, Zizi siempre les dice que acudan a su madre o su padre o que llamen al número de emergencias.</p></details>
     <details><summary>¿Quién puede ver nuestras conversaciones?</summary><p>Nadie de fuera de tu familia. Todo funciona en tu Mac. Ni siquiera nosotros tenemos acceso a tus datos.</p></details>

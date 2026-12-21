@@ -494,5 +494,35 @@
   "wiki.started": "Pobieranie się zaczęło. Duża Wikipedia pobiera się nawet godzinami; Zizi w tym czasie działa normalnie.",
   "kreta.disclaimer": "Połączenie z KRÉTA jest nieoficjalne: Zizi loguje się tak jak aplikacja mobilna KRÉTA Ellenőrző, jak opisuje to społeczność, a nie przez usługę firmy eKRÉTA. Jeśli to zmienią, może przestać działać. Zizi tylko czyta, niczego nie oznacza jako przeczytane i nic nie wysyła.",
   "kreta.hint": "Logowanie do KRÉTA należy do jednego dziecka – dodaj je dla każdego dziecka. Kod szkoły (np. klik012345001) jest w adresie szkoły w KRÉTA: klik012345001.e-kreta.hu.",
-  "kreta.url": "Kod szkoły w KRÉTA albo jej adres"
+  "kreta.url": "Kod szkoły w KRÉTA albo jej adres",
+
+  "school.beta": "beta",
+  "school.code": "Kod z SMS-a lub e-maila",
+  "school.codeNeeded": "{system} prosi o kod, który właśnie wysłał{where}. Wpisz go w pole poniżej i kliknij ponownie Dodaj i sprawdź. Potem zapamięta to urządzenie.",
+  "ipasen.disclaimer": "Beta: jeszcze nie sprawdzone z prawdziwym kontem. Połączenie z iPasen jest nieoficjalne: Zizi używa tych samych wywołań co aplikacja mobilna iPasen, jak opisuje je społeczność, a nie usługi Junta de Andalucía. Jeśli je zmienią, może przestać działać. Zizi tylko czyta, niczego nie oznacza jako przeczytane i nic nie wysyła.",
+  "ipasen.hint": "Logowanie rodzica do iPasen może widzieć kilkoro dzieci: dodaj je dla każdego dziecka, Zizi rozpozna je po imieniu. Za pierwszym razem iPasen wyśle kod SMS-em lub e-mailem. Synchronizują się oceny, sprawdziany, wydarzenia i wiadomości z załącznikami.",
+
+  "adservio.disclaimer": "Beta: jeszcze nie sprawdzone z prawdziwym kontem. Połączenie z Adservio jest nieoficjalne: Zizi używa tych samych wywołań co strona Adservio, jak widać w projekcie społeczności, a nie usługi firmy Adservio. Jeśli je zmienią, może przestać działać. Zizi tylko czyta, niczego nie oznacza jako widziane i nic nie wysyła.",
+  "adservio.hint": "Logowanie rodzica do Adservio może widzieć kilkoro dzieci: dodaj je dla każdego dziecka, Zizi rozpozna je po imieniu. Jeśli Adservio poprosi o kod, przyjdzie SMS-em, e-mailem lub w aplikacji uwierzytelniającej. Synchronizują się oceny, zadania domowe i ostrzeżenia od nauczycieli.",
+
+  "roble.disclaimer": "Beta: jeszcze nie sprawdzone z prawdziwym kontem. Połączenie z Roble jest nieoficjalne: Zizi czyta te same strony, które rodzic widzi na stronie Raíces, jak opisuje je społeczność, a nie usługę Comunidad de Madrid. Jeśli je zmienią, może przestać działać. Zizi tylko czyta i nic nie wysyła.",
+  "roble.hint": "Logowanie rodzica do Roble może widzieć kilkoro dzieci: dodaj je dla każdego dziecka, Zizi rozpozna je po imieniu. Jeśli Raíces poprosi o kod, Zizi potem utrzymuje zalogowanie; gdy Raíces je zakończy, dodaj konto ponownie z nowym kodem. Synchronizują się oceniane zadania, zapowiedziane egzaminy, oceny i uwagi nauczycieli.",
+
+  "didup.disclaimer": "Beta: jeszcze nie sprawdzone z prawdziwym kontem. Połączenie z DidUP jest nieoficjalne: Zizi używa tych samych wywołań co webowa wersja didUP Famiglia, jak opisuje je społeczność, a nie usługi firmy Argo. Jeśli je zmienią, może przestać działać. Zizi tylko czyta: niczego nie potwierdza jako widziane, niczego nie rezerwuje i nic nie wysyła.",
+  "didup.hint": "Logowanie rodzica do DidUP widzi wszystkie dzieci: dodaj je dla każdego dziecka, Zizi rozpozna je po imieniu. Kod szkoły jest ten sam co w aplikacji didUP Famiglia. Synchronizują się oceny, nieobecności, zadania domowe, przypomnienia nauczycieli, tablica ogłoszeń z załącznikami, uwagi i zarezerwowane konsultacje.",
+  "didup.url": "Kod szkoły w Argo",
+
+  "classeviva.disclaimer": "Beta: jeszcze nie sprawdzone z prawdziwym kontem. Połączenie z ClasseViva jest nieoficjalne: Zizi używa tych samych wywołań co aplikacja ClasseViva, jak opisuje je społeczność, a nie usługi firmy Spaggiari. Jeśli je zmienią, może przestać działać. Zizi tylko czyta: nie otwiera ogłoszeń (oznaczyłoby je to jako przeczytane) i nic nie wysyła.",
+  "classeviva.hint": "Logowanie rodzica do ClasseViva może widzieć kilkoro dzieci: dodaj je dla każdego dziecka, Zizi rozpozna je po imieniu. Synchronizują się oceny, terminarz (zadania domowe, sprawdziany, wydarzenia), nieobecności i tablica ogłoszeń; załączniki ogłoszenia pobierają się, gdy raz otworzysz je w ClasseViva.",
+
+  "somtoday.disclaimer": "Beta: jeszcze nie sprawdzone z prawdziwym kontem. Połączenie z Somtoday jest nieoficjalne: Zizi używa tych samych wywołań co aplikacja Somtoday, jak opisuje je społeczność, a nie usługi firmy Topicus. Jeśli je zmienią, może przestać działać. Zizi tylko czyta: niczego nie oznacza jako zrobione ani przeczytane i nic nie wysyła.",
+  "somtoday.hint": "Logowanie rodzica do Somtoday może widzieć kilkoro dzieci: dodaj je dla każdego dziecka, Zizi rozpozna je po imieniu. Wpisz szkołę tak, jak pokazuje ją Somtoday (przy takich samych nazwach także z miastem). Jeśli szkoła loguje tylko przez inną usługę (Microsoft, Entree), Zizi to powie i ją pominie. Synchronizują się oceny, zadania domowe, sprawdziany, wydarzenia, nieobecności i wiadomości z załącznikami.",
+  "somtoday.url": "Szkoła: nazwa, w razie potrzeby z miastem",
+
+  "magister.disclaimer": "Beta: jeszcze niesprawdzone z prawdziwym kontem. Połączenie z Magisterem jest nieoficjalne: Zizi używa tych samych wywołań co aplikacja Magister, tak jak opisuje je społeczność, a nie usługi firmy Iddink. Jeśli je zmienią, może przestać działać. Zizi tylko czyta z Magistera: niczego nie oznacza jako przeczytane i nic nie wysyła.",
+  "magister.hint": "Logowanie rodzica do Magistera widzi wszystkie jego dzieci: dodaj je dla każdego dziecka, Zizi rozpozna je po imieniu. Jeśli szkoła loguje przez inną usługę (Entree, Microsoft) lub z drugim kodem, Zizi to powie i pominie szkołę. Synchronizowane są oceny, zadania domowe, sprawdziany, nieobecności i wiadomości; treść i załączniki wiadomości dopiero po jej przeczytaniu w Magisterze.",
+  "magister.url": "Adres szkoły w Magisterze",
+
+  "parro.disclaimer": "Beta: jeszcze niesprawdzone z prawdziwym kontem. Połączenie z Parro jest nieoficjalne: Zizi używa tych samych wywołań co aplikacja webowa Parro, tak jak opisuje je społeczność, a nie usługi firmy Topicus. Jeśli je zmienią, może przestać działać. Zizi tylko czyta z Parro: niczego nie oznacza jako przeczytane i nic nie wysyła.",
+  "parro.hint": "Zaloguj się e-mailem i hasłem, których używasz w Parro; dodaj logowanie dla każdego dziecka, Zizi rozpozna je po imieniu. Synchronizowane są ogłoszenia i kalendarz grup dziecka z załącznikami (bez zdjęć i czatów). ParnasSys blokuje konto po kilku błędnych hasłach, dlatego gdy Parro odrzuci hasło, Zizi przestaje się logować i czeka, aż dodasz konto ponownie."
 }
