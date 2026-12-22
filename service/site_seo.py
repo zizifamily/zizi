@@ -23,6 +23,8 @@ SITE = site_languages.SITE
 ORIGIN = site_languages.ORIGIN
 IMAGE = ORIGIN + "/zizi-logo-1024.png"
 UPDATED = "2026-12-22"
+# Bing Webmaster Tools checks the home page for this to know the site is ours (not a secret)
+BING_VERIFY = "7892D48B0AD780E36BE60322D41413EB"
 
 _BLOCK_RE = re.compile(r"<!-- seo -->\n.*?<!-- /seo -->\n", re.S)
 _FAQ_RE = re.compile(r'<section id="otazky">(.*?)</section>', re.S)
@@ -73,6 +75,8 @@ def block(text: str, lang: str, kind: int, address: str) -> str:
              '<meta property="og:site_name" content="Zizi">',
              f'<meta property="og:image" content="{IMAGE}">',
              '<meta name="twitter:card" content="summary">']
+    if address == "/":
+        lines.append(f'<meta name="msvalidate.01" content="{BING_VERIFY}">')
     if kind == 0:
         description = html.unescape(meta.get("description", ""))
         app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zizi",
