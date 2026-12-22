@@ -428,6 +428,7 @@ def _school_systems() -> dict:
     import zizi_bakalari.sync
     import zizi_classeviva
     import zizi_didup
+    import zizi_easistent
     import zizi_ipasen
     import zizi_kreta
     import zizi_librus
@@ -449,7 +450,8 @@ def _school_systems() -> dict:
             "magister": (zizi_magister, zizi_magister.sync),
             "parro": (zizi_parro, zizi_parro.sync),
             "nzua": (zizi_nzua, zizi_nzua.sync),
-            "lopolis": (zizi_lopolis, zizi_lopolis.sync)}
+            "lopolis": (zizi_lopolis, zizi_lopolis.sync),
+            "easistent": (zizi_easistent, zizi_easistent.sync)}
 
 
 def _school_accounts_state(conn) -> dict:

@@ -58,7 +58,7 @@ SECTIONS: list[tuple[tuple[str, ...], str]] = [
      "niektorých raz pre každé dieťa). Podľa krajiny: Slovensko EduPage, Česko Bakaláři, Poľsko Librus, Maďarsko "
      "KRÉTA, Nemecko a Rakúsko WebUntis, Holandsko Magister, Somtoday a Parro, Taliansko ClasseViva a Argo DidUP, "
      "Španielsko iPasen (Andalúzia) a Roble (Madrid), Rumunsko Adservio, Ukrajina Нові знання (NZ.UA; meno a "
-     "heslo od triedneho učiteľa, nie cez Diia; štátna Мрія a Єдина школа zatiaľ nie), Slovinsko LoPolis PRO (rodičovské meno a heslo z lopolispro.si; zatiaľ ohlásené písomky a absencie, účet s dvojfázovým prihlásením nejde; eAsistent zatiaľ nie); Brazília zatiaľ žiadny. Systémy označené "
+     "heslo od triedneho učiteľa, nie cez Diia; štátna Мрія a Єдина школа zatiaľ nie), Slovinsko eAsistent (rodičovské meno a heslo z easistent.com; úlohy, ohlásené písomky, zmeny rozvrhu, známky – celé len s eAsistent Plus, inak posledné – a absencie) a LoPolis PRO (rodičovské meno a heslo z lopolispro.si; zatiaľ ohlásené písomky a absencie); účet s dvojfázovým prihlásením ani v jednom nejde; Brazília zatiaľ žiadny. Systémy označené "
      "beta sú nové. Niektoré pri prvom prihlásení pošlú kód SMS alebo e-mailom, rodič ho zadá do Zizi. Zizi zo "
      "školy iba číta (známky, úlohy, správy, rozvrh), nič neodosiela ani neoznačuje ako prečítané; známky počíta "
      "podľa stupnice danej krajiny. Synchronizuje sa sama, tlačidlo Synchronizovať teraz ju spustí hneď."),

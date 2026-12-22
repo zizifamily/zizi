@@ -5,7 +5,7 @@
 Zizi is for families who want an AI assistant for the household without giving their family's data to a cloud service. It is a beta, made in Slovakia, and free for everyone: no subscription, no account with us, no tracking.
 
 ## What Zizi does
-- School: homework, tests, grades, timetables and school messages for each child. Connected to EduPage, Bakaláři, Librus, WebUntis and KRÉTA; in beta to Magister, Somtoday, Parro, ClasseViva, Argo, iPasen, Raíces, Adservio, NZ.UA and LoPolis PRO. A paper timetable can be photographed.
+- School: homework, tests, grades, timetables and school messages for each child. Connected to EduPage, Bakaláři, Librus, WebUntis and KRÉTA; in beta to Magister, Somtoday, Parro, ClasseViva, Argo, iPasen, Raíces, Adservio, NZ.UA, eAsistent and LoPolis PRO. A paper timetable can be photographed.
 - Family calendar: activities, doctor's appointments, birthdays, school holidays and public holidays. Everyone sees their own; parents see everything.
 - Home handbook ("Trainer"): the family tells Zizi where things are at home (main water valve, fuse box, fire extinguisher) and how things work, with photos. Zizi walks them through it step by step.
 - Emergencies: a guide for power and water outages, floods, fire, sheltering, evacuation, 72-hour supplies, a family plan and first aid, combined with the family's own home handbook, the country's emergency numbers, poison centre and siren signals. Works without internet.

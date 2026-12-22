@@ -560,5 +560,8 @@
   "nzua.hint": "Sign in with the NZ.UA login and password the class teacher gave you (not through Diia); add it for each child. Marks, homework, coming thematic and control works and missed lessons are synced. The NZ.UA app has no messages, so none come to Zizi.",
 
   "lopolis.disclaimer": "Beta: not yet tried with a real account. The LoPolis PRO connection is unofficial: Zizi uses the parents' web app the way the community's open clients do, not an official LoPolis service. If LoPolis changes it, it may stop working. Zizi only reads: it never orders or cancels meals and sends no messages.",
-  "lopolis.hint": "Sign in with the parent's LoPolis PRO username and password (lopolispro.si); add it for each child. Announced tests and absences are synced; grades, homework and the timetable will follow once a family with an account helps us try them. Zizi can't sign in to an account with two-step sign-in."
+  "lopolis.hint": "Sign in with the parent's LoPolis PRO username and password (lopolispro.si); add it for each child. Announced tests and absences are synced; grades, homework and the timetable will follow once a family with an account helps us try them. Zizi can't sign in to an account with two-step sign-in.",
+
+  "easistent.disclaimer": "Beta: not yet tried with a real account. The eAsistent connection is unofficial: Zizi uses the same calls as the moj eAsistent parent app, as the community's open clients describe them, not an official eAsistent service. If they change them, it may stop working. Zizi only reads: she sends nothing and confirms nothing.",
+  "easistent.hint": "Sign in with the parent's eAsistent username and password (easistent.com); add it for each child, Zizi finds the child by name. Homework, announced tests, timetable changes, grades and absences are synced. The whole gradebook needs eAsistent Plus; without it Zizi sees the latest grades. Zizi can't sign in to an account with two-step sign-in."
 }

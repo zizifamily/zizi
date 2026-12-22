@@ -565,5 +565,8 @@
   "nzua.hint": "Prihláste sa menom a heslom do NZ.UA, ktoré vám dal triedny učiteľ (nie cez Diia); pridajte ho pre každé dieťa. Synchronizujú sa známky, domáce úlohy, blížiace sa tematické a kontrolné práce a vymeškané hodiny. Aplikácia NZ.UA nemá správy, preto do Zizi neprídu.",
 
   "lopolis.disclaimer": "Beta: zatiaľ nevyskúšané so skutočným účtom. Pripojenie k LoPolis PRO je neoficiálne: Zizi používa webovú aplikáciu pre rodičov tak, ako ju používajú otvorení klienti komunity, nie oficiálnu službu LoPolisu. Ak ju LoPolis zmení, môže prestať fungovať. Zizi len číta: nikdy neobjednáva ani neodhlasuje obedy a nič neposiela.",
-  "lopolis.hint": "Prihláste sa rodičovským menom a heslom do LoPolis PRO (lopolispro.si); pridajte ho pre každé dieťa. Synchronizujú sa ohlásené písomky a absencie; známky, úlohy a rozvrh pribudnú, keď ich pomôže vyskúšať rodina s účtom. Do účtu s dvojfázovým prihlásením sa Zizi prihlásiť nevie."
+  "lopolis.hint": "Prihláste sa rodičovským menom a heslom do LoPolis PRO (lopolispro.si); pridajte ho pre každé dieťa. Synchronizujú sa ohlásené písomky a absencie; známky, úlohy a rozvrh pribudnú, keď ich pomôže vyskúšať rodina s účtom. Do účtu s dvojfázovým prihlásením sa Zizi prihlásiť nevie.",
+
+  "easistent.disclaimer": "Beta: zatiaľ nevyskúšané so skutočným účtom. Pripojenie k eAsistentu je neoficiálne: Zizi používa tie isté volania ako rodičovská aplikácia moj eAsistent, ako ich opisujú otvorení klienti komunity, nie oficiálnu službu eAsistentu. Ak ich zmenia, môže prestať fungovať. Zizi len číta: nič neposiela ani nepotvrdzuje.",
+  "easistent.hint": "Prihláste sa rodičovským menom a heslom do eAsistentu (easistent.com); pridajte ho pre každé dieťa, Zizi dieťa nájde podľa mena. Synchronizujú sa úlohy, ohlásené písomky, zmeny rozvrhu, známky a absencie. Celú žiacku knižku vidí Zizi len s eAsistent Plus, inak posledné známky. Do účtu s dvojfázovým prihlásením sa Zizi prihlásiť nevie."
 }

@@ -63,6 +63,7 @@ class NewSectionsTest(unittest.TestCase):
         self.assertIn("Нові знання", self.picked("Zizi, ako pripojím NZ.UA?"))
         self.assertIn("NZ.UA", self.picked("Zizi, як підключити щоденник «Нові знання»?"))
         self.assertIn("LoPolis PRO", self.picked("Zizi, kako povežem LoPolis?"))
+        self.assertIn("eAsistent Plus", self.picked("Zizi, kako povežem eAsistent?"))
         self.assertIn("slovinsky", self.picked("Zizi, aké jazyky vieš?"))
         self.assertIn("Мрія", self.picked("Zizi, як підключити школу з Нових знань?"))
 
