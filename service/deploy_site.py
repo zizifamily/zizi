@@ -25,12 +25,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from zizi_core import credentials  # noqa: E402
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import site_languages  # noqa: E402
+import site_seo  # noqa: E402
 
 API = "https://api.cloudflare.com/client/v4"
 SITE = Path(__file__).resolve().parent.parent / "site"
 SCRIPT, ZONE = "zizi-web", "zizifamily.com"
 ROUTES = ("zizifamily.com/*", "www.zizifamily.com/*")
-TYPES = {".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png"}
+TYPES = {".html": "text/html; charset=utf-8", ".svg": "image/svg+xml", ".png": "image/png",
+         ".txt": "text/plain; charset=utf-8", ".xml": "application/xml; charset=utf-8"}
 
 
 DISCORD = "https://discord.gg/Mp9Ykz7vPv"   # the community invite; zizifamily.com/discord points here
@@ -61,6 +63,8 @@ def worker_source() -> str:
         if path.suffix == ".html":
             data = published_html(data.decode()).encode()
         files["/" + path.name] = {"type": TYPES[path.suffix], "body": base64.b64encode(data).decode()}
+    for name, text in (("robots.txt", site_seo.robots()), ("sitemap.xml", site_seo.sitemap())):
+        files["/" + name] = {"type": TYPES[Path(name).suffix], "body": base64.b64encode(text.encode()).decode()}
     return """const FILES = %s;
 const bytes = (b64) => Uint8Array.from(atob(b64), (c) => c.charCodeAt(0));
 export default {

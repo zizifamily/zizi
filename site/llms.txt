@@ -1,0 +1,39 @@
+# Zizi
+
+> Zizi is a free, open-source (GPL-3.0) family assistant that runs entirely on the family's own Mac. A local language model, offline Wikipedia, the children's school system, the family calendar, a home handbook and an emergency guide, in one private app for every family member's phone, tablet and computer. Nothing about the family is sent to anyone else's cloud.
+
+Zizi is for families who want an AI assistant for the household without giving their family's data to a cloud service. It is a beta, made in Slovakia, and free for everyone: no subscription, no account with us, no tracking.
+
+## What Zizi does
+- School: homework, tests, grades, timetables and school messages for each child. Connected to EduPage, Bakaláři, Librus, WebUntis and KRÉTA; in beta to Magister, Somtoday, Parro, ClasseViva, Argo, iPasen, Raíces, Adservio and NZ.UA. A paper timetable can be photographed.
+- Family calendar: activities, doctor's appointments, birthdays, school holidays and public holidays. Everyone sees their own; parents see everything.
+- Home handbook ("Trainer"): the family tells Zizi where things are at home (main water valve, fuse box, fire extinguisher) and how things work, with photos. Zizi walks them through it step by step.
+- Emergencies: a guide for power and water outages, floods, fire, sheltering, evacuation, 72-hour supplies, a family plan and first aid, combined with the family's own home handbook, the country's emergency numbers, poison centre and siren signals. Works without internet.
+- Health: answers from trusted medical sources with links; always says when to call a doctor or the emergency number.
+- Wikipedia offline, in any of its 300+ languages.
+- Voice: dictation and spoken conversation (Whisper and Piper, on the Mac).
+- Home Assistant: room temperatures and heating schedules.
+- Notifications on the phone: tomorrow's test, a new grade, an activity that starts in an hour.
+- Safe for kids: parents decide from what age a child may search the internet; children cannot open parental settings.
+- Change Zizi without programming, with your own Claude subscription, and share changes with other families.
+
+## Languages and countries
+Zizi speaks and listens in Slovak, Czech, English, German, Polish, Hungarian, Romanian, Spanish, Dutch, Portuguese, Italian and Ukrainian; each family member can choose their own. For Slovakia, Czechia, Germany, Austria, Poland, Hungary, Romania, Spain, the Netherlands, Italy, Brazil and Ukraine she knows the emergency numbers, poison centre, warnings and public holidays.
+
+## How it works
+- Runs on a Mac with Apple silicon (M1 or newer, ideally a Mac mini that stays at home), 64 GB of memory, 60 GB of disk, macOS 15 or newer.
+- Local models through Ollama: Qwen 4 (35B-A3B) as the main model and Qwen 3.5 4B for quick tasks; the Hermes agent with Zizi's plugin; offline Wikipedia (Kiwix); Whisper and Piper for voice.
+- The family uses Zizi as a web app (PWA) on their phones and computers, at home or away through an encrypted connection.
+- Install with one command in Terminal: `curl -fsSL https://zizifamily.com/install.sh | bash`
+- Uninstall: `curl -fsSL https://zizifamily.com/uninstall.sh | bash` (family data is kept unless you choose otherwise).
+
+## Links
+- [Website (English)](https://zizifamily.com/): features, countries, architecture, FAQ
+- [User guide](https://zizifamily.com/en/guide): installing, settings, everyday use, uninstalling
+- [Privacy](https://zizifamily.com/en/privacy)
+- [Source code on GitHub](https://github.com/zizifamily/zizi)
+- [Community on Discord](https://zizifamily.com/discord)
+- Contact: hello@zizifamily.com
+
+## Other languages
+Slovak https://zizifamily.com/sk · Czech https://zizifamily.com/cs · German https://zizifamily.com/de · Polish https://zizifamily.com/pl · Hungarian https://zizifamily.com/hu · Romanian https://zizifamily.com/ro · Spanish https://zizifamily.com/es · Dutch https://zizifamily.com/nl · Portuguese https://zizifamily.com/pt · Italian https://zizifamily.com/it · Ukrainian https://zizifamily.com/uk
