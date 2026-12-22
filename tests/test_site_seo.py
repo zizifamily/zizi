@@ -19,7 +19,7 @@ class SiteSeoTest(unittest.TestCase):
     def test_sitemap_lists_every_page_with_its_languages(self):
         text = site_seo.sitemap()
         locs = re.findall(r"<loc>([^<]+)</loc>", text)
-        self.assertEqual(len(locs), len(site_languages.LANGUAGES) * 3)
+        self.assertEqual(len(locs), len(site_languages.LANGUAGES) * 3 + len(site_languages.COUNTRY_PAGES))
         self.assertEqual(len(set(locs)), len(locs))
         self.assertIn("https://zizifamily.com/de/anleitung", locs)
         self.assertIn('hreflang="uk" href="https://zizifamily.com/uk"', text)
@@ -31,6 +31,15 @@ class SiteSeoTest(unittest.TestCase):
                 with self.subTest(file=file):
                     self.assertIn(site_seo.block(text, lang, kind, address), text,
                                   "run .venv/bin/python service/site_seo.py")
+
+    def test_every_country_page_exists_with_its_block(self):
+        for country, (lang, address, file) in site_languages.COUNTRY_PAGES.items():
+            text = (site_seo.SITE / file).read_text()
+            with self.subTest(country=country):
+                self.assertIn(f'<html lang="{lang}"', text)
+                self.assertIn(site_seo.block(text, lang, "country", address), text)
+                self.assertIn('"@type":"SoftwareApplication"', text)
+                self.assertIn("https://zizifamily.com/install.sh", text)
 
     def test_main_pages_have_valid_structured_data_with_their_questions(self):
         for lang, (_, (address, file), *_rest) in site_languages.LANGUAGES.items():

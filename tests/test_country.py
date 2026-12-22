@@ -85,6 +85,19 @@ class CountryTest(unittest.TestCase):
         self.assertEqual(emergency.ambulance(self.conn), "155 alebo 112")
         self.assertIsNone(country.medicine_line(self.conn, "uk"))
 
+    def test_slovenia_names_its_sirens_and_si_alarm(self):
+        from zizi_core import emergency, locale
+        locale.set_family(self.conn, "sl")
+        self.assertEqual(emergency.country(self.conn), "SI")
+        self.assertEqual(emergency.ambulance(self.conn), "112")
+        self.assertIn("113 polícia", emergency.line(self.conn))
+        warning = country.warning_line(self.conn)
+        for word in ("2 minúty stály tón", "1 minúta kolísavý tón", "30 sekúnd", "SI-ALARM"):
+            self.assertIn(word, warning)
+        self.assertIn("cbz.si", country.medicine_line(self.conn, "sl"))
+        self.assertIn("112", country.poison_line(self.conn))
+        self.assertIn("nevymýšľaj", country.poison_line(self.conn))
+
     def test_a_country_without_checked_facts_gets_none(self):
         self.set("FR")
         self.assertIsNone(country.poison_line(self.conn))

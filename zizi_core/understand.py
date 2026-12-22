@@ -25,6 +25,15 @@ _TO_SLOVAK = (
     "„Remember that…“ → „Zapamätaj si, že…“, „Zapomeň…“ → „Zabudni…“, „Put … in the calendar“ → "
     "„Zapíš do kalendára …“). Mená, čísla a dátumy nechaj presne tak; časy napíš v 24-hodinovom tvare "
     "(„4 pm“ → „16:00“). Nič nepridávaj a neodpovedaj na ňu. Vypíš iba preklad, bez úvodu.")
+# The message's language is named: a word can mean the opposite in Slovak. Slovenian "Zapomni si"
+# is "remember", the Czech "Zapomeň" is "forget": unnamed, the model made a memory a deletion.
+_SOURCE = " Správa je v jazyku {lang} ({name})."
+_FALSE_FRIENDS = {
+    "sl": (" Pozor, slovinčina nie je slovenčina: „zapomni si“ = zapamätaj si, „pozabi“ = zabudni, „izbriši“ = "
+           "vymaž, „jutri“ = zajtra, „včeraj“ = včera, „kdaj“ = kedy, „vreme“ = počasie, „ura“ = hodina, „naslednji“ "
+           "= ďalší."),
+}
+
 _FROM_SLOVAK = (
     "Translate the user's text from Slovak to {lang}, literally. Keep names, numbers, dates, times "
     "and [#id] marks exactly as they are. Add nothing and do not answer it; output only the translation.")
@@ -85,7 +94,9 @@ def routing_text(text: str, lang: str | None, ask=None) -> str:
     text = text or ""
     if not needed(lang) or not text.strip():
         return text
-    return _cached(("sk", lang, text), lambda: _translate(_TO_SLOVAK, text, ask)) or text
+    system = (_TO_SLOVAK + _SOURCE.format(lang=locale.LANGS[lang]["name"], name=locale.LANGS[lang]["english"])
+              + _FALSE_FRIENDS.get(lang, ""))
+    return _cached(("sk", lang, text), lambda: _translate(system, text, ask)) or text
 
 
 def in_lang(text_sk: str, lang: str | None, ask=None) -> str:

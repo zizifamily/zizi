@@ -567,5 +567,8 @@
   "parro.hint": "Přihlaste se e-mailem a heslem, kterými se přihlašujete do Parra; jedno přihlášení přidejte pro každé dítě, Zizi ho pozná podle jména. Synchronizují se oznámení a kalendář skupin dítěte s přílohami (bez fotek a chatů). ParnasSys po několika chybných heslech účet zamkne, proto když Parro heslo odmítne, Zizi se přestane přihlašovat a počká, až účet přidáte znovu.",
 
   "nzua.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Napojení na NZ.UA (Нові знання) je neoficiální: Zizi používá stejná volání jako mobilní aplikace NZ.UA, jak je popisuje komunita, ne oficiální službu NZ.UA. Pokud je změní, může přestat fungovat. Zizi z NZ.UA jen čte: neotevírá online úkoly, nic nenahrává a nic neposílá.",
-  "nzua.hint": "Přihlaste se jménem a heslem do NZ.UA, které vám dal třídní učitel (ne přes Diia); přidejte ho pro každé dítě. Synchronizují se známky, domácí úkoly, blížící se tematické a kontrolní práce a zameškané hodiny. Aplikace NZ.UA nemá zprávy, proto do Zizi nepřijdou."
+  "nzua.hint": "Přihlaste se jménem a heslem do NZ.UA, které vám dal třídní učitel (ne přes Diia); přidejte ho pro každé dítě. Synchronizují se známky, domácí úkoly, blížící se tematické a kontrolní práce a zameškané hodiny. Aplikace NZ.UA nemá zprávy, proto do Zizi nepřijdou.",
+
+  "lopolis.disclaimer": "Beta: zatím nevyzkoušeno se skutečným účtem. Připojení k LoPolis PRO je neoficiální: Zizi používá webovou aplikaci pro rodiče tak, jak ji používají otevření klienti komunity, ne oficiální službu LoPolisu. Pokud ji LoPolis změní, může přestat fungovat. Zizi jen čte: nikdy neobjednává ani neodhlašuje obědy a nic neposílá.",
+  "lopolis.hint": "Přihlaste se rodičovským jménem a heslem do LoPolis PRO (lopolispro.si); přidejte ho pro každé dítě. Synchronizují se ohlášené písemky a absence; známky, úkoly a rozvrh přibudou, až je pomůže vyzkoušet rodina s účtem. Do účtu s dvoufázovým přihlášením se Zizi přihlásit neumí."
 }

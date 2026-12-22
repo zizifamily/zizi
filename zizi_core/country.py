@@ -31,6 +31,9 @@ _POISON = {
     # Ukraine has no public toxicology line around the clock; the Ministry of Health says: call 103.
     "UA": "verejná nonstop toxikologická linka na Ukrajine nie je, volať záchranku 103 (dispečer poradí "
           "prvú pomoc); iné číslo nevymýšľaj",
+    # Slovenia: the UKC Ljubljana toxicologist on duty answers health services, no public line was found.
+    "SI": "verejná nonstop toxikologická linka v Slovinsku nie je, volať 112 (dispečer poradí prvú pomoc); "
+          "iné číslo nevymýšľaj",
 }
 # Germany: the Giftnotruf of the federal state (Bundesland, as Settings → holidays names it).
 _GIFTNOTRUF = {
@@ -69,6 +72,11 @@ _WARNINGS = {
           "ukáže aplikácia Дія (Dija, služba „Укриття“). Kde úkryt nie je, platí pravidlo dvoch stien: miestnosť "
           "oddelená od ulice dvoma stenami (chodba, kúpeľňa), ďaleko od okien. Zostať tam až do odvolania "
           "poplachu (відбій тривоги) a sledovať oficiálne správy.",
+    # gov.si, Napotki prebivalcem ob nesrečah; SI-ALARM: Cell Broadcast since 2025 (gov.si/si-alarm).
+    "SI": "Sirény (Slovinsko): 2 minúty stály tón = výstraha pred blížiacim sa nebezpečenstvom (opozorilo na "
+          "nevarnost); 1 minúta kolísavý tón = bezprostredné nebezpečenstvo (neposredna nevarnost), hneď sa ukryť "
+          "a sledovať rádio a televíziu; 30 sekúnd stály tón = koniec nebezpečenstva (konec nevarnosti), skúška "
+          "sirén každú prvú sobotu v mesiaci o 12:00. Výstrahy chodia aj na mobil (SI-ALARM).",
 }
 
 # Where the official leaflet of a medicine sold in the country is (the package leaflet first).
@@ -80,6 +88,7 @@ _MEDICINES = {
     "IT": "foglietto illustrativo; AIFA Banca Dati Farmaci (medicinali.aifa.gov.it)",
     "BR": "bula do paciente; ANVISA Bulário Eletrônico (consultas.anvisa.gov.br)",
     "UA": "інструкція для медичного застосування; Державний реєстр лікарських засобів України (drlz.com.ua)",
+    "SI": "navodilo za uporabo; Centralna baza zdravil (cbz.si)",
 }
 
 

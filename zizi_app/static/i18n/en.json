@@ -557,5 +557,8 @@
   "parro.hint": "Sign in with the e-mail and password you use for Parro; add the login for each child, Zizi tells them apart by name. The announcements and calendar of the child's groups are synced with their attachments (no photos, no chats). ParnasSys locks an account after a few wrong passwords, so if Parro refuses the password, Zizi stops signing in and waits until you add the account again.",
 
   "nzua.disclaimer": "Beta: not yet tried with a real account. The NZ.UA (Нові знання) connection is unofficial: Zizi uses the same calls as the NZ.UA mobile app, as the community describes them, not an official NZ.UA service. If they change them, it may stop working. Zizi only reads from NZ.UA: it opens no online assignments, uploads nothing and sends nothing.",
-  "nzua.hint": "Sign in with the NZ.UA login and password the class teacher gave you (not through Diia); add it for each child. Marks, homework, coming thematic and control works and missed lessons are synced. The NZ.UA app has no messages, so none come to Zizi."
+  "nzua.hint": "Sign in with the NZ.UA login and password the class teacher gave you (not through Diia); add it for each child. Marks, homework, coming thematic and control works and missed lessons are synced. The NZ.UA app has no messages, so none come to Zizi.",
+
+  "lopolis.disclaimer": "Beta: not yet tried with a real account. The LoPolis PRO connection is unofficial: Zizi uses the parents' web app the way the community's open clients do, not an official LoPolis service. If LoPolis changes it, it may stop working. Zizi only reads: it never orders or cancels meals and sends no messages.",
+  "lopolis.hint": "Sign in with the parent's LoPolis PRO username and password (lopolispro.si); add it for each child. Announced tests and absences are synced; grades, homework and the timetable will follow once a family with an account helps us try them. Zizi can't sign in to an account with two-step sign-in."
 }

@@ -30,6 +30,7 @@ LANGUAGES = {
     # the label is the country, as CZ for Czech: "UK" would read as the United Kingdom
     "uk": ("UA",("/uk", "uk.html"), ("/uk/posibnyk", "uk-posibnyk.html"),
            ("/uk/konfidentsiinist", "uk-konfidentsiinist.html")),
+    "sl": ("SI", ("/sl", "sl.html"), ("/sl/vodic", "sl-vodic.html"), ("/sl/zasebnost", "sl-zasebnost.html")),
 }
 KINDS = ("main", "guide", "privacy")
 # Older addresses that still work: English was at /en before it became the default at /.
@@ -62,7 +63,18 @@ LANGS_CSS = """  .langs { position: relative; font-size: 14px; color: var(--mute
 NAMES = {"sk": "Slovenčina", "cs": "Čeština", "en": "English", "de": "Deutsch", "pl": "Polski", "hu": "Magyar",
          "ro": "Română", "es": "Español",
          "nl": "Nederlands", "pt": "Português (Brasil)", "it": "Italiano",
-         "uk": "Українська"}
+         "uk": "Українська", "sl": "Slovenščina"}
+# One page per country Zizi knows, in the country's language: its school systems, emergency numbers,
+# warnings, holidays and medicine leaflets. country: (language, address, file)
+COUNTRY_PAGES = {
+    "SK": ("sk", "/sk/slovensko", "country-sk.html"), "CZ": ("cs", "/cs/cesko", "country-cz.html"),
+    "DE": ("de", "/de/deutschland", "country-de.html"), "AT": ("de", "/de/oesterreich", "country-at.html"),
+    "PL": ("pl", "/pl/polska", "country-pl.html"), "HU": ("hu", "/hu/magyarorszag", "country-hu.html"),
+    "RO": ("ro", "/ro/romania", "country-ro.html"), "ES": ("es", "/es/espana", "country-es.html"),
+    "NL": ("nl", "/nl/nederland", "country-nl.html"), "IT": ("it", "/it/italia", "country-it.html"),
+    "BR": ("pt", "/pt/brasil", "country-br.html"), "UA": ("uk", "/uk/ukraina", "country-ua.html"),
+    "SI": ("sl", "/sl/slovenija", "country-si.html"),
+}
 
 
 def pages() -> dict[str, str]:
@@ -73,6 +85,8 @@ def pages() -> dict[str, str]:
             found[address] = "/" + file
             if address != "/":
                 found[address + "/"] = "/" + file
+    for _, address, file in COUNTRY_PAGES.values():
+        found[address] = found[address + "/"] = "/" + file
     for address, file in ALIASES.items():
         found[address] = found[address + "/"] = "/" + file
     return found

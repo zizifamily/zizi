@@ -25,6 +25,7 @@
 <link rel="alternate" hreflang="pt" href="https://zizifamily.com/pt/guia">
 <link rel="alternate" hreflang="it" href="https://zizifamily.com/it/guida">
 <link rel="alternate" hreflang="uk" href="https://zizifamily.com/uk/posibnyk">
+<link rel="alternate" hreflang="sl" href="https://zizifamily.com/sl/vodic">
 <link rel="alternate" hreflang="x-default" href="https://zizifamily.com/en/guide">
 <style>
   :root { --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb; --accent: #d9774b; --deep: #3a2a22; }
@@ -60,7 +61,7 @@
 </style>
 </head>
 <body>
-<header><a class="home" href="/sk"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk" aria-current="page">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a></nav></header>
+<header><a class="home" href="/sk"><img src="/icon.svg" alt="">Zizi</a><nav><a href="/navod" hreflang="sk" aria-current="page">SK</a> <a href="/cs/navod" hreflang="cs">CZ</a> <a href="/en/guide" hreflang="en">EN</a> <a href="/de/anleitung" hreflang="de">DE</a> <a href="/pl/poradnik" hreflang="pl">PL</a> <a href="/hu/utmutato" hreflang="hu">HU</a> <a href="/ro/ghid" hreflang="ro">RO</a> <a href="/es/guia" hreflang="es">ES</a> <a href="/nl/handleiding" hreflang="nl">NL</a> <a href="/pt/guia" hreflang="pt">PT</a> <a href="/it/guida" hreflang="it">IT</a> <a href="/uk/posibnyk" hreflang="uk">UA</a> <a href="/sl/vodic" hreflang="sl">SI</a></nav></header>
 <div class="page">
 <nav class="toc"><b>Obsah</b><a href="#instalacia">Inštalácia</a><a href="#zaciatok">Prvé kroky</a><a href="#plocha">Zizi na ploche</a><a href="#pouzivanie">Každodenné používanie</a><a href="#pamat">Zapamätaj si</a><a href="#trener">Tréner</a><a href="#nastavenia">Nastavenia</a><a href="#home-assistant">Home Assistant</a><a href="#claude">Vlastný Claude</a><a href="#upravy">Úpravy Zizi</a><a href="#komunita">Komunita</a><a href="#pomoc">Pomoc</a><a href="#odinstalovanie">Odinštalovanie</a></nav>
 <main>
@@ -108,7 +109,7 @@ aspoň 60 GB voľného miesta (viac pre Wikipédiu s obrázkami), macOS 15 alebo
 
 
 <h2 id="pouzivanie">Každodenné používanie</h2>
-<p>So Zizi sa rozprávate ako s človekom, písaním alebo hlasom. Rozumie po slovensky, česky, anglicky, nemecky, poľsky, maďarsky, rumunsky, španielsky, holandsky, portugalsky, taliansky a ukrajinsky a odpovedá v jazyku, ktorý má člen rodiny nastavený.</p>
+<p>So Zizi sa rozprávate ako s človekom, písaním alebo hlasom. Rozumie po slovensky, česky, anglicky, nemecky, poľsky, maďarsky, rumunsky, španielsky, holandsky, portugalsky, taliansky, ukrajinsky a slovinsky a odpovedá v jazyku, ktorý má člen rodiny nastavený.</p>
 <ul>
   <li><span class="say">Čo má Ema zajtra na úlohu?</span> – školské správy a rozvrh zo školského systému</li>
   <li><span class="say">Aké bude zajtra počasie?</span> – počasie pre vašu obec</li>
@@ -147,7 +148,7 @@ aspoň 60 GB voľného miesta (viac pre Wikipédiu s obrázkami), macOS 15 alebo
 <ul>
   <li><b>Rodina</b> – členovia, prezývky, dátumy narodenia, jazyk každého člena, kontakty, hlasový rozhovor.</li>
   <li><b>Zariadenia</b> – spárované telefóny a počítače; nepotrebné zariadenie tu odpojíte.</li>
-  <li><b>Školské systémy</b> – každý má v Nastaveniach vlastnú časť nazvanú jeho menom: EduPage, Bakaláři (Česko), Librus (Poľsko), WebUntis (Nemecko, Rakúsko), KRÉTA (Maďarsko) alebo v beta verzii Magister, Somtoday a Parro (Holandsko), ClasseViva a Argo DidUP (Taliansko), iPasen a Roble / Raíces (Španielsko), Adservio (Rumunsko) či Нові знання / NZ.UA (Ukrajina; meno a heslo od triedneho učiteľa, nie cez Diia). Zadáte prihlásenie, okrem EduPage pre každé dieťa zvlášť; niektoré systémy pri prvom prihlásení pošlú jednorazový kód SMS alebo e-mailom a ten zadáte v Zizi. Zizi potom každú pol hodinu načíta správy, úlohy a známky, len číta; známky priemeruje na stupnici danej krajiny. Beta znamená, že napojenie je pripravené podľa oficiálnych aplikácií, ale s ozajstným účtom ho ešte nikto neskúšal; Zizi nič neoznačí ako prečítané a nič neodošle.</li>
+  <li><b>Školské systémy</b> – každý má v Nastaveniach vlastnú časť nazvanú jeho menom: EduPage, Bakaláři (Česko), Librus (Poľsko), WebUntis (Nemecko, Rakúsko), KRÉTA (Maďarsko) alebo v beta verzii Magister, Somtoday a Parro (Holandsko), ClasseViva a Argo DidUP (Taliansko), iPasen a Roble / Raíces (Španielsko), Adservio (Rumunsko), Нові знання / NZ.UA (Ukrajina; meno a heslo od triedneho učiteľa, nie cez Diia) či LoPolis PRO (Slovinsko; meno a heslo rodiča z lopolispro.si; zatiaľ ohlásené písomky a absencie; účet s dvojstupňovým prihlásením Zizi nepoužije). Zadáte prihlásenie, okrem EduPage pre každé dieťa zvlášť; niektoré systémy pri prvom prihlásení pošlú jednorazový kód SMS alebo e-mailom a ten zadáte v Zizi. Zizi potom každú pol hodinu načíta správy, úlohy a známky, len číta; známky priemeruje na stupnici danej krajiny. Beta znamená, že napojenie je pripravené podľa oficiálnych aplikácií, ale s ozajstným účtom ho ešte nikto neskúšal; Zizi nič neoznačí ako prečítané a nič neodošle.</li>
   <li><b>Prístup zvonku</b> – Zizi aj mimo domu, bez ďalšej aplikácie. Spojenie je šifrované až po váš Mac.</li>
   <li><b>Prázdniny a sviatky</b> – krajina a kraj. Podľa krajiny Zizi uvádza aj tiesňové čísla, toxikologické centrum a varovania. Krajina určuje aj to, ktoré oficiálne príbalové letáky liekov Zizi číta (tie k liekom predávaným v danej krajine).</li>
   <li><b>Záloha</b> – priečinok na externom disku; každú noc sa tam uloží celá rodinná pamäť. Najlepšie na šifrovaný disk.</li>
@@ -218,7 +219,7 @@ aspoň 60 GB voľného miesta (viac pre Wikipédiu s obrázkami), macOS 15 alebo
   <li>Rodinné údaje (databázu, fotky, heslá aj stiahnutú Wikipédiu) predvolene nezmaže. Presunie ich do priečinka <code>Zizi-data-…</code> vo vašom domovskom priečinku. Ak ich chcete zmazať tiež, odpovedzte áno.</li>
   <li>Ak Hermes alebo Ollamu používate aj bez Zizi, na otázky o nich odpovedzte nie a ostanú vám.</li>
 </ul>
-<p class="updated">Aktualizované 21. 12. 2026 · <a href="/sukromie">Súkromie</a></p>
+<p class="updated">Aktualizované 22. 12. 2026 · <a href="/sukromie">Súkromie</a></p>
 </main>
 </div>
 <footer>© 2026 Zizi · <a href="/sk">zizifamily.com</a></footer>

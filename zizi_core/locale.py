@@ -25,6 +25,7 @@ LANGS: dict[str, dict[str, str]] = {
     "pt": {"name": "Português (Brasil)", "english": "Brazilian Portuguese", "voice": "pt_BR-faber-medium"},
     "it": {"name": "Italiano", "english": "Italian", "voice": "it_IT-paola-medium"},
     "uk": {"name": "Українська", "english": "Ukrainian", "voice": "uk_UA-lada-medium"},
+    "sl": {"name": "Slovenščina", "english": "Slovenian", "voice": "sl_SI-artur-medium"},
 }
 DEFAULT = "sk"
 FAMILY_KEY = "locale.family"
@@ -34,7 +35,8 @@ FAMILY_KEY = "locale.family"
 # f/m: a woman's or a man's voice; the locale shows the accent (es_AR: Argentina, nl_BE: Flanders).
 # Piper has no Dutch woman's voice from the Netherlands, no Brazilian woman's voice and no
 # Italian man's voice of medium quality yet. Ukrainian: the multi-speaker ukrainian_tts voice and
-# lada x_low are left out (one speaker per voice here; x_low sounds poor).
+# lada x_low are left out (one speaker per voice here; x_low sounds poor). Slovenian: Piper has
+# only a man's voice (artur).
 VOICE_CHOICES: dict[str, tuple[tuple[str, str], ...]] = {
     "sk": (("sk_SK-lili-medium", "f"),),
     "cs": (("cs_CZ-jirka-medium", "m"), ("cs_CZ-kasandra-medium", "f")),
@@ -52,6 +54,7 @@ VOICE_CHOICES: dict[str, tuple[tuple[str, str], ...]] = {
     "it": (("it_IT-paola-medium", "f"), ("it_IT-serena-medium", "f"), ("it_IT-serena-high", "f")),
     "uk": (("uk_UA-lada-medium", "f"), ("uk_UA-tetiana-high", "f"), ("uk_UA-mykyta-high", "m"),
            ("uk_UA-oleksa-high", "m")),
+    "sl": (("sl_SI-artur-medium", "m"),),
 }
 
 

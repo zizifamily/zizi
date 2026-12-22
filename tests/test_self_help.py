@@ -62,6 +62,8 @@ class NewSectionsTest(unittest.TestCase):
         self.assertIn("Nahrať odtlačok", self.picked("Zizi, ako zapnem kontrolu hlasu?"))
         self.assertIn("Нові знання", self.picked("Zizi, ako pripojím NZ.UA?"))
         self.assertIn("NZ.UA", self.picked("Zizi, як підключити щоденник «Нові знання»?"))
+        self.assertIn("LoPolis PRO", self.picked("Zizi, kako povežem LoPolis?"))
+        self.assertIn("slovinsky", self.picked("Zizi, aké jazyky vieš?"))
         self.assertIn("Мрія", self.picked("Zizi, як підключити школу з Нових знань?"))
 
     def test_ordinary_questions_are_not_taken_for_questions_about_zizi(self):

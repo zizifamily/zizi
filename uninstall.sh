@@ -143,6 +143,17 @@ t() {
     uk:done)   echo "Готово, Zizi видалено з цього Mac." ;;
     uk:kept)   echo "Дані родини залишилися в:" ;;
     uk:root)   echo "Не запускайте видалення через sudo; пароль воно попросить саме." ;;
+    sl:intro)  echo "Odstranitev Zizi s tega Maca: storitve (Zizi, Hermes, Ollama, Wikipedija), programska koda in pomožni programi." ;;
+    sl:sure)   echo "Res odstranim Zizi? [d/N]" ;;
+    sl:data)   echo "Izbrišem tudi podatke družine (baza, fotografije, gesla, Wikipedija)? Če ne, jih premaknem v ${keep_to:-}. [d/N]" ;;
+    sl:hermes) echo "Izbrišem tudi agenta Hermes z njegovimi pogovori? Če ga uporabljate tudi brez Zizi, odgovorite ne. [D/n]" ;;
+    sl:models) echo "Izbrišem tudi jezikovne modele Ollama in prepoznavanje govora (~40 GB)? Če Ollamo uporabljate tudi za kaj drugega, odgovorite ne. [D/n]" ;;
+    sl:services) echo "Ustavljam storitve (Mac bo vprašal za skrbniško geslo)" ;;
+    sl:files)  echo "Brišem datoteke" ;;
+    sl:cancel) echo "Nič ni bilo izbrisano." ;;
+    sl:done)   echo "Končano, Zizi je odstranjena s tega Maca." ;;
+    sl:kept)   echo "Podatki družine so ostali v:" ;;
+    sl:root)   echo "Odstranitve ne zaganjajte s sudo; geslo bo vprašala sama." ;;
     *:intro)   echo "Removing Zizi from this Mac: the services (Zizi, Hermes, Ollama, Wikipedia), the code and the helper programs." ;;
     *:sure)    echo "Really uninstall Zizi? [y/N]" ;;
     *:data)    echo "Also delete the family's data (database, photos, passwords, Wikipedia)? If not, I'll move it to ${keep_to:-}. [y/N]" ;;
@@ -159,8 +170,8 @@ t() {
 
 step() { printf '\n\033[1;38;5;173m▸ %s\033[0m\n' "$(t "$1")"; }
 fail() { printf '\n\033[1;31m✗ %s\033[0m\n' "$*" >&2; exit 1; }
-# Yes in Zizi's languages, as in the installer: a/y/j/s, and Ukrainian "так" (т).
-YES='^([aAyYjJsS]|т|Т)'
+# Yes in Zizi's languages, as in the installer: a/y/j/s, Slovenian "da" (d), and Ukrainian "так" (т).
+YES='^([aAyYjJsSdD]|т|Т)'
 # ask_yes "question" default(y|n) override: the override when set (1 or a yes), otherwise the
 # typed answer, otherwise the default; with no terminal to ask, the default.
 ask_yes() {

@@ -170,9 +170,11 @@ _MONTHS = {
     "pt": "janeiro fevereiro março abril maio junho julho agosto setembro outubro novembro dezembro",
     "it": "gennaio febbraio marzo aprile maggio giugno luglio agosto settembre ottobre novembre dicembre",
     "uk": "січня лютого березня квітня травня червня липня серпня вересня жовтня листопада грудня",
+    "sl": "januarja februarja marca aprila maja junija julija avgusta septembra oktobra novembra decembra",
 }
 _DEGREES = {"sk": "stupňov", "cs": "stupňů", "pl": "stopni", "hu": "fok", "de": "Grad", "en": "degrees",
-            "ro": "grade", "es": "grados", "nl": "graden", "pt": "graus", "it": "gradi", "uk": "градусів"}
+            "ro": "grade", "es": "grados", "nl": "graden", "pt": "graus", "it": "gradi", "uk": "градусів",
+            "sl": "stopinj"}
 _DATE_RE = re.compile(r"(?<![\d.])(\d{1,2})\.\s?(\d{1,2})\.(?:\s?(\d{4})\b)?(?![\d.])")
 _DEGREES_RE = re.compile(r"\s?°\s?C\b")
 
@@ -185,7 +187,7 @@ def _date(match: re.Match, lang: str) -> str:
     if lang == "hu":
         said = f"{name} {day}."
         return f"{year}. {said}" if year else said
-    said = {"sk": f"{day}. {name}", "cs": f"{day}. {name}", "de": f"{day}. {name}",
+    said = {"sk": f"{day}. {name}", "cs": f"{day}. {name}", "de": f"{day}. {name}", "sl": f"{day}. {name}",
             "es": f"{day} de {name}", "pt": f"{day} de {name}"}.get(lang, f"{day} {name}")
     if year:
         said += f" de {year}" if lang in ("es", "pt") else f" {year}"

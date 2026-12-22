@@ -34,6 +34,8 @@ _NUMBERS = {
     # Ukraine: 112 everywhere, the services' own numbers stay (the law on system 112, 2012).
     "UA": ("Ukrajina", "112 tiesňová linka, 101 hasiči a záchranári (DSNS), 102 polícia, 103 záchranka, "
                        "104 plynová pohotovosť", "103 alebo 112"),
+    # Slovenia: 112 for the ambulance and the fire brigade, 113 the police (gov.si, Klic v sili 112).
+    "SI": ("Slovinsko", "112 záchranka a hasiči (aj SMS), 113 polícia", "112"),
 }
 # Where the fire brigade has its own number; elsewhere the general one.
 _FIRE = {"SK": "150 alebo 112", "CZ": "150 alebo 112", "PL": "998 alebo 112", "AT": "122 alebo 112",
@@ -42,7 +44,7 @@ _FIRE = {"SK": "150 alebo 112", "CZ": "150 alebo 112", "PL": "998 alebo 112", "A
 _GAS = {"UA": "104 (plynová pohotovosť) alebo 101"}
 _GENERIC = ("", "112 tiesňová linka (platí v celej Európe)", "112")
 _BY_LANG = {"sk": "SK", "cs": "CZ", "de": "DE", "pl": "PL", "ro": "RO", "es": "ES", "hu": "HU", "nl": "NL",
-            "it": "IT", "pt": "BR", "uk": "UA"}
+            "it": "IT", "pt": "BR", "uk": "UA", "sl": "SI"}
 
 
 def country(conn: sqlite3.Connection) -> str:

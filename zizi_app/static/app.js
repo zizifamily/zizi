@@ -1476,7 +1476,7 @@ function renderDevices(devices) {
 // asks for a second code (SMS, e-mail) gets it once: the field appears, the same login is sent again.
 const SCHOOL_SYSTEMS = { bakalari: "Bakaláři", librus: "Librus", webuntis: "WebUntis", kreta: "KRÉTA", ipasen: "iPasen",
   adservio: "Adservio", roble: "Roble", didup: "DidUP", classeviva: "ClasseViva", somtoday: "Somtoday", magister: "Magister", parro: "Parro",
-  nzua: "NZ.UA" };
+  nzua: "NZ.UA", lopolis: "LoPolis" };
 const schoolPending = {};
 
 function schoolCodeShown(system, shown) {

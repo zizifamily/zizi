@@ -134,6 +134,27 @@ class CountryTest(unittest.TestCase):
         settings.put(conn, {holidays.COUNTRY: "SK"})       # a Ukrainian family living in Slovakia
         self.assertNotIn("104", " ".join(emergency.urgent(conn, "citit plyn v kuchyni")))
 
+    def test_the_model_is_told_the_language_and_slovenian_false_friends(self):
+        seen = []
+
+        def ask(system, user):
+            seen.append(system)
+            return "Zapamätaj si, že Kamilka má v utorok klavír."
+        understand._CACHE.clear()
+        understand.routing_text("Zapomni si, da ima Kamilka v torek klavir.", "sl", ask)
+        self.assertIn("Slovenščina (Slovenian)", seen[0])
+        self.assertIn("„zapomni si“ = zapamätaj si", seen[0])
+        understand.routing_text("Zapomeň na to.", "cs", ask)
+        self.assertIn("Čeština (Czech)", seen[1])
+        self.assertNotIn("zapomni si", seen[1])
+
+    def test_slovenia_by_language_with_ljubljana_and_112(self):
+        conn = _conn()
+        locale.set_family(conn, "sl")
+        self.assertEqual(emergency.country(conn), "SI")
+        self.assertEqual(weather.home(conn)[0], "Ljubljana")
+        self.assertIn("112", " ".join(emergency.urgent(conn, "hori kuchyna")))
+
     def test_progress_lines_in_the_members_language(self):
         self.assertEqual(progress.label(progress.THINKING, "en"), "Thinking…")
         self.assertEqual(progress.label(progress.THINKING, "cs"), "Přemýšlím…")

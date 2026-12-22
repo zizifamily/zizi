@@ -47,6 +47,9 @@ def sitemap() -> str:
             address = entry[kind + 1][0]
             urls.append(f"  <url>\n    <loc>{ORIGIN}{address}</loc>\n    <lastmod>{UPDATED}</lastmod>\n"
                         f"    <priority>{'1.0' if kind == 0 else '0.6'}</priority>\n{links}  </url>\n")
+    for _, address, _file in site_languages.COUNTRY_PAGES.values():
+        urls.append(f"  <url>\n    <loc>{ORIGIN}{address}</loc>\n    <lastmod>{UPDATED}</lastmod>\n"
+                    f"    <priority>0.8</priority>\n  </url>\n")
     return ('<?xml version="1.0" encoding="UTF-8"?>\n'
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
             'xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' + "".join(urls) + "</urlset>\n")
@@ -77,7 +80,7 @@ def block(text: str, lang: str, kind: int, address: str) -> str:
              '<meta name="twitter:card" content="summary">']
     if address == "/":
         lines.append(f'<meta name="msvalidate.01" content="{BING_VERIFY}">')
-    if kind == 0:
+    if kind in (0, "country"):
         description = html.unescape(meta.get("description", ""))
         app = {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Zizi",
                "url": url, "inLanguage": lang, "image": IMAGE,
@@ -88,7 +91,7 @@ def block(text: str, lang: str, kind: int, address: str) -> str:
                "license": "https://github.com/zizifamily/zizi/blob/main/LICENSE",
                "sameAs": ["https://github.com/zizifamily/zizi", ORIGIN + "/discord"]}
         lines.append(f'<script type="application/ld+json">{_json(app)}</script>')
-        questions = faq(text)
+        questions = faq(text) if kind == 0 else []
         if questions:
             page = {"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": lang,
                     "mainEntity": [{"@type": "Question", "name": q,
@@ -110,6 +113,15 @@ def rewrite(site: Path = SITE) -> list[str]:
                 text = _BLOCK_RE.sub(lambda _: new, text, count=1)
             else:
                 text = text.replace("</title>\n", "</title>\n" + new, 1)
+            path.write_text(text)
+            done.append(file)
+    for lang, address, file in site_languages.COUNTRY_PAGES.values():
+        path = site / file
+        if path.exists():
+            text = path.read_text()
+            new = block(text, lang, "country", address)
+            text = (_BLOCK_RE.sub(lambda _: new, text, count=1) if _BLOCK_RE.search(text)
+                    else text.replace("</title>\n", "</title>\n" + new, 1))
             path.write_text(text)
             done.append(file)
     return done

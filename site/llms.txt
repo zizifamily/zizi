@@ -5,7 +5,7 @@
 Zizi is for families who want an AI assistant for the household without giving their family's data to a cloud service. It is a beta, made in Slovakia, and free for everyone: no subscription, no account with us, no tracking.
 
 ## What Zizi does
-- School: homework, tests, grades, timetables and school messages for each child. Connected to EduPage, Bakaláři, Librus, WebUntis and KRÉTA; in beta to Magister, Somtoday, Parro, ClasseViva, Argo, iPasen, Raíces, Adservio and NZ.UA. A paper timetable can be photographed.
+- School: homework, tests, grades, timetables and school messages for each child. Connected to EduPage, Bakaláři, Librus, WebUntis and KRÉTA; in beta to Magister, Somtoday, Parro, ClasseViva, Argo, iPasen, Raíces, Adservio, NZ.UA and LoPolis PRO. A paper timetable can be photographed.
 - Family calendar: activities, doctor's appointments, birthdays, school holidays and public holidays. Everyone sees their own; parents see everything.
 - Home handbook ("Trainer"): the family tells Zizi where things are at home (main water valve, fuse box, fire extinguisher) and how things work, with photos. Zizi walks them through it step by step.
 - Emergencies: a guide for power and water outages, floods, fire, sheltering, evacuation, 72-hour supplies, a family plan and first aid, combined with the family's own home handbook, the country's emergency numbers, poison centre and siren signals. Works without internet.
@@ -18,7 +18,7 @@ Zizi is for families who want an AI assistant for the household without giving t
 - Change Zizi without programming, with your own Claude subscription, and share changes with other families.
 
 ## Languages and countries
-Zizi speaks and listens in Slovak, Czech, English, German, Polish, Hungarian, Romanian, Spanish, Dutch, Portuguese, Italian and Ukrainian; each family member can choose their own. For Slovakia, Czechia, Germany, Austria, Poland, Hungary, Romania, Spain, the Netherlands, Italy, Brazil and Ukraine she knows the emergency numbers, poison centre, warnings and public holidays.
+Zizi speaks and listens in Slovak, Czech, English, German, Polish, Hungarian, Romanian, Spanish, Dutch, Portuguese, Italian, Ukrainian and Slovenian; each family member can choose their own. For Slovakia, Czechia, Germany, Austria, Poland, Hungary, Romania, Spain, the Netherlands, Italy, Brazil, Ukraine and Slovenia she knows the emergency numbers, poison centre, warnings and public holidays.
 
 ## How it works
 - Runs on a Mac with Apple silicon (M1 or newer, ideally a Mac mini that stays at home), 64 GB of memory, 60 GB of disk, macOS 15 or newer.
@@ -35,5 +35,8 @@ Zizi speaks and listens in Slovak, Czech, English, German, Polish, Hungarian, Ro
 - [Community on Discord](https://zizifamily.com/discord)
 - Contact: hello@zizifamily.com
 
+## Zizi in each country
+Slovakia https://zizifamily.com/sk/slovensko · Czechia https://zizifamily.com/cs/cesko · Germany https://zizifamily.com/de/deutschland · Austria https://zizifamily.com/de/oesterreich · Poland https://zizifamily.com/pl/polska · Hungary https://zizifamily.com/hu/magyarorszag · Romania https://zizifamily.com/ro/romania · Spain https://zizifamily.com/es/espana · Netherlands https://zizifamily.com/nl/nederland · Italy https://zizifamily.com/it/italia · Brazil https://zizifamily.com/pt/brasil · Ukraine https://zizifamily.com/uk/ukraina · Slovenia https://zizifamily.com/sl/slovenija
+
 ## Other languages
-Slovak https://zizifamily.com/sk · Czech https://zizifamily.com/cs · German https://zizifamily.com/de · Polish https://zizifamily.com/pl · Hungarian https://zizifamily.com/hu · Romanian https://zizifamily.com/ro · Spanish https://zizifamily.com/es · Dutch https://zizifamily.com/nl · Portuguese https://zizifamily.com/pt · Italian https://zizifamily.com/it · Ukrainian https://zizifamily.com/uk
+Slovak https://zizifamily.com/sk · Czech https://zizifamily.com/cs · German https://zizifamily.com/de · Polish https://zizifamily.com/pl · Hungarian https://zizifamily.com/hu · Romanian https://zizifamily.com/ro · Spanish https://zizifamily.com/es · Dutch https://zizifamily.com/nl · Portuguese https://zizifamily.com/pt · Italian https://zizifamily.com/it · Ukrainian https://zizifamily.com/uk · Slovenian https://zizifamily.com/sl

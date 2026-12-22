@@ -52,21 +52,22 @@ SECTIONS: list[tuple[tuple[str, ...], str]] = [
     # Only the systems' names and "school system": "Zizi, aké úlohy má Evka?" is a school question, not about Zizi.
     (("skolsk system", "skolsky system", "pripojit skol", "pripojim skol", "edupage", "bakalar", "librus", "kreta",
       "webuntis", "magister", "somtoday", "parro", "classeviva", "argo did", "didup", "ipasen", " roble", "raices",
-      "adservio", "nz.ua", "нові знання", "нових знан", "novi znannia", "nzua"),
+      "adservio", "nz.ua", "нові знання", "нових знан", "novi znannia", "nzua", "lopolis", "lo.polis",
+      "easistent", "solski sistem", "povezati sol", "povezem sol"),
      "Školský systém: v Nastaveniach má každý systém vlastnú časť nazvanú jeho menom (napríklad „Magister (Nederland)“); krajina sa nikde nevyberá, rodič rozbalí tú časť a zadá svoje prihlásenie (pri "
      "niektorých raz pre každé dieťa). Podľa krajiny: Slovensko EduPage, Česko Bakaláři, Poľsko Librus, Maďarsko "
      "KRÉTA, Nemecko a Rakúsko WebUntis, Holandsko Magister, Somtoday a Parro, Taliansko ClasseViva a Argo DidUP, "
      "Španielsko iPasen (Andalúzia) a Roble (Madrid), Rumunsko Adservio, Ukrajina Нові знання (NZ.UA; meno a "
-     "heslo od triedneho učiteľa, nie cez Diia; štátna Мрія a Єдина школа zatiaľ nie); Brazília zatiaľ žiadny. Systémy označené "
+     "heslo od triedneho učiteľa, nie cez Diia; štátna Мрія a Єдина школа zatiaľ nie), Slovinsko LoPolis PRO (rodičovské meno a heslo z lopolispro.si; zatiaľ ohlásené písomky a absencie, účet s dvojfázovým prihlásením nejde; eAsistent zatiaľ nie); Brazília zatiaľ žiadny. Systémy označené "
      "beta sú nové. Niektoré pri prvom prihlásení pošlú kód SMS alebo e-mailom, rodič ho zadá do Zizi. Zizi zo "
      "školy iba číta (známky, úlohy, správy, rozvrh), nič neodosiela ani neoznačuje ako prečítané; známky počíta "
      "podľa stupnice danej krajiny. Synchronizuje sa sama, tlačidlo Synchronizovať teraz ju spustí hneď."),
     # Not "prelož" or "jazyk" alone: translating is not a question about Zizi.
     (("zmenit jazyk", "zmenim jazyk", "nastavit jazyk", "jazyk rodiny", "ake jazyky", "akych jazykoch",
       "akymi jazykmi", "inom jazyku", "zmenit krajinu", "zmenim krajinu", "nastavit krajinu", "ina krajina",
-      "inej krajine", "do zahranicia", "presahujeme", "stahujeme sa"),
+      "inej krajine", "do zahranicia", "presahujeme", "stahujeme sa", "spremeniti jezik", "kateri jeziki"),
      "Jazyk a krajina: Zizi hovorí po slovensky, česky, poľsky, maďarsky, nemecky, anglicky, rumunsky, španielsky, "
-     "holandsky, portugalsky (Brazília), taliansky a ukrajinsky. Jazyk celej rodiny aj každého člena zvlášť "
+     "holandsky, portugalsky (Brazília), taliansky, ukrajinsky a slovinsky. Jazyk celej rodiny aj každého člena zvlášť "
      "nastaví rodič v Nastaveniach → Rodina (Jazyk rodiny, Jazyk – meno); hlas pre nový jazyk sa stiahne sám. Krajina sa nastavuje "
      "v Nastaveniach → Prázdniny a sviatky; podľa nej Zizi pozná sviatky, prázdniny, tiesňové čísla, pomoc pri "
      "otrave, výstrahy na mobil a oficiálne príbalové letáky liekov danej krajiny."),

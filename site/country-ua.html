@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Zizi для родин в Україні – NZ.UA, 112, повітряна тривога</title>
+<!-- seo -->
+<link rel="canonical" href="https://zizifamily.com/uk/ukraina">
+<meta property="og:url" content="https://zizifamily.com/uk/ukraina">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zizi">
+<meta property="og:image" content="https://zizifamily.com/zizi-logo-1024.png">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Zizi","url":"https://zizifamily.com/uk/ukraina","inLanguage":"uk","image":"https://zizifamily.com/zizi-logo-1024.png","applicationCategory":"LifestyleApplication","operatingSystem":"macOS 15+ (Apple silicon)","description":"Безкоштовна сімейна помічниця на вашому Mac: NZ.UA (бета), 112, 101, 102, 103, 104, повітряна тривога, свята, інструкції до ліків. Офлайн і приватно.","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":"https://github.com/zizifamily/zizi","installUrl":"https://zizifamily.com/install.sh","license":"https://github.com/zizifamily/zizi/blob/main/LICENSE","sameAs":["https://github.com/zizifamily/zizi","https://zizifamily.com/discord"]}</script>
+<!-- /seo -->
+<meta name="description" content="Безкоштовна сімейна помічниця на вашому Mac: NZ.UA (бета), 112, 101, 102, 103, 104, повітряна тривога, свята, інструкції до ліків. Офлайн і приватно.">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<meta property="og:title" content="Zizi для родин в Україні – NZ.UA, 112, повітряна тривога">
+<meta property="og:description" content="Zizi знає NZ.UA (Нові знання), українські екстрені номери, правила повітряної тривоги та свята. Працює вдома на Mac, безкоштовно.">
+<style>
+  :root {
+    --bg: #f6efe6; --paper: #fffaf4; --ink: #2b2420; --muted: #7a6d63; --line: #e6d9cb;
+    --accent: #d9774b; --accent-2: #f0a272; --deep: #3a2a22; --ok: #4f8a5b;
+    --radius: 22px;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  a { color: inherit; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+  h1, h2, h3 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 14px; }
+  h2 { font-size: clamp(30px, 4vw, 44px); }
+  h3 { font-size: 20px; }
+  p { margin: 0 0 14px; }
+  .muted { color: var(--muted); }
+  .eyebrow { text-transform: uppercase; letter-spacing: .14em; font-size: 13px; font-weight: 700; color: var(--accent); margin-bottom: 10px; }
+
+  /* top bar */
+  header.top { position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px);
+    background: color-mix(in srgb, var(--bg) 80%, transparent); border-bottom: 1px solid color-mix(in srgb, var(--line) 60%, transparent); }
+  header.top .wrap { display: flex; align-items: center; gap: 22px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 20px; text-decoration: none; }
+  .brand img { width: 34px; height: 34px; }
+  nav.links { display: flex; gap: 20px; margin-left: auto; font-size: 15px; }
+  nav.links a { text-decoration: none; color: var(--muted); }
+  nav.links a:hover { color: var(--ink); }
+  .langs { position: relative; font-size: 14px; color: var(--muted); }
+  details.langs { background: none; border: 0; border-radius: 0; padding: 0; margin: 0; }
+  .langs summary { list-style: none; cursor: pointer; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; white-space: nowrap; }
+  .langs summary::-webkit-details-marker { display: none; }
+  .langs > div { position: absolute; right: 0; top: calc(100% + 6px); background: var(--paper); border: 1px solid var(--line);
+    border-radius: 12px; padding: 8px; display: grid; grid-template-columns: repeat(2, auto); gap: 4px 14px; z-index: 20;
+    box-shadow: 0 12px 30px -18px rgba(58, 42, 34, .4); }
+  .langs a, .langs b { text-decoration: none; padding: 2px 4px; white-space: nowrap; }
+  .langs b { color: var(--ink); }
+  .langs a:hover { color: var(--ink); }
+  /* the header stays one line in every language: links that do not fit wrap to a hidden second line */
+  nav.links { flex-wrap: wrap; justify-content: flex-end; min-width: 0; height: 1.5em; line-height: 1.5em; overflow: hidden; }
+  header.top .brand, header.top .langs, header.top .btn { flex-shrink: 0; }
+  header.top .btn { white-space: nowrap; }
+  @media (max-width: 900px) { .langs { margin-left: auto; } }
+  nav.links a { white-space: nowrap; }
+  @media (max-width: 1320px) { nav.links a[href="#claude"], nav.links a[href="#komunita"] { display: none; } }
+  @media (max-width: 1120px) { nav.links a[href="#architektura"], nav.links a[href="#otazky"] { display: none; } }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 13px 22px; border-radius: 999px;
+    font-weight: 700; text-decoration: none; border: 0; cursor: pointer; font-size: 16px; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 10px 30px -10px var(--accent); }
+  .btn.ghost { background: var(--paper); border: 1px solid var(--line); }
+  .btn.small { padding: 9px 16px; font-size: 14px; }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 90px 0 70px; }
+  .hero::before { content: ""; position: absolute; inset: -30% -10% auto auto; width: 720px; height: 720px; border-radius: 50%;
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent-2) 55%, transparent), transparent 65%); z-index: -1; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 56px; align-items: center; }
+  .hero h1 { font-size: clamp(42px, 6vw, 72px); }
+  .hero h1 em { font-style: normal; color: var(--accent); }
+  .hero .lead { font-size: 20px; color: var(--muted); max-width: 34em; }
+  .hero .cta { display: flex; gap: 12px; flex-wrap: wrap; margin: 26px 0 18px; }
+  .pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .pill { padding: 6px 12px; border-radius: 999px; background: var(--paper); border: 1px solid var(--line); font-size: 14px; text-wrap: balance; }
+
+  /* phone mock */
+  .phone { justify-self: center; width: 330px; border-radius: 44px; padding: 14px; background: var(--deep);
+    box-shadow: 0 40px 80px -30px rgba(58, 42, 34, .55); transform: rotate(2deg); }
+  .screen { border-radius: 32px; background: var(--paper); padding: 22px 16px 18px; min-height: 560px; display: flex; flex-direction: column; gap: 10px; }
+  .screen .bar { display: flex; align-items: center; gap: 8px; font-weight: 700; margin-bottom: 6px; }
+  .screen .bar img { width: 26px; }
+  .msg { max-width: 84%; padding: 10px 14px; border-radius: 18px; font-size: 14.5px; line-height: 1.4; }
+  .msg.me { align-self: flex-end; background: var(--accent); color: #fff; border-bottom-right-radius: 6px; }
+  .msg.zizi { align-self: flex-start; background: #f1e6d9; border-bottom-left-radius: 6px; }
+  .msg small { display: block; opacity: .7; margin-top: 4px; font-size: 12px; }
+
+  section { padding: 84px 0; }
+  .center { text-align: center; max-width: 760px; margin: 0 auto 44px; }
+
+  /* story */
+  .story { background: var(--deep); color: #f3ebe3; border-radius: 36px; margin: 0 16px; }
+  .story .wrap { display: grid; grid-template-columns: .8fr 1.2fr; gap: 56px; align-items: center; }
+  .story .muted { color: #cbbcae; }
+  .story blockquote { margin: 0; font-size: clamp(24px, 3vw, 34px); line-height: 1.3; font-weight: 700; letter-spacing: -.01em; }
+  .story blockquote::before { content: "„"; color: var(--accent-2); }
+  .story blockquote::after { content: "“"; color: var(--accent-2); }
+  .who { display: flex; align-items: center; gap: 14px; margin-top: 24px; }
+  .facts { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 10px; font-size: 15px; color: #cbbcae; }
+  .facts strong { color: #f3ebe3; }
+  .avatar { width: 56px; height: 56px; border-radius: 50%; background: var(--accent); display: grid; place-items: center; font-weight: 800; font-size: 22px; color: #fff; }
+
+  /* features */
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .card { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; transition: transform .2s, box-shadow .2s; }
+  .card:hover { transform: translateY(-3px); box-shadow: 0 20px 40px -24px rgba(58, 42, 34, .35); }
+  .card .ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; font-size: 24px;
+    background: color-mix(in srgb, var(--accent) 14%, var(--paper)); margin-bottom: 14px; }
+  .card p { color: var(--muted); font-size: 16px; margin: 0; }
+
+  /* privacy band */
+  .band { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+  .band div { padding: 22px; border-radius: var(--radius); background: color-mix(in srgb, var(--accent) 9%, var(--bg)); }
+  .band strong { display: block; font-size: 30px; color: var(--accent); letter-spacing: -.02em; }
+
+  /* steps */
+  .steps { counter-reset: s; display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .steps li { list-style: none; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; }
+  .steps li::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 38px; height: 38px;
+    border-radius: 50%; background: var(--ink); color: var(--bg); font-weight: 800; margin-bottom: 12px; }
+  .steps { padding: 0; margin: 0; }
+
+  /* download */
+  .need { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin: 30px 0; }
+  .need div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; font-size: 15px; color: var(--muted); }
+  .need b { display: block; color: var(--ink); font-size: 16px; margin-bottom: 2px; }
+  .cmdbox { display: flex; gap: 10px; align-items: center; background: #221a16; color: #f6eee6; border-radius: var(--radius);
+    padding: 16px 18px; margin: 14px 0 8px; font: 15px/1.4 ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .cmdbox code { flex: 1; overflow-x: auto; white-space: nowrap; }
+  .cmdbox button { border: 0; border-radius: 10px; padding: 8px 14px; font: 600 14px system-ui, sans-serif; cursor: pointer;
+    background: var(--accent); color: #fff; }
+  .install { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; margin-top: 34px; }
+  .install ol { padding-left: 22px; margin: 0; } .install li { margin: 0 0 10px; color: var(--muted); } .install li b { color: var(--ink); }
+  @media (max-width: 900px) { .need { grid-template-columns: 1fr 1fr; } .install { grid-template-columns: 1fr; } }
+
+  /* claude */
+  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: start; }
+  .note { border-left: 5px solid var(--accent); background: var(--paper); border-radius: 0 var(--radius) var(--radius) 0; padding: 22px 24px; }
+  .note h3 { display: flex; gap: 8px; align-items: center; }
+  .chatline { font-family: ui-monospace, Menlo, monospace; font-size: 14.5px; background: var(--deep); color: #f3ebe3;
+    border-radius: var(--radius); padding: 22px; line-height: 1.7; }
+  .chatline .you { color: var(--accent-2); }
+
+  /* free + donate */
+  .free { background: linear-gradient(135deg, var(--accent), #c2573a); color: #fff; border-radius: 36px; margin: 0 16px; text-align: center; }
+  .free h2 { font-size: clamp(34px, 5vw, 56px); }
+  .free p { max-width: 640px; margin: 0 auto 16px; font-size: 19px; opacity: .95; }
+  .free .btn { background: #fff; color: #b14a2e; }
+  .free .btn.ghost { background: transparent; color: #fff; border: 1px solid rgba(255,255,255,.6); }
+
+  /* faq */
+  details { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin-bottom: 10px; }
+  summary { cursor: pointer; font-weight: 700; }
+  details p { margin: 12px 0 0; color: var(--muted); }
+
+  footer { padding: 40px 0 60px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; justify-content: space-between; }
+
+  /* architecture */
+  .arch { display: grid; grid-template-columns: 200px 1fr 230px; gap: 18px; align-items: stretch; }
+  .arch .col { display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+  .arch .lbl { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--muted); margin-bottom: 2px; }
+  .node { background: var(--paper); border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; font-size: 14.5px; line-height: 1.35; }
+  .node b { display: block; font-size: 15px; }
+  .node small { color: var(--muted); }
+  .home { position: relative; border: 2px solid var(--accent); border-radius: 28px; padding: 22px; background: color-mix(in srgb, var(--accent) 6%, var(--bg)); }
+  .home > .lbl { color: var(--accent); }
+  .layers { display: grid; gap: 10px; }
+  .layer { display: grid; grid-template-columns: repeat(var(--n, 1), 1fr); gap: 10px; }
+  .layer .node { text-align: center; }
+  .node, .need div { hyphens: auto; overflow-wrap: anywhere; }
+  .node.core { background: var(--deep); color: #f3ebe3; border-color: var(--deep); }
+  .node.core small { color: #cbbcae; }
+  .down { text-align: center; color: var(--accent); font-size: 18px; line-height: 1; }
+  .cloud .node { border-style: dashed; background: transparent; }
+  .cloud .node.claude { border-color: var(--accent); }
+  .wire { position: relative; }
+  .wire::after { content: "⇄"; position: absolute; top: 50%; transform: translateY(-50%); color: var(--accent); font-size: 22px; }
+  .wire.left::after { right: -16px; } .wire.right::after { left: -17px; }
+  .why { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 40px; }
+  .why div { background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px 22px; }
+  .why h3 { font-size: 17px; margin-bottom: 6px; }
+  .why p { color: var(--muted); font-size: 15.5px; margin: 0; }
+  .times { width: 100%; border-collapse: collapse; margin-top: 18px; background: var(--paper); border-radius: var(--radius); overflow: hidden; font-size: 15.5px; }
+  .times th, .times td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--line); }
+  .times th { font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); font-weight: 700; }
+  .times td:nth-child(2) { font-weight: 800; color: var(--accent); white-space: nowrap; }
+  .times tr:last-child td { border-bottom: 0; }
+  @media (max-width: 900px) {
+    .arch { grid-template-columns: 1fr; }
+    .arch > *, .layer > * { min-width: 0; }
+    .layer { grid-template-columns: 1fr 1fr; }
+    .times td:nth-child(3), .times th:nth-child(3) { display: none; }
+    .wire::after { display: none; }
+    .why { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 900px) {
+    .hero .wrap, .story .wrap, .split { grid-template-columns: 1fr; }
+    .grid, .steps { grid-template-columns: 1fr 1fr; }
+    .band { grid-template-columns: 1fr 1fr; }
+    nav.links { display: none; }
+    .phone { transform: none; }
+  }
+  @media (max-width: 600px) {
+    .grid, .steps, .band { grid-template-columns: 1fr; }
+    section { padding: 60px 0; }
+    .hero { padding-top: 50px; }
+  }
+  .card h3 a { text-decoration: none; }
+  .card h3 a:hover { text-decoration: underline; }
+  /* country page */
+  .hero .glance { align-self: start; }
+  .hero .glance:hover, .plain .card:hover { transform: none; box-shadow: none; }
+  .glance ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .glance li { color: var(--muted); font-size: 15.5px; line-height: 1.45; }
+  .glance li b { color: var(--ink); }
+  .grid.two { grid-template-columns: repeat(2, 1fr); }
+  .card ul { color: var(--muted); font-size: 16px; margin: 8px 0 0; padding-left: 20px; }
+  .card p + p { margin-top: 10px; }
+  .sec-note { max-width: 820px; margin: 22px auto 0; text-align: center; }
+  @media (max-width: 900px) { .grid.two { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/uk"><img src="/icon.svg" alt="">Zizi</a>
+    <nav class="links">
+      <a href="/uk">Головна</a>
+      <a href="#skola">Школа</a>
+      <a href="#bezpecnost">Безпека</a>
+      <a href="#kalendar">Календар</a>
+      <a href="#otazky">Питання</a>
+      <a href="/uk/posibnyk">Посібник</a>
+    </nav>
+    <a class="btn primary small" href="https://ko-fi.com/zizifamily" target="_blank" rel="noopener">Підтримати ♥</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <div class="eyebrow">Україна · безкоштовно · офлайн</div>
+      <h1>Zizi для родин <em>в Україні</em></h1>
+      <p class="lead">Zizi — безкоштовна сімейна помічниця, яка працює на вашому власному Mac, навіть без інтернету, і нічого про родину не надсилає до чужої хмари. В Україні вона читає щоденник Нові знання (NZ.UA, бета), знає екстрені номери, правила повітряної тривоги та державні свята, які під час воєнного стану не є вихідними.</p>
+      <p>Відкрийте застосунок <b>Термінал</b> (Spotlight ⌘ пробіл → «Термінал»), вставте цей рядок і натисніть Enter:</p>
+      <div class="cmdbox"><code>curl -fsSL https://zizifamily.com/install.sh | bash</code><button type="button" data-done="Скопійовано ✓">Копіювати</button></div>
+      <div class="cta">
+        <a class="btn primary" href="/uk/posibnyk">Посібник крок за кроком</a>
+        <a class="btn ghost" href="/uk">Усе про Zizi</a>
+      </div>
+    </div>
+    <div class="card glance">
+      <h3>Україна в Zizi</h3>
+      <ul><li><b>Школа:</b> Нові знання (NZ.UA), бета</li><li><b>Екстрені номери:</b> 112, ДСНС 101, поліція 102, швидка 103, газова служба 104</li><li><b>Отруєння:</b> швидка 103 (окремої публічної токсикологічної лінії немає)</li><li><b>Тривоги:</b> сирени та застосунок «Повітряна тривога»; укриття в Дії</li><li><b>Календар:</b> державні свята, у воєнний стан не вихідні</li><li><b>Ліки:</b> інструкції з Державного реєстру лікарських засобів</li><li><b>Голос:</b> українська, жіночий або чоловічий</li></ul>
+    </div>
+  </div>
+</section>
+
+<section id="skola">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Школа</div>
+      <h2>Нові знання без пошуку в застосунку</h2>
+      <p class="muted">Zizi входить як батьки й кожні 30 хвилин перевіряє, що нового, окремо для кожної дитини.</p>
+    </div>
+    <div class="grid two plain"><div class="card"><div class="ico">🎒</div><h3>Що Zizi бере з NZ.UA</h3><p>Оцінки, домашні завдання, найближчі тематичні й контрольні роботи та пропущені уроки. Досить спитати «Що в Марійки завтра?» або «Які оцінки отримав Андрій цього тижня?», а на телефон може прийти нагадування про завтрашню контрольну. У застосунку NZ.UA немає повідомлень, тому вони до Zizi не надходять.</p></div><div class="card"><div class="ico">🔑</div><h3>Як додати</h3><p>У Zizi відкрийте Налаштування → Школа → NZ.UA і введіть логін і пароль до NZ.UA, які вам дав класний керівник (не через Дію). Додайте їх для кожної дитини. Пароль залишається на вашому Mac.</p></div><div class="card"><div class="ico">⚠️</div><h3>Чесно про бета</h3><p>Ще не перевірено зі справжнім обліковим записом. Підключення неофіційне: Zizi використовує ті самі виклики, що й мобільний застосунок NZ.UA, як їх описує спільнота. Якщо їх змінять, воно може перестати працювати. Zizi лише читає: не відкриває онлайн-завдання, нічого не завантажує й нічого не надсилає. Розкажіть нам, як воно працює у вас.</p></div><div class="card"><div class="ico">📊</div><h3>Середній бал за 12-бальною шкалою</h3><p>Zizi рахує оцінки від 1 до 12: 12 — найкраща; 10–12 високий рівень, 7–9 достатній, 4–6 середній, 1–3 початковий. Середній бал вона обчислює точно, а не приблизно. Паперовий розклад досить сфотографувати: Zizi його перепише, а ви зможете виправити кожну клітинку.</p></div></div>
+  </div>
+</section>
+
+<section id="bezpecnost">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Безпека</div>
+      <h2>Коли йдеться про життя: українські номери й тривоги</h2>
+      <p class="muted">Zizi називає лише ці номери. Вона нічого не вигадує, навіть номер аварійної служби електрики чи води (він є на рахунку або сайті постачальника).</p>
+    </div>
+    <div class="grid plain"><div class="card"><div class="ico">🆘</div><h3>Екстрені номери</h3><ul><li>112 єдиний номер екстреної допомоги</li><li>101 пожежна і рятувальна служба (ДСНС)</li><li>102 поліція</li><li>103 швидка допомога</li><li>104 газова аварійна служба</li></ul></div><div class="card"><div class="ico">☠️</div><h3>Отруєння</h3><p>Публічної цілодобової токсикологічної лінії в Україні немає. Телефонуйте до швидкої <b>103</b>: диспетчер підкаже першу допомогу. Іншого номера Zizi не вигадує.</p></div><div class="card"><div class="ico">📢</div><h3>Повітряна тривога</h3><p>Тривогу оголошують сирени та на телефоні офіційний застосунок «Повітряна тривога» для вибраної області. Під час тривоги одразу йдіть в укриття; найближче покаже Дія (послуга «Укриття»). Де укриття немає, діє правило двох стін: приміщення, відділене від вулиці двома стінами (коридор, ванна), далеко від вікон. Залишайтеся там до відбою тривоги й стежте за офіційними новинами.</p></div><div class="card"><div class="ico">🔥</div><h3>Пожежа чи газ просто зараз</h3><p>Якщо хтось пише, що горить або пахне газом, Zizi відповідає одразу, без привітання, короткими пронумерованими кроками: усі надвір, телефонувати 101 або 112 (при запаху газу 104 або 101), і де головний автомат чи кран газу, якщо ви показали це Zizi.</p></div><div class="card"><div class="ico">📘</div><h3>Кризовий посібник</h3><p>Кризовий посібник Zizi є українською: повітряна тривога, дрони й боєприпаси, укриття, евакуація, відключення світла й води, запаси на 72 години, сімейний план, перша допомога і психологічна перша допомога. Українські номери й тривоги Zizi додає сама. Працює без інтернету.</p></div><div class="card"><div class="ico">🧒</div><h3>Для дітей</h3><p>У всьому серйозному Zizi завжди каже дітям звернутися до батьків або телефонувати на екстрений номер.</p></div></div>
+  </div>
+</section>
+
+<section id="kalendar">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Календар</div>
+      <h2>Свята в календарі, з поправкою на воєнний стан</h2>
+      <p class="muted">Zizi сама обчислює державні свята за статтею 73 Кодексу законів про працю (зі змінами 2023 року: Різдво 25 грудня, День української державності, День захисників і захисниць) та Великдень і Трійцю за православним календарем, і вносить їх до сімейного календаря. Під час воєнного стану (з 24 лютого 2022 року) свята не є вихідними: робота й школа йдуть як у звичайний день, тож Zizi про це каже, а розклад уроків у ці дні не скасовує. Шкільні канікули кожна школа встановлює сама, тому Zizi їх не додає.</p>
+    </div>
+  </div>
+</section>
+
+<section id="zdravie">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Здоров'я</div>
+      <h2>Відповіді з надійних джерел та українські інструкції</h2>
+    </div>
+    <div class="grid two plain"><div class="card"><div class="ico">🩺</div><h3>Питання про здоров'я</h3><p>Zizi відповідає з перевірених медичних джерел, з посиланням на джерело, і завжди чітко каже, коли треба звернутися до лікаря чи телефонувати 103.</p></div><div class="card"><div class="ico">💊</div><h3>Домашня аптечка</h3><p>Для ліків із домашньої аптечки Zizi має офіційну інструкцію для медичного застосування з Державного реєстру лікарських засобів України: того самого препарату або українського з тією самою діючою речовиною. Дозу завжди перевіряйте в інструкції до своєї упаковки або у фармацевта.</p></div></div>
+  </div>
+</section>
+
+<section id="jazyk">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Мова й голос</div>
+      <h2>Українською, письмово й голосом</h2>
+      <p class="muted">Zizi розуміє диктування й відповідає голосом українською: жіночим (Лада або Тетяна) чи чоловічим (Микита або Олекса). Українська Вікіпедія зберігається вдома, тож діти отримають відповідь і без інтернету. Кожен член родини може вибрати свою мову; Zizi говорить тринадцятьма мовами. Українська родина, яка живе у Словаччині, Польщі чи деінде, користується шкільною системою, номерами й інструкціями до ліків тієї країни, а Zizi розмовляє з нею українською.</p>
+    </div>
+  </div>
+</section>
+
+<section id="sukromie">
+  <div class="wrap">
+    <div class="center">
+      <div class="eyebrow">Приватність і вимоги</div>
+      <h2>Усе залишається на вашому Mac</h2>
+      <p class="muted">Шкільні дані, календар, здоров'я й розмови обробляються вдома. Zizi безкоштовна, без підписки й без реклами.</p>
+    </div>
+    <div class="need"><div><b>Mac з чипом Apple</b>M1 або новіший, найкраще Mac mini, що залишається вдома</div><div><b>64 ГБ пам'яті</b>щоб помістилася здібна мовна модель</div><div><b>60 ГБ на диску</b>і більше, якщо хочете Вікіпедію з картинками</div><div><b>macOS 15+</b>а також інтернет і пароль адміністратора Mac під час встановлення</div></div>
+  </div>
+</section>
+
+<section id="otazky">
+  <div class="wrap" style="max-width:820px">
+    <div class="center">
+      <div class="eyebrow">Питання</div>
+      <h2>Що питають батьки в Україні</h2>
+    </div>
+    <details><summary>Чи можна увійти в NZ.UA через Дію?</summary><p>Ні. Zizi входить логіном і паролем до NZ.UA, які видає класний керівник. Підключення поки в беті й ще не перевірене зі справжнім обліковим записом.</p></details>
+    <details><summary>Чому Zizi не дає номер токсикологічного центру?</summary><p>Бо публічної цілодобової токсикологічної лінії в Україні немає. При отруєнні телефонуйте 103, диспетчер підкаже першу допомогу.</p></details>
+    <details><summary>Чи покаже Zizi свята як вихідні?</summary><p>Ні. Поки діє воєнний стан, державні свята не є вихідними, і Zizi так і каже; розклад уроків у ці дні залишається.</p></details>
+    <details><summary>Ми живемо в Словаччині. Чи підійде Zizi?</summary><p>Так. Виберіть у налаштуваннях країну, де живете: Zizi візьме її шкільну систему, номери й інструкції до ліків, а говоритиме українською.</p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Zizi · Зробіть сімейне життя простішим, безпечнішим і дружнішим, зберігаючи його приватним.</span>
+    <span><a href="/discord">Discord</a><b> · </b><a href="/uk#podporte">Підтримати</a> · <a href="/uk/posibnyk">Посібник</a> · <a href="/uk/konfidentsiinist">Конфіденційність</a> · <a href="mailto:hello@zizifamily.com">Контакт</a></span>
+  </div>
+</footer>
+<script>
+document.querySelectorAll(".cmdbox button").forEach((b) => b.addEventListener("click", () => {
+  navigator.clipboard.writeText(b.previousElementSibling.textContent).then(() => { const t = b.textContent; b.textContent = b.dataset.done; setTimeout(() => b.textContent = t, 1500); });
+}));
+</script>
+</body>
+</html>
