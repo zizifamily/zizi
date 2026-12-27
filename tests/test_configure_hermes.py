@@ -20,6 +20,13 @@ class ConfigureHermesTest(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
+    def test_web_search_is_never_switched_off(self):
+        # Hermes' "search" toolset holds web_search alone: disabling it took web search away.
+        ours = yaml.safe_load((Path(configure_hermes.HERE) / "hermes" / "zizi.yaml").read_text())
+        self.assertNotIn("search", ours["agent"]["disabled_toolsets"])
+        self.assertNotIn("web", ours["agent"]["disabled_toolsets"])
+        self.assertIn("web", ours["platform_toolsets"]["api_server"])
+
     def test_fresh_hermes_gets_everything_and_a_rerun_changes_nothing(self):
         done = configure_hermes.configure(self.hermes, self.data)
         self.assertEqual(done, ["config.yaml", "SOUL.md", "plugin", "API key"])

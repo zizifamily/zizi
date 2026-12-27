@@ -18,9 +18,10 @@ agent:
   reasoning_effort: none           # thinking made answers slower, not better (eval 2026-10-26)
   tool_use_enforcement: false      # shorter prompt, same answers (eval 2026-11-23)
   execution_guidance: false
+  # never "search": since Hermes put web_search alone into it, disabling it took web search away
   disabled_toolsets: [a2a, bot_room, browser, catalog, clarify, code_execution, computer_use, connections,
                       context_engine, cronjob, delegation, desktop_ui, discord, discord_admin, feishu_doc,
-                      feishu_drive, image_gen, kanban, onboarding, project, search, session_search, stt, todo,
+                      feishu_drive, image_gen, kanban, onboarding, project, session_search, stt, todo,
                       tts, video, video_gen, x_search, yuanbao]
 
 platform_toolsets:
