@@ -385,12 +385,14 @@ _ANSWERED_AT_HOME = ("Na otázky o škole, rozvrhu a kalendári odpovedaj z riad
                      "Kalendár) a z rodinnej pamäte, ktorá je tam celá. Nič ďalšie nehľadaj.")
 
 
-def _answered_at_home(session_id: str) -> bool:
-    """School, timetable and calendar questions: everything is already in the context."""
+def _answered_at_home(session_id: str, web: bool = False) -> bool:
+    """School, timetable and calendar questions: everything is already in the context.
+    The calendar's words ("program", "koncert", "kedy je", "víkend") also ask about the zoo,
+    a concert in town or opening hours, so they keep only the memory search away, not the web."""
     plain = _TURN_TEXT.get(session_id, "").lower().translate(_DEACCENT)
     # Not the timetable's own trigger words: "hodin" is in "otváracie hodiny" too.
     return bool(plain) and (_SCHOOL_TURN.get(session_id, False)
-                            or zizi_core.family_calendar.is_calendar_question(plain)
+                            or (not web and zizi_core.family_calendar.is_calendar_question(plain))
                             or any(word in plain for word in ("rozvrh", "vyucovan")))
 
 
@@ -440,7 +442,7 @@ def _guard_tools(tool_name: str = "", session_id: str = "", args: dict | None = 
     if tool_name not in zizi_core.policy.WEB_TOOLS:
         return None
     try:
-        if _answered_at_home(session_id):
+        if _answered_at_home(session_id, web=True):
             return {"action": "block", "message": _ANSWERED_AT_HOME}
         if _health_question(session_id):
             conn = zizi_core.connect()

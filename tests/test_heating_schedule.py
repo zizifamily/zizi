@@ -85,6 +85,13 @@ class ProgramTest(unittest.TestCase):
         self.say(self.otec, "áno")
         self.assertEqual(self.rows(), [])
 
+    def test_other_programs_are_not_the_heating(self):
+        self.say(self.otec, "v obyvacke o 22:00 na 17 a o 6:00 na 19")
+        self.say(self.otec, "áno")
+        for text in ("Aký je zajtra program v zoo?", "aký program máme na víkend?", "zruš program na sobotu"):
+            self.assertIsNone(self.say(self.otec, text), text)
+        self.assertEqual(len(self.rows()), 2)
+
     def test_child_cannot_set_a_program(self):
         self.assertIn("len rodičia", self.say(self.dieta, "v obyvacke o 22:00 na 25"))
         self.say(self.dieta, "áno")

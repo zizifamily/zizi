@@ -333,6 +333,10 @@ def _save_program(pending: dict, who: Identity, db) -> str:
 def _program(plain: str, who: Identity | None, parent: bool, speaker, run, db) -> str | None:
     """The app's answer to a heating-program message, None when it is not one."""
     all_names = names()
+    # "program" alone is also the zoo's, the cinema's or the day's: only a message that names
+    # the heating, a thermostat, a room or degrees is about the heating program.
+    if not (any(w in plain for w in _HEATING_WORDS + _WARMTH_WORDS) or rooms_in(plain, all_names)):
+        return None
     if schedule.wants_list(plain):
         conn = db()
         try:

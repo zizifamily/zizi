@@ -31,6 +31,12 @@ class GuardTest(unittest.TestCase):
         hermes_plugin._TURN_TEXT["s3"] = "Mám horúčku 38,5, čo mám robiť?"
         self.assertIn("155", hermes_plugin._guard_tools("web_search", "s3")["message"])
 
+    def test_calendar_words_about_the_world_may_search_the_web(self):
+        hermes_plugin._TURN_TEXT["s5"] = "Aký je zajtra program v zoo?"
+        hermes_plugin._SCHOOL_TURN["s5"] = False
+        self.assertFalse(hermes_plugin._answered_at_home("s5", web=True))
+        self.assertTrue(hermes_plugin._answered_at_home("s5"))   # the family calendar is in the context
+
     def test_other_questions_go_on_to_the_age_rules(self):
         hermes_plugin._TURN_TEXT["s2"] = "Aké sú otváracie hodiny Lidla v Malinove?"
         self.assertFalse(hermes_plugin._answered_at_home("s2"))
