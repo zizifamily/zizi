@@ -342,6 +342,35 @@ def _without_per_kg(text: str) -> str | None:
     return re.sub(r"\n{3,}", "\n\n", text.replace("\x00", "")).strip()
 
 
+# Zizi's own sites may always be named; any other web address must come from a search, the
+# family's message or Zizi's context. The model made up "pohotovost.lekaren.sk" and the like.
+_OWN_SITES = {"zizifamily.com", "github.com", "wikipedia.org"}
+_ADDRESS_RE = re.compile(r"(?<![@\w.-])(?:https?://)?(?:www\.)?((?:[^\W_](?:[\w-]*[^\W_])?\.)+(?:sk|cz|com|org|net|eu|si|de|at|pl"
+                         r"|hu|ro|es|nl|it|pt|br|ua|info|io|gov|edu|app))\b(?:/[^\s)\]>,;]*)?", re.I)
+_UNSEEN_NOTE = "Adresy webov, ktoré som vo vyhľadávaní nenašla, som vynechala."
+
+
+def _without_unseen_sites(text: str, session_id: str) -> str | None:
+    """The reply without web addresses nobody found: a made-up one sends the family nowhere."""
+    known = _SEEN_SITES.get(session_id, set()) | _OWN_SITES
+    def unseen(site: str) -> bool:
+        site = site.lower().removeprefix("www.")
+        return not any(site == k or site.endswith("." + k) or k.endswith("." + site) for k in known)
+    if not any(unseen(m.group(1)) for m in _ADDRESS_RE.finditer(text)):
+        return None
+    kept = []
+    for line in text.split("\n"):
+        cleaned = _ADDRESS_RE.sub(lambda m: "" if unseen(m.group(1)) else m.group(0), line)
+        if cleaned != line:
+            cleaned = re.sub(r"\(\s*\)|\[\s*\]", "", cleaned)
+            cleaned = re.sub(r"\s+([,.;:)])", r"\1", re.sub(r"[ \t]{2,}", " ", cleaned)).rstrip(" :–-")
+            if len(re.findall(r"\w+", cleaned)) < 3:   # a line that was only the address goes too
+                continue
+        kept.append(cleaned)
+    note = zizi_core.understand.in_lang(_UNSEEN_NOTE, _LANGS.get(session_id, "sk"))
+    return "\n".join(kept).strip() + "\n\n" + note
+
+
 def _check_claims(response_text: str = "", session_id: str = "", **_) -> str | None:
     """transform_llm_output hook: the reply in plain Slovak for a Slovak speaker, then the checks below."""
     fixed = zizi_core.language.fix(response_text) if _LANGS.get(session_id, "sk") == "sk" else None
@@ -367,6 +396,9 @@ def _checked(response_text: str, session_id: str) -> str | None:
         lead = zizi_core.understand.in_lang("Nie som si istá, v knihe alebo na internete si to over:",
                                             _LANGS.get(session_id, "sk"))
         return _checked(f"{lead} {response_text}", session_id) or f"{lead} {response_text}"
+    unseen = _without_unseen_sites(response_text, session_id)
+    if unseen is not None:
+        return _checked(unseen, session_id) or unseen
     trimmed = _without_per_kg(response_text)
     if trimmed is not None:
         return _checked(trimmed, session_id) or trimmed
@@ -400,9 +432,16 @@ _HEALTH_AT_HOME = ("Na zdravotné otázky odpovedaj zo zdrojov v kontexte (príb
                    "na internete nehľadaj. Ak tam odpoveď nie je, povedz to a odporuč lekára alebo {ambulance}.")
 
 
+_CARE_PLACE_RE = re.compile(r"\b(?:lekar|ambulanc|nemocnic|pohotovost|zubar|stomatolog|pediatr)")
+_WHERE_WHEN_RE = re.compile(r"\b(?:kde|ktor|kedy|dokedy|otvor|zatvor|pohotovost|sluzb|ordinac|hodin|adres|telef"
+                            r"|cislo|najbliz)")
+
+
 def _health_question(session_id: str) -> bool:
     """A health question the family's Slovak health sources cover (they come into the context)."""
     plain = _TURN_TEXT.get(session_id, "").lower().translate(_DEACCENT)
+    if _CARE_PLACE_RE.search(plain) and _WHERE_WHEN_RE.search(plain):
+        return False   # where a pharmacy or doctor is open is the web's, not a health question
     return bool(plain) and "health" in zizi_core.knowledge.topics(plain)
 
 
@@ -810,7 +849,9 @@ class ZiziMemoryProvider(MemoryProvider):
                     current = zizi_core.family.stable_lines(conn, who, date.today(), _INJECT_ALL_UP_TO)
                     lines = (zizi_core.family.gone_line(snapshot, current)
                              + [line for line in lines if line not in set(snapshot)])
-            return "\n".join(lines)
+            context = "\n".join(lines)
+            _SEEN_SITES.setdefault(self._session_id, set()).update(_sites(context))   # sources it may name
+            return context
         finally:
             conn.close()
 

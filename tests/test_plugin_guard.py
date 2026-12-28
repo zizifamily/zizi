@@ -37,6 +37,12 @@ class GuardTest(unittest.TestCase):
         self.assertFalse(hermes_plugin._answered_at_home("s5", web=True))
         self.assertTrue(hermes_plugin._answered_at_home("s5"))   # the family calendar is in the context
 
+    def test_where_a_pharmacy_is_open_may_search_the_web(self):
+        hermes_plugin._TURN_TEXT["s6"] = "Ktorá lekáreň má dnes pohotovosť v Bratislave?"
+        self.assertFalse(hermes_plugin._health_question("s6"))
+        hermes_plugin._TURN_TEXT["s7"] = "Koľko paracetamolu môže dieťa s horúčkou?"
+        self.assertTrue(hermes_plugin._health_question("s7"))
+
     def test_other_questions_go_on_to_the_age_rules(self):
         hermes_plugin._TURN_TEXT["s2"] = "Aké sú otváracie hodiny Lidla v Malinove?"
         self.assertFalse(hermes_plugin._answered_at_home("s2"))
@@ -61,6 +67,29 @@ class GuessedSiteTest(unittest.TestCase):
     def test_other_tools_are_not_checked(self):
         hermes_plugin._note_search("zizi_find", "https://nieco.sk", "g4")
         self.assertNotIn("g4", hermes_plugin._SEEN_SITES)
+
+
+class UnseenSiteTest(unittest.TestCase):
+    """A reply names only web addresses a search found, the family wrote or Zizi's context had."""
+
+    def test_a_made_up_address_is_left_out(self):
+        hermes_plugin._note_search("web_search", '{"url": "https://www.lekarne-priklad.sk/pohotovost"}', "u1")
+        reply = ("Pohotovosť má dnes Lekáreň Centrum (zdroj: lekarne-priklad.sk).\n"
+                 "- Web: https://www.vymyslena-stranka.sk/ – zadaj mesto\n"
+                 "- Ústredie: http://www.ina-vymyslena.sk/\n"
+                 "Ak treba, volaj 155.")
+        out = hermes_plugin._without_unseen_sites(reply, "u1")
+        self.assertIn("lekarne-priklad.sk", out)
+        self.assertNotIn("vymyslena", out)
+        self.assertNotIn("Ústredie", out)
+        self.assertIn("volaj 155", out)
+        self.assertIn("nenašla", out)
+        self.assertIsNotNone(hermes_plugin._without_unseen_sites("Pozri pohotovosť.sk.", "u1"))
+
+    def test_known_addresses_and_emails_stay(self):
+        hermes_plugin._SEEN_SITES["u2"] = {"priklad.sk"}
+        reply = "Pozri www.priklad.sk alebo zizifamily.com, napíš na info@niekde.sk. Cena 8.50 €."
+        self.assertIsNone(hermes_plugin._without_unseen_sites(reply, "u2"))
 
 
 if __name__ == "__main__":

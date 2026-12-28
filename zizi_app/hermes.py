@@ -26,6 +26,8 @@ VOICE_SYSTEM = ("Práve sa s človekom rozprávaš hlasom: tvoju odpoveď počuj
 # an alias Hermes maps in config.yaml gateway.api_server.extra.model_routes, since it takes a
 # bare model name only from a route.
 VOICE_MODEL = "zizi-voice"
+# Voice stays without thinking (Hermes' agent.reasoning_effort: none); written chats think a little.
+WRITTEN_REASONING = "low"
 
 
 def _words(text: str) -> str:
@@ -95,6 +97,8 @@ async def chat(http: aiohttp.ClientSession, url: str, api_key: str, device_id: s
                          {"role": "user", "content": content}], "stream": True}
     if voice:   # Hermes keeps a conversation on the model it started with
         body["model"] = VOICE_MODEL
+    else:       # a written question may take two seconds more for a better answer (test 2026-12-27)
+        body["model_options"] = {"reasoning": {"effort": WRITTEN_REASONING}}
     try:
         async with http.post(url, json=body, headers=headers,
                              timeout=aiohttp.ClientTimeout(total=300, sock_read=120)) as resp:
